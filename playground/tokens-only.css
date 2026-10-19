@@ -1,0 +1,36 @@
+body {
+  margin: 0;
+  padding: var(--gs-space-8);
+  background: var(--gs-bg);
+  color: var(--gs-text);
+  font-family: var(--gs-font-sans);
+  line-height: var(--gs-leading-normal);
+}
+
+a {
+  color: var(--gs-accent-text);
+}
+
+.gs-demo-display {
+  font-family: var(--gs-font-display);
+  font-size: var(--gs-text-5xl);
+  line-height: var(--gs-leading-tight);
+}
+
+.gs-demo-muted {
+  color: var(--gs-text-muted);
+}
+
+.gs-demo-italic {
+  font-style: italic;
+  font-weight: var(--gs-font-weight-semibold);
+}
+
+.gs-demo-italic strong {
+  font-weight: var(--gs-font-weight-extrabold);
+}
+
+.gs-demo-mono,
+code {
+  font-family: var(--gs-font-mono);
+}

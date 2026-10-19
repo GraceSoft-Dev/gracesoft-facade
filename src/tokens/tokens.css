@@ -1,1 +1,264 @@
-/* Design tokens: see M1. */
+/*
+ * GraceSoft Facade: design tokens (layer 1).
+ * The single source of truth. Every other layer reads these; nothing else may hardcode a value.
+ *
+ * Theming: role tokens use light-dark(). The active scheme comes from `color-scheme`, which is set
+ * by `data-theme="light|dark"` on <html> (or any subtree) and falls back to the OS preference.
+ *
+ * Per-product override: only `--gs-accent` and `--gs-accent-contrast` (see docs/BRAND.md).
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* â”€â”€ Base palette â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+  --gs-white: #fff;
+
+  /* Purple (brand) */
+  --gs-purple-50: #f2f1fb;
+  --gs-purple-100: #e4e2f7;
+  --gs-purple-200: #c9c5ef;
+  --gs-purple-300: #a79fe4;
+  --gs-purple-400: #7c71d6;
+  --gs-purple-500: #5a4cc7;
+  --gs-purple-600: #372aac;
+  --gs-purple-700: #2e2392;
+  --gs-purple-800: #251c78;
+  --gs-purple-900: #1c155e;
+  --gs-purple-950: #120e3f;
+
+  /* Black (neutrals) */
+  --gs-black-50: #f5f5f5;
+  --gs-black-100: #e5e5e5;
+  --gs-black-200: #ccc;
+  --gs-black-300: #b3b3b3;
+  --gs-black-400: #999;
+  --gs-black-500: #808080;
+  --gs-black-600: #666;
+  --gs-black-700: #4d4d4d;
+  --gs-black-800: #333;
+  --gs-black-900: #1a1a1a;
+  --gs-black-950: #000;
+
+  /* Semantic scales */
+  --gs-green-50: #eaf7ef;
+  --gs-green-100: #cdeedb;
+  --gs-green-300: #6fcf97;
+  --gs-green-600: #1e7e46;
+  --gs-green-700: #17663a;
+  --gs-green-900: #0b3a20;
+  --gs-amber-50: #fff6e5;
+  --gs-amber-100: #ffe9bf;
+  --gs-amber-300: #f5c15c;
+  --gs-amber-600: #9a6200;
+  --gs-amber-700: #7a4d00;
+  --gs-amber-900: #3d2700;
+  --gs-red-50: #fdeeee;
+  --gs-red-100: #f9d4d4;
+  --gs-red-300: #ef8a8a;
+  --gs-red-600: #b42323;
+  --gs-red-700: #921c1c;
+  --gs-red-900: #4a0d0d;
+  --gs-blue-50: #ebf3fc;
+  --gs-blue-100: #cfe2f8;
+  --gs-blue-300: #79acea;
+  --gs-blue-600: #1d5fb0;
+  --gs-blue-700: #174c8e;
+  --gs-blue-900: #0b2647;
+
+  /* â”€â”€ Role tokens: surfaces â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+  --gs-bg: light-dark(var(--gs-white), var(--gs-black-950));
+  --gs-bg-alt: light-dark(var(--gs-black-50), var(--gs-black-900));
+  --gs-surface: light-dark(var(--gs-white), var(--gs-black-900));
+  --gs-surface-hover: light-dark(var(--gs-black-100), var(--gs-black-800));
+  --gs-overlay: light-dark(rgb(0 0 0 / 50%), rgb(0 0 0 / 70%));
+
+  /* Decorative dividers (not a contrast pairing) and UI borders (>= 3:1 against surfaces). */
+  --gs-border: light-dark(var(--gs-black-200), var(--gs-black-700));
+  --gs-border-strong: light-dark(var(--gs-black-500), var(--gs-black-500));
+
+  /* â”€â”€ Role tokens: text â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+  --gs-text: light-dark(var(--gs-black-900), var(--gs-black-50));
+  --gs-text-muted: light-dark(var(--gs-black-700), var(--gs-black-300));
+  --gs-text-disabled: light-dark(var(--gs-black-500), var(--gs-black-500));
+  --gs-text-inverse: light-dark(var(--gs-black-50), var(--gs-black-900));
+
+  /* â”€â”€ Role tokens: brand & accent â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+  --gs-brand: var(--gs-purple-600);
+
+  /* The only per-product override: a fill colour and the text colour that sits on it.
+     Rule: the accent must reach 4.5:1 against Black 100 (#e5e5e5), roughly 5.6:1 against white,
+     and 4.5:1 against --gs-accent-contrast. tests/unit/tokens.test.ts checks sample accents. */
+  --gs-accent: var(--gs-brand);
+  --gs-accent-contrast: light-dark(var(--gs-white), var(--gs-black-50));
+
+  /* Derived from the accent. Dark mode lightens it so links stay AA on dark surfaces. */
+  --gs-accent-hover: color-mix(in srgb, var(--gs-accent) 82%, var(--gs-black-950));
+  --gs-accent-text: light-dark(
+    var(--gs-accent),
+    color-mix(in srgb, var(--gs-accent) 40%, var(--gs-black-50))
+  );
+  --gs-accent-text-hover: light-dark(
+    color-mix(in srgb, var(--gs-accent) 80%, var(--gs-black-950)),
+    color-mix(in srgb, var(--gs-accent) 25%, var(--gs-black-50))
+  );
+  --gs-accent-subtle: light-dark(
+    color-mix(in srgb, var(--gs-accent) 8%, var(--gs-white)),
+    color-mix(in srgb, var(--gs-accent) 22%, var(--gs-black-950))
+  );
+  --gs-focus-ring: var(--gs-accent-text);
+
+  /* â”€â”€ Role tokens: semantic â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+  --gs-success: var(--gs-green-600);
+  --gs-success-contrast: var(--gs-white);
+  --gs-success-subtle: light-dark(var(--gs-green-50), var(--gs-green-900));
+  --gs-success-text: light-dark(var(--gs-green-700), var(--gs-green-300));
+  --gs-success-border: light-dark(var(--gs-green-300), var(--gs-green-700));
+  --gs-warning: var(--gs-amber-600);
+  --gs-warning-contrast: var(--gs-white);
+  --gs-warning-subtle: light-dark(var(--gs-amber-50), var(--gs-amber-900));
+  --gs-warning-text: light-dark(var(--gs-amber-700), var(--gs-amber-300));
+  --gs-warning-border: light-dark(var(--gs-amber-300), var(--gs-amber-700));
+  --gs-danger: var(--gs-red-600);
+  --gs-danger-contrast: var(--gs-white);
+  --gs-danger-hover: var(--gs-red-700);
+  --gs-danger-subtle: light-dark(var(--gs-red-50), var(--gs-red-900));
+  --gs-danger-text: light-dark(var(--gs-red-700), var(--gs-red-300));
+  --gs-danger-border: light-dark(var(--gs-red-300), var(--gs-red-700));
+  --gs-info: var(--gs-blue-600);
+  --gs-info-contrast: var(--gs-white);
+  --gs-info-subtle: light-dark(var(--gs-blue-50), var(--gs-blue-900));
+  --gs-info-text: light-dark(var(--gs-blue-700), var(--gs-blue-300));
+  --gs-info-border: light-dark(var(--gs-blue-300), var(--gs-blue-700));
+
+  /* â”€â”€ Typography â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+  --gs-font-sans:
+    'Montserrat', 'Montserrat Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  --gs-font-display: 'Playfair Display', 'Playfair Display Fallback', ui-serif, 'Georgia', serif;
+  --gs-font-mono:
+    'Source Code Pro', 'Source Code Pro Fallback', ui-monospace, 'SFMono-Regular', 'Menlo',
+    'Consolas', monospace;
+
+  --gs-font-weight-light: 300;
+  --gs-font-weight-regular: 400;
+  --gs-font-weight-medium: 500;
+  --gs-font-weight-semibold: 600;
+  --gs-font-weight-bold: 700;
+  --gs-font-weight-extrabold: 800;
+
+  /* Type scale (major third, 16px base) */
+  --gs-text-xs: 0.75rem;
+  --gs-text-sm: 0.875rem;
+  --gs-text-base: 1rem;
+  --gs-text-lg: 1.125rem;
+  --gs-text-xl: 1.25rem;
+  --gs-text-2xl: 1.5rem;
+  --gs-text-3xl: 1.875rem;
+  --gs-text-4xl: 2.25rem;
+  --gs-text-5xl: 3rem;
+  --gs-text-6xl: 3.75rem;
+
+  --gs-leading-tight: 1.15;
+  --gs-leading-snug: 1.3;
+  --gs-leading-normal: 1.55;
+  --gs-leading-relaxed: 1.7;
+
+  --gs-tracking-tight: -0.02em;
+  --gs-tracking-normal: 0;
+  --gs-tracking-wide: 0.04em;
+  --gs-tracking-wider: 0.08em;
+
+  /* â”€â”€ Spacing (4px grid) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+  --gs-space-unit: 0.25rem;
+  --gs-space-0: 0;
+  --gs-space-px: 1px;
+  --gs-space-0-5: calc(var(--gs-space-unit) * 0.5);
+  --gs-space-1: var(--gs-space-unit);
+  --gs-space-1-5: calc(var(--gs-space-unit) * 1.5);
+  --gs-space-2: calc(var(--gs-space-unit) * 2);
+  --gs-space-3: calc(var(--gs-space-unit) * 3);
+  --gs-space-4: calc(var(--gs-space-unit) * 4);
+  --gs-space-5: calc(var(--gs-space-unit) * 5);
+  --gs-space-6: calc(var(--gs-space-unit) * 6);
+  --gs-space-8: calc(var(--gs-space-unit) * 8);
+  --gs-space-10: calc(var(--gs-space-unit) * 10);
+  --gs-space-12: calc(var(--gs-space-unit) * 12);
+  --gs-space-16: calc(var(--gs-space-unit) * 16);
+  --gs-space-20: calc(var(--gs-space-unit) * 20);
+  --gs-space-24: calc(var(--gs-space-unit) * 24);
+
+  /* Layout */
+  --gs-container-sm: 40rem;
+  --gs-container-md: 48rem;
+  --gs-container-lg: 64rem;
+  --gs-container-xl: 80rem;
+
+  /* â”€â”€ Radii â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+  --gs-radius-none: 0;
+  --gs-radius-sm: 0.25rem;
+  --gs-radius-md: 0.5rem;
+  --gs-radius-lg: 0.75rem;
+  --gs-radius-xl: 1rem;
+  --gs-radius-full: 9999px;
+
+  /* â”€â”€ Borders & focus â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+  --gs-border-width: 1px;
+  --gs-focus-width: 2px;
+  --gs-focus-offset: 2px;
+
+  /* â”€â”€ Shadows â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+  --gs-shadow-color: light-dark(rgb(0 0 0 / 8%), rgb(0 0 0 / 60%));
+  --gs-shadow-color-strong: light-dark(rgb(0 0 0 / 16%), rgb(0 0 0 / 80%));
+  --gs-shadow-sm: 0 1px 2px var(--gs-shadow-color);
+  --gs-shadow-md: 0 2px 4px var(--gs-shadow-color), 0 4px 12px var(--gs-shadow-color);
+  --gs-shadow-lg: 0 4px 8px var(--gs-shadow-color), 0 12px 32px var(--gs-shadow-color-strong);
+
+  /* â”€â”€ Z-index â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+  --gs-z-base: 0;
+  --gs-z-dropdown: 1000;
+  --gs-z-sticky: 1100;
+  --gs-z-banner: 1200;
+  --gs-z-overlay: 1300;
+  --gs-z-modal: 1400;
+  --gs-z-toast: 1500;
+
+  /* â”€â”€ Motion â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+  --gs-duration-instant: 0ms;
+  --gs-duration-fast: 120ms;
+  --gs-duration-base: 200ms;
+  --gs-duration-slow: 320ms;
+  --gs-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --gs-ease-in: cubic-bezier(0.3, 0, 1, 1);
+  --gs-ease-out: cubic-bezier(0, 0, 0, 1);
+}
+
+:root[data-theme='light'],
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'],
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --gs-duration-fast: 0ms;
+    --gs-duration-base: 0ms;
+    --gs-duration-slow: 0ms;
+  }
+}

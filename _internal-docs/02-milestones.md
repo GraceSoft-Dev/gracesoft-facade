@@ -38,14 +38,14 @@
 
 ## M1 — Tokens & fonts
 
-- [ ] Color tokens: indigo + black base palette, neutrals, semantic (`success`, `warning`, `danger`, `info`), surface/text/border roles
-- [ ] Light and dark values for every role token
-- [ ] `--gs-accent` (+ contrast pair) as the only per-product override
-- [ ] Type scale, line heights, letter spacing
-- [ ] Spacing scale, radii, shadows, z-index, motion durations/easings
-- [ ] Vendor Montserrat, Playfair Display, Source Code Pro as variable `.woff2` (Latin + Latin Ext subset)
-- [ ] `fonts.css` with `font-display: swap` + metric-adjusted fallbacks
-- [ ] Include `OFL.txt`
+- [x] Color tokens: indigo + black base palette, neutrals, semantic (`success`, `warning`, `danger`, `info`), surface/text/border roles
+- [x] Light and dark values for every role token
+- [x] `--gs-accent` (+ contrast pair) as the only per-product override
+- [x] Type scale, line heights, letter spacing
+- [x] Spacing scale, radii, shadows, z-index, motion durations/easings
+- [x] Vendor Montserrat, Playfair Display, Source Code Pro as variable `.woff2` (Latin + Latin Ext subset)
+- [x] `fonts.css` with `font-display: swap` + metric-adjusted fallbacks
+- [x] Include `OFL.txt`
 
 **Exit criteria:** a plain HTML page using only `tokens.css` + `fonts.css` renders correctly offline with zero external requests; all text/background role pairs meet WCAG AA in both themes.
 
