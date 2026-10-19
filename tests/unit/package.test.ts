@@ -26,7 +26,10 @@ describe('package.json', () => {
   });
 
   it('resolves every export target after a build', () => {
-    for (const target of Object.values<string>(pkg.exports)) {
+    const targets = Object.values<string | Record<string, string>>(pkg.exports).flatMap((t) =>
+      typeof t === 'string' ? [t] : Object.values(t),
+    );
+    for (const target of targets) {
       if (target.includes('*')) continue;
       expect(existsSync(resolve(root, target)), target).toBe(true);
     }

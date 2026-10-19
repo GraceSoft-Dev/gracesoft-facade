@@ -153,3 +153,7 @@ playwright-report/
 test-results/
 blob-report/
 
+
+# Generated playground brand assets
+playground/assets/
+

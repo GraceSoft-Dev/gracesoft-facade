@@ -21,6 +21,8 @@ export default defineConfig({
     },
     rollupOptions: {
       external: [/^node:/],
+      // Code shared by facade.js and server.js gets a stable, readable name.
+      output: { chunkFileNames: '[name].js' },
     },
   },
   test: {

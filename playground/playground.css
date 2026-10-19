@@ -2,6 +2,20 @@
 .pg-stack {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: var(--gs-space-6);
   padding-block: var(--gs-space-8);
+}
+
+.pg-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gs-space-3);
+}
+
+fieldset.pg-row {
+  border: var(--gs-border-width) solid var(--gs-border);
+  border-radius: var(--gs-radius-md);
+  padding: var(--gs-space-3) var(--gs-space-4);
 }

@@ -21,7 +21,7 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: `node scripts/serve.mjs --port ${PORT}`,
+    command: `node scripts/playground-assets.mjs && node scripts/serve.mjs --port ${PORT}`,
     url: `http://localhost:${PORT}/playground/`,
     reuseExistingServer: !process.env.CI,
   },

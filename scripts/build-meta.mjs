@@ -14,6 +14,7 @@ const dist = (p) => resolve(root, 'dist', p);
 // Vite does not minify ES library output; minify the browser bundles here.
 for (const [file, sourceType] of [
   ['facade.js', 'module'],
+  ['stages.js', 'module'],
   ['theme-init.js', 'script'],
 ]) {
   const { code, errors } = await minify(file, readFileSync(dist(file), 'utf8'), {
@@ -35,6 +36,7 @@ writeFileSync(
 
 const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
 const missing = Object.values(pkg.exports)
+  .flatMap((p) => (typeof p === 'string' ? [p] : Object.values(p)))
   .filter((p) => !p.includes('*'))
   .filter((p) => !existsSync(resolve(root, p)));
 if (missing.length) {

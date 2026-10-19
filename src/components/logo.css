@@ -1,0 +1,46 @@
+/*
+ * gs-logo: logo / wordmark images referenced by filename (brand/logo.svg, brand/wordmark.svg).
+ *   <img class="gs-logo gs-logo--wordmark" src="/brand/wordmark.svg" alt="GraceSoft Facade" data-gs-logo>
+ * gs-logo-swap: server-rendered light + dark pair; CSS shows the one matching data-theme.
+ */
+@layer components {
+  .gs-logo {
+    display: inline-block;
+    block-size: var(--gs-logo-size, 2rem);
+    inline-size: auto;
+    max-inline-size: 100%;
+    vertical-align: middle;
+  }
+
+  .gs-logo--wordmark {
+    --gs-logo-size: 2.25rem;
+  }
+
+  .gs-logo-swap {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .gs-logo-swap__dark {
+    display: none;
+  }
+
+  [data-theme='dark'] .gs-logo-swap__light {
+    display: none;
+  }
+
+  [data-theme='dark'] .gs-logo-swap__dark {
+    display: inline-block;
+  }
+
+  /* No data-theme yet (no JS): follow the OS preference. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .gs-logo-swap__light {
+      display: none;
+    }
+
+    :root:not([data-theme]) .gs-logo-swap__dark {
+      display: inline-block;
+    }
+  }
+}

@@ -20,6 +20,7 @@
     "README.md",
     "CHANGELOG.md",
     "docs/BRAND.md",
+    "docs/INTEGRATION.md",
     "docs/AI-RULES.md"
   ],
   "bin": {
@@ -33,11 +34,18 @@
     "./tailwind.css": "./dist/tailwind.css",
     "./tailwind-theme.css": "./dist/tailwind-theme.css",
     "./facade.css": "./dist/facade.css",
-    "./facade.js": "./dist/facade.js",
+    "./facade.js": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/facade.js"
+    },
     "./theme-init.js": "./dist/theme-init.js",
     "./theme-init.json": "./dist/theme-init.json",
-    "./server": "./dist/server.js",
+    "./server": {
+      "types": "./dist/types/server.d.ts",
+      "default": "./dist/server.js"
+    },
     "./fonts/*": "./dist/fonts/*",
+    "./brand": "./scripts/brand.mjs",
     "./package.json": "./package.json"
   },
   "sideEffects": [
@@ -47,13 +55,25 @@
   "engines": {
     "node": ">=20"
   },
+  "peerDependencies": {
+    "png-to-ico": ">=2",
+    "sharp": ">=0.33"
+  },
+  "peerDependenciesMeta": {
+    "png-to-ico": {
+      "optional": true
+    },
+    "sharp": {
+      "optional": true
+    }
+  },
   "packageManager": "pnpm@9.15.9",
   "scripts": {
-    "build": "node scripts/clean.mjs && vite build && node scripts/build-css.mjs && node scripts/build-meta.mjs",
+    "build": "node scripts/clean.mjs && vite build && tsc -p tsconfig.build.json && node scripts/build-css.mjs && node scripts/build-meta.mjs",
     "build:fonts": "node scripts/build-fonts.mjs",
     "brand": "node bin/facade.mjs brand",
-    "dev": "pnpm build && node scripts/serve.mjs",
-    "serve": "node scripts/serve.mjs",
+    "dev": "pnpm build && pnpm serve",
+    "serve": "node scripts/playground-assets.mjs && node scripts/serve.mjs",
     "lint": "stylelint \"src/**/*.css\" && eslint . && prettier --check .",
     "lint:fix": "stylelint \"src/**/*.css\" --fix && eslint . --fix && prettier --write .",
     "typecheck": "tsc --noEmit",

@@ -71,13 +71,13 @@
 
 ## M4 — Brand assets & stage tags
 
-- [ ] `brand/` folder convention documented
-- [ ] `facade brand` script (sharp): `logo-s.png` → favicon set + `site.webmanifest`
-- [ ] Head partial/snippet referencing favicons + `og.png`
-- [ ] Logo/wordmark component that swaps to `.dark` variant when present
-- [ ] Stage config: `GRACESOFT_STAGE` env / `data-gs-stage`
-- [ ] `gs-stage-badge`, dismissible `gs-stage-banner`, optional feedback link
-- [ ] Stages: alpha, beta, early-access, preview, stable
+- [x] `brand/` folder convention documented
+- [x] `facade brand` script (sharp): `logo-s.png` → favicon set + `site.webmanifest`
+- [x] Head partial/snippet referencing favicons + `og.png`
+- [x] Logo/wordmark component that swaps to `.dark` variant when present
+- [x] Stage config: `GRACESOFT_STAGE` env / `data-gs-stage`
+- [x] `gs-stage-badge`, dismissible `gs-stage-banner`, optional feedback link
+- [x] Stages: alpha, beta, early-access, preview, stable
 
 **Exit criteria:** replacing files in `brand/` changes logo, favicon and OG image with no code changes; toggling stage changes or removes the badge.
 
