@@ -13,8 +13,12 @@ a {
 
 .gs-demo-display {
   font-family: var(--gs-font-display);
-  font-size: var(--gs-text-5xl);
+  font-size: var(--gs-text-4xl);
   line-height: var(--gs-leading-tight);
+}
+
+pre {
+  overflow-x: auto;
 }
 
 .gs-demo-muted {

@@ -60,6 +60,31 @@ export function initDialogs(): void {
     }
   });
 
+  // showModal() makes the page inert, but Tab can still escape to the browser UI. Wrap it.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+    const dialog = [...document.querySelectorAll<HTMLDialogElement>('dialog[open]')]
+      .filter((d) => d.matches(':modal'))
+      .pop();
+    if (!dialog) return;
+    const focusable = [
+      ...dialog.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    ].filter((el) => el.offsetParent !== null || el === document.activeElement);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = document.activeElement;
+    if (event.shiftKey && (active === first || !dialog.contains(active))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (active === last || !dialog.contains(active))) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
   // `close` doesn't bubble; capture it at the document.
   document.addEventListener(
     'close',

@@ -14,6 +14,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const portArg = process.argv.indexOf('--port');
+// --plain: serve files untouched (no CSP header, no placeholder injection), e.g. to check site/.
+const plain = process.argv.includes('--plain');
 const port = Number(portArg > -1 ? process.argv[portArg + 1] : process.env.PORT || 4321);
 
 const types = {
@@ -63,7 +65,7 @@ createServer((req, res) => {
     'X-Content-Type-Options': 'nosniff',
   };
 
-  if (type.startsWith('text/html')) {
+  if (type.startsWith('text/html') && !plain) {
     const meta = join(root, 'dist/theme-init.json');
     const themeInit = existsSync(meta) ? JSON.parse(readFileSync(meta, 'utf8')) : null;
     let html = readFileSync(path, 'utf8').replaceAll('__THEME_INIT__', themeInit?.script ?? '');

@@ -72,6 +72,8 @@
     "build": "node scripts/clean.mjs && vite build && tsc -p tsconfig.build.json && node scripts/build-css.mjs && node scripts/build-meta.mjs",
     "build:fonts": "node scripts/build-fonts.mjs",
     "brand": "node bin/facade.mjs brand",
+    "build:site": "node scripts/build-site.mjs",
+    "ci:docker": "docker run --rm -v \"$PWD:/src\" mcr.microsoft.com/playwright:v1.64.1-noble bash /src/scripts/ci-docker.sh",
     "dev": "pnpm build && pnpm serve",
     "serve": "node scripts/playground-assets.mjs && node scripts/serve.mjs",
     "lint": "stylelint \"src/**/*.css\" && eslint . && prettier --check .",

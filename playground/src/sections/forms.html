@@ -1,0 +1,69 @@
+<!-- title: Form controls -->
+<form class="pg-form" data-gs-loading data-pg-form novalidate>
+  <div class="gs-field">
+    <label class="gs-label">Full name</label>
+    <input class="gs-input" name="name" autocomplete="name" placeholder="Ada Lovelace" />
+    <p class="gs-help">As it should appear on invoices.</p>
+  </div>
+  <div class="gs-field">
+    <label class="gs-label">Email <span class="gs-label__hint">(required)</span></label>
+    <input class="gs-input" type="email" name="email" autocomplete="email" value="ada@" required />
+    <p class="gs-help">We never share your email.</p>
+    <p class="gs-error">Enter a valid email address, like name@example.com.</p>
+  </div>
+  <div class="gs-field">
+    <label class="gs-label">Plan</label>
+    <select class="gs-select" name="plan">
+      <option>Starter</option>
+      <option selected>Pro</option>
+      <option>Team</option>
+    </select>
+  </div>
+  <div class="gs-field">
+    <label class="gs-label">Notes</label>
+    <textarea class="gs-textarea" name="notes" placeholder="Anything we should know?"></textarea>
+  </div>
+  <div class="gs-field">
+    <label class="gs-label">Workspace ID</label>
+    <input class="gs-input" value="ws_8f3a2c" disabled />
+    <p class="gs-help">Disabled: cannot be changed.</p>
+  </div>
+  <fieldset class="gs-fieldset">
+    <legend class="gs-legend">Notifications</legend>
+    <label class="gs-check"
+      ><input type="checkbox" class="gs-checkbox" checked /> Product updates</label
+    >
+    <label class="gs-check"><input type="checkbox" class="gs-checkbox" /> Weekly digest</label>
+    <label class="gs-check"
+      ><input type="checkbox" class="gs-checkbox" disabled /> Security alerts (always on)</label
+    >
+  </fieldset>
+  <fieldset class="gs-fieldset">
+    <legend class="gs-legend">Billing period</legend>
+    <label class="gs-check"
+      ><input type="radio" class="gs-radio" name="period" checked /> Monthly</label
+    >
+    <label class="gs-check"
+      ><input type="radio" class="gs-radio" name="period" /> Yearly (save 20%)</label
+    >
+    <label class="gs-check"
+      ><input type="radio" class="gs-radio" name="period" disabled /> Lifetime (unavailable)</label
+    >
+  </fieldset>
+  <fieldset class="gs-fieldset">
+    <legend class="gs-legend">Privacy</legend>
+    <label class="gs-check"
+      ><input type="checkbox" role="switch" class="gs-switch" checked /> Analytics opt-out</label
+    >
+    <label class="gs-check"
+      ><input type="checkbox" role="switch" class="gs-switch" /> Public profile</label
+    >
+    <label class="gs-check"
+      ><input type="checkbox" role="switch" class="gs-switch" disabled /> Beta features</label
+    >
+  </fieldset>
+  <div class="pg-row">
+    <button class="gs-btn gs-btn--primary" type="submit">Save settings</button>
+    <button class="gs-btn gs-btn--ghost" type="reset">Reset</button>
+  </div>
+</form>

@@ -130,16 +130,13 @@
     background-color: transparent;
   }
 
-  /* Loading: keep the button's size and colours, hide the label, show a spinner. */
+  /* Loading: keep the button's size and colours, hide the label visually (it stays the
+     accessible name), show a spinner. */
   .gs-btn[aria-busy='true'] {
     border-color: var(--gs-btn-border);
     background-color: var(--gs-btn-bg);
     color: transparent;
     cursor: progress;
-  }
-
-  .gs-btn[aria-busy='true'] > * {
-    visibility: hidden;
   }
 
   .gs-btn[aria-busy='true']::after {

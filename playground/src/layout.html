@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-gs-stage="beta" data-gs-feedback-url="mailto:hello@gracesoft.dev">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}} · Facade playground</title>
+    <!-- prettier-ignore -->
+    <script nonce="__NONCE__">__THEME_INIT__</script>
+    <link rel="icon" href="/playground/assets/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/playground/assets/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/playground/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/playground/assets/site.webmanifest" />
+    <meta property="og:image" content="/playground/assets/brand/og.png" />
+    <link
+      rel="preload"
+      href="/dist/fonts/montserrat-latin-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/dist/facade.css" />
+    <link rel="stylesheet" href="/playground/playground.css" />
+    <script type="module" src="/dist/facade.js"></script>
+    <script type="module" src="/playground/playground.js"></script>
+  </head>
+  <body>
+    <a class="gs-skip-link" href="#content">Skip to content</a>
+    <div data-gs-stage-banner></div>
+    <header class="gs-header">
+      <div class="gs-header__inner">
+        <a class="gs-header__brand" href="/playground/">
+          <img
+            class="gs-logo gs-logo--wordmark"
+            src="/playground/assets/brand/wordmark.svg"
+            alt="GraceSoft Facade"
+            data-gs-logo
+          />
+          <span data-gs-stage-badge></span>
+        </a>
+        <nav class="gs-header__nav" id="main-nav" aria-label="Main">
+          <ul class="gs-nav">
+            {{nav}}
+          </ul>
+        </nav>
+        <div class="gs-header__actions">
+          {{themeToggle}}
+          <button
+            type="button"
+            class="gs-header__menu-toggle"
+            data-gs-nav-toggle
+            aria-controls="main-nav"
+            aria-expanded="false"
+            aria-label="Menu"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="pg-controls" role="region" aria-label="Playground controls">
+      <div class="gs-container pg-controls__inner">
+        <div class="gs-theme-switch" role="group" aria-label="Theme">
+          <button type="button" data-gs-theme-set="light">Light</button>
+          <button type="button" data-gs-theme-set="dark">Dark</button>
+          <button type="button" data-gs-theme-set="system">System</button>
+        </div>
+        <label class="pg-control">
+          <span class="gs-meta">Stage</span>
+          <select class="gs-select pg-control__select" data-pg-stage>
+            <option value="alpha">alpha</option>
+            <option value="beta" selected>beta</option>
+            <option value="early-access">early-access</option>
+            <option value="preview">preview</option>
+            <option value="stable">stable</option>
+          </select>
+        </label>
+        <label class="pg-control">
+          <span class="gs-meta">Accent</span>
+          <input class="pg-control__color" type="color" value="#372aac" data-pg-accent />
+        </label>
+        <button type="button" class="gs-btn gs-btn--sm gs-btn--ghost" data-pg-accent-reset>
+          Reset accent
+        </button>
+        <span class="gs-meta" data-pg-accent-report aria-live="polite"></span>
+      </div>
+    </div>
+
+    <main id="content" class="gs-container pg-main">
+      <h1 class="gs-display pg-title">{{title}}</h1>
+      {{content}}
+    </main>
+
+    <footer class="gs-footer">
+      <div class="gs-footer__inner">
+        <div class="gs-footer__brand">
+          <img
+            class="gs-logo gs-logo--wordmark"
+            src="/playground/assets/brand/wordmark.svg"
+            alt="GraceSoft"
+            data-gs-logo
+          />
+          <p class="gs-footer__tagline">Shared UI for every GraceSoft product.</p>
+        </div>
+        <nav class="gs-footer__links" aria-label="Legal">
+          <a href="#terms">Terms of Service</a>
+          <a href="#privacy">Privacy Policy</a>
+        </nav>
+        <p class="gs-footer__meta">© 2026 GraceSoft · Facade playground</p>
+      </div>
+    </footer>
+  </body>
+</html>

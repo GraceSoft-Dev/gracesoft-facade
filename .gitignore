@@ -157,3 +157,11 @@ blob-report/
 # Generated playground brand assets
 playground/assets/
 
+playground/index.html
+playground/components/
+playground/pages.json
+
+
+# Deployable static site (pnpm build:site)
+site/
+

@@ -1,0 +1,41 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+/** Every playground page; written by scripts/playground-assets.mjs before the server starts. */
+export function playgroundPages(): string[] {
+  try {
+    return JSON.parse(
+      readFileSync(resolve(import.meta.dirname, '../../playground/pages.json'), 'utf8'),
+    );
+  } catch {
+    // Test collection runs before the web server builds pages.json; fall back to the known list.
+    const sections = [
+      'typography',
+      'buttons',
+      'forms',
+      'cards',
+      'badges',
+      'alerts',
+      'dialog',
+      'table',
+      'empty',
+      'pricing',
+      'navigation',
+    ];
+    return [
+      '/playground/',
+      '/playground/components/',
+      ...sections.map((s) => `/playground/components/${s}.html`),
+      '/playground/theme.html',
+      '/playground/brand.html',
+      '/playground/tokens-only.html',
+    ];
+  }
+}
+
+export const slug = (path: string) =>
+  path
+    .replace(/^\/playground\/?/, '')
+    .replace(/\.html$/, '')
+    .replace(/\/$/, '')
+    .replace(/\//g, '-') || 'index';

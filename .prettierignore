@@ -10,3 +10,8 @@ CHANGELOG.md
 tests/e2e/**/*-snapshots
 adapters/**/vendor
 examples/**/dist
+playground/index.html
+playground/components
+playground/assets
+playground/pages.json
+

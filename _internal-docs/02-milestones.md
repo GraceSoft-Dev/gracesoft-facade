@@ -102,12 +102,12 @@ Build in this order, each with light/dark/disabled/focus states:
 
 ## M6 — Playground
 
-- [ ] Kitchen-sink page: every component, every variant
-- [ ] Per-component pages
-- [ ] Controls: theme switch, stage switch, accent color picker
-- [ ] Playwright screenshot baselines (light + dark)
-- [ ] axe-core run on every page, both themes
-- [ ] Deploy playground (e.g. `preview.gracesoft.dev/facade`)
+- [x] Kitchen-sink page: every component, every variant
+- [x] Per-component pages
+- [x] Controls: theme switch, stage switch, accent color picker
+- [x] Playwright screenshot baselines (light + dark) — win32 + linux committed
+- [x] axe-core run on every page, both themes
+- [ ] Deploy playground (e.g. `preview.gracesoft.dev/facade`) — `pnpm build:site` + `pages.yml` ready; needs GitHub Pages enabled or a host for `preview.gracesoft.dev`
 
 **Exit criteria:** CI fails on visual regressions or new a11y violations.
 

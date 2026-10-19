@@ -1,0 +1,67 @@
+<!-- title: Dialog -->
+<div class="pg-row">
+  <button type="button" class="gs-btn gs-btn--danger" data-gs-dialog-open="pg-dialog">
+    Delete project…
+  </button>
+  <button type="button" class="gs-btn gs-btn--secondary" data-gs-dialog-open="pg-dialog-static">
+    Static dialog…
+  </button>
+</div>
+<dialog
+  class="gs-dialog"
+  id="pg-dialog"
+  aria-labelledby="pg-dialog-title"
+  aria-describedby="pg-dialog-desc"
+>
+  <header class="gs-dialog__header">
+    <h2 class="gs-dialog__title" id="pg-dialog-title">Delete project?</h2>
+    <button type="button" class="gs-dialog__close" data-gs-dialog-close aria-label="Close">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+  </header>
+  <div class="gs-dialog__body">
+    <p id="pg-dialog-desc">
+      This permanently deletes “Capture website” and its 42 files. This cannot be undone.
+    </p>
+    <div class="gs-field">
+      <label class="gs-label">Type the project name to confirm</label>
+      <input class="gs-input" autocomplete="off" />
+    </div>
+  </div>
+  <footer class="gs-dialog__footer">
+    <button type="button" class="gs-btn gs-btn--secondary" data-gs-dialog-close="cancel">
+      Cancel
+    </button>
+    <button type="button" class="gs-btn gs-btn--danger" data-gs-dialog-close="delete">
+      Delete
+    </button>
+  </footer>
+</dialog>
+<dialog
+  class="gs-dialog gs-dialog--sm"
+  id="pg-dialog-static"
+  aria-labelledby="pg-dialog-static-title"
+  data-gs-dialog-static
+>
+  <header class="gs-dialog__header">
+    <h2 class="gs-dialog__title" id="pg-dialog-static-title">Session expiring</h2>
+  </header>
+  <div class="gs-dialog__body">
+    <p>Clicking the backdrop does not close this dialog. Esc still does.</p>
+  </div>
+  <footer class="gs-dialog__footer">
+    <button type="button" class="gs-btn gs-btn--primary" data-gs-dialog-close>
+      Stay signed in
+    </button>
+  </footer>
+</dialog>

@@ -1,0 +1,65 @@
+<!-- title: Buttons -->
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Variants</h3>
+  <div class="pg-row">
+    <button type="button" class="gs-btn gs-btn--primary">Primary</button>
+    <button type="button" class="gs-btn gs-btn--secondary">Secondary</button>
+    <button type="button" class="gs-btn gs-btn--ghost">Ghost</button>
+    <button type="button" class="gs-btn gs-btn--danger">Danger</button>
+    <a class="gs-btn gs-btn--secondary" href="#buttons">Link button</a>
+  </div>
+</div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Sizes</h3>
+  <div class="pg-row">
+    <button type="button" class="gs-btn gs-btn--primary gs-btn--sm">Small</button>
+    <button type="button" class="gs-btn gs-btn--primary">Medium</button>
+    <button type="button" class="gs-btn gs-btn--primary gs-btn--lg">Large</button>
+    <button type="button" class="gs-btn gs-btn--secondary gs-btn--icon" aria-label="Add item">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14M12 5v14" />
+      </svg>
+    </button>
+    <button type="button" class="gs-btn gs-btn--primary">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+      </svg>
+      With icon
+    </button>
+  </div>
+</div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Disabled &amp; loading</h3>
+  <div class="pg-row">
+    <button type="button" class="gs-btn gs-btn--primary" disabled>Primary</button>
+    <button type="button" class="gs-btn gs-btn--secondary" disabled>Secondary</button>
+    <button type="button" class="gs-btn gs-btn--ghost" disabled>Ghost</button>
+    <button type="button" class="gs-btn gs-btn--danger" aria-disabled="true">Danger</button>
+    <button type="button" class="gs-btn gs-btn--primary" aria-busy="true" aria-disabled="true">
+      <span>Saving</span>
+    </button>
+    <button type="button" class="gs-btn gs-btn--primary" data-pg-loading-demo>
+      <span>Click to load</span>
+    </button>
+  </div>
+</div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Block</h3>
+  <button type="button" class="gs-btn gs-btn--secondary gs-btn--block">Full width</button>
+</div>
