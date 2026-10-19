@@ -141,8 +141,8 @@ facade/
 
 ## 12. Open questions
 
-- [ ] Private, open source, or a paid tier later? How does Facade relate to PaperStack?
-- [ ] Separate repo, or monorepo alongside Footing?
-- [ ] Brand webpage location: `gracesoft.dev/brand` vs. a standalone `facade.gracesoft.dev`.
-- [ ] Icon library choice (e.g. Lucide, Heroicons, Phosphor).
+- [ ] Private, open source, or a paid tier later? How does Facade relate to PaperStack? _(The repo carries an MIT licence and `package.json` now says MIT; publishing stays on private GitHub Packages for now.)_
+- [x] Separate repo, or monorepo alongside Footing? — **Separate repo** (`gracesoft-facade`), pnpm workspace inside for examples; Blade adapter in `adapters/blade`.
+- [ ] Brand webpage location: `gracesoft.dev/brand` vs. a standalone `facade.gracesoft.dev`. _(The page is generated and portable: `pnpm build:site` with any `BASE`.)_
+- [x] Icon library choice (e.g. Lucide, Heroicons, Phosphor). — **Lucide** (ISC), inline SVG.
 - [ ] Confirm all active products can move to Tailwind v4.

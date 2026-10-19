@@ -13,9 +13,19 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 | M5 Core components         | ✅ Done                                      |
 | M6 Playground              | ✅ Done (deploy pending: needs hosting)      |
 | M7 Brand guideline & rules | ✅ Done (AI smoke test: needs fresh session) |
-| M8 Pilot adoption          | ⏳                                           |
-| M9 v1.0 release            | ⏳                                           |
-| M10 Adapters               | ⏳                                           |
+| M8 Pilot adoption          | ⏸ Waiting: needs a pilot product repo        |
+| M9 v1.0 release            | 🟡 Prepared; publish blocked (see M9)        |
+| M10 Adapters               | ✅ Blade done (split repo to publish)        |
+
+### What still needs a person
+
+1. **M8 pilot:** choose the pilot (Footing or Capture), integrate using `docs/INTEGRATION.md` and remove local styles. Neither repo is on this machine.
+2. **Package scope:** move the repo to a `gracesoft` GitHub org (or rename the package to `@gsdavina/facade`) so GitHub Packages accepts `@gracesoft/facade`.
+3. **Publish 1.0.0** after the pilot: run the `Release` workflow (the pending changeset bumps to 1.0.0).
+4. **Deploy the playground and brand webpage:** enable GitHub Pages and run `Deploy playground`, or host `site/` at `preview.gracesoft.dev/facade` (`BASE=/facade/ pnpm build:site`).
+5. **Blade adapter:** split `adapters/blade` into its own repo or put it on Packagist.
+6. **Manual checks** in `_internal-docs/03-test-checklist.md`: Firefox, Safari, a mobile device, a screen reader, favicon/iOS icon, link previews, and the fresh-session AI smoke test (`docs/AI-SMOKE-TEST.md`).
+7. Build-in-public / LinkedIn announcement.
 
 ---
 

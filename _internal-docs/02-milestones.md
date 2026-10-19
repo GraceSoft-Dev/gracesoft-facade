@@ -1,7 +1,7 @@
 # GraceSoft Facade — 02 · Milestones
 
 > Delivery plan from empty repo to v1.0. Each milestone ends with clear **exit criteria**; don't start the next one until they pass.
-> Status: **Planning** · Owner: D.L. · Last updated: 2026-10-19
+> Status: **M0–M7, M10 (Blade) implemented; M8 and the M9 publish need a person** · Owner: D.L. · Last updated: 2026-10-19 · Log: `docs/PROGRESS.md`
 
 ---
 
@@ -123,6 +123,8 @@ Build in this order, each with light/dark/disabled/focus states:
 **Exit criteria:** a fresh Claude Code session given only `AI-RULES.md` builds an on-brand page without raw colors or invented classes.
 
 ## M8 — Pilot adoption
+
+> Waiting on a product repo (neither Footing nor Capture is available in this workspace). Integration guide: `docs/INTEGRATION.md`; one-line import verified in fresh Laravel 13 and Astro apps.
 
 - [ ] Choose pilot product (candidates: Footing as the default starter, or Capture)
 - [ ] Integrate Facade; remove product-local duplicate styles
