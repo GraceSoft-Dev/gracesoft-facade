@@ -27,6 +27,12 @@
     font-size: var(--gs-text-sm);
   }
 
+  .gs-alert--info {
+    --gs-alert-bg: var(--gs-info-subtle);
+    --gs-alert-border: var(--gs-info-border);
+    --gs-alert-accent: var(--gs-info-text);
+  }
+
   .gs-alert--success {
     --gs-alert-bg: var(--gs-success-subtle);
     --gs-alert-border: var(--gs-success-border);

@@ -58,7 +58,7 @@ export function renderStage(stage: Stage = getStage(), feedbackUrl = getFeedback
   document.querySelectorAll<HTMLElement>('[data-gs-stage-banner]').forEach((slot) => {
     slot.hidden = stable;
     if (stable) return;
-    slot.classList.add('gs-banner', 'gs-banner--stage', `gs-banner--${stage}`);
+    slot.classList.add('gs-banner', 'gs-banner--stage');
     slot.setAttribute('role', 'region');
     slot.setAttribute('aria-label', `${STAGE_LABELS[stage]} notice`);
     slot.dataset.gsDismissible = `stage-${stage}`;

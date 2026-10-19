@@ -2,7 +2,7 @@
   "name": "@gracesoft/facade",
   "version": "0.1.0",
   "description": "GraceSoft's shared UI framework: brand tokens, components, theming and brand assets for every GraceSoft product.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "author": "GraceSoft",
   "type": "module",
   "repository": {
@@ -21,7 +21,9 @@
     "CHANGELOG.md",
     "docs/BRAND.md",
     "docs/INTEGRATION.md",
-    "docs/AI-RULES.md"
+    "docs/AI-RULES.md",
+    "scripts/check.mjs",
+    "LICENSE"
   ],
   "bin": {
     "facade": "./bin/facade.mjs"
@@ -69,7 +71,7 @@
   },
   "packageManager": "pnpm@9.15.9",
   "scripts": {
-    "build": "node scripts/clean.mjs && vite build && tsc -p tsconfig.build.json && node scripts/build-css.mjs && node scripts/build-meta.mjs",
+    "build": "node scripts/clean.mjs && vite build && tsc -p tsconfig.build.json && node scripts/build-css.mjs && node scripts/build-meta.mjs && node scripts/build-docs.mjs",
     "build:fonts": "node scripts/build-fonts.mjs",
     "brand": "node bin/facade.mjs brand",
     "build:site": "node scripts/build-site.mjs",

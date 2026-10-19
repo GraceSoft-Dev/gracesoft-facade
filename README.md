@@ -1,16 +1,62 @@
 # GraceSoft Facade
 
-GraceSoft's shared UI framework: brand tokens, components, theming and brand assets for every GraceSoft product.
+GraceSoft's shared UI framework: brand tokens, self-hosted fonts, `gs-*` components, light/dark/system
+theming, brand assets and product-stage tags for every GraceSoft product. Works with Tailwind CSS v4 or
+without any build step. Zero runtime dependencies, no third-party requests, strict-CSP friendly.
 
-> Status: in development. See [docs/PROGRESS.md](docs/PROGRESS.md).
+```css
+/* app.css (Laravel, SvelteKit, Astro, React…) */
+@import '@gracesoft/facade/tailwind.css';
+```
+
+```html
+<button class="gs-btn gs-btn--primary">Save settings</button>
+```
+
+## Documentation
+
+| Doc                                            | What's in it                                                                     |
+| ---------------------------------------------- | -------------------------------------------------------------------------------- |
+| [docs/INTEGRATION.md](docs/INTEGRATION.md)     | Install, `<head>` + CSP, `brand/` folder, `facade brand`, stages, JS API, accent |
+| [docs/BRAND.md](docs/BRAND.md)                 | Brand & design guideline: logo, colour, type, spacing, every component           |
+| [docs/AI-RULES.md](docs/AI-RULES.md)           | Short rules to paste into a product's `CLAUDE.md` (or `facade skill`)            |
+| [docs/AI-SMOKE-TEST.md](docs/AI-SMOKE-TEST.md) | How to verify the AI rules with a fresh session                                  |
+| [docs/PROGRESS.md](docs/PROGRESS.md)           | Implementation log and decisions                                                 |
+
+## What's in the package
+
+| Export                                 | Contents                                                                       |
+| -------------------------------------- | ------------------------------------------------------------------------------ |
+| `@gracesoft/facade/tailwind.css`       | Tailwind v4 + tokens + fonts + components + theme mapping (one-line setup)     |
+| `@gracesoft/facade/tailwind-theme.css` | Just the `@theme` mapping and `dark:` variant                                  |
+| `@gracesoft/facade/tokens.css`         | Design tokens (CSS custom properties, light/dark via `light-dark()`)           |
+| `@gracesoft/facade/fonts.css`          | Montserrat, Playfair Display, Source Code Pro (`./fonts/*.woff2`, `OFL.txt`)   |
+| `@gracesoft/facade/components.css`     | `gs-*` components in `@layer components`                                       |
+| `@gracesoft/facade/facade.css`         | tokens + fonts + components, for no-build pages                                |
+| `@gracesoft/facade/facade.js`          | Behaviour (theme, stage, logos, dialogs, toasts, nav, forms); auto-initialises |
+| `@gracesoft/facade/theme-init.js`      | Inline head script (apply theme before paint); hash in `theme-init.json`       |
+| `@gracesoft/facade/server`             | Node helpers: `headTags`, `htmlAttributes`, `logoHTML`, `stageFromEnv`, …      |
+| `facade` CLI                           | `facade brand` (favicons), `facade check` (lint templates), `facade skill`     |
 
 ## Development
 
 ```bash
 pnpm install
-pnpm build        # dist/: CSS layers, JS, fonts, theme-init hash
-pnpm dev          # build + serve the playground at http://localhost:4321/playground/
-pnpm lint
-pnpm test         # unit (Vitest)
-pnpm test:e2e     # Playwright + axe
+pnpm build          # dist/: CSS layers, JS, types, fonts, theme-init hash, skill, brand webpage
+pnpm dev            # build + playground at http://localhost:4321/playground/
+pnpm lint           # stylelint (no raw colours outside tokens.css), eslint, prettier
+pnpm test           # unit tests (Vitest): contrast, Tailwind output, theme, stage, components, docs
+pnpm test:e2e       # Playwright: visual regression, axe, keyboard, CSP/privacy, responsive
+pnpm ci:docker      # the whole CI pipeline on Linux (also creates Linux visual baselines)
+pnpm build:site     # static playground + brand webpage in site/ (set BASE for sub-paths)
+pnpm build:fonts    # regenerate subset woff2 files from _internal-docs/fonts
+pnpm changeset      # describe a change for the next release
 ```
+
+Playground pages: `/playground/` (kitchen sink), `/playground/components/`, `/playground/theme.html`,
+`/playground/brand.html`, `/playground/tokens-only.html`, `/playground/guide/` (brand webpage).
+
+## Licence
+
+Code: [MIT](LICENSE). Fonts: SIL Open Font License 1.1 (`dist/fonts/OFL.txt`).
+Icons in markup: Lucide (ISC).

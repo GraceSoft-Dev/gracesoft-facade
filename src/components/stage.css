@@ -22,6 +22,12 @@
     vertical-align: middle;
   }
 
+  .gs-stage-badge--beta {
+    border-color: var(--gs-accent-text);
+    background-color: var(--gs-accent-subtle);
+    color: var(--gs-accent-text);
+  }
+
   .gs-stage-badge--alpha {
     border-color: var(--gs-warning-border);
     background-color: var(--gs-warning-subtle);

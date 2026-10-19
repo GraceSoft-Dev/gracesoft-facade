@@ -113,10 +113,12 @@ Build in this order, each with light/dark/disabled/focus states:
 
 ## M7 — Brand guideline & AI rules
 
-- [ ] `BRAND.md`: voice, logo usage, colors, type, spacing, components, do/don't
-- [ ] `AI-RULES.md`: short imperative rules for `CLAUDE.md`
-- [ ] Optional: package `AI-RULES.md` as a Claude skill
-- [ ] Brand webpage generated from `BRAND.md`
+- [x] `BRAND.md`: voice, logo usage, colors, type, spacing, components, do/don't
+- [x] `AI-RULES.md`: short imperative rules for `CLAUDE.md`
+- [x] Optional: package `AI-RULES.md` as a Claude skill (`dist/skill/gracesoft-facade/SKILL.md`, `facade skill`)
+- [x] Brand webpage generated from `BRAND.md` (`/playground/guide/`, deployed with `site/`)
+
+> Exit criterion still to run by a human: the fresh-session AI smoke test (`docs/AI-SMOKE-TEST.md`). `facade check` makes the result objective.
 
 **Exit criteria:** a fresh Claude Code session given only `AI-RULES.md` builds an on-brand page without raw colors or invented classes.
 

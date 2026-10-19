@@ -1,0 +1,147 @@
+// Generates documentation outputs from the Markdown sources (run by `pnpm build`):
+//  - dist/skill/gracesoft-facade/SKILL.md: AI-RULES.md packaged as a Claude skill
+//  - playground/guide/index.html (+ swatches.css): the brand webpage, rendered from BRAND.md and
+//    styled with Facade itself. Served in the playground and copied into site/ for deployment.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { Marked } from 'marked';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (p) => readFileSync(join(root, p), 'utf8');
+
+// ── Claude skill ─────────────────────────────────────────────────────
+const rules = read('docs/AI-RULES.md');
+const skill = `---
+name: gracesoft-facade
+description: GraceSoft Facade UI rules. Use whenever writing or changing UI (HTML, Blade, Svelte, JSX, CSS, Tailwind classes) in a GraceSoft product, so pages use gs-* components and role tokens instead of raw colours, fonts or invented classes.
+---
+
+${rules.replace(/^# .*\n/, '# GraceSoft Facade UI rules\n')}`;
+mkdirSync(join(root, 'dist/skill/gracesoft-facade'), { recursive: true });
+writeFileSync(join(root, 'dist/skill/gracesoft-facade/SKILL.md'), skill);
+
+// ── Brand webpage ────────────────────────────────────────────────────
+const tokensCss = read('src/tokens/tokens.css');
+const colourTokens = [...tokensCss.matchAll(/^\s*(--gs-[\w-]+)\s*:/gm)]
+  .map((m) => m[1])
+  .filter((t) =>
+    /^--gs-(white|purple|black|green|amber|red|blue|bg|surface|overlay|border(?!-width)|text(?!-(xs|sm|base|lg|\d?xl)$)|brand|accent|focus-ring|success|warning|danger|info)/.test(
+      t,
+    ),
+  );
+const swatchClass = (t) => `bp-swatch--${t.slice(5)}`;
+
+const slugify = (text) =>
+  text
+    .toLowerCase()
+    .replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '')
+    .replace(/[^\w\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-');
+
+const marked = new Marked({
+  renderer: {
+    heading({ tokens, depth }) {
+      const text = this.parser.parseInline(tokens);
+      return `<h${depth} id="${slugify(text)}">${text}</h${depth}>\n`;
+    },
+    table(token) {
+      const head = token.header
+        .map((c) => `<th scope="col">${this.parser.parseInline(c.tokens)}</th>`)
+        .join('');
+      const body = token.rows
+        .map(
+          (row) =>
+            `<tr>${row.map((c) => `<td>${this.parser.parseInline(c.tokens)}</td>`).join('')}</tr>`,
+        )
+        .join('\n');
+      return `<div class="gs-table-wrap" role="region" aria-label="Table" tabindex="0"><table class="gs-table gs-table--compact"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>\n`;
+    },
+    codespan({ text }) {
+      const token = text.replace(/&#39;|&quot;/g, '');
+      const swatch = colourTokens.includes(token)
+        ? `<span class="bp-swatch ${swatchClass(token)}" aria-hidden="true"></span>`
+        : '';
+      return `${swatch}<code>${text}</code>`;
+    },
+  },
+});
+
+const md = read('docs/BRAND.md');
+const title = md.match(/^# (.+)$/m)[1];
+const body = marked.parse(md.replace(/^# .+\n/, ''));
+
+const swatches = colourTokens
+  .map((t) => `.${swatchClass(t)} { background-color: var(${t}); }`)
+  .join('\n');
+
+const page = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>${title}</title>
+    <meta name="description" content="GraceSoft's brand and design guideline: logo, colour, type, spacing, components and accessibility." />
+    <!-- prettier-ignore -->
+    <script nonce="__NONCE__">__THEME_INIT__</script>
+    <link rel="icon" href="/playground/assets/favicon.ico" sizes="48x48" />
+    <link rel="stylesheet" href="/dist/facade.css" />
+    <link rel="stylesheet" href="/playground/guide/guide.css" />
+    <script type="module" src="/dist/facade.js"></script>
+  </head>
+  <body>
+    <a class="gs-skip-link" href="#guide">Skip to content</a>
+    <header class="gs-header">
+      <div class="gs-header__inner">
+        <a class="gs-header__brand" href="/playground/guide/">
+          <img class="gs-logo gs-logo--wordmark" src="/playground/assets/brand/wordmark.svg" alt="GraceSoft" data-gs-logo />
+        </a>
+        <nav class="gs-header__nav" id="guide-nav" aria-label="Main">
+          <ul class="gs-nav">
+            <li><a class="gs-nav__link" href="/playground/guide/" aria-current="page">Brand guideline</a></li>
+            <li><a class="gs-nav__link" href="/playground/">Playground</a></li>
+          </ul>
+        </nav>
+        <div class="gs-header__actions">
+          <div class="gs-theme-switch" role="group" aria-label="Theme">
+            <button type="button" data-gs-theme-set="light">Light</button>
+            <button type="button" data-gs-theme-set="dark">Dark</button>
+            <button type="button" data-gs-theme-set="system">System</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="guide" class="gs-container bp-main">
+      <h1 class="gs-display bp-title">${title}</h1>
+      ${body}
+    </main>
+    <footer class="gs-footer">
+      <div class="gs-footer__inner">
+        <p class="gs-footer__meta">Generated from docs/BRAND.md · GraceSoft Facade</p>
+      </div>
+    </footer>
+  </body>
+</html>
+`;
+
+const guideCss = `/* Brand webpage layout (generated). Tokens only. */
+.bp-main { max-width: var(--gs-container-md); padding-block: var(--gs-space-10) var(--gs-space-16); }
+.bp-title { font-size: var(--gs-text-5xl); margin: 0 0 var(--gs-space-4); }
+.bp-main h2 { margin-block: var(--gs-space-12) var(--gs-space-4); font-size: var(--gs-text-3xl); }
+.bp-main h3 { margin-block: var(--gs-space-8) var(--gs-space-3); font-size: var(--gs-text-xl); }
+.bp-main p, .bp-main li { color: var(--gs-text); line-height: var(--gs-leading-relaxed); }
+.bp-main blockquote { margin: 0; padding-inline-start: var(--gs-space-4); border-inline-start: 3px solid var(--gs-accent-text); color: var(--gs-text-muted); }
+.bp-main hr { border: 0; border-block-start: var(--gs-border-width) solid var(--gs-border); margin-block: var(--gs-space-10); }
+.bp-main pre { padding: var(--gs-space-4); border-radius: var(--gs-radius-md); background: var(--gs-bg-alt); overflow-x: auto; }
+.bp-main code { font-size: 0.9em; }
+.bp-main .gs-table-wrap { margin-block: var(--gs-space-4); }
+.bp-swatch { display: inline-block; width: 0.9em; height: 0.9em; margin-inline-end: var(--gs-space-1-5); border: var(--gs-border-width) solid var(--gs-border-strong); border-radius: var(--gs-radius-sm); vertical-align: -0.1em; }
+${swatches}
+`;
+
+mkdirSync(join(root, 'playground/guide'), { recursive: true });
+writeFileSync(join(root, 'playground/guide/index.html'), page);
+writeFileSync(join(root, 'playground/guide/guide.css'), guideCss);
+console.log('docs: SKILL.md and brand webpage generated');

@@ -107,5 +107,6 @@ export const PLAYGROUND_PAGES = [
   '/playground/theme.html',
   '/playground/brand.html',
   '/playground/tokens-only.html',
+  '/playground/guide/',
 ];
 writeFileSync(pg('pages.json'), JSON.stringify(PLAYGROUND_PAGES, null, 2) + '\n');

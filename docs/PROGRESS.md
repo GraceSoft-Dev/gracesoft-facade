@@ -3,19 +3,19 @@
 Running log of implementation against [`_internal-docs/02-milestones.md`](../_internal-docs/02-milestones.md).
 Checklist boxes are ticked in that file as each milestone lands; this file records what was built, decisions taken along the way, and anything that needs a human.
 
-| Milestone                  | Status                                  |
-| -------------------------- | --------------------------------------- |
-| M0 Foundation              | ✅ Done                                 |
-| M1 Tokens & fonts          | ✅ Done                                 |
-| M2 Tailwind layer          | ✅ Done                                 |
-| M3 Theming                 | ✅ Done                                 |
-| M4 Brand assets & stage    | ✅ Done                                 |
-| M5 Core components         | ✅ Done                                 |
-| M6 Playground              | ✅ Done (deploy pending: needs hosting) |
-| M7 Brand guideline & rules | ⏳                                      |
-| M8 Pilot adoption          | ⏳                                      |
-| M9 v1.0 release            | ⏳                                      |
-| M10 Adapters               | ⏳                                      |
+| Milestone                  | Status                                       |
+| -------------------------- | -------------------------------------------- |
+| M0 Foundation              | ✅ Done                                      |
+| M1 Tokens & fonts          | ✅ Done                                      |
+| M2 Tailwind layer          | ✅ Done                                      |
+| M3 Theming                 | ✅ Done                                      |
+| M4 Brand assets & stage    | ✅ Done                                      |
+| M5 Core components         | ✅ Done                                      |
+| M6 Playground              | ✅ Done (deploy pending: needs hosting)      |
+| M7 Brand guideline & rules | ✅ Done (AI smoke test: needs fresh session) |
+| M8 Pilot adoption          | ⏳                                           |
+| M9 v1.0 release            | ⏳                                           |
+| M10 Adapters               | ⏳                                           |
 
 ---
 
@@ -179,3 +179,24 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 **Not done here (needs a human)**
 
 - Deploying the playground: the workflow and static build are ready, but Pages must be enabled for the repo (or the `site/` artifact pointed at `preview.gracesoft.dev/facade` with `BASE=/facade/`).
+
+## M7 — Brand guideline & AI rules (2026-10-19)
+
+**Built**
+
+- `docs/BRAND.md`: the source of truth. Brand and voice, writing rules, logo/wordmark construction and usage, `brand/` files, full palettes, role tokens (light/dark/Tailwind), semantic roles, accent rule, contrast, type roles and scale, spacing/radii/shadows/layers/motion, theming, stages, every component with its classes and usage, accessibility, privacy/security, do/don't, revision history.
+- `docs/AI-RULES.md`: ten hard rules plus a "need → component" table that names every component block, a page skeleton and an example. Short enough for a product's `CLAUDE.md`.
+- Claude skill: `pnpm build` writes `dist/skill/gracesoft-facade/SKILL.md` from `AI-RULES.md`; `facade skill` installs it into `.claude/skills/`.
+- Brand webpage: `scripts/build-docs.mjs` renders `BRAND.md` with Facade itself (headings with anchors, tables as `gs-table`, colour swatches for every colour token via a generated stylesheet, no inline styles) at `/playground/guide/`. It's in the axe, security, responsive and visual suites, and ships in `site/`.
+- `facade check <files…>` (`scripts/check.mjs`): lints templates/CSS for unknown `gs-*` classes, raw colours, inline styles, Tailwind arbitrary values, Tailwind default-palette classes and font names. Used for the AI smoke test and usable in product CI.
+- `docs/AI-SMOKE-TEST.md`: the fresh-session procedure and pass criteria.
+- Tests: `tests/unit/docs.test.ts` fails if any token or `gs-*` class is missing from `BRAND.md`, if `AI-RULES.md` omits a component block or mentions a class that doesn't exist; `tests/unit/check.test.ts` covers the checker and runs it over every playground section and the AI-RULES examples.
+
+**Fixed along the way (found by `facade check`)**
+
+- `gs-alert--info`, `gs-stage-badge--beta` and `gs-badge--neutral` were documented/used but had no selector (they only worked as the default look). They are now real modifiers. Removed an unused `gs-banner--<stage>` class.
+- `package.json` said `UNLICENSED`; the repo is MIT, so it now says MIT and ships `LICENSE`.
+
+**Needs a human**
+
+- The M7 exit criterion (fresh Claude Code session given only `AI-RULES.md`). It can't be run from inside this session. Follow `docs/AI-SMOKE-TEST.md`.

@@ -29,6 +29,7 @@ export function playgroundPages(): string[] {
       '/playground/theme.html',
       '/playground/brand.html',
       '/playground/tokens-only.html',
+      '/playground/guide/',
     ];
   }
 }

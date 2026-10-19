@@ -165,3 +165,5 @@ playground/pages.json
 # Deployable static site (pnpm build:site)
 site/
 
+playground/guide/
+

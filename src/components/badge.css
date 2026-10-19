@@ -25,6 +25,12 @@
     vertical-align: middle;
   }
 
+  .gs-badge--neutral {
+    --gs-badge-bg: var(--gs-bg-alt);
+    --gs-badge-fg: var(--gs-text);
+    --gs-badge-border: var(--gs-border);
+  }
+
   .gs-badge--accent {
     --gs-badge-bg: var(--gs-accent-subtle);
     --gs-badge-fg: var(--gs-accent-text);
