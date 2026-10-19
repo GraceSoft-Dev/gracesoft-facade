@@ -1,0 +1,12 @@
+dist
+node_modules
+pnpm-lock.yaml
+playwright-report
+test-results
+site
+_internal-docs
+CHANGELOG.md
+.changeset/*.md
+tests/e2e/**/*-snapshots
+adapters/**/vendor
+examples/**/dist

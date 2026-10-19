@@ -1,0 +1,29 @@
+// Post-build metadata:
+// - theme-init.json: the inline head script, its SHA-256 CSP hash and a ready-to-use CSP source
+// - verifies that every path in package.json "exports" exists
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = (p) => resolve(root, 'dist', p);
+
+// The inline script must be byte-identical to what gets hashed, so strip the trailing newline.
+const script = readFileSync(dist('theme-init.js'), 'utf8').trim();
+writeFileSync(dist('theme-init.js'), script);
+const sha256 = createHash('sha256').update(script, 'utf8').digest('base64');
+writeFileSync(
+  dist('theme-init.json'),
+  JSON.stringify({ script, sha256, csp: `'sha256-${sha256}'` }, null, 2) + '\n',
+);
+
+const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
+const missing = Object.values(pkg.exports)
+  .filter((p) => !p.includes('*'))
+  .filter((p) => !existsSync(resolve(root, p)));
+if (missing.length) {
+  console.error('Missing export targets:', missing);
+  process.exit(1);
+}
+console.log(`theme-init.js sha256-${sha256}`);

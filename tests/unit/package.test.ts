@@ -1,0 +1,38 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const root = resolve(import.meta.dirname, '../..');
+const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
+
+describe('package.json', () => {
+  it('is named @gracesoft/facade and publishes to GitHub Packages', () => {
+    expect(pkg.name).toBe('@gracesoft/facade');
+    expect(pkg.publishConfig.registry).toBe('https://npm.pkg.github.com');
+  });
+
+  it('exports every documented path', () => {
+    for (const key of [
+      './tokens.css',
+      './fonts.css',
+      './components.css',
+      './tailwind.css',
+      './facade.js',
+      './theme-init.js',
+      './fonts/*',
+    ]) {
+      expect(pkg.exports).toHaveProperty([key]);
+    }
+  });
+
+  it('resolves every export target after a build', () => {
+    for (const target of Object.values<string>(pkg.exports)) {
+      if (target.includes('*')) continue;
+      expect(existsSync(resolve(root, target)), target).toBe(true);
+    }
+  });
+
+  it('has zero runtime dependencies', () => {
+    expect(Object.keys(pkg.dependencies ?? {})).toHaveLength(0);
+  });
+});

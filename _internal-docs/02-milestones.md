@@ -25,14 +25,14 @@
 
 ## M0 — Foundation
 
-- [ ] Create `facade` repo (decide: standalone vs. monorepo with Footing)
-- [ ] pnpm, Vite (library mode), TypeScript configured
-- [ ] Stylelint, ESLint, Prettier; Stylelint rule blocking raw colors outside `tokens.css`
-- [ ] Vitest + Playwright installed
-- [ ] Changesets configured
-- [ ] CI (GitHub Actions): lint → unit → build → playwright
-- [ ] Package name `@gracesoft/facade`, publish target GitHub Packages
-- [ ] `package.json` `exports` map stubbed
+- [x] Create `facade` repo (decide: standalone vs. monorepo with Footing) — standalone
+- [x] pnpm, Vite (library mode), TypeScript configured
+- [x] Stylelint, ESLint, Prettier; Stylelint rule blocking raw colors outside `tokens.css`
+- [x] Vitest + Playwright installed
+- [x] Changesets configured
+- [x] CI (GitHub Actions): lint → unit → build → playwright
+- [x] Package name `@gracesoft/facade`, publish target GitHub Packages
+- [x] `package.json` `exports` map stubbed
 
 **Exit criteria:** `pnpm build` produces an empty-but-valid `dist/`; CI is green.
 

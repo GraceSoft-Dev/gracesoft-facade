@@ -1,0 +1,57 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "color-no-hex": true,
+    "color-named": "never",
+    "function-disallowed-list": [
+      "rgb",
+      "rgba",
+      "hsl",
+      "hsla",
+      "hwb",
+      "lab",
+      "lch",
+      "oklab",
+      "oklch"
+    ],
+    "selector-class-pattern": [
+      "^(gs-[a-z0-9]+(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?|dark)$",
+      { "message": "Facade classes must use the gs- prefix (gs-block__element--modifier)" }
+    ],
+    "custom-property-pattern": null,
+    "import-notation": "string",
+    "at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": [
+          "theme",
+          "custom-variant",
+          "utility",
+          "variant",
+          "source",
+          "apply",
+          "reference"
+        ]
+      }
+    ],
+    "at-rule-no-deprecated": null,
+    "no-descending-specificity": null,
+    "declaration-property-value-no-unknown": null,
+    "selector-not-notation": null
+  },
+  "overrides": [
+    {
+      "files": ["src/tokens/tokens.css"],
+      "rules": {
+        "color-no-hex": null,
+        "function-disallowed-list": null
+      }
+    },
+    {
+      "files": ["src/fonts/fonts.css"],
+      "rules": {
+        "font-family-name-quotes": null
+      }
+    }
+  ]
+}
