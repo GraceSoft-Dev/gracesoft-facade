@@ -61,7 +61,9 @@ describe('tailwind.css', () => {
   });
 
   it('binds dark: to data-theme="dark"', () => {
-    expect(css).toMatch(/\.dark\\:bg-surface:where\(\[data-theme='dark'\], \[data-theme='dark'\] \*\)/);
+    expect(css).toMatch(
+      /\.dark\\:bg-surface:where\(\[data-theme='dark'\], \[data-theme='dark'\] \*\)/,
+    );
   });
 
   it('places gs-* components in a lower layer than utilities so utilities win', () => {
