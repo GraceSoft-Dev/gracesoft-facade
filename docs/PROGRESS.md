@@ -10,7 +10,7 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 | M2 Tailwind layer          | ✅ Done |
 | M3 Theming                 | ✅ Done |
 | M4 Brand assets & stage    | ✅ Done |
-| M5 Core components         | ⏳      |
+| M5 Core components         | ✅ Done |
 | M6 Playground              | ⏳      |
 | M7 Brand guideline & rules | ⏳      |
 | M8 Pilot adoption          | ⏳      |
@@ -115,3 +115,37 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 - `sharp` and `png-to-ico` are **optional peer dependencies**: only the CLI needs them, so the browser package keeps zero runtime dependencies. The CLI explains how to install them if missing.
 - Feedback URLs are restricted to `http(s):`, `mailto:` and relative paths.
 - A dismissed stage banner reappears if the stage changes (dismissal key is per stage).
+
+## M5 — Core components (2026-10-19)
+
+**Built** (one CSS file per component in `src/components/`, all inside `@layer components`, tokens only)
+
+| Component     | Classes                                                                                                                                                         | Behaviour (`facade.js`)                                                                                      |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Button        | `gs-btn` + `--primary/--secondary/--ghost/--danger`, `--sm/--lg`, `--icon`, `--block`; `gs-spinner`                                                             | `setButtonLoading()` (aria-busy + aria-disabled, announced, repeat clicks blocked); `form[data-gs-loading]`  |
+| Form controls | `gs-field`, `gs-label`, `gs-input`, `gs-textarea`, `gs-select`, `gs-help`, `gs-error`, `gs-fieldset/legend`, `gs-check`, `gs-checkbox`, `gs-radio`, `gs-switch` | `initFields()` links label `for`, help/error `aria-describedby`, `aria-invalid`; `setFieldError()`           |
+| Card          | `gs-card`, `__header/__title/__subtitle/__body/__footer/__media/__link`, `--elevated/--flat/--interactive`                                                      | —                                                                                                            |
+| Badge / tag   | `gs-badge` + `--accent/--success/--warning/--danger/--info`, `gs-badge__dot`; `gs-tag`, `gs-tag__remove`                                                        | —                                                                                                            |
+| Alert / toast | `gs-alert` + variants, `__icon/__content/__title/__body/__close`; `gs-toast-region`, `gs-toast`                                                                 | `toast(message, { variant, title, duration })`: polite live region, never takes focus, pauses on hover/focus |
+| Dialog        | `gs-dialog` (native `<dialog>`), `--sm/--lg`, `__header/__title/__close/__body/__footer`                                                                        | `[data-gs-dialog-open]`, `[data-gs-dialog-close]`, backdrop click, focus returns to trigger                  |
+| Header / nav  | `gs-header`, `__inner/__brand/__nav/__actions/__menu-toggle`; `gs-nav`, `gs-nav__link` (`aria-current="page"`)                                                  | `[data-gs-nav-toggle]`: aria-expanded, focus into menu, Esc closes + returns focus, outside click closes     |
+| Footer        | `gs-footer`, `__inner/__brand/__tagline/__links/__meta`                                                                                                         | —                                                                                                            |
+| Table         | `gs-table-wrap` (horizontal scroll region), `gs-table` + `--striped/--hover/--compact`, `gs-num`                                                                | —                                                                                                            |
+| Empty state   | `gs-empty`, `__icon/__title/__body/__actions`                                                                                                                   | —                                                                                                            |
+| Pricing       | `gs-pricing`, `gs-plan` + `--featured`, `__flag/__name/__price/__amount/__period/__desc/__features/__feature--excluded/__cta`                                   | —                                                                                                            |
+| Icons         | `gs-icon`, `--sm/--lg`                                                                                                                                          | —                                                                                                            |
+
+- New tokens for pressed states: `--gs-surface-active`, `--gs-accent-active`, `--gs-danger-active` (contrast-tested).
+- Every interactive component has distinct hover, active, `:focus-visible` (2px focus ring, ≥3:1) and disabled styles.
+- Icons, chevrons and check marks are drawn with tokens (inline SVG with `currentColor`, CSS gradients/borders), never with colours baked into data URIs.
+- Tests: `tests/unit/components.test.ts` (loading/double-submit, field linking, dialog focus return, toast live region + escaping, nav toggle/Esc/outside click); `tailwind.test.ts` now checks `gs-btn` lands in `@layer components` and utilities override it.
+
+**Decisions**
+
+- **Icon library: Lucide** (ISC). No runtime dependency: icons are inline SVG; products can use `lucide-static` or an adapter package.
+- Loading buttons use `aria-disabled` instead of `disabled`, so focus stays on the button and screen readers hear the state.
+- `form[data-gs-loading]` intercepts in the capture phase; an app that cancels a submit for validation calls `resetFormLoading(form)`.
+
+**Fixed along the way**
+
+- `src/tokens/tokens.css` comment rules had been double-encoded (`â”€`) by a PowerShell rewrite during M1; restored to UTF-8.

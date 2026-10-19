@@ -1,0 +1,24 @@
+/*
+ * gs-icon: sizing for inline SVG icons. Facade's icon set is Lucide (ISC licence): copy the SVG
+ * markup from lucide.dev (or use lucide-static / an adapter package) and add class="gs-icon".
+ * Icons inherit currentColor; decorative icons need aria-hidden="true".
+ */
+@layer components {
+  .gs-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    vertical-align: -0.25em;
+  }
+
+  .gs-icon--sm {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  .gs-icon--lg {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+}

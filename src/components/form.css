@@ -1,0 +1,298 @@
+/*
+ * Form controls.
+ *   <div class="gs-field">
+ *     <label class="gs-label" for="email">Email</label>
+ *     <input class="gs-input" id="email" type="email" aria-describedby="email-help">
+ *     <p class="gs-help" id="email-help">We never share it.</p>
+ *     <p class="gs-error" id="email-error">Enter a valid email.</p>   (presence ⇒ aria-invalid)
+ *   </div>
+ * facade.js links labels, help and error text automatically when ids are missing.
+ * Checkbox / radio / switch: <label class="gs-check"><input type="checkbox" class="gs-checkbox"> Text</label>
+ */
+@layer components {
+  .gs-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gs-space-1-5);
+    min-inline-size: 0;
+  }
+
+  .gs-label {
+    color: var(--gs-text);
+    font-size: var(--gs-text-sm);
+    font-weight: var(--gs-font-weight-semibold);
+  }
+
+  .gs-label__hint {
+    margin-inline-start: var(--gs-space-1);
+    color: var(--gs-text-muted);
+    font-weight: var(--gs-font-weight-regular);
+  }
+
+  .gs-help {
+    margin: 0;
+    color: var(--gs-text-muted);
+    font-size: var(--gs-text-sm);
+  }
+
+  .gs-error {
+    margin: 0;
+    color: var(--gs-danger-text);
+    font-size: var(--gs-text-sm);
+    font-weight: var(--gs-font-weight-medium);
+  }
+
+  .gs-error:empty {
+    display: none;
+  }
+
+  .gs-input,
+  .gs-textarea,
+  .gs-select {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: 2.5rem;
+    margin: 0;
+    padding: var(--gs-space-2) var(--gs-space-3);
+    border: var(--gs-border-width) solid var(--gs-border-strong);
+    border-radius: var(--gs-radius-md);
+    background-color: var(--gs-surface);
+    color: var(--gs-text);
+    font: inherit;
+
+    /* 16px avoids iOS zoom-on-focus. */
+    font-size: var(--gs-text-base);
+    line-height: var(--gs-leading-snug);
+    transition:
+      border-color var(--gs-duration-fast) var(--gs-ease-standard),
+      box-shadow var(--gs-duration-fast) var(--gs-ease-standard);
+  }
+
+  .gs-textarea {
+    min-block-size: 6rem;
+    resize: vertical;
+  }
+
+  .gs-input::placeholder,
+  .gs-textarea::placeholder {
+    color: var(--gs-text-disabled);
+    opacity: 1;
+  }
+
+  .gs-input:hover,
+  .gs-textarea:hover,
+  .gs-select:hover {
+    border-color: var(--gs-text-muted);
+  }
+
+  .gs-input:focus-visible,
+  .gs-textarea:focus-visible,
+  .gs-select:focus-visible {
+    border-color: var(--gs-focus-ring);
+    outline: var(--gs-focus-width) solid var(--gs-focus-ring);
+    outline-offset: 0;
+  }
+
+  .gs-input[aria-invalid='true'],
+  .gs-textarea[aria-invalid='true'],
+  .gs-select[aria-invalid='true'] {
+    border-color: var(--gs-danger-text);
+  }
+
+  .gs-input:disabled,
+  .gs-textarea:disabled,
+  .gs-select:disabled {
+    border-color: var(--gs-border);
+    background-color: var(--gs-bg-alt);
+    color: var(--gs-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .gs-input:read-only:not(:disabled) {
+    background-color: var(--gs-bg-alt);
+  }
+
+  /* Chevron drawn with gradients so it can use tokens (no data: URI colours). */
+  .gs-select {
+    appearance: none;
+    padding-inline-end: var(--gs-space-10);
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--gs-text-muted) 50%),
+      linear-gradient(135deg, var(--gs-text-muted) 50%, transparent 50%);
+    background-position:
+      calc(100% - 1.125rem) 55%,
+      calc(100% - 0.8125rem) 55%;
+    background-size: 0.3125rem 0.3125rem;
+    background-repeat: no-repeat;
+  }
+
+  .gs-select[multiple] {
+    padding-inline-end: var(--gs-space-3);
+    background-image: none;
+  }
+
+  .gs-fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gs-space-2);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .gs-legend {
+    margin-block-end: var(--gs-space-1);
+    padding: 0;
+    color: var(--gs-text);
+    font-size: var(--gs-text-sm);
+    font-weight: var(--gs-font-weight-semibold);
+  }
+
+  /* ── Checkbox, radio, switch ───────────────────────────────────── */
+
+  .gs-check {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--gs-space-2);
+    color: var(--gs-text);
+    font-size: var(--gs-text-sm);
+    line-height: 1.5rem;
+    cursor: pointer;
+  }
+
+  .gs-check:has(:disabled) {
+    color: var(--gs-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .gs-checkbox,
+  .gs-radio,
+  .gs-switch {
+    flex-shrink: 0;
+    margin: 0;
+    margin-block-start: 0.1875rem;
+    border: var(--gs-border-width) solid var(--gs-border-strong);
+    background-color: var(--gs-surface);
+    cursor: pointer;
+    appearance: none;
+    transition:
+      background-color var(--gs-duration-fast) var(--gs-ease-standard),
+      border-color var(--gs-duration-fast) var(--gs-ease-standard);
+  }
+
+  .gs-checkbox,
+  .gs-radio {
+    display: inline-grid;
+    place-content: center;
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+  }
+
+  .gs-checkbox {
+    border-radius: var(--gs-radius-sm);
+  }
+
+  .gs-radio {
+    border-radius: var(--gs-radius-full);
+  }
+
+  .gs-checkbox::before {
+    content: '';
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    background-color: var(--gs-accent-contrast);
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+    transform: scale(0);
+    transition: transform var(--gs-duration-fast) var(--gs-ease-out);
+  }
+
+  .gs-checkbox:indeterminate::before {
+    clip-path: inset(40% 0);
+    transform: scale(1);
+  }
+
+  .gs-radio::before {
+    content: '';
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: var(--gs-radius-full);
+    background-color: var(--gs-accent-contrast);
+    transform: scale(0);
+    transition: transform var(--gs-duration-fast) var(--gs-ease-out);
+  }
+
+  .gs-checkbox:checked,
+  .gs-checkbox:indeterminate,
+  .gs-radio:checked {
+    border-color: var(--gs-accent);
+    background-color: var(--gs-accent);
+  }
+
+  .gs-checkbox:checked::before,
+  .gs-radio:checked::before {
+    transform: scale(1);
+  }
+
+  .gs-switch {
+    position: relative;
+    inline-size: 2.25rem;
+    block-size: 1.25rem;
+    border-radius: var(--gs-radius-full);
+    background-color: var(--gs-surface-active);
+  }
+
+  .gs-switch::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.125rem;
+    inset-inline-start: 0.125rem;
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    border-radius: var(--gs-radius-full);
+    background-color: var(--gs-text-muted);
+    transition: translate var(--gs-duration-fast) var(--gs-ease-out);
+  }
+
+  .gs-switch:checked {
+    border-color: var(--gs-accent);
+    background-color: var(--gs-accent);
+  }
+
+  .gs-switch:checked::before {
+    background-color: var(--gs-accent-contrast);
+    translate: 1rem 0;
+  }
+
+  .gs-checkbox:hover:not(:disabled, :checked),
+  .gs-radio:hover:not(:disabled, :checked),
+  .gs-switch:hover:not(:disabled, :checked) {
+    border-color: var(--gs-text-muted);
+  }
+
+  .gs-checkbox:focus-visible,
+  .gs-radio:focus-visible,
+  .gs-switch:focus-visible {
+    outline: var(--gs-focus-width) solid var(--gs-focus-ring);
+    outline-offset: var(--gs-focus-offset);
+  }
+
+  .gs-checkbox[aria-invalid='true'],
+  .gs-radio[aria-invalid='true'] {
+    border-color: var(--gs-danger-text);
+  }
+
+  .gs-checkbox:disabled,
+  .gs-radio:disabled,
+  .gs-switch:disabled {
+    border-color: var(--gs-border);
+    background-color: var(--gs-bg-alt);
+    cursor: not-allowed;
+  }
+
+  .gs-checkbox:disabled::before,
+  .gs-radio:disabled::before,
+  .gs-switch:disabled::before {
+    background-color: var(--gs-text-disabled);
+  }
+}

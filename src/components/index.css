@@ -7,6 +7,18 @@
 
 @import './base.css';
 @import './utilities.css';
+@import './icon.css';
+@import './button.css';
+@import './form.css';
+@import './card.css';
+@import './badge.css';
+@import './alert.css';
+@import './dialog.css';
+@import './header.css';
+@import './footer.css';
+@import './table.css';
+@import './empty.css';
+@import './pricing.css';
 @import './theme-toggle.css';
 @import './logo.css';
 @import './stage.css';

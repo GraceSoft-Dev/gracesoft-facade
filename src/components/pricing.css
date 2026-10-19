@@ -1,0 +1,137 @@
+/*
+ * gs-pricing: responsive grid of plans.
+ *   <div class="gs-pricing">
+ *     <section class="gs-plan gs-plan--featured" aria-labelledby="plan-pro">
+ *       <p class="gs-plan__flag">Most popular</p>
+ *       <h3 class="gs-plan__name" id="plan-pro">Pro</h3>
+ *       <p class="gs-plan__price"><span class="gs-plan__amount">$12</span><span class="gs-plan__period">/ month</span></p>
+ *       <p class="gs-plan__desc">For growing teams.</p>
+ *       <ul class="gs-plan__features"><li>Unlimited projects</li><li class="gs-plan__feature--excluded">SSO</li></ul>
+ *       <a class="gs-btn gs-btn--primary gs-btn--block gs-plan__cta" href="/signup">Start free trial</a>
+ *     </section>
+ *   </div>
+ * Mark excluded features with .gs-plan__feature--excluded and visually hidden "Not included" text.
+ */
+@layer components {
+  .gs-pricing {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    align-items: stretch;
+    gap: var(--gs-space-6);
+  }
+
+  .gs-plan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gs-space-3);
+    padding: var(--gs-space-6);
+    border: var(--gs-border-width) solid var(--gs-border);
+    border-radius: var(--gs-radius-lg);
+    background-color: var(--gs-surface);
+    color: var(--gs-text);
+  }
+
+  .gs-plan--featured {
+    border-color: var(--gs-accent-text);
+    box-shadow:
+      0 0 0 1px var(--gs-accent-text),
+      var(--gs-shadow-lg);
+  }
+
+  .gs-plan__flag {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 50%;
+    margin: 0;
+    padding: var(--gs-space-0-5) var(--gs-space-3);
+    border-radius: var(--gs-radius-full);
+    background-color: var(--gs-accent);
+    color: var(--gs-accent-contrast);
+    font-size: var(--gs-text-xs);
+    font-weight: var(--gs-font-weight-semibold);
+    letter-spacing: var(--gs-tracking-wide);
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+  }
+
+  .gs-plan__name {
+    margin: 0;
+    font-size: var(--gs-text-lg);
+    font-weight: var(--gs-font-weight-bold);
+  }
+
+  .gs-plan__price {
+    display: flex;
+    align-items: baseline;
+    gap: var(--gs-space-1);
+    margin: 0;
+  }
+
+  .gs-plan__amount {
+    font-family: var(--gs-font-display);
+    font-size: var(--gs-text-4xl);
+    font-weight: var(--gs-font-weight-bold);
+    line-height: var(--gs-leading-tight);
+  }
+
+  .gs-plan__period {
+    color: var(--gs-text-muted);
+    font-size: var(--gs-text-sm);
+  }
+
+  .gs-plan__desc {
+    margin: 0;
+    color: var(--gs-text-muted);
+    font-size: var(--gs-text-sm);
+  }
+
+  .gs-plan__features {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--gs-space-2);
+    margin: var(--gs-space-2) 0;
+    padding: var(--gs-space-4) 0 0;
+    border-block-start: var(--gs-border-width) solid var(--gs-border);
+    font-size: var(--gs-text-sm);
+    list-style: none;
+  }
+
+  .gs-plan__features li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--gs-space-2);
+  }
+
+  /* Check mark drawn with borders so it takes the token colour. */
+  .gs-plan__features li::before {
+    content: '';
+    flex-shrink: 0;
+    inline-size: 0.3rem;
+    block-size: 0.6rem;
+    margin-inline: 0.2rem 0.15rem;
+    border: solid var(--gs-success-text);
+    border-width: 0 2px 2px 0;
+    transform: translateY(-0.1rem) rotate(45deg);
+  }
+
+  .gs-plan__features .gs-plan__feature--excluded {
+    color: var(--gs-text-muted);
+    text-decoration: line-through;
+  }
+
+  .gs-plan__features .gs-plan__feature--excluded::before {
+    inline-size: 0.6rem;
+    block-size: 0;
+    margin-inline: 0;
+    border-width: 0 0 2px;
+    border-color: var(--gs-text-muted);
+    transform: translateY(-0.25rem);
+  }
+
+  .gs-plan__cta {
+    margin-block-start: auto;
+  }
+}

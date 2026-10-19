@@ -68,6 +68,10 @@ describe('tailwind.css', () => {
 
   it('places gs-* components in a lower layer than utilities so utilities win', () => {
     expect(css).toContain('@layer theme, base, components, utilities;');
+    expect(css).toMatch(/@layer components\s*{[\s\S]*\.gs-btn\s*{/);
+    // `gs-btn w-full`: the utility lives in a later-declared layer, so it overrides the component
+    // regardless of specificity or source order.
+    expect(css).toMatch(/@layer utilities\s*{[\s\S]*\.w-full/);
   });
 
   it('includes tokens and self-hosted fonts', () => {

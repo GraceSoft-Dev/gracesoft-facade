@@ -11,7 +11,7 @@
 :root {
   color-scheme: light dark;
 
-  /* â”€â”€ Base palette â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── Base palette ─────────────────────────────────────────────── */
 
   --gs-white: #fff;
 
@@ -67,26 +67,27 @@
   --gs-blue-700: #174c8e;
   --gs-blue-900: #0b2647;
 
-  /* â”€â”€ Role tokens: surfaces â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── Role tokens: surfaces ────────────────────────────────────── */
 
   --gs-bg: light-dark(var(--gs-white), var(--gs-black-950));
   --gs-bg-alt: light-dark(var(--gs-black-50), var(--gs-black-900));
   --gs-surface: light-dark(var(--gs-white), var(--gs-black-900));
   --gs-surface-hover: light-dark(var(--gs-black-100), var(--gs-black-800));
+  --gs-surface-active: light-dark(var(--gs-black-200), var(--gs-black-700));
   --gs-overlay: light-dark(rgb(0 0 0 / 50%), rgb(0 0 0 / 70%));
 
   /* Decorative dividers (not a contrast pairing) and UI borders (>= 3:1 against surfaces). */
   --gs-border: light-dark(var(--gs-black-200), var(--gs-black-700));
   --gs-border-strong: light-dark(var(--gs-black-500), var(--gs-black-500));
 
-  /* â”€â”€ Role tokens: text â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── Role tokens: text ────────────────────────────────────────── */
 
   --gs-text: light-dark(var(--gs-black-900), var(--gs-black-50));
   --gs-text-muted: light-dark(var(--gs-black-700), var(--gs-black-300));
   --gs-text-disabled: light-dark(var(--gs-black-500), var(--gs-black-500));
   --gs-text-inverse: light-dark(var(--gs-black-50), var(--gs-black-900));
 
-  /* â”€â”€ Role tokens: brand & accent â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── Role tokens: brand & accent ──────────────────────────────── */
 
   --gs-brand: var(--gs-purple-600);
 
@@ -98,6 +99,7 @@
 
   /* Derived from the accent. Dark mode lightens it so links stay AA on dark surfaces. */
   --gs-accent-hover: color-mix(in srgb, var(--gs-accent) 82%, var(--gs-black-950));
+  --gs-accent-active: color-mix(in srgb, var(--gs-accent) 66%, var(--gs-black-950));
   --gs-accent-text: light-dark(
     var(--gs-accent),
     color-mix(in srgb, var(--gs-accent) 40%, var(--gs-black-50))
@@ -112,7 +114,7 @@
   );
   --gs-focus-ring: var(--gs-accent-text);
 
-  /* â”€â”€ Role tokens: semantic â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── Role tokens: semantic ────────────────────────────────────── */
 
   --gs-success: var(--gs-green-600);
   --gs-success-contrast: var(--gs-white);
@@ -127,6 +129,7 @@
   --gs-danger: var(--gs-red-600);
   --gs-danger-contrast: var(--gs-white);
   --gs-danger-hover: var(--gs-red-700);
+  --gs-danger-active: color-mix(in srgb, var(--gs-red-700) 75%, var(--gs-black-950));
   --gs-danger-subtle: light-dark(var(--gs-red-50), var(--gs-red-900));
   --gs-danger-text: light-dark(var(--gs-red-700), var(--gs-red-300));
   --gs-danger-border: light-dark(var(--gs-red-300), var(--gs-red-700));
@@ -136,7 +139,7 @@
   --gs-info-text: light-dark(var(--gs-blue-700), var(--gs-blue-300));
   --gs-info-border: light-dark(var(--gs-blue-300), var(--gs-blue-700));
 
-  /* â”€â”€ Typography â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── Typography ───────────────────────────────────────────────── */
 
   --gs-font-sans:
     'Montserrat', 'Montserrat Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
@@ -175,7 +178,7 @@
   --gs-tracking-wide: 0.04em;
   --gs-tracking-wider: 0.08em;
 
-  /* â”€â”€ Spacing (4px grid) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── Spacing (4px grid) ───────────────────────────────────────── */
 
   --gs-space-unit: 0.25rem;
   --gs-space-0: 0;
@@ -201,7 +204,7 @@
   --gs-container-lg: 64rem;
   --gs-container-xl: 80rem;
 
-  /* â”€â”€ Radii â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── Radii ────────────────────────────────────────────────────── */
 
   --gs-radius-none: 0;
   --gs-radius-sm: 0.25rem;
@@ -210,13 +213,13 @@
   --gs-radius-xl: 1rem;
   --gs-radius-full: 9999px;
 
-  /* â”€â”€ Borders & focus â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── Borders & focus ──────────────────────────────────────────── */
 
   --gs-border-width: 1px;
   --gs-focus-width: 2px;
   --gs-focus-offset: 2px;
 
-  /* â”€â”€ Shadows â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── Shadows ──────────────────────────────────────────────────── */
 
   --gs-shadow-color: light-dark(rgb(0 0 0 / 8%), rgb(0 0 0 / 60%));
   --gs-shadow-color-strong: light-dark(rgb(0 0 0 / 16%), rgb(0 0 0 / 80%));
@@ -224,7 +227,7 @@
   --gs-shadow-md: 0 2px 4px var(--gs-shadow-color), 0 4px 12px var(--gs-shadow-color);
   --gs-shadow-lg: 0 4px 8px var(--gs-shadow-color), 0 12px 32px var(--gs-shadow-color-strong);
 
-  /* â”€â”€ Z-index â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── Z-index ──────────────────────────────────────────────────── */
 
   --gs-z-base: 0;
   --gs-z-dropdown: 1000;
@@ -234,7 +237,7 @@
   --gs-z-modal: 1400;
   --gs-z-toast: 1500;
 
-  /* â”€â”€ Motion â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ── Motion ───────────────────────────────────────────────────── */
 
   --gs-duration-instant: 0ms;
   --gs-duration-fast: 120ms;

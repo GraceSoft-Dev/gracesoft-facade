@@ -85,18 +85,18 @@
 
 Build in this order, each with light/dark/disabled/focus states:
 
-- [ ] Button (primary, secondary, ghost, danger; sizes; loading)
-- [ ] Form controls (input, textarea, select, checkbox, radio, switch, field + label + help + error)
-- [ ] Card
-- [ ] Badge / tag
-- [ ] Alert + toast
-- [ ] Modal / dialog (native `<dialog>`)
-- [ ] Header / nav (with wordmark, stage badge, theme toggle slots)
-- [ ] Footer (legal links slot: ToS, Privacy Policy)
-- [ ] Table
-- [ ] Empty state
-- [ ] Pricing table
-- [ ] Decide icon library
+- [x] Button (primary, secondary, ghost, danger; sizes; loading)
+- [x] Form controls (input, textarea, select, checkbox, radio, switch, field + label + help + error)
+- [x] Card
+- [x] Badge / tag
+- [x] Alert + toast
+- [x] Modal / dialog (native `<dialog>`)
+- [x] Header / nav (with wordmark, stage badge, theme toggle slots)
+- [x] Footer (legal links slot: ToS, Privacy Policy)
+- [x] Table
+- [x] Empty state
+- [x] Pricing table
+- [x] Decide icon library — **Lucide** (ISC), inline SVG, `gs-icon` sizing
 
 **Exit criteria:** every component is pure CSS + optional vanilla JS, uses only tokens, and is overridable with Tailwind utilities.
 

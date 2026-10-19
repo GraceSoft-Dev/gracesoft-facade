@@ -1,0 +1,66 @@
+/*
+ * gs-footer: site footer with a legal links slot.
+ *   <footer class="gs-footer">
+ *     <div class="gs-footer__inner">
+ *       <div class="gs-footer__brand">(wordmark) <p class="gs-footer__tagline">…</p></div>
+ *       <nav class="gs-footer__links" aria-label="Legal">
+ *         <a href="/terms">Terms of Service</a> <a href="/privacy">Privacy Policy</a>
+ *       </nav>
+ *       <p class="gs-footer__meta">© 2026 GraceSoft</p>
+ *     </div>
+ *   </footer>
+ */
+@layer components {
+  .gs-footer {
+    border-block-start: var(--gs-border-width) solid var(--gs-border);
+    background-color: var(--gs-bg-alt);
+    color: var(--gs-text-muted);
+    font-size: var(--gs-text-sm);
+  }
+
+  .gs-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gs-space-4) var(--gs-space-8);
+    box-sizing: border-box;
+    max-inline-size: var(--gs-container-xl);
+    margin-inline: auto;
+    padding: var(--gs-space-8) var(--gs-space-4);
+  }
+
+  .gs-footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gs-space-2);
+    margin-inline-end: auto;
+  }
+
+  .gs-footer__tagline {
+    margin: 0;
+  }
+
+  .gs-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gs-space-1) var(--gs-space-5);
+  }
+
+  .gs-footer__links a {
+    color: var(--gs-text-muted);
+    text-decoration: underline;
+    text-decoration-color: var(--gs-border-strong);
+  }
+
+  .gs-footer__links a:hover {
+    color: var(--gs-text);
+    text-decoration-color: currentcolor;
+  }
+
+  .gs-footer__meta {
+    flex-basis: 100%;
+    margin: 0;
+    font-family: var(--gs-font-mono);
+    font-size: var(--gs-text-xs);
+  }
+}

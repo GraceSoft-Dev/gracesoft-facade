@@ -1,0 +1,157 @@
+/*
+ * gs-alert: inline message.
+ *   <div class="gs-alert gs-alert--success" role="status">
+ *     <svg class="gs-alert__icon" aria-hidden="true">…</svg>
+ *     <div class="gs-alert__content"><p class="gs-alert__title">Saved</p><p class="gs-alert__body">…</p></div>
+ *   </div>
+ *   Use role="alert" only for urgent errors. Variants: --info (default), --success, --warning, --danger, --neutral
+ *
+ * gs-toast: transient message in a .gs-toast-region (created by toast() in facade.js).
+ */
+@layer components {
+  .gs-alert {
+    --gs-alert-bg: var(--gs-info-subtle);
+    --gs-alert-border: var(--gs-info-border);
+    --gs-alert-accent: var(--gs-info-text);
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gs-space-3);
+    padding: var(--gs-space-4);
+    border: var(--gs-border-width) solid var(--gs-alert-border);
+    border-inline-start-width: 4px;
+    border-inline-start-color: var(--gs-alert-accent);
+    border-radius: var(--gs-radius-md);
+    background-color: var(--gs-alert-bg);
+    color: var(--gs-text);
+    font-size: var(--gs-text-sm);
+  }
+
+  .gs-alert--success {
+    --gs-alert-bg: var(--gs-success-subtle);
+    --gs-alert-border: var(--gs-success-border);
+    --gs-alert-accent: var(--gs-success-text);
+  }
+
+  .gs-alert--warning {
+    --gs-alert-bg: var(--gs-warning-subtle);
+    --gs-alert-border: var(--gs-warning-border);
+    --gs-alert-accent: var(--gs-warning-text);
+  }
+
+  .gs-alert--danger {
+    --gs-alert-bg: var(--gs-danger-subtle);
+    --gs-alert-border: var(--gs-danger-border);
+    --gs-alert-accent: var(--gs-danger-text);
+  }
+
+  .gs-alert--neutral {
+    --gs-alert-bg: var(--gs-bg-alt);
+    --gs-alert-border: var(--gs-border);
+    --gs-alert-accent: var(--gs-text-muted);
+  }
+
+  .gs-alert__icon {
+    flex-shrink: 0;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    color: var(--gs-alert-accent);
+  }
+
+  .gs-alert__content {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .gs-alert__title {
+    margin: 0;
+    font-weight: var(--gs-font-weight-semibold);
+  }
+
+  .gs-alert__body {
+    margin: 0;
+  }
+
+  .gs-alert__title + .gs-alert__body {
+    margin-block-start: var(--gs-space-1);
+  }
+
+  .gs-alert__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    margin: calc(var(--gs-space-1) * -1);
+    padding: 0;
+    border: 0;
+    border-radius: var(--gs-radius-sm);
+    background: transparent;
+    color: var(--gs-text-muted);
+    cursor: pointer;
+  }
+
+  .gs-alert__close:hover {
+    background-color: var(--gs-surface-hover);
+    color: var(--gs-text);
+  }
+
+  .gs-alert__close:active {
+    background-color: var(--gs-surface-active);
+  }
+
+  .gs-alert__close:focus-visible {
+    outline: var(--gs-focus-width) solid var(--gs-focus-ring);
+    outline-offset: 0;
+  }
+
+  .gs-alert__close svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  /* ── Toasts ─────────────────────────────────────────────────────── */
+
+  .gs-toast-region {
+    position: fixed;
+    inset-block-end: var(--gs-space-4);
+    inset-inline: var(--gs-space-4);
+    z-index: var(--gs-z-toast);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--gs-space-2);
+    pointer-events: none;
+  }
+
+  @media (width >= 40rem) {
+    .gs-toast-region {
+      inset-inline: auto var(--gs-space-6);
+      inset-block-end: var(--gs-space-6);
+      inline-size: 24rem;
+    }
+  }
+
+  .gs-toast {
+    pointer-events: auto;
+    box-shadow: var(--gs-shadow-lg);
+    animation: gs-toast-in var(--gs-duration-base) var(--gs-ease-out);
+  }
+
+  .gs-toast.gs-alert {
+    background-color: var(--gs-surface);
+  }
+
+  .gs-toast[data-leaving] {
+    opacity: 0;
+    transition: opacity var(--gs-duration-fast) var(--gs-ease-in);
+  }
+
+  @keyframes gs-toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+}

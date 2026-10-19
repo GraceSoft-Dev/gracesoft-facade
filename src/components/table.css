@@ -1,0 +1,74 @@
+/*
+ * gs-table: wrap tables so they scroll horizontally inside their container on small screens.
+ *   <div class="gs-table-wrap" role="region" aria-label="Invoices" tabindex="0">
+ *     <table class="gs-table">…</table>
+ *   </div>
+ * Modifiers: --striped, --hover, --compact · Cells: .gs-num (right-aligned, tabular figures)
+ */
+@layer components {
+  .gs-table-wrap {
+    max-inline-size: 100%;
+    border: var(--gs-border-width) solid var(--gs-border);
+    border-radius: var(--gs-radius-lg);
+    background-color: var(--gs-surface);
+    overflow-x: auto;
+  }
+
+  .gs-table-wrap:focus-visible {
+    outline: var(--gs-focus-width) solid var(--gs-focus-ring);
+    outline-offset: var(--gs-focus-offset);
+  }
+
+  .gs-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    color: var(--gs-text);
+    font-size: var(--gs-text-sm);
+  }
+
+  .gs-table caption {
+    padding: var(--gs-space-3) var(--gs-space-4);
+    color: var(--gs-text-muted);
+    text-align: start;
+  }
+
+  .gs-table th,
+  .gs-table td {
+    padding: var(--gs-space-3) var(--gs-space-4);
+    border-block-end: var(--gs-border-width) solid var(--gs-border);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  .gs-table thead th {
+    background-color: var(--gs-bg-alt);
+    color: var(--gs-text-muted);
+    font-size: var(--gs-text-xs);
+    font-weight: var(--gs-font-weight-semibold);
+    letter-spacing: var(--gs-tracking-wide);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .gs-table tbody tr:last-child > * {
+    border-block-end: 0;
+  }
+
+  .gs-table--striped tbody tr:nth-child(even) {
+    background-color: var(--gs-bg-alt);
+  }
+
+  .gs-table--hover tbody tr:hover {
+    background-color: var(--gs-surface-hover);
+  }
+
+  .gs-table--compact th,
+  .gs-table--compact td {
+    padding: var(--gs-space-2) var(--gs-space-3);
+  }
+
+  .gs-table .gs-num {
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+}

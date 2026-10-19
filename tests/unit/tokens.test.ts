@@ -19,6 +19,9 @@ function pairs(): [string, string, number][] {
   }
   list.push(['--gs-accent-contrast', '--gs-accent', 4.5]);
   list.push(['--gs-accent-contrast', '--gs-accent-hover', 4.5]);
+  list.push(['--gs-accent-contrast', '--gs-accent-active', 4.5]);
+  list.push(['--gs-text', '--gs-surface-active', 4.5]);
+  list.push(['--gs-danger-contrast', '--gs-danger-active', 4.5]);
   list.push(['--gs-accent-text', '--gs-accent-subtle', 4.5]);
   list.push(['--gs-text', '--gs-accent-subtle', 4.5]);
   list.push(['--gs-text-inverse', '--gs-text', 4.5]);
@@ -35,6 +38,7 @@ describe('tokens.css', () => {
   it('defines a light and a dark value for every themed role token', () => {
     const themed = [
       ...SURFACES,
+      '--gs-surface-active',
       '--gs-overlay',
       '--gs-border',
       '--gs-border-strong',

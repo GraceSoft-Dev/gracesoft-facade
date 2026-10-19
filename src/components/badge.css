@@ -1,0 +1,112 @@
+/*
+ * gs-badge: status pill. <span class="gs-badge gs-badge--success">Active</span>
+ *   Variants: --neutral (default), --accent, --success, --warning, --danger, --info
+ * gs-tag: label chip, optionally removable.
+ *   <span class="gs-tag">Design <button class="gs-tag__remove" aria-label="Remove Design">×</button></span>
+ */
+@layer components {
+  .gs-badge {
+    --gs-badge-bg: var(--gs-bg-alt);
+    --gs-badge-fg: var(--gs-text);
+    --gs-badge-border: var(--gs-border);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gs-space-1);
+    padding: var(--gs-space-0-5) var(--gs-space-2);
+    border: var(--gs-border-width) solid var(--gs-badge-border);
+    border-radius: var(--gs-radius-full);
+    background-color: var(--gs-badge-bg);
+    color: var(--gs-badge-fg);
+    font-size: var(--gs-text-xs);
+    font-weight: var(--gs-font-weight-semibold);
+    line-height: 1.4;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .gs-badge--accent {
+    --gs-badge-bg: var(--gs-accent-subtle);
+    --gs-badge-fg: var(--gs-accent-text);
+    --gs-badge-border: var(--gs-accent-text);
+  }
+
+  .gs-badge--success {
+    --gs-badge-bg: var(--gs-success-subtle);
+    --gs-badge-fg: var(--gs-success-text);
+    --gs-badge-border: var(--gs-success-border);
+  }
+
+  .gs-badge--warning {
+    --gs-badge-bg: var(--gs-warning-subtle);
+    --gs-badge-fg: var(--gs-warning-text);
+    --gs-badge-border: var(--gs-warning-border);
+  }
+
+  .gs-badge--danger {
+    --gs-badge-bg: var(--gs-danger-subtle);
+    --gs-badge-fg: var(--gs-danger-text);
+    --gs-badge-border: var(--gs-danger-border);
+  }
+
+  .gs-badge--info {
+    --gs-badge-bg: var(--gs-info-subtle);
+    --gs-badge-fg: var(--gs-info-text);
+    --gs-badge-border: var(--gs-info-border);
+  }
+
+  .gs-badge__dot {
+    inline-size: 0.375rem;
+    block-size: 0.375rem;
+    border-radius: var(--gs-radius-full);
+    background-color: currentcolor;
+  }
+
+  .gs-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gs-space-1);
+    padding: var(--gs-space-0-5) var(--gs-space-2);
+    border: var(--gs-border-width) solid var(--gs-border);
+    border-radius: var(--gs-radius-sm);
+    background-color: var(--gs-surface);
+    color: var(--gs-text);
+    font-size: var(--gs-text-sm);
+    line-height: 1.4;
+  }
+
+  .gs-tag__remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin-inline-end: calc(var(--gs-space-1) * -1);
+    padding: 0;
+    border: 0;
+    border-radius: var(--gs-radius-sm);
+    background: transparent;
+    color: var(--gs-text-muted);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .gs-tag__remove:hover {
+    background-color: var(--gs-surface-hover);
+    color: var(--gs-text);
+  }
+
+  .gs-tag__remove:active {
+    background-color: var(--gs-surface-active);
+  }
+
+  .gs-tag__remove:focus-visible {
+    outline: var(--gs-focus-width) solid var(--gs-focus-ring);
+    outline-offset: 0;
+  }
+
+  .gs-tag__remove svg {
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+  }
+}

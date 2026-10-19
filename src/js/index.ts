@@ -3,12 +3,21 @@
  * Tiny, dependency-free, CSP-safe. Auto-initialises on load unless <html data-gs-no-auto-init>.
  */
 import { initBanners } from './banner';
+import { initButtons } from './button';
+import { initDialogs } from './dialog';
+import { initFields } from './fields';
 import { initLogos } from './logo';
+import { initNav } from './nav';
 import { initStage } from './stage';
 import { initTheme } from './theme';
 
 export { announce } from './announce';
 export { dismiss, initBanners, isDismissed } from './banner';
+export { initButtons, resetFormLoading, setButtonLoading } from './button';
+export { closeDialog, initDialogs, openDialog } from './dialog';
+export { initFields, linkField, setFieldError } from './fields';
+export { initNav, setNavOpen } from './nav';
+export { toast, type ToastOptions, type ToastVariant } from './toast';
 export { darkVariant, initLogos, updateLogos } from './logo';
 export {
   getFeedbackUrl,
@@ -39,6 +48,10 @@ export function initFacade(): void {
   initLogos();
   initStage();
   initBanners();
+  initButtons();
+  initFields();
+  initDialogs();
+  initNav();
 }
 
 if (
