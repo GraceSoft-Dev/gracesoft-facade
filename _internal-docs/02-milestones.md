@@ -132,9 +132,9 @@ Build in this order, each with light/dark/disabled/focus states:
 
 ## M9 — v1.0 release
 
-- [ ] All checklist items in `03-test-checklist.md` pass
-- [ ] Changelog + migration notes
-- [ ] Tag and publish `1.0.0`
+- [ ] All checklist items in `03-test-checklist.md` pass — all 🤖 items automated and green; manual browser/device items remain
+- [x] Changelog + migration notes (`CHANGELOG.md`, pending `.changeset/facade-v1.md` major bump)
+- [ ] Tag and publish `1.0.0` — after M8; blocked until the package scope matches the GitHub owner (see PROGRESS)
 - [ ] Build-in-public post / LinkedIn announcement
 
 **Exit criteria:** `@gracesoft/facade@1.0.0` published; Footing depends on it.

@@ -200,3 +200,19 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 **Needs a human**
 
 - The M7 exit criterion (fresh Claude Code session given only `AI-RULES.md`). It can't be run from inside this session. Follow `docs/AI-SMOKE-TEST.md`.
+
+## M9 — v1.0 release preparation (2026-10-19)
+
+**Built**
+
+- `CHANGELOG.md` (0.1.0 entry + migration notes) and a pending changeset `.changeset/facade-v1.md` (major → 1.0.0). Running the manual `Release` workflow versions and publishes.
+- `tests/unit/pack.test.ts`: `npm pack --dry-run` must contain dist (CSS, JS, types, theme-init hash, skill), all 12 fonts, `OFL.txt`, docs, `README`, `CHANGELOG`, `LICENSE`, CLI scripts, and no source maps, sources, tests or playground.
+- `pnpm size` (`scripts/size.mjs`) + `size-baseline.json`, run in CI: fails on > 10% gzip growth. Current: `facade.css` 11.5 KiB gz (tokens 2.5, fonts 0.9, components 8.4), `facade.js` 4.2 KiB gz, `theme-init.js` 0.2 KiB gz.
+- `pnpm audit --prod`: no known vulnerabilities (zero runtime dependencies).
+- Installation verified from the packed tarball in fresh Laravel 13 and Astro apps (M2).
+
+**Blockers (need a human)**
+
+- **Package scope vs. GitHub owner.** GitHub Packages only accepts `@<owner>/…` packages from repos owned by `<owner>`. The repo is `gsDavina/gracesoft-facade`, the package is `@gracesoft/facade`. Either move the repo to a `gracesoft` GitHub organisation (recommended) or rename the package to `@gsdavina/facade`.
+- Publishing `1.0.0` should wait for the M8 pilot (milestone order), then run the `Release` workflow.
+- Build-in-public / LinkedIn post.

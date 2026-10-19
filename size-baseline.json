@@ -1,0 +1,34 @@
+{
+  "tokens.css": {
+    "raw": 10626,
+    "gzip": 2591
+  },
+  "fonts.css": {
+    "raw": 5879,
+    "gzip": 906
+  },
+  "components.css": {
+    "raw": 48315,
+    "gzip": 8641
+  },
+  "facade.css": {
+    "raw": 64651,
+    "gzip": 11731
+  },
+  "tailwind-theme.css": {
+    "raw": 6159,
+    "gzip": 1428
+  },
+  "facade.js": {
+    "raw": 12116,
+    "gzip": 4311
+  },
+  "theme-init.js": {
+    "raw": 326,
+    "gzip": 223
+  },
+  "server.js": {
+    "raw": 3788,
+    "gzip": 1667
+  }
+}
