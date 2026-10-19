@@ -1,6 +1,9 @@
 // Zero-dependency static server for the playground.
-// Serves the repo root under a strict CSP (default-src 'self') and injects a per-request nonce
-// into every `nonce="__NONCE__"` placeholder, mirroring how a real product inlines theme-init.js.
+// Serves the repo root under a strict CSP (default-src 'self'), mirroring how a real product
+// inlines theme-init.js:
+//   - `__THEME_INIT__` in HTML is replaced with the built dist/theme-init.js
+//   - `__NONCE__` is replaced with a per-request nonce allowed by script-src
+//   - `?csp=hash` switches to a hash-based CSP using dist/theme-init.json (nonce attributes removed)
 //
 //   node scripts/serve.mjs [--port 4321]
 import { randomBytes } from 'node:crypto';
@@ -27,10 +30,10 @@ const types = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
-const csp = (nonce) =>
+const csp = (scriptSource) =>
   [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}'`,
+    `script-src 'self' ${scriptSource}`,
     "style-src 'self'",
     "font-src 'self'",
     "img-src 'self' data:",
@@ -61,9 +64,19 @@ createServer((req, res) => {
   };
 
   if (type.startsWith('text/html')) {
-    const nonce = randomBytes(16).toString('base64');
-    const html = readFileSync(path, 'utf8').replaceAll('__NONCE__', nonce);
-    res.writeHead(200, { ...headers, 'Content-Security-Policy': csp(nonce) }).end(html);
+    const meta = join(root, 'dist/theme-init.json');
+    const themeInit = existsSync(meta) ? JSON.parse(readFileSync(meta, 'utf8')) : null;
+    let html = readFileSync(path, 'utf8').replaceAll('__THEME_INIT__', themeInit?.script ?? '');
+    let source;
+    if (url.searchParams.get('csp') === 'hash') {
+      html = html.replaceAll(' nonce="__NONCE__"', '');
+      source = themeInit?.csp ?? '';
+    } else {
+      const nonce = randomBytes(16).toString('base64');
+      html = html.replaceAll('__NONCE__', nonce);
+      source = `'nonce-${nonce}'`;
+    }
+    res.writeHead(200, { ...headers, 'Content-Security-Policy': csp(source) }).end(html);
     return;
   }
   res.writeHead(200, headers).end(readFileSync(path));

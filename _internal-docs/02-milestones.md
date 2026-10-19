@@ -61,11 +61,11 @@
 
 ## M3 — Theming
 
-- [ ] `theme-init.js` inline head script (applies theme before paint)
-- [ ] Nonce support + published SHA-256 hash for hash-based CSP
-- [ ] `theme.ts`: get/set/cycle, `localStorage` (`gs-theme`), cross-tab sync, live `prefers-color-scheme` updates
-- [ ] `gs-theme-toggle` component (3-state, accessible labels)
-- [ ] Graceful behaviour when `localStorage` is blocked
+- [x] `theme-init.js` inline head script (applies theme before paint)
+- [x] Nonce support + published SHA-256 hash for hash-based CSP
+- [x] `theme.ts`: get/set/cycle, `localStorage` (`gs-theme`), cross-tab sync, live `prefers-color-scheme` updates
+- [x] `gs-theme-toggle` component (3-state, accessible labels)
+- [x] Graceful behaviour when `localStorage` is blocked
 
 **Exit criteria:** no flash of wrong theme on hard reload in all three states; works under a strict CSP with no `unsafe-inline`.
 

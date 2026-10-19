@@ -8,7 +8,7 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 | M0 Foundation              | ✅ Done |
 | M1 Tokens & fonts          | ✅ Done |
 | M2 Tailwind layer          | ✅ Done |
-| M3 Theming                 | ⏳      |
+| M3 Theming                 | ✅ Done |
 | M4 Brand assets & stage    | ⏳      |
 | M5 Core components         | ⏳      |
 | M6 Playground              | ⏳      |
@@ -78,3 +78,21 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 
 - Text colours are exposed as `fg-*` (`text-fg-muted`) rather than `text-text-muted`.
 - `@theme inline` so utilities reference `var(--gs-*)` directly; there is one set of variables, not two.
+
+## M3 — Theming (2026-10-19)
+
+**Built**
+
+- `src/js/theme-init.ts` → `dist/theme-init.js`: ~300-byte classic inline script. Reads `gs-theme`, resolves `system` against `prefers-color-scheme`, sets `data-theme` and `data-gs-theme-choice` on `<html>` before first paint. Survives blocked storage.
+- `dist/theme-init.json`: `{ script, sha256, csp }`, so hash-based CSPs can allow exactly the shipped bytes (`'sha256-…'`). Nonce-based CSPs just add `nonce` to the inline tag. `'unsafe-inline'` is never needed.
+- `src/js/theme.ts`: `getThemeChoice`, `resolveTheme`, `applyTheme`, `setTheme`, `cycleTheme` (Light → Dark → System), `initTheme`. Persists to `localStorage` (`gs-theme`; `system` removes the key), falls back to in-memory when storage is blocked, live OS changes in system mode, cross-tab sync via the `storage` event, `gs:themechange` event.
+- Controls: `[data-gs-theme-toggle]` (cycling icon button, accessible name such as "Theme: Dark. Switch to system.") and `[data-gs-theme-set]` buttons (`aria-pressed`). Changes are announced through a shared polite live region (`src/js/announce.ts`).
+- Components: `gs-theme-toggle` (icons follow `data-gs-theme-choice`, so the right icon shows before JS runs) and `gs-theme-switch` (segmented). Also added `@layer base` element defaults and `gs-sr-only`, `gs-display`, `gs-meta`, `gs-container`, `gs-skip-link`.
+- `dist/facade.js` auto-initialises (opt out with `<html data-gs-no-auto-init>`); exports `initFacade()` and the theme API. JS bundles are minified with `oxc-minify` in `build-meta.mjs` (Vite skips minifying ES libraries).
+- `scripts/serve.mjs` injects the real `theme-init.js` into `__THEME_INIT__`, with a nonce CSP by default or a hash CSP with `?csp=hash`.
+- Tests: 18 unit tests (`tests/unit/theme.test.ts`), 13 E2E (`tests/e2e/theme.spec.ts`): no flash in all states under both nonce and hash CSP (theme checked at the moment `<body>` is created), no CSP violations, an injected inline script is blocked, toggle cycle + persistence + accessible names, live OS change, cross-tab sync, blocked `localStorage`.
+
+**Decisions**
+
+- Icon library: **Lucide** (ISC licence). Icons are inlined as SVG in markup, with no runtime dependency. Recorded under M5 as well.
+- `system` is stored as the absence of the key, so clearing site data returns to the default.

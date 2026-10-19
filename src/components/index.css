@@ -1,1 +1,10 @@
-/* Components: see M5. */
+/*
+ * GraceSoft Facade: components (layer 3).
+ * Plain CSS gs-* classes. Base element styles live in @layer base, components in @layer components,
+ * so Tailwind utilities (and any unlayered product CSS) always win.
+ */
+@layer base, components;
+
+@import './base.css';
+@import './utilities.css';
+@import './theme-toggle.css';

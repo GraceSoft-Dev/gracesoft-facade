@@ -1,0 +1,61 @@
+@layer components {
+  /* Visually hidden, still announced by screen readers. */
+  .gs-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Brand voice headline type. */
+  .gs-display {
+    font-family: var(--gs-font-display);
+    font-weight: var(--gs-font-weight-bold);
+    line-height: var(--gs-leading-tight);
+    letter-spacing: var(--gs-tracking-tight);
+  }
+
+  /* Technical metadata: IDs, labels, timestamps. */
+  .gs-meta {
+    font-family: var(--gs-font-mono);
+    font-size: var(--gs-text-xs);
+    letter-spacing: var(--gs-tracking-wide);
+    color: var(--gs-text-muted);
+  }
+
+  .gs-container {
+    width: 100%;
+    max-width: var(--gs-container-xl);
+    margin-inline: auto;
+    padding-inline: var(--gs-space-4);
+    box-sizing: border-box;
+  }
+
+  @media (width >= 40rem) {
+    .gs-container {
+      padding-inline: var(--gs-space-6);
+    }
+  }
+
+  .gs-skip-link {
+    position: absolute;
+    inset-block-start: var(--gs-space-2);
+    inset-inline-start: var(--gs-space-2);
+    z-index: var(--gs-z-toast);
+    padding: var(--gs-space-2) var(--gs-space-4);
+    border-radius: var(--gs-radius-md);
+    background-color: var(--gs-accent);
+    color: var(--gs-accent-contrast);
+    font-weight: var(--gs-font-weight-semibold);
+    transform: translateY(-200%);
+  }
+
+  .gs-skip-link:focus-visible {
+    transform: none;
+  }
+}

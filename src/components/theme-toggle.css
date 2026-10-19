@@ -1,0 +1,96 @@
+/*
+ * gs-theme-toggle: 3-state (Light → Dark → System) icon button.
+ * Markup: <button type="button" class="gs-theme-toggle" data-gs-theme-toggle aria-label="Theme">
+ *           three <svg class="gs-theme-toggle__icon gs-theme-toggle__icon--{light|dark|system}">
+ *         </button>
+ * The visible icon follows <html data-gs-theme-choice>, which theme-init sets before paint.
+ */
+@layer components {
+  .gs-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    padding: 0;
+    border: var(--gs-border-width) solid transparent;
+    border-radius: var(--gs-radius-md);
+    background-color: transparent;
+    color: var(--gs-text-muted);
+    cursor: pointer;
+    transition:
+      background-color var(--gs-duration-fast) var(--gs-ease-standard),
+      color var(--gs-duration-fast) var(--gs-ease-standard);
+  }
+
+  .gs-theme-toggle:hover {
+    background-color: var(--gs-surface-hover);
+    color: var(--gs-text);
+  }
+
+  .gs-theme-toggle:active {
+    border-color: var(--gs-border-strong);
+  }
+
+  .gs-theme-toggle:focus-visible {
+    outline: var(--gs-focus-width) solid var(--gs-focus-ring);
+    outline-offset: var(--gs-focus-offset);
+  }
+
+  .gs-theme-toggle:disabled {
+    color: var(--gs-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .gs-theme-toggle__icon {
+    display: none;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+  }
+
+  :root:not([data-gs-theme-choice='light'], [data-gs-theme-choice='dark'])
+    .gs-theme-toggle__icon--system,
+  :root[data-gs-theme-choice='light'] .gs-theme-toggle__icon--light,
+  :root[data-gs-theme-choice='dark'] .gs-theme-toggle__icon--dark {
+    display: block;
+  }
+
+  /* Segmented variant: three explicit buttons with [data-gs-theme-set]. */
+  .gs-theme-switch {
+    display: inline-flex;
+    gap: var(--gs-space-0-5);
+    padding: var(--gs-space-0-5);
+    border: var(--gs-border-width) solid var(--gs-border);
+    border-radius: var(--gs-radius-full);
+    background-color: var(--gs-bg-alt);
+  }
+
+  .gs-theme-switch button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gs-space-1-5);
+    padding: var(--gs-space-1) var(--gs-space-3);
+    border: 0;
+    border-radius: var(--gs-radius-full);
+    background: transparent;
+    color: var(--gs-text-muted);
+    font: inherit;
+    font-size: var(--gs-text-sm);
+    cursor: pointer;
+  }
+
+  .gs-theme-switch button:hover {
+    color: var(--gs-text);
+  }
+
+  .gs-theme-switch button[aria-pressed='true'] {
+    background-color: var(--gs-surface);
+    color: var(--gs-text);
+    box-shadow: var(--gs-shadow-sm);
+  }
+
+  .gs-theme-switch svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+}

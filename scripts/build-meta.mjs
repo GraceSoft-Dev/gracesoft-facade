@@ -1,13 +1,28 @@
 // Post-build metadata:
+// - minifies facade.js and theme-init.js
 // - theme-init.json: the inline head script, its SHA-256 CSP hash and a ready-to-use CSP source
 // - verifies that every path in package.json "exports" exists
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { minify } from 'oxc-minify';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = (p) => resolve(root, 'dist', p);
+
+// Vite does not minify ES library output; minify the browser bundles here.
+for (const [file, sourceType] of [
+  ['facade.js', 'module'],
+  ['theme-init.js', 'script'],
+]) {
+  const { code, errors } = await minify(file, readFileSync(dist(file), 'utf8'), {
+    sourceType,
+    compress: { target: 'es2020' },
+  });
+  if (errors.length) throw new Error(`${file}: ${errors.map((e) => e.message).join(', ')}`);
+  writeFileSync(dist(file), code);
+}
 
 // The inline script must be byte-identical to what gets hashed, so strip the trailing newline.
 const script = readFileSync(dist('theme-init.js'), 'utf8').trim();
