@@ -36,6 +36,10 @@ writeFileSync(dist('fonts.css'), banner('fonts') + fonts);
 writeFileSync(dist('components.css'), banner('components') + components);
 writeFileSync(dist('facade.css'), banner('facade') + [tokens, fonts, components].join('\n'));
 writeFileSync(dist('tailwind.css'), banner('tailwind') + tailwind);
+writeFileSync(
+  dist('tailwind-theme.css'),
+  banner('tailwind-theme') + readFileSync(src('tailwind/theme.css'), 'utf8'),
+);
 
 cpSync(src('fonts/files'), dist('fonts'), { recursive: true });
 

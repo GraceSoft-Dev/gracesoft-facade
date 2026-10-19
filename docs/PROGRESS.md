@@ -7,7 +7,7 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 | -------------------------- | ------- |
 | M0 Foundation              | ✅ Done |
 | M1 Tokens & fonts          | ✅ Done |
-| M2 Tailwind layer          | ⏳      |
+| M2 Tailwind layer          | ✅ Done |
 | M3 Theming                 | ⏳      |
 | M4 Brand assets & stage    | ⏳      |
 | M5 Core components         | ⏳      |
@@ -57,3 +57,24 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 - Semantic colours are not in the brand palette; small green/amber/red/blue scales were added and are AA-checked like everything else.
 - **Accent rule:** a product accent must reach 4.5:1 against Black 100 (≈5.6:1 against white). An accent that only clears 4.5:1 on white fails on hover surfaces; a test pins that behaviour.
 - Fonts are generated from `_internal-docs/fonts` and committed; regenerate with `pnpm build:fonts`.
+
+## M2 — Tailwind layer (2026-10-19)
+
+**Built**
+
+- `src/tailwind/theme.css` (→ `dist/tailwind-theme.css`): `@theme inline` mapping of tokens. Colours, fonts, text sizes, leading, tracking, radii, shadows and easings are reset with `--*-*: initial`, so only GraceSoft values exist. Spacing uses `--spacing: var(--gs-space-unit)`.
+- Role utilities: `bg-brand`, `bg-accent`, `text-accent-contrast`, `text-accent-text`, `bg-bg`, `bg-bg-alt`, `bg-surface`, `bg-surface-hover`, `border-border`, `border-border-strong`, `text-fg`, `text-fg-muted`, `text-fg-disabled`, `text-fg-inverse`, `ring-focus`, `{success,warning,danger,info}{,-contrast,-subtle,-text,-border}`. The brand palette (`purple-*`, `black-*`, `white`) is also available for illustration.
+- `@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *))`.
+- `src/tailwind/tailwind.css` (→ `dist/tailwind.css`): `@import 'tailwindcss'` + tokens + fonts + components + theme. Consumers add one line. `tailwind-theme.css` is exported separately for apps that configure Tailwind themselves.
+- `tests/unit/tailwind.test.ts` compiles the published entry with the Tailwind CLI: `bg-indigo-600`/`text-red-500` produce nothing; `bg-brand`, `text-fg`, `font-display`, `rounded-md`, `shadow-md`, `p-4` are generated from tokens; `dark:` targets `data-theme`; layer order keeps utilities above components.
+- `examples/vite-app`: pnpm workspace consumer (`@import '@gracesoft/facade/tailwind.css'` + `@tailwindcss/vite`), built in CI.
+
+**Verified by hand (scratch apps, not committed)**
+
+- Fresh **Laravel 13** app (`composer create-project laravel/laravel`) with the packed tarball (`pnpm pack`) and one import line in `resources/css/app.css`: builds; `bg-brand` generated, no `indigo`; all Facade fonts bundled as same-origin assets.
+- Fresh **Astro** app (`create-astro --template minimal`) + `@tailwindcss/vite`: same result.
+
+**Decisions**
+
+- Text colours are exposed as `fg-*` (`text-fg-muted`) rather than `text-text-muted`.
+- `@theme inline` so utilities reference `var(--gs-*)` directly; there is one set of variables, not two.

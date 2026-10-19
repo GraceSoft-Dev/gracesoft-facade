@@ -1,0 +1,149 @@
+/*
+ * GraceSoft Facade: Tailwind v4 theme mapping (layer 4).
+ * Maps Facade tokens into Tailwind's theme and removes Tailwind's default palette, fonts,
+ * radii and shadows, so only GraceSoft values can be used (`bg-indigo-600` produces no CSS).
+ *
+ * Use via `@gracesoft/facade/tailwind.css` (recommended), or import this file after your own
+ * `@import "tailwindcss";` if you need to configure Tailwind yourself.
+ */
+
+/* `dark:` follows the resolved theme on <html data-theme>, not just the OS preference. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  /* ── Colours: GraceSoft only ─────────────────────────────────── */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentcolor;
+  --color-inherit: inherit;
+
+  /* Roles (prefer these) */
+  --color-brand: var(--gs-brand);
+  --color-accent: var(--gs-accent);
+  --color-accent-contrast: var(--gs-accent-contrast);
+  --color-accent-hover: var(--gs-accent-hover);
+  --color-accent-text: var(--gs-accent-text);
+  --color-accent-subtle: var(--gs-accent-subtle);
+  --color-bg: var(--gs-bg);
+  --color-bg-alt: var(--gs-bg-alt);
+  --color-surface: var(--gs-surface);
+  --color-surface-hover: var(--gs-surface-hover);
+  --color-overlay: var(--gs-overlay);
+  --color-border: var(--gs-border);
+  --color-border-strong: var(--gs-border-strong);
+  --color-fg: var(--gs-text);
+  --color-fg-muted: var(--gs-text-muted);
+  --color-fg-disabled: var(--gs-text-disabled);
+  --color-fg-inverse: var(--gs-text-inverse);
+  --color-focus: var(--gs-focus-ring);
+  --color-success: var(--gs-success);
+  --color-success-contrast: var(--gs-success-contrast);
+  --color-success-subtle: var(--gs-success-subtle);
+  --color-success-text: var(--gs-success-text);
+  --color-success-border: var(--gs-success-border);
+  --color-warning: var(--gs-warning);
+  --color-warning-contrast: var(--gs-warning-contrast);
+  --color-warning-subtle: var(--gs-warning-subtle);
+  --color-warning-text: var(--gs-warning-text);
+  --color-warning-border: var(--gs-warning-border);
+  --color-danger: var(--gs-danger);
+  --color-danger-contrast: var(--gs-danger-contrast);
+  --color-danger-subtle: var(--gs-danger-subtle);
+  --color-danger-text: var(--gs-danger-text);
+  --color-danger-border: var(--gs-danger-border);
+  --color-info: var(--gs-info);
+  --color-info-contrast: var(--gs-info-contrast);
+  --color-info-subtle: var(--gs-info-subtle);
+  --color-info-text: var(--gs-info-text);
+  --color-info-border: var(--gs-info-border);
+
+  /* Brand palette (for illustration and one-offs; roles above adapt to dark mode, these do not) */
+  --color-white: var(--gs-white);
+  --color-purple-50: var(--gs-purple-50);
+  --color-purple-100: var(--gs-purple-100);
+  --color-purple-200: var(--gs-purple-200);
+  --color-purple-300: var(--gs-purple-300);
+  --color-purple-400: var(--gs-purple-400);
+  --color-purple-500: var(--gs-purple-500);
+  --color-purple-600: var(--gs-purple-600);
+  --color-purple-700: var(--gs-purple-700);
+  --color-purple-800: var(--gs-purple-800);
+  --color-purple-900: var(--gs-purple-900);
+  --color-purple-950: var(--gs-purple-950);
+  --color-black-50: var(--gs-black-50);
+  --color-black-100: var(--gs-black-100);
+  --color-black-200: var(--gs-black-200);
+  --color-black-300: var(--gs-black-300);
+  --color-black-400: var(--gs-black-400);
+  --color-black-500: var(--gs-black-500);
+  --color-black-600: var(--gs-black-600);
+  --color-black-700: var(--gs-black-700);
+  --color-black-800: var(--gs-black-800);
+  --color-black-900: var(--gs-black-900);
+  --color-black-950: var(--gs-black-950);
+
+  /* ── Typography ─────────────────────────────────────────────── */
+  --font-*: initial;
+  --font-sans: var(--gs-font-sans);
+  --font-display: var(--gs-font-display);
+  --font-mono: var(--gs-font-mono);
+
+  --text-*: initial;
+  --text-xs: var(--gs-text-xs);
+  --text-xs--line-height: var(--gs-leading-normal);
+  --text-sm: var(--gs-text-sm);
+  --text-sm--line-height: var(--gs-leading-normal);
+  --text-base: var(--gs-text-base);
+  --text-base--line-height: var(--gs-leading-normal);
+  --text-lg: var(--gs-text-lg);
+  --text-lg--line-height: var(--gs-leading-normal);
+  --text-xl: var(--gs-text-xl);
+  --text-xl--line-height: var(--gs-leading-snug);
+  --text-2xl: var(--gs-text-2xl);
+  --text-2xl--line-height: var(--gs-leading-snug);
+  --text-3xl: var(--gs-text-3xl);
+  --text-3xl--line-height: var(--gs-leading-tight);
+  --text-4xl: var(--gs-text-4xl);
+  --text-4xl--line-height: var(--gs-leading-tight);
+  --text-5xl: var(--gs-text-5xl);
+  --text-5xl--line-height: var(--gs-leading-tight);
+  --text-6xl: var(--gs-text-6xl);
+  --text-6xl--line-height: var(--gs-leading-tight);
+
+  --leading-*: initial;
+  --leading-tight: var(--gs-leading-tight);
+  --leading-snug: var(--gs-leading-snug);
+  --leading-normal: var(--gs-leading-normal);
+  --leading-relaxed: var(--gs-leading-relaxed);
+
+  --tracking-*: initial;
+  --tracking-tight: var(--gs-tracking-tight);
+  --tracking-normal: var(--gs-tracking-normal);
+  --tracking-wide: var(--gs-tracking-wide);
+  --tracking-wider: var(--gs-tracking-wider);
+
+  /* ── Spacing, radii, shadows, motion ────────────────────────── */
+  --spacing: var(--gs-space-unit);
+
+  --radius-*: initial;
+  --radius-sm: var(--gs-radius-sm);
+  --radius-md: var(--gs-radius-md);
+  --radius-lg: var(--gs-radius-lg);
+  --radius-xl: var(--gs-radius-xl);
+  --radius-full: var(--gs-radius-full);
+
+  --shadow-*: initial;
+  --shadow-sm: var(--gs-shadow-sm);
+  --shadow-md: var(--gs-shadow-md);
+  --shadow-lg: var(--gs-shadow-lg);
+
+  --ease-*: initial;
+  --ease-standard: var(--gs-ease-standard);
+  --ease-in: var(--gs-ease-in);
+  --ease-out: var(--gs-ease-out);
+
+  --container-sm: var(--gs-container-sm);
+  --container-md: var(--gs-container-md);
+  --container-lg: var(--gs-container-lg);
+  --container-xl: var(--gs-container-xl);
+}

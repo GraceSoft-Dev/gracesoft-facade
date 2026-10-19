@@ -51,11 +51,11 @@
 
 ## M2 — Tailwind layer
 
-- [ ] `tailwind.css` imports tokens, fonts, components
-- [ ] `@theme` maps tokens → `bg-*`, `text-*`, `font-sans|display|mono`, spacing, radii, shadows
-- [ ] `--color-*: initial` removes Tailwind defaults
-- [ ] `@custom-variant dark` bound to `data-theme="dark"`
-- [ ] Verify in a fresh Laravel + Vite app and a fresh SvelteKit/Astro app
+- [x] `tailwind.css` imports tokens, fonts, components
+- [x] `@theme` maps tokens → `bg-*`, `text-*`, `font-sans|display|mono`, spacing, radii, shadows
+- [x] `--color-*: initial` removes Tailwind defaults
+- [x] `@custom-variant dark` bound to `data-theme="dark"`
+- [x] Verify in a fresh Laravel + Vite app and a fresh SvelteKit/Astro app (Laravel 13 + Astro, 2026-10-19)
 
 **Exit criteria:** `bg-indigo-600` produces no CSS; `bg-brand` does; both test apps build with one import line.
 

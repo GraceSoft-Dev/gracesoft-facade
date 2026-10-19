@@ -25,6 +25,8 @@ jobs:
         run: pnpm typecheck
       - name: Build
         run: pnpm build
+      - name: Build example consumer app (one-line Tailwind import)
+        run: pnpm --filter "./examples/*" build
       - name: Unit tests
         run: pnpm test
       - name: Audit runtime dependencies
