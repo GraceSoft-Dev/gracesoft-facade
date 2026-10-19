@@ -1,0 +1,155 @@
+# GraceSoft Facade — 02 · Milestones
+
+> Delivery plan from empty repo to v1.0. Each milestone ends with clear **exit criteria**; don't start the next one until they pass.
+> Status: **Planning** · Owner: D.L. · Last updated: 2026-10-19
+
+---
+
+## Overview
+
+| # | Milestone | Outcome | Depends on |
+|---|---|---|---|
+| M0 | Foundation | Repo, tooling, CI, package skeleton | — |
+| M1 | Tokens & fonts | Single source of truth + self-hosted type | M0 |
+| M2 | Tailwind layer | `@theme` mapping with palette guardrail | M1 |
+| M3 | Theming | Light / Dark / System, no flash, CSP-safe | M1 |
+| M4 | Brand assets & stage tags | Filename-based logos, favicon generator, beta tags | M1, M3 |
+| M5 | Core components | First set of `gs-*` components | M2, M3 |
+| M6 | Playground | Kitchen sink + per-component test pages, visual + a11y tests | M5 |
+| M7 | Brand guideline & AI rules | `BRAND.md`, `AI-RULES.md`, brand webpage | M5 |
+| M8 | Pilot adoption | Facade running in one real product | M6, M7 |
+| M9 | v1.0 release | Stable, documented, published | M8 |
+| M10 | Adapters (post-v1) | Blade / Svelte / React wrappers as needed | M9 |
+
+---
+
+## M0 — Foundation
+
+- [ ] Create `facade` repo (decide: standalone vs. monorepo with Footing)
+- [ ] pnpm, Vite (library mode), TypeScript configured
+- [ ] Stylelint, ESLint, Prettier; Stylelint rule blocking raw colors outside `tokens.css`
+- [ ] Vitest + Playwright installed
+- [ ] Changesets configured
+- [ ] CI (GitHub Actions): lint → unit → build → playwright
+- [ ] Package name `@gracesoft/facade`, publish target GitHub Packages
+- [ ] `package.json` `exports` map stubbed
+
+**Exit criteria:** `pnpm build` produces an empty-but-valid `dist/`; CI is green.
+
+## M1 — Tokens & fonts
+
+- [ ] Color tokens: indigo + black base palette, neutrals, semantic (`success`, `warning`, `danger`, `info`), surface/text/border roles
+- [ ] Light and dark values for every role token
+- [ ] `--gs-accent` (+ contrast pair) as the only per-product override
+- [ ] Type scale, line heights, letter spacing
+- [ ] Spacing scale, radii, shadows, z-index, motion durations/easings
+- [ ] Vendor Montserrat, Playfair Display, Source Code Pro as variable `.woff2` (Latin + Latin Ext subset)
+- [ ] `fonts.css` with `font-display: swap` + metric-adjusted fallbacks
+- [ ] Include `OFL.txt`
+
+**Exit criteria:** a plain HTML page using only `tokens.css` + `fonts.css` renders correctly offline with zero external requests; all text/background role pairs meet WCAG AA in both themes.
+
+## M2 — Tailwind layer
+
+- [ ] `tailwind.css` imports tokens, fonts, components
+- [ ] `@theme` maps tokens → `bg-*`, `text-*`, `font-sans|display|mono`, spacing, radii, shadows
+- [ ] `--color-*: initial` removes Tailwind defaults
+- [ ] `@custom-variant dark` bound to `data-theme="dark"`
+- [ ] Verify in a fresh Laravel + Vite app and a fresh SvelteKit/Astro app
+
+**Exit criteria:** `bg-indigo-600` produces no CSS; `bg-brand` does; both test apps build with one import line.
+
+## M3 — Theming
+
+- [ ] `theme-init.js` inline head script (applies theme before paint)
+- [ ] Nonce support + published SHA-256 hash for hash-based CSP
+- [ ] `theme.ts`: get/set/cycle, `localStorage` (`gs-theme`), cross-tab sync, live `prefers-color-scheme` updates
+- [ ] `gs-theme-toggle` component (3-state, accessible labels)
+- [ ] Graceful behaviour when `localStorage` is blocked
+
+**Exit criteria:** no flash of wrong theme on hard reload in all three states; works under a strict CSP with no `unsafe-inline`.
+
+## M4 — Brand assets & stage tags
+
+- [ ] `brand/` folder convention documented
+- [ ] `facade brand` script (sharp): `logo-s.png` → favicon set + `site.webmanifest`
+- [ ] Head partial/snippet referencing favicons + `og.png`
+- [ ] Logo/wordmark component that swaps to `.dark` variant when present
+- [ ] Stage config: `GRACESOFT_STAGE` env / `data-gs-stage`
+- [ ] `gs-stage-badge`, dismissible `gs-stage-banner`, optional feedback link
+- [ ] Stages: alpha, beta, early-access, preview, stable
+
+**Exit criteria:** replacing files in `brand/` changes logo, favicon and OG image with no code changes; toggling stage changes or removes the badge.
+
+## M5 — Core components
+
+Build in this order, each with light/dark/disabled/focus states:
+
+- [ ] Button (primary, secondary, ghost, danger; sizes; loading)
+- [ ] Form controls (input, textarea, select, checkbox, radio, switch, field + label + help + error)
+- [ ] Card
+- [ ] Badge / tag
+- [ ] Alert + toast
+- [ ] Modal / dialog (native `<dialog>`)
+- [ ] Header / nav (with wordmark, stage badge, theme toggle slots)
+- [ ] Footer (legal links slot: ToS, Privacy Policy)
+- [ ] Table
+- [ ] Empty state
+- [ ] Pricing table
+- [ ] Decide icon library
+
+**Exit criteria:** every component is pure CSS + optional vanilla JS, uses only tokens, and is overridable with Tailwind utilities.
+
+## M6 — Playground
+
+- [ ] Kitchen-sink page: every component, every variant
+- [ ] Per-component pages
+- [ ] Controls: theme switch, stage switch, accent color picker
+- [ ] Playwright screenshot baselines (light + dark)
+- [ ] axe-core run on every page, both themes
+- [ ] Deploy playground (e.g. `preview.gracesoft.dev/facade`)
+
+**Exit criteria:** CI fails on visual regressions or new a11y violations.
+
+## M7 — Brand guideline & AI rules
+
+- [ ] `BRAND.md`: voice, logo usage, colors, type, spacing, components, do/don't
+- [ ] `AI-RULES.md`: short imperative rules for `CLAUDE.md`
+- [ ] Optional: package `AI-RULES.md` as a Claude skill
+- [ ] Brand webpage generated from `BRAND.md`
+
+**Exit criteria:** a fresh Claude Code session given only `AI-RULES.md` builds an on-brand page without raw colors or invented classes.
+
+## M8 — Pilot adoption
+
+- [ ] Choose pilot product (candidates: Footing as the default starter, or Capture)
+- [ ] Integrate Facade; remove product-local duplicate styles
+- [ ] Log friction points → fix in Facade
+
+**Exit criteria:** pilot ships to production on Facade with no local overrides beyond `--gs-accent`.
+
+## M9 — v1.0 release
+
+- [ ] All checklist items in `03-test-checklist.md` pass
+- [ ] Changelog + migration notes
+- [ ] Tag and publish `1.0.0`
+- [ ] Build-in-public post / LinkedIn announcement
+
+**Exit criteria:** `@gracesoft/facade@1.0.0` published; Footing depends on it.
+
+## M10 — Adapters (post-v1, on demand)
+
+- [ ] `gracesoft/facade-blade` Composer package (Blade components)
+- [ ] Svelte and/or React wrappers, only when a product needs them
+- [ ] Adapters output exactly the same markup as the CSS layer
+
+---
+
+## Decision log
+
+| Date | Decision |
+|---|---|
+| 2026-10-19 | Name: **GraceSoft Facade** |
+| 2026-10-19 | Tailwind v4 supported; core stays CSS-framework-agnostic (tokens + `gs-*` classes) |
+| 2026-10-19 | Fonts self-hosted (Montserrat, Playfair Display, Source Code Pro) |
+| 2026-10-19 | Favicon always from `logo-s.png`; OG image always `og.png` |
