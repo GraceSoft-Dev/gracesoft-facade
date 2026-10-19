@@ -216,3 +216,21 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 - **Package scope vs. GitHub owner.** GitHub Packages only accepts `@<owner>/…` packages from repos owned by `<owner>`. The repo is `gsDavina/gracesoft-facade`, the package is `@gracesoft/facade`. Either move the repo to a `gracesoft` GitHub organisation (recommended) or rename the package to `@gsdavina/facade`.
 - Publishing `1.0.0` should wait for the M8 pilot (milestone order), then run the `Release` workflow.
 - Build-in-public / LinkedIn post.
+
+## M10 — Adapters (2026-10-19)
+
+**Built: `adapters/blade` (`gracesoft/facade-blade`)**
+
+- Laravel package (auto-discovered `FacadeServiceProvider`, Laravel 11–13, PHP ≥ 8.2) with anonymous components under the `gs` namespace: `<x-gs::head>`, `button`, `field`, `check`, `card`, `badge`, `alert`, `dialog`, `empty`, `logo`, `stage-badge`, `stage-banner`, `theme-toggle`, plus the `@facadeHtmlAttributes` directive and `config/facade.php` (`GRACESOFT_STAGE`, `GRACESOFT_FEEDBACK_URL`, brand/icon URLs).
+- `<x-gs::head>` inlines the shipped theme-init script with `Vite::cspNonce()` (or an explicit `nonce`), so it works under strict CSPs; `<x-gs::field>` links label/help/error and reads Laravel's shared `$errors`; `<x-gs::logo>` renders the no-flash light/dark pair when `brand/<kind>.dark.svg` exists.
+- Markup parity: `resources/generated/{theme-init.json,theme-toggle.html}` are written by `pnpm build` from the JS package; `tests/unit/adapters.test.ts` fails if they drift, and checks stage labels match.
+- Tests: 11 PHPUnit/Testbench tests; new CI job runs them on PHP 8.3 and 8.4.
+- Verified in the fresh Laravel 13 scratch app via a Composer `path` repository: real `GRACESOFT_STAGE=beta` env produced `data-gs-stage="beta"`, nonce applied, components rendered.
+
+**Not built**
+
+- Svelte/React wrappers: the milestone says "only when a product needs them", and none does yet.
+
+**Needs a human**
+
+- Publishing the Blade package: Composer can't install from a sub-folder of a Git repo. Split `adapters/blade` into its own repo (`git subtree split --prefix adapters/blade`) and tag it, or register it on Packagist.

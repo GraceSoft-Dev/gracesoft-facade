@@ -1,4 +1,5 @@
-// Generates documentation outputs from the Markdown sources (run by `pnpm build`):
+// Generates documentation outputs from the Markdown sources (run by `pnpm build`), and syncs
+// shared files into the Blade adapter (adapters/blade/resources/generated, committed):
 //  - dist/skill/gracesoft-facade/SKILL.md: AI-RULES.md packaged as a Claude skill
 //  - playground/guide/index.html (+ swatches.css): the brand webpage, rendered from BRAND.md and
 //    styled with Facade itself. Served in the playground and copied into site/ for deployment.
@@ -20,6 +21,18 @@ description: GraceSoft Facade UI rules. Use whenever writing or changing UI (HTM
 ${rules.replace(/^# .*\n/, '# GraceSoft Facade UI rules\n')}`;
 mkdirSync(join(root, 'dist/skill/gracesoft-facade'), { recursive: true });
 writeFileSync(join(root, 'dist/skill/gracesoft-facade/SKILL.md'), skill);
+
+// ── Blade adapter: shared markup and the theme-init script, so it can't drift ─
+const { themeToggleHTML } = await import('../dist/server.js');
+mkdirSync(join(root, 'adapters/blade/resources/generated'), { recursive: true });
+writeFileSync(
+  join(root, 'adapters/blade/resources/generated/theme-init.json'),
+  read('dist/theme-init.json'),
+);
+writeFileSync(
+  join(root, 'adapters/blade/resources/generated/theme-toggle.html'),
+  themeToggleHTML() + '\n',
+);
 
 // ── Brand webpage ────────────────────────────────────────────────────
 const tokensCss = read('src/tokens/tokens.css');

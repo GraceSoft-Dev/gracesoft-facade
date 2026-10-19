@@ -1,0 +1,5 @@
+{
+  "script": "(function(){let e=document.documentElement,t=`system`;try{let e=localStorage.getItem(`gs-theme`);(e===`light`||e===`dark`)&&(t=e)}catch{}let n=t===`system`?window.matchMedia&&window.matchMedia(`(prefers-color-scheme: dark)`).matches?`dark`:`light`:t;e.setAttribute(`data-theme`,n),e.setAttribute(`data-gs-theme-choice`,t)})();",
+  "sha256": "FnS4sia7eUk2MTYKJTVoosduB4SzDPTi4JGVTI62cTU=",
+  "csp": "'sha256-FnS4sia7eUk2MTYKJTVoosduB4SzDPTi4JGVTI62cTU='"
+}

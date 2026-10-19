@@ -17,3 +17,5 @@ playground/pages.json
 
 playground/guide
 
+adapters/blade/resources/generated
+

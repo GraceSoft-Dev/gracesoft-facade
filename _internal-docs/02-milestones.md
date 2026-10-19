@@ -141,9 +141,9 @@ Build in this order, each with light/dark/disabled/focus states:
 
 ## M10 — Adapters (post-v1, on demand)
 
-- [ ] `gracesoft/facade-blade` Composer package (Blade components)
-- [ ] Svelte and/or React wrappers, only when a product needs them
-- [ ] Adapters output exactly the same markup as the CSS layer
+- [x] `gracesoft/facade-blade` Composer package (Blade components) — `adapters/blade`; needs a split repo to publish
+- [ ] Svelte and/or React wrappers, only when a product needs them — not built: no product needs them yet (Node products can use `@gracesoft/facade/server` helpers or plain markup)
+- [x] Adapters output exactly the same markup as the CSS layer (PHPUnit + drift test against `@gracesoft/facade/server`)
 
 ---
 

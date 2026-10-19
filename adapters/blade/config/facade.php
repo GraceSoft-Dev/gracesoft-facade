@@ -1,0 +1,30 @@
+<?php
+
+return [
+    /*
+     | Product stage: alpha, beta, early-access, preview or stable (renders nothing).
+     */
+    'stage' => env('GRACESOFT_STAGE', 'stable'),
+
+    /*
+     | Optional "Send feedback" URL shown with pre-release stages (http(s), mailto or relative).
+     */
+    'feedback_url' => env('GRACESOFT_FEEDBACK_URL'),
+
+    /*
+     | Where the brand/ folder is on disk (to detect .dark variants) and the URL it is served from.
+     | `facade brand --out public` copies brand files to public/brand/.
+     */
+    'brand_path' => public_path('brand'),
+    'brand_url' => '/brand/',
+
+    /*
+     | URL path where the favicon set and site.webmanifest are served.
+     */
+    'icons_url' => '/',
+
+    /*
+     | <meta name="theme-color">.
+     */
+    'theme_color' => '#372aac',
+];

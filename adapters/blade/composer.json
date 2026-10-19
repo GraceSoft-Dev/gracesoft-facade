@@ -1,0 +1,47 @@
+{
+  "name": "gracesoft/facade-blade",
+  "description": "Blade components for GraceSoft Facade: the same gs-* markup as the CSS layer, plus head and stage helpers.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "laravel",
+    "blade",
+    "components",
+    "gracesoft",
+    "design-system"
+  ],
+  "require": {
+    "php": "^8.2",
+    "illuminate/support": "^11.0|^12.0|^13.0",
+    "illuminate/view": "^11.0|^12.0|^13.0"
+  },
+  "require-dev": {
+    "orchestra/testbench": "^9.0|^10.0|^11.0",
+    "phpunit/phpunit": "^11.0|^12.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "GraceSoft\\Facade\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "GraceSoft\\Facade\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "GraceSoft\\Facade\\FacadeServiceProvider"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "phpunit"
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true,
+  "config": {
+    "sort-packages": true
+  }
+}
