@@ -16,7 +16,10 @@ tar -C /src \
 corepack enable >/dev/null 2>&1 || npm install -g pnpm@9 >/dev/null
 export CI=1
 pnpm install --frozen-lockfile
-pnpm exec changeset status
+# Dry run of what the Release workflow does (no .git in this copy, so back up and restore by hand).
+mkdir -p /tmp/cs && cp -r package.json CHANGELOG.md .changeset /tmp/cs/
+pnpm exec changeset version
+rm -rf .changeset && cp -r /tmp/cs/package.json /tmp/cs/CHANGELOG.md /tmp/cs/.changeset .
 pnpm lint
 pnpm build
 pnpm typecheck

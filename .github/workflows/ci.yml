@@ -37,8 +37,11 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Dry run of what the Release workflow does, then undo it (needs no git history).
       - name: Changesets can version the package
-        run: pnpm exec changeset status
+        run: |
+          pnpm exec changeset version
+          git checkout -- .
       - name: Lint
         run: pnpm lint
       - name: Build

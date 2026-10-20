@@ -306,3 +306,5 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 ## Fix: Release workflow couldn't version the package (2026-10-20)
 
 The first `Release` run on GitHub failed with _Found changeset … for package @gracesoft-dev/facade which is not in the workspace_. `pnpm-workspace.yaml` listed only `examples/*`, so Changesets didn't treat the root package as a workspace package. Added `'.'` to the workspace. Verified locally that `changeset version` bumps to **1.0.0** and writes the changelog (then reverted, so the workflow does it). CI and `ci-docker.sh` now run `changeset status` so this fails in CI instead of at release time.
+
+Follow-up: `changeset status` failed in CI (it needs git history to diff against `main`; CI checks out one commit), and `status --since=HEAD` doesn't catch the workspace error. CI now runs the real `changeset version` and then `git checkout -- .`. Verified locally that this fails on the old workspace config and passes on the fixed one.
