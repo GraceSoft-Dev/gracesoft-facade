@@ -38,10 +38,15 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       # Dry run of what the Release workflow does, then undo it (needs no git history).
+      # Skipped when nothing is pending (e.g. on the "Version packages" PR itself).
       - name: Changesets can version the package
         run: |
-          pnpm exec changeset version
-          git checkout -- .
+          if ls .changeset/*.md 2>/dev/null | grep -qv '/README.md$'; then
+            pnpm exec changeset version
+            git checkout -- .
+          else
+            echo "No pending changesets."
+          fi
       - name: Lint
         run: pnpm lint
       - name: Build
