@@ -18,6 +18,7 @@ the only dependencies are the two icon libraries (SVG assets, no runtime JS).
 
 | Doc                                            | What's in it                                                                     |
 | ---------------------------------------------- | -------------------------------------------------------------------------------- |
+| [docs/USING-FACADE.md](docs/USING-FACADE.md)   | Step-by-step setup for a product repo in GraceSoft-Dev (install, Laravel, CI)    |
 | [docs/INTEGRATION.md](docs/INTEGRATION.md)     | Install, `<head>` + CSP, `brand/` folder, `facade brand`, stages, JS API, accent |
 | [docs/BRAND.md](docs/BRAND.md)                 | Brand & design guideline: logo, colour, type, spacing, every component           |
 | [docs/AI-RULES.md](docs/AI-RULES.md)           | Short rules to paste into a product's `CLAUDE.md` (or `facade skill`)            |
