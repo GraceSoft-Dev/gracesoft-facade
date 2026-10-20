@@ -3,7 +3,7 @@ import { THEME_EVENT } from './theme';
 // Logos/wordmarks are referenced by filename only. `<img data-gs-logo src="/brand/logo.svg">`
 // shows `/brand/logo.dark.svg` in dark mode when that file exists, and keeps the light file otherwise.
 // Override the dark file with `data-gs-logo-dark="<url>"`, or disable with `data-gs-logo-dark="none"`.
-// For no-flash server rendering, use the `.gs-logo-swap` markup from `@gracesoft/facade/server`.
+// For no-flash server rendering, use the `.gs-logo-swap` markup from `@gracesoft-dev/facade/server`.
 
 const missing = new Set<string>();
 let initialised = false;

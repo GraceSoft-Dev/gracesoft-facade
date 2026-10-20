@@ -1,4 +1,4 @@
-// Types for `@gracesoft/facade/icons` (Node: SSR, build scripts, CLIs).
+// Types for `@gracesoft-dev/facade/icons` (Node: SSR, build scripts, CLIs).
 
 export type IconSet =
   'lucide' | 'ph' | 'ph-thin' | 'ph-light' | 'ph-bold' | 'ph-fill' | 'ph-duotone';

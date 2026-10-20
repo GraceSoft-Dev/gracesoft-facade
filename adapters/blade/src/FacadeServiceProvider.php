@@ -25,7 +25,7 @@ class FacadeServiceProvider extends ServiceProvider
         $this->publishes([__DIR__.'/../resources/views' => resource_path('views/vendor/gs')], 'facade-views');
     }
 
-    /** The shipped theme-init script and its CSP hash (synced from @gracesoft/facade). */
+    /** The shipped theme-init script and its CSP hash (synced from @gracesoft-dev/facade). */
     public static function themeInit(): array
     {
         static $data;
@@ -33,7 +33,7 @@ class FacadeServiceProvider extends ServiceProvider
         return $data ??= json_decode(file_get_contents(__DIR__.'/../resources/generated/theme-init.json'), true);
     }
 
-    /** The 3-state theme toggle markup (synced from @gracesoft/facade/server). */
+    /** The 3-state theme toggle markup (synced from @gracesoft-dev/facade/server). */
     public static function themeToggle(): string
     {
         static $html;

@@ -20,7 +20,7 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 ### What still needs a person
 
 1. **M8 pilot:** choose the pilot (Footing or Capture), integrate using `docs/INTEGRATION.md` and remove local styles. Neither repo is on this machine.
-2. **Package scope:** move the repo to a `gracesoft` GitHub org (or rename the package to `@gsdavina/facade`) so GitHub Packages accepts `@gracesoft/facade`.
+2. **Package scope:** resolved in code (2026-10-20). The org is `GraceSoft-Dev` (`GraceSoft` was taken) and the package is now `@gracesoft-dev/facade`. Still to do by hand: transfer the repo from `gsDavina` to `GraceSoft-Dev`, then run `git remote set-url origin https://github.com/GraceSoft-Dev/gracesoft-facade.git`.
 3. **Publish 1.0.0** after the pilot: run the `Release` workflow (the pending changeset bumps to 1.0.0).
 4. **Deploy the playground and brand webpage:** enable GitHub Pages and run `Deploy playground`, or host `site/` at `preview.gracesoft.dev/facade` (`BASE=/facade/ pnpm build:site`).
 5. **Blade adapter:** split `adapters/blade` into its own repo or put it on Packagist.
@@ -33,13 +33,13 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 
 **Built**
 
-- Standalone repo (`gsDavina/gracesoft-facade`), pnpm 9, Vite 8 library mode, TypeScript 6 (strict).
+- Standalone repo (`GraceSoft-Dev/gracesoft-facade`), pnpm 9, Vite 8 library mode, TypeScript 6 (strict).
 - `pnpm build` → `scripts/clean.mjs` → `vite build` (JS) → `scripts/build-css.mjs` (CSS layers) → `scripts/build-meta.mjs` (theme-init hash + export check).
 - Stylelint (`stylelint-config-standard` + `color-no-hex`, `color-named: never`, colour functions disallowed outside `tokens.css`, `gs-` class prefix enforced), ESLint 10 flat config + typescript-eslint, Prettier.
 - Vitest (jsdom) for unit tests, Playwright + `@axe-core/playwright` for E2E.
 - Changesets configured (`.changeset/config.json`, restricted access).
 - GitHub Actions: `ci.yml` (lint → typecheck → build → unit → audit → Playwright), `update-snapshots.yml` (manual, commits Linux visual baselines), `release.yml` (manual changesets publish to GitHub Packages).
-- `package.json` named `@gracesoft/facade`, `publishConfig.registry` = GitHub Packages, full `exports` map.
+- `package.json` named `@gracesoft-dev/facade`, `publishConfig.registry` = GitHub Packages, full `exports` map.
 - `scripts/serve.mjs`: zero-dependency static server that serves the playground under a strict CSP (`default-src 'self'`) with a per-request nonce.
 
 **Decisions**
@@ -77,7 +77,7 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 - `@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *))`.
 - `src/tailwind/tailwind.css` (→ `dist/tailwind.css`): `@import 'tailwindcss'` + tokens + fonts + components + theme. Consumers add one line. `tailwind-theme.css` is exported separately for apps that configure Tailwind themselves.
 - `tests/unit/tailwind.test.ts` compiles the published entry with the Tailwind CLI: `bg-indigo-600`/`text-red-500` produce nothing; `bg-brand`, `text-fg`, `font-display`, `rounded-md`, `shadow-md`, `p-4` are generated from tokens; `dark:` targets `data-theme`; layer order keeps utilities above components.
-- `examples/vite-app`: pnpm workspace consumer (`@import '@gracesoft/facade/tailwind.css'` + `@tailwindcss/vite`), built in CI.
+- `examples/vite-app`: pnpm workspace consumer (`@import '@gracesoft-dev/facade/tailwind.css'` + `@tailwindcss/vite`), built in CI.
 
 **Verified by hand (scratch apps, not committed)**
 
@@ -112,8 +112,8 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 **Built**
 
 - `brand/`: GraceSoft's own assets under the filename convention (`logo.svg`, `logo.dark.svg` ← white colourway, `logo-s.png`, `wordmark.svg`, `wordmark.dark.svg`, `og.png`), copied from `_internal-docs/assets` per the asset map.
-- `facade brand` CLI (`bin/facade.mjs` → `scripts/brand.mjs`, also importable as `@gracesoft/facade/brand`): `logo-s.png` → `favicon.ico` (16/32/48), `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`; copies brand files to `<out>/brand/`; writes `<out>/brand/head.html`. Warns when `logo-s.png` < 512×512 or not square, and when `og.png` is missing or not 1200×630.
-- `@gracesoft/facade/server` (Node): `stageFromEnv`, `feedbackUrlFromEnv`, `htmlAttributes`, `headTags` (theme-init first, nonce, favicons, manifest, OG with absolute `og:image`), `logoHTML` (CSS-switched light/dark pair when the `.dark` file exists, so no flash), `stageBadgeHTML`, `themeToggleHTML`, `themeInit`.
+- `facade brand` CLI (`bin/facade.mjs` → `scripts/brand.mjs`, also importable as `@gracesoft-dev/facade/brand`): `logo-s.png` → `favicon.ico` (16/32/48), `favicon-32.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest`; copies brand files to `<out>/brand/`; writes `<out>/brand/head.html`. Warns when `logo-s.png` < 512×512 or not square, and when `og.png` is missing or not 1200×630.
+- `@gracesoft-dev/facade/server` (Node): `stageFromEnv`, `feedbackUrlFromEnv`, `htmlAttributes`, `headTags` (theme-init first, nonce, favicons, manifest, OG with absolute `og:image`), `logoHTML` (CSS-switched light/dark pair when the `.dark` file exists, so no flash), `stageBadgeHTML`, `themeToggleHTML`, `themeInit`.
 - Browser: `logo.ts` swaps `img[data-gs-logo]` to the `.dark` file in dark mode and falls back to the light file on 404; `stage.ts` fills `[data-gs-stage-badge]`, `[data-gs-stage-banner]`, `[data-gs-feedback-link]` from `<html data-gs-stage data-gs-feedback-url>`; `banner.ts` handles any `[data-gs-dismissible]` banner (session-only dismissal, no cookies).
 - CSS: `gs-logo`, `gs-logo--wordmark`, `gs-logo-swap`, `gs-stage-badge` (+ alpha/early-access/preview colourways), `gs-banner`, `gs-banner--stage`.
 - Type declarations are now emitted to `dist/types` and wired into `exports` (`facade.js`, `server`).
@@ -223,7 +223,7 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 
 **Blockers (need a human)**
 
-- **Package scope vs. GitHub owner.** GitHub Packages only accepts `@<owner>/…` packages from repos owned by `<owner>`. The repo is `gsDavina/gracesoft-facade`, the package is `@gracesoft/facade`. Either move the repo to a `gracesoft` GitHub organisation (recommended) or rename the package to `@gsdavina/facade`.
+- **Package scope vs. GitHub owner.** GitHub Packages only accepts `@<owner>/…` packages from repos owned by `<owner>`. The repo was `gsDavina/gracesoft-facade` and the package `@gracesoft/facade`. _Resolved 2026-10-20: org `GraceSoft-Dev`, package renamed to `@gracesoft-dev/facade`; the repo transfer is the remaining manual step._
 - Publishing `1.0.0` should wait for the M8 pilot (milestone order), then run the `Release` workflow.
 - Build-in-public / LinkedIn post.
 
@@ -272,12 +272,12 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 
 **Built**
 
-- **Always included:** `lucide-static` (ISC, 2,159 icons) and `@phosphor-icons/core` (MIT, 1,512 icons × 6 weights) are `dependencies` of `@gracesoft/facade`, so any install pulls them in. They're SVG assets only; nothing runs in the browser from them.
+- **Always included:** `lucide-static` (ISC, 2,159 icons) and `@phosphor-icons/core` (MIT, 1,512 icons × 6 weights) are `dependencies` of `@gracesoft-dev/facade`, so any install pulls them in. They're SVG assets only; nothing runs in the browser from them.
 - **One naming scheme:** `<set>:<icon>` with sets `lucide`, `ph`, `ph-thin`, `ph-light`, `ph-bold`, `ph-fill`, `ph-duotone`.
 - **Sprites:** `scripts/build-icons.mjs` (part of `pnpm build`) writes `dist/icons/<set>.svg` (one `<symbol id="name">` per icon, root fill/stroke kept so everything is `currentColor`), `index.json` (names + Lucide search tags) and both licences. Full sprites are 97–225 KiB gzip each and are only fetched when an icon from that set is used.
 - **Ways in:**
   - Markup `<i data-gs-icon="lucide:house" data-gs-icon-label="Home">`, which `facade.js` turns into `<svg class="gs-icon"><use href="/icons/lucide.svg#house">`. A MutationObserver picks up placeholders added later. The JS API is `createIcon`, `iconHTML` and `renderIcons`, and `<html data-gs-icons>` sets the sprite URL.
-  - Node `@gracesoft/facade/icons`: `icon()` (inline SVG for SSR), `listIcons`, `buildSprite`, `scanIconNames` (typed).
+  - Node `@gracesoft-dev/facade/icons`: `icon()` (inline SVG for SSR), `listIcons`, `buildSprite`, `scanIconNames` (typed).
   - Blade `<x-gs::icon name label class>` (sprite URL in `config('facade.icons_sprite_url')`).
   - CLI `facade icons`: `--out` copies full sprites; `--scan <dirs>` / `--only <names>` build trimmed sprites; `--search` and `--list` find names.
   - Playground **Icons** page: search (names + Lucide tags), set/weight switch, "Show more" paging, click to copy as HTML / Blade / Node / name. A kitchen-sink section shows all weights and icons inside components.
@@ -294,4 +294,11 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 
 **Fixed along the way:** the brand webpage rendered HTML inside inline code as live markup (marked v18 hands code spans over unescaped), so examples like `<html …>` or `<dialog>` were injected into the page. The new icon example exposed it as a 404 on Linux. `build-docs.mjs` now escapes code spans; `tests/unit/guide.test.ts` guards it.
 
-**Verified in a clean consumer:** installing only the packed `@gracesoft/facade` tarball into the Astro scratch app pulled in both icon packages; `npx facade icons --scan src` built 3 trimmed sprites; `icon()` rendered inline during Astro SSR.
+**Verified in a clean consumer:** installing only the packed `@gracesoft-dev/facade` tarball into the Astro scratch app pulled in both icon packages; `npx facade icons --scan src` built 3 trimmed sprites; `icon()` rendered inline during Astro SSR.
+
+## Rename to `@gracesoft-dev/facade` (2026-10-20)
+
+- The `GraceSoft` organisation name was taken, so the org is **`GraceSoft-Dev`** and the npm scope is its lowercase form, **`@gracesoft-dev`**. Renamed everywhere: `package.json` name and `repository.url` (`GraceSoft-Dev/gracesoft-facade`), release workflow scope, changesets, CHANGELOG, every import path in docs/examples/tests, CSS banners, Blade adapter comments, `pnpm-lock.yaml` (regenerated). Earlier PROGRESS entries now show the new name too.
+- `INTEGRATION.md` install section now covers the `.npmrc`, `npm login` with a `read:packages` token, and CI access.
+- Unchanged: CSS classes (`gs-*`), tokens (`--gs-*`), CLI name (`facade`), Composer name `gracesoft/facade-blade` (Composer vendor names aren't tied to the GitHub org).
+- Remaining by hand: transfer the repo to `GraceSoft-Dev`, then `git remote set-url origin https://github.com/GraceSoft-Dev/gracesoft-facade.git`.

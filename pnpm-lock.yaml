@@ -90,7 +90,7 @@ importers:
 
   examples/vite-app:
     dependencies:
-      '@gracesoft/facade':
+      '@gracesoft-dev/facade':
         specifier: workspace:*
         version: link:../..
     devDependencies:

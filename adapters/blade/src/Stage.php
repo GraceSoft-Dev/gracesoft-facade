@@ -3,7 +3,7 @@
 namespace GraceSoft\Facade;
 
 /**
- * Product stage helpers. Mirrors src/js/stages.ts in @gracesoft/facade.
+ * Product stage helpers. Mirrors src/js/stages.ts in @gracesoft-dev/facade.
  */
 final class Stage
 {

@@ -1,7 +1,7 @@
 /*
  * GraceSoft Facade for Tailwind CSS v4. One line in your app.css:
  *
- *   @import '@gracesoft/facade/tailwind.css';
+ *   @import '@gracesoft-dev/facade/tailwind.css';
  *
  * Includes Tailwind itself, Facade tokens, self-hosted fonts, gs-* components and the theme mapping.
  * Add `@source` lines for your templates as usual.

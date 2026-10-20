@@ -6,8 +6,8 @@ const root = resolve(import.meta.dirname, '../..');
 const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
 
 describe('package.json', () => {
-  it('is named @gracesoft/facade and publishes to GitHub Packages', () => {
-    expect(pkg.name).toBe('@gracesoft/facade');
+  it('is named @gracesoft-dev/facade and publishes to GitHub Packages', () => {
+    expect(pkg.name).toBe('@gracesoft-dev/facade');
     expect(pkg.publishConfig.registry).toBe('https://npm.pkg.github.com');
   });
 

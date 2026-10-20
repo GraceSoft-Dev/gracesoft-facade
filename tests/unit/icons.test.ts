@@ -3,7 +3,7 @@ import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { buildSprite, icon, iconSets, listIcons, scanIconNames } from '@gracesoft/facade/icons';
+import { buildSprite, icon, iconSets, listIcons, scanIconNames } from '@gracesoft-dev/facade/icons';
 // @ts-expect-error -- plain ESM script without types
 import { scanFolders, writeSprites } from '../../scripts/icons-cli.mjs';
 
@@ -11,7 +11,7 @@ const root = resolve(import.meta.dirname, '../..');
 const tmp = mkdtempSync(join(tmpdir(), 'facade-icons-'));
 afterAll(() => rmSync(tmp, { recursive: true, force: true }));
 
-describe('@gracesoft/facade/icons (Node)', () => {
+describe('@gracesoft-dev/facade/icons (Node)', () => {
   it('ships Lucide and all six Phosphor weights', () => {
     expect(Object.keys(iconSets())).toEqual([
       'lucide',

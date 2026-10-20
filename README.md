@@ -7,7 +7,7 @@ the only dependencies are the two icon libraries (SVG assets, no runtime JS).
 
 ```css
 /* app.css (Laravel, SvelteKit, Astro, React…) */
-@import '@gracesoft/facade/tailwind.css';
+@import '@gracesoft-dev/facade/tailwind.css';
 ```
 
 ```html
@@ -26,20 +26,20 @@ the only dependencies are the two icon libraries (SVG assets, no runtime JS).
 
 ## What's in the package
 
-| Export                                 | Contents                                                                       |
-| -------------------------------------- | ------------------------------------------------------------------------------ |
-| `@gracesoft/facade/tailwind.css`       | Tailwind v4 + tokens + fonts + components + theme mapping (one-line setup)     |
-| `@gracesoft/facade/tailwind-theme.css` | Just the `@theme` mapping and `dark:` variant                                  |
-| `@gracesoft/facade/tokens.css`         | Design tokens (CSS custom properties, light/dark via `light-dark()`)           |
-| `@gracesoft/facade/fonts.css`          | Montserrat, Playfair Display, Source Code Pro (`./fonts/*.woff2`, `OFL.txt`)   |
-| `@gracesoft/facade/components.css`     | `gs-*` components in `@layer components`                                       |
-| `@gracesoft/facade/facade.css`         | tokens + fonts + components, for no-build pages                                |
-| `@gracesoft/facade/facade.js`          | Behaviour (theme, stage, logos, dialogs, toasts, nav, forms); auto-initialises |
-| `@gracesoft/facade/theme-init.js`      | Inline head script (apply theme before paint); hash in `theme-init.json`       |
-| `@gracesoft/facade/server`             | Node helpers: `headTags`, `htmlAttributes`, `logoHTML`, `stageFromEnv`, …      |
-| `@gracesoft/facade/icons`              | Node: `icon('lucide:house')` inline SVG, `listIcons`, `buildSprite`            |
-| `@gracesoft/facade/icons/*.svg`        | Lucide + Phosphor (6 weights) sprites; `<i data-gs-icon="ph-bold:gear">`       |
-| `facade` CLI                           | `facade brand`, `facade icons`, `facade check`, `facade skill`                 |
+| Export                                     | Contents                                                                       |
+| ------------------------------------------ | ------------------------------------------------------------------------------ |
+| `@gracesoft-dev/facade/tailwind.css`       | Tailwind v4 + tokens + fonts + components + theme mapping (one-line setup)     |
+| `@gracesoft-dev/facade/tailwind-theme.css` | Just the `@theme` mapping and `dark:` variant                                  |
+| `@gracesoft-dev/facade/tokens.css`         | Design tokens (CSS custom properties, light/dark via `light-dark()`)           |
+| `@gracesoft-dev/facade/fonts.css`          | Montserrat, Playfair Display, Source Code Pro (`./fonts/*.woff2`, `OFL.txt`)   |
+| `@gracesoft-dev/facade/components.css`     | `gs-*` components in `@layer components`                                       |
+| `@gracesoft-dev/facade/facade.css`         | tokens + fonts + components, for no-build pages                                |
+| `@gracesoft-dev/facade/facade.js`          | Behaviour (theme, stage, logos, dialogs, toasts, nav, forms); auto-initialises |
+| `@gracesoft-dev/facade/theme-init.js`      | Inline head script (apply theme before paint); hash in `theme-init.json`       |
+| `@gracesoft-dev/facade/server`             | Node helpers: `headTags`, `htmlAttributes`, `logoHTML`, `stageFromEnv`, …      |
+| `@gracesoft-dev/facade/icons`              | Node: `icon('lucide:house')` inline SVG, `listIcons`, `buildSprite`            |
+| `@gracesoft-dev/facade/icons/*.svg`        | Lucide + Phosphor (6 weights) sprites; `<i data-gs-icon="ph-bold:gear">`       |
+| `facade` CLI                               | `facade brand`, `facade icons`, `facade check`, `facade skill`                 |
 
 ## Development
 

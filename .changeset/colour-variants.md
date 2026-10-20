@@ -1,5 +1,5 @@
 ---
-'@gracesoft/facade': minor
+'@gracesoft-dev/facade': minor
 ---
 
 Colour variants and a full-height page shell.

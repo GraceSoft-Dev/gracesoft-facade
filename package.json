@@ -1,5 +1,5 @@
 {
-  "name": "@gracesoft/facade",
+  "name": "@gracesoft-dev/facade",
   "version": "0.1.0",
   "description": "GraceSoft's shared UI framework: brand tokens, components, theming and brand assets for every GraceSoft product.",
   "license": "MIT",
@@ -7,7 +7,7 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gsDavina/gracesoft-facade.git"
+    "url": "git+https://github.com/GraceSoft-Dev/gracesoft-facade.git"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",

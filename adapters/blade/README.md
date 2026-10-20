@@ -5,7 +5,7 @@ as the CSS layer, so styles, behaviour (`facade.js`) and docs (`BRAND.md`) apply
 
 ## Install
 
-The CSS/JS still come from the npm package (`@import '@gracesoft/facade/tailwind.css'` in
+The CSS/JS still come from the npm package (`@import '@gracesoft-dev/facade/tailwind.css'` in
 `resources/css/app.css`). Add this package for the Blade side:
 
 Composer can't install from a sub-folder of a Git repo, so until the adapter is split into its own

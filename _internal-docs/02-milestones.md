@@ -31,7 +31,7 @@
 - [x] Vitest + Playwright installed
 - [x] Changesets configured
 - [x] CI (GitHub Actions): lint → unit → build → playwright
-- [x] Package name `@gracesoft/facade`, publish target GitHub Packages
+- [x] Package name `@gracesoft-dev/facade`, publish target GitHub Packages
 - [x] `package.json` `exports` map stubbed
 
 **Exit criteria:** `pnpm build` produces an empty-but-valid `dist/`; CI is green.
@@ -139,13 +139,13 @@ Build in this order, each with light/dark/disabled/focus states:
 - [ ] Tag and publish `1.0.0` — after M8; blocked until the package scope matches the GitHub owner (see PROGRESS)
 - [ ] Build-in-public post / LinkedIn announcement
 
-**Exit criteria:** `@gracesoft/facade@1.0.0` published; Footing depends on it.
+**Exit criteria:** `@gracesoft-dev/facade@1.0.0` published; Footing depends on it.
 
 ## M10 — Adapters (post-v1, on demand)
 
 - [x] `gracesoft/facade-blade` Composer package (Blade components) — `adapters/blade`; needs a split repo to publish
-- [ ] Svelte and/or React wrappers, only when a product needs them — not built: no product needs them yet (Node products can use `@gracesoft/facade/server` helpers or plain markup)
-- [x] Adapters output exactly the same markup as the CSS layer (PHPUnit + drift test against `@gracesoft/facade/server`)
+- [ ] Svelte and/or React wrappers, only when a product needs them — not built: no product needs them yet (Node products can use `@gracesoft-dev/facade/server` helpers or plain markup)
+- [x] Adapters output exactly the same markup as the CSS layer (PHPUnit + drift test against `@gracesoft-dev/facade/server`)
 
 ---
 
@@ -157,3 +157,4 @@ Build in this order, each with light/dark/disabled/focus states:
 | 2026-10-19 | Tailwind v4 supported; core stays CSS-framework-agnostic (tokens + `gs-*` classes) |
 | 2026-10-19 | Fonts self-hosted (Montserrat, Playfair Display, Source Code Pro) |
 | 2026-10-19 | Favicon always from `logo-s.png`; OG image always `og.png` |
+| 2026-10-20 | GitHub org `GraceSoft-Dev` (`GraceSoft` taken) → npm package `@gracesoft-dev/facade` on GitHub Packages |

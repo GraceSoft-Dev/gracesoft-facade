@@ -1,6 +1,6 @@
 // Shared icon plumbing for the build, the `facade icons` CLI and the Node helper.
 // Sources are the npm dependencies `lucide-static` (ISC) and `@phosphor-icons/core` (MIT), which are
-// installed with every copy of @gracesoft/facade.
+// installed with every copy of @gracesoft-dev/facade.
 //
 // Names: `<set>:<icon>`, e.g. `lucide:house`, `ph:house`, `ph-bold:house`.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';

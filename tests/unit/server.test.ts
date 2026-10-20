@@ -12,9 +12,9 @@ import {
   stageFromEnv,
   themeInit,
   themeToggleHTML,
-} from '@gracesoft/facade/server';
+} from '@gracesoft-dev/facade/server';
 
-describe('@gracesoft/facade/server', () => {
+describe('@gracesoft-dev/facade/server', () => {
   it('reads GRACESOFT_STAGE', () => {
     expect(stageFromEnv({ GRACESOFT_STAGE: 'beta' })).toBe('beta');
     expect(stageFromEnv({ GRACESOFT_STAGE: 'Early_Access' })).toBe('early-access');

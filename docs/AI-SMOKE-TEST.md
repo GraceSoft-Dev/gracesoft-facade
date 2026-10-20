@@ -9,7 +9,7 @@ session, given only the rules, must build an on-brand page.
 2. Start a new Claude Code session in that folder and send:
 
    > Build `index.html`: a sample page for a GraceSoft product called "Capture" that uses
-   > `@gracesoft/facade` (assume `/facade/facade.css` and `/facade/facade.js` are served).
+   > `@gracesoft-dev/facade` (assume `/facade/facade.css` and `/facade/facade.js` are served).
    > Include a site header with navigation and a theme toggle, a sign-up form (name, email,
    > plan select, terms checkbox), a card explaining the product, a three-tier pricing table and
    > a footer with legal links. Follow CLAUDE.md exactly.

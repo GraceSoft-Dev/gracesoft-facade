@@ -3,7 +3,7 @@
  * Maps Facade tokens into Tailwind's theme and removes Tailwind's default palette, fonts,
  * radii and shadows, so only GraceSoft values can be used (`bg-indigo-600` produces no CSS).
  *
- * Use via `@gracesoft/facade/tailwind.css` (recommended), or import this file after your own
+ * Use via `@gracesoft-dev/facade/tailwind.css` (recommended), or import this file after your own
  * `@import "tailwindcss";` if you need to configure Tailwind yourself.
  */
 

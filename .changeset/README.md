@@ -1,6 +1,6 @@
 # Changesets
 
-Every user-facing change to `@gracesoft/facade` needs a changeset:
+Every user-facing change to `@gracesoft-dev/facade` needs a changeset:
 
 ```bash
 pnpm changeset

@@ -12,7 +12,7 @@ const src = (p) => resolve(root, 'src', p);
 const dist = (p) => resolve(root, 'dist', p);
 
 const banner = (name) =>
-  `/*! @gracesoft/facade — ${name} · https://github.com/gsDavina/gracesoft-facade */\n`;
+  `/*! @gracesoft-dev/facade — ${name} · https://github.com/GraceSoft-Dev/gracesoft-facade */\n`;
 
 /** Recursively inline relative `@import "./x.css";` statements. */
 function inline(file, seen = new Set()) {

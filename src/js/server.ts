@@ -1,6 +1,6 @@
 /*
  * GraceSoft Facade: Node helpers for server-rendered products (Express, SvelteKit, Astro, …).
- *   import { stageFromEnv, htmlAttributes, headTags, logoHTML } from '@gracesoft/facade/server';
+ *   import { stageFromEnv, htmlAttributes, headTags, logoHTML } from '@gracesoft-dev/facade/server';
  * Every helper returns plain HTML strings that match the gs-* markup exactly.
  */
 import { existsSync, readFileSync } from 'node:fs';

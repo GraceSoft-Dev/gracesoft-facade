@@ -5,22 +5,34 @@ behaviour script. For design rules (colours, type, components) see [BRAND.md](BR
 
 ## 1. Install
 
-Facade is published to GitHub Packages. Add an `.npmrc` to the product:
+Facade is published to GitHub Packages by the `GraceSoft-Dev` organisation (npm scope `@gracesoft-dev`).
+Add an `.npmrc` to the product and commit it (it holds no secret):
 
 ```ini
-@gracesoft:registry=https://npm.pkg.github.com
+@gracesoft-dev:registry=https://npm.pkg.github.com
+```
+
+GitHub Packages needs a login even to install. Once per machine, sign in with a classic token that has
+`read:packages` (enter your GitHub username, and the token as the password):
+
+```bash
+npm login --scope=@gracesoft-dev --auth-type=legacy --registry=https://npm.pkg.github.com
 ```
 
 ```bash
-pnpm add @gracesoft/facade
+pnpm add @gracesoft-dev/facade
 ```
+
+In CI, give the product repo read access on the package (Package settings → Manage Actions access),
+then authenticate `setup-node` with `registry-url: https://npm.pkg.github.com`, `scope: '@gracesoft-dev'`
+and `NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}` (job permission `packages: read`).
 
 ### With Tailwind v4 (Laravel, SvelteKit, Astro, React, …)
 
 One line in your main stylesheet (Laravel: `resources/css/app.css`):
 
 ```css
-@import '@gracesoft/facade/tailwind.css';
+@import '@gracesoft-dev/facade/tailwind.css';
 
 /* your usual @source lines */
 @source '../views';
@@ -31,15 +43,15 @@ Tailwind's default palette. If you need to configure Tailwind yourself, import t
 
 ```css
 @import 'tailwindcss';
-@import '@gracesoft/facade/tokens.css';
-@import '@gracesoft/facade/fonts.css';
-@import '@gracesoft/facade/components.css';
-@import '@gracesoft/facade/tailwind-theme.css';
+@import '@gracesoft-dev/facade/tokens.css';
+@import '@gracesoft-dev/facade/fonts.css';
+@import '@gracesoft-dev/facade/components.css';
+@import '@gracesoft-dev/facade/tailwind-theme.css';
 ```
 
 ### Without a build step (Tauri, static HTML)
 
-Copy `node_modules/@gracesoft/facade/dist/` into your static folder and link:
+Copy `node_modules/@gracesoft-dev/facade/dist/` into your static folder and link:
 
 ```html
 <link rel="stylesheet" href="/facade/facade.css" />
@@ -54,13 +66,13 @@ The theme must be applied before first paint. Inline `dist/theme-init.js` **firs
 
 ```html
 <script nonce="{{ $cspNonce }}">
-  /* contents of @gracesoft/facade/theme-init.js */
+  /* contents of @gracesoft-dev/facade/theme-init.js */
 </script>
 ```
 
 - **Nonce-based CSP:** add your per-request nonce as above.
 - **Hash-based CSP:** omit the nonce and add the published hash to `script-src`. It is in
-  `@gracesoft/facade/theme-init.json` (`csp` field, e.g. `'sha256-…'`). The inline content must be
+  `@gracesoft-dev/facade/theme-init.json` (`csp` field, e.g. `'sha256-…'`). The inline content must be
   byte-identical to `theme-init.js`, so don't reformat it.
 - `'unsafe-inline'` is never required. Facade sets no inline styles and makes no third-party requests,
   so `default-src 'self'` works.
@@ -68,7 +80,7 @@ The theme must be applied before first paint. Inline `dist/theme-init.js` **firs
 Node products can render the whole head block:
 
 ```js
-import { headTags, htmlAttributes } from '@gracesoft/facade/server';
+import { headTags, htmlAttributes } from '@gracesoft-dev/facade/server';
 
 const html = `<!doctype html>
 <html lang="en"${htmlAttributes()}>
@@ -80,7 +92,7 @@ const html = `<!doctype html>
 Laravel (Blade):
 
 ```blade
-@php($facade = json_decode(file_get_contents(base_path('node_modules/@gracesoft/facade/dist/theme-init.json')), true))
+@php($facade = json_decode(file_get_contents(base_path('node_modules/@gracesoft-dev/facade/dist/theme-init.json')), true))
 <script nonce="{{ Vite::cspNonce() }}">{!! $facade['script'] !!}</script>
 ```
 
@@ -128,7 +140,7 @@ Re-run it whenever `brand/` changes (or add it to your build).
 
 `facade.js` swaps to `wordmark.dark.svg` in dark mode, and falls back to the light file if the dark
 one doesn't exist. Server-rendered products can avoid any swap flicker with `logoHTML()` from
-`@gracesoft/facade/server`, which checks for the `.dark` file and renders a CSS-switched pair.
+`@gracesoft-dev/facade/server`, which checks for the `.dark` file and renders a CSS-switched pair.
 
 ## 4. Product stage (alpha / beta tags)
 
@@ -139,7 +151,7 @@ Set it once per product:
 - **Env var:** `GRACESOFT_STAGE=beta` (and optionally `GRACESOFT_FEEDBACK_URL=https://…`).
 - **HTML:** `<html data-gs-stage="beta" data-gs-feedback-url="https://…">`.
 
-Node: `htmlAttributes()` from `@gracesoft/facade/server` reads both env vars and emits the attributes.
+Node: `htmlAttributes()` from `@gracesoft-dev/facade/server` reads both env vars and emits the attributes.
 Laravel:
 
 ```blade
@@ -169,7 +181,7 @@ interactive components. To control initialisation yourself, add `data-gs-no-auto
 call `initFacade()`.
 
 ```js
-import { setTheme, cycleTheme, renderStage, initFacade } from '@gracesoft/facade/facade.js';
+import { setTheme, cycleTheme, renderStage, initFacade } from '@gracesoft-dev/facade/facade.js';
 ```
 
 Theme API: `getThemeChoice()`, `resolveTheme()`, `setTheme('light' | 'dark' | 'system')`,
@@ -177,7 +189,7 @@ Theme API: `getThemeChoice()`, `resolveTheme()`, `setTheme('light' | 'dark' | 's
 
 ## 6. Icons (Lucide + Phosphor)
 
-Both libraries are dependencies of `@gracesoft/facade`, so they are installed whenever Facade is. No extra install, no CDN.
+Both libraries are dependencies of `@gracesoft-dev/facade`, so they are installed whenever Facade is. No extra install, no CDN.
 
 | Set            | Name prefix                                                                     | Style                         |
 | -------------- | ------------------------------------------------------------------------------- | ----------------------------- |
@@ -191,7 +203,7 @@ npx facade icons --out public/icons                       # every icon in every 
 npx facade icons --out public/icons --scan resources,src  # only the icons your files use (recommended for production)
 ```
 
-Sprites must be same-origin (browsers don't allow cross-origin `<use>`). If they live somewhere other than `/icons/`, say so on `<html data-gs-icons="/assets/icons/">` (Blade: `config('facade.icons_sprite_url')`). Vite users can also import a URL directly: `import url from '@gracesoft/facade/icons/lucide.svg?url'`.
+Sprites must be same-origin (browsers don't allow cross-origin `<use>`). If they live somewhere other than `/icons/`, say so on `<html data-gs-icons="/assets/icons/">` (Blade: `config('facade.icons_sprite_url')`). Vite users can also import a URL directly: `import url from '@gracesoft-dev/facade/icons/lucide.svg?url'`.
 
 **2. Use them:**
 
@@ -207,12 +219,12 @@ Sprites must be same-origin (browsers don't allow cross-origin `<use>`). If they
 
 ```js
 // Browser (from facade.js)
-import { createIcon, iconHTML, renderIcons } from '@gracesoft/facade/facade.js';
+import { createIcon, iconHTML, renderIcons } from '@gracesoft-dev/facade/facade.js';
 button.append(createIcon('lucide:download'));
 renderIcons(container); // placeholders added later are picked up automatically too
 
 // Node / SSR: inline SVG, no sprite needed
-import { icon } from '@gracesoft/facade/icons';
+import { icon } from '@gracesoft-dev/facade/icons';
 html += icon('lucide:house', { class: 'gs-icon--lg', label: 'Home' });
 ```
 

@@ -96,12 +96,12 @@ brand/
 
 | Consumer | How |
 |---|---|
-| Laravel (Vite) | `pnpm add @gracesoft/facade` → `@import "@gracesoft/facade/tailwind.css";` in `app.css` |
+| Laravel (Vite) | `pnpm add @gracesoft-dev/facade` → `@import "@gracesoft-dev/facade/tailwind.css";` in `app.css` |
 | Node / SvelteKit / Astro / React | Same npm package and import |
 | No build step (Tauri, static HTML) | `tokens.css` + `fonts.css` + `components.css` + `facade.js` from `dist/` |
 | Blade components (later) | Composer package `gracesoft/facade-blade` |
 
-- Package: `@gracesoft/facade`, published to **GitHub Packages** (private) to start.
+- Package: `@gracesoft-dev/facade`, published to **GitHub Packages** (private) to start.
 - Package exports: `./tokens.css`, `./fonts.css`, `./components.css`, `./tailwind.css`, `./facade.js`, `./theme-init.js`, `./fonts/*`.
 
 ## 9. Repository layout (proposed)

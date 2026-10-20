@@ -1,6 +1,6 @@
 # GraceSoft Facade: rules for AI-written UI
 
-Paste this into the product's `CLAUDE.md` (or install the `gracesoft-facade` skill). Full guideline: `node_modules/@gracesoft/facade/docs/BRAND.md`.
+Paste this into the product's `CLAUDE.md` (or install the `gracesoft-facade` skill). Full guideline: `node_modules/@gracesoft-dev/facade/docs/BRAND.md`.
 
 ## Hard rules
 
