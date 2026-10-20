@@ -35,7 +35,10 @@ describe('package.json', () => {
     }
   });
 
-  it('has zero runtime dependencies', () => {
-    expect(Object.keys(pkg.dependencies ?? {})).toHaveLength(0);
+  it('depends only on the two icon asset packages (no runtime JS in the browser)', () => {
+    expect(Object.keys(pkg.dependencies ?? {}).sort()).toEqual([
+      '@phosphor-icons/core',
+      'lucide-static',
+    ]);
   });
 });

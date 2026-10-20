@@ -23,6 +23,9 @@
     "docs/INTEGRATION.md",
     "docs/AI-RULES.md",
     "scripts/check.mjs",
+    "scripts/icons-lib.mjs",
+    "scripts/icons-lib.d.mts",
+    "scripts/icons-cli.mjs",
     "LICENSE"
   ],
   "bin": {
@@ -47,6 +50,11 @@
       "default": "./dist/server.js"
     },
     "./fonts/*": "./dist/fonts/*",
+    "./icons": {
+      "types": "./scripts/icons-lib.d.mts",
+      "default": "./scripts/icons-lib.mjs"
+    },
+    "./icons/*": "./dist/icons/*",
     "./brand": "./scripts/brand.mjs",
     "./package.json": "./package.json"
   },
@@ -71,7 +79,7 @@
   },
   "packageManager": "pnpm@9.15.9",
   "scripts": {
-    "build": "node scripts/clean.mjs && vite build && tsc -p tsconfig.build.json && node scripts/build-css.mjs && node scripts/build-meta.mjs && node scripts/build-docs.mjs",
+    "build": "node scripts/clean.mjs && vite build && tsc -p tsconfig.build.json && node scripts/build-css.mjs && node scripts/build-meta.mjs && node scripts/build-icons.mjs && node scripts/build-docs.mjs",
     "build:fonts": "node scripts/build-fonts.mjs",
     "brand": "node bin/facade.mjs brand",
     "build:site": "node scripts/build-site.mjs",
@@ -114,5 +122,9 @@
     "typescript-eslint": "^8.71.2",
     "vite": "^8.3.4",
     "vitest": "^5.0.5"
+  },
+  "dependencies": {
+    "@phosphor-icons/core": "^2.1.1",
+    "lucide-static": "^1.59.0"
   }
 }

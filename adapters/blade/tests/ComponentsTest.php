@@ -157,6 +157,21 @@ class ComponentsTest extends TestCase
         rmdir($dir);
     }
 
+    public function test_icon_uses_the_sprite(): void
+    {
+        $this->assertSame(
+            '<svg class="gs-icon" data-icon="lucide:house" aria-hidden="true" focusable="false"><use href="/icons/lucide.svg#house"></use></svg>',
+            $this->render('<x-gs::icon name="lucide:house" />'),
+        );
+        config(['facade.icons_sprite_url' => '/assets/icons']);
+        $this->assertSame(
+            '<svg class="gs-icon gs-icon--lg" data-icon="ph-bold:gear" role="img" aria-label="Settings"><use href="/assets/icons/ph-bold.svg#gear"></use></svg>',
+            $this->render('<x-gs::icon name="ph-bold:gear" label="Settings" class="gs-icon--lg" />'),
+        );
+        $this->expectException(\Throwable::class);
+        $this->render('<x-gs::icon name="fa:house" />');
+    }
+
     public function test_theme_toggle_matches_the_js_package(): void
     {
         $html = $this->render('<x-gs::theme-toggle />');

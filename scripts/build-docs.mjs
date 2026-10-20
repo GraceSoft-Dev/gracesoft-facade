@@ -73,11 +73,19 @@ const marked = new Marked({
       return `<div class="gs-table-wrap" role="region" aria-label="Table" tabindex="0"><table class="gs-table gs-table--compact"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>\n`;
     },
     codespan({ text }) {
-      const token = text.replace(/&#39;|&quot;/g, '');
-      const swatch = colourTokens.includes(token)
-        ? `<span class="bp-swatch ${swatchClass(token)}" aria-hidden="true"></span>`
+      // marked hands code spans over unescaped: escape so examples like `<html …>` stay text.
+      const raw = text.replace(
+        /&(amp|lt|gt|quot|#39);/g,
+        (e) => ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" })[e],
+      );
+      const swatch = colourTokens.includes(raw)
+        ? `<span class="bp-swatch ${swatchClass(raw)}" aria-hidden="true"></span>`
         : '';
-      return `${swatch}<code>${text}</code>`;
+      const escaped = raw.replace(
+        /[&<>"]/g,
+        (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c],
+      );
+      return `${swatch}<code>${escaped}</code>`;
     },
   },
 });

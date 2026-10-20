@@ -111,7 +111,7 @@ Component-specific:
 - [x] No inline styles or scripts required beyond the nonce/hash-able `theme-init.js` _(every page runs under `style-src 'self'`)_
 - [x] Playground runs under a strict CSP (`default-src 'self'`) with no violations in console _(security.spec.ts)_
 - [x] No cookies set; only `localStorage` key `gs-theme` (and banner dismissal in `sessionStorage`) _(security.spec.ts)_
-- [x] 🤖 `pnpm audit` shows no high/critical issues in runtime dependencies (target: zero runtime deps) _(zero runtime deps; CI step)_
+- [x] 🤖 `pnpm audit` shows no high/critical issues in runtime dependencies (target: zero runtime deps) _(only runtime deps are the Lucide/Phosphor SVG asset packages; package.test.ts pins them; CI audit step)_
 
 ## 10. Packaging & release
 

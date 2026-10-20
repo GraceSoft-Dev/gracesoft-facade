@@ -57,21 +57,22 @@ GRACESOFT_FEEDBACK_URL=https://gracesoft.dev/feedback
 
 ## Components
 
-| Component                                                           | Renders                                                                          |
-| ------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `<x-gs::head title description nonce />`                            | theme-init `<script>` (nonce or hash), favicons, manifest, Open Graph            |
-| `<x-gs::button variant size href type block icon loading disabled>` | `gs-btn` as `<button>` or `<a>`                                                  |
-| `<x-gs::field name label as type help error hint value>`            | `gs-field` with label, control, help and error linked; reads `$errors`           |
-| `<x-gs::check name label type="checkbox\|radio\|switch" checked>`   | `gs-check` + `gs-checkbox` / `gs-radio` / `gs-switch`                            |
-| `<x-gs::card title subtitle variant>` + `footer` slot               | `gs-card`                                                                        |
-| `<x-gs::badge variant>`                                             | `gs-badge`                                                                       |
-| `<x-gs::alert variant title>`                                       | `gs-alert` with Lucide icon and the right `role`                                 |
-| `<x-gs::dialog id title size static>` + `footer` slot               | native `<dialog class="gs-dialog">`                                              |
-| `<x-gs::empty title>` + `icon`, `actions` slots                     | `gs-empty`                                                                       |
-| `<x-gs::logo kind alt>`                                             | `gs-logo`, or a no-flash `gs-logo-swap` pair when `brand/<kind>.dark.svg` exists |
-| `<x-gs::stage-badge />`, `<x-gs::stage-banner />`                   | stage badge / banner slot (nothing when stable)                                  |
-| `<x-gs::theme-toggle />`                                            | 3-state `gs-theme-toggle`                                                        |
-| `@facadeHtmlAttributes`                                             | `data-gs-stage` / `data-gs-feedback-url` on `<html>`                             |
+| Component                                                                           | Renders                                                                                           |
+| ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `<x-gs::head title description nonce />`                                            | theme-init `<script>` (nonce or hash), favicons, manifest, Open Graph                             |
+| `<x-gs::button variant size href type block icon loading disabled>`                 | `gs-btn` as `<button>` or `<a>`                                                                   |
+| `<x-gs::field name label as type help error hint value>`                            | `gs-field` with label, control, help and error linked; reads `$errors`                            |
+| `<x-gs::check name label type="checkbox\|radio\|switch" checked>`                   | `gs-check` + `gs-checkbox` / `gs-radio` / `gs-switch`                                             |
+| `<x-gs::card title subtitle variant>` + `footer` slot                               | `gs-card`                                                                                         |
+| `<x-gs::badge variant>`                                                             | `gs-badge`                                                                                        |
+| `<x-gs::alert variant title>`                                                       | `gs-alert` with Lucide icon and the right `role`                                                  |
+| `<x-gs::dialog id title size static>` + `footer` slot                               | native `<dialog class="gs-dialog">`                                                               |
+| `<x-gs::empty title>` + `icon`, `actions` slots                                     | `gs-empty`                                                                                        |
+| `<x-gs::logo kind alt>`                                                             | `gs-logo`, or a no-flash `gs-logo-swap` pair when `brand/<kind>.dark.svg` exists                  |
+| `<x-gs::stage-badge />`, `<x-gs::stage-banner />`                                   | stage badge / banner slot (nothing when stable)                                                   |
+| `<x-gs::icon name label class>` (Lucide `lucide:…`, Phosphor `ph:…`, `ph-bold:…` …) | sprite `<svg class="gs-icon"><use …>`; run `npx facade icons --out public/icons --scan resources` |
+| `<x-gs::theme-toggle />`                                                            | 3-state `gs-theme-toggle`                                                                         |
+| `@facadeHtmlAttributes`                                                             | `data-gs-stage` / `data-gs-feedback-url` on `<html>`                                              |
 
 Everything else (header, footer, table, pricing) is plain markup: copy it from `docs/BRAND.md` or the playground.
 

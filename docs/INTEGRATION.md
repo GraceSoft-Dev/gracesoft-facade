@@ -175,7 +175,57 @@ import { setTheme, cycleTheme, renderStage, initFacade } from '@gracesoft/facade
 Theme API: `getThemeChoice()`, `resolveTheme()`, `setTheme('light' | 'dark' | 'system')`,
 `cycleTheme()`, and the `gs:themechange` event on `document`.
 
-## 6. Product accent
+## 6. Icons (Lucide + Phosphor)
+
+Both libraries are dependencies of `@gracesoft/facade`, so they are installed whenever Facade is. No extra install, no CDN.
+
+| Set            | Name prefix                                                                     | Style                         |
+| -------------- | ------------------------------------------------------------------------------- | ----------------------------- |
+| Lucide (ISC)   | `lucide:`                                                                       | 2px outline, 24×24            |
+| Phosphor (MIT) | `ph:` (regular), `ph-thin:`, `ph-light:`, `ph-bold:`, `ph-fill:`, `ph-duotone:` | six weights, same 1,512 names |
+
+**1. Serve the sprites** (once, and in your build). Icons are SVG sprites served from your own origin:
+
+```bash
+npx facade icons --out public/icons                       # every icon in every set
+npx facade icons --out public/icons --scan resources,src  # only the icons your files use (recommended for production)
+```
+
+Sprites must be same-origin (browsers don't allow cross-origin `<use>`). If they live somewhere other than `/icons/`, say so on `<html data-gs-icons="/assets/icons/">` (Blade: `config('facade.icons_sprite_url')`). Vite users can also import a URL directly: `import url from '@gracesoft/facade/icons/lucide.svg?url'`.
+
+**2. Use them:**
+
+```html
+<i data-gs-icon="lucide:house"></i>
+<!-- decorative -->
+<i data-gs-icon="ph-bold:gear" data-gs-icon-label="Settings" class="gs-icon--lg"></i>
+```
+
+```blade
+<x-gs::icon name="ph-duotone:sparkle" label="New" />
+```
+
+```js
+// Browser (from facade.js)
+import { createIcon, iconHTML, renderIcons } from '@gracesoft/facade/facade.js';
+button.append(createIcon('lucide:download'));
+renderIcons(container); // placeholders added later are picked up automatically too
+
+// Node / SSR: inline SVG, no sprite needed
+import { icon } from '@gracesoft/facade/icons';
+html += icon('lucide:house', { class: 'gs-icon--lg', label: 'Home' });
+```
+
+**3. Find icons:** open the playground's **Icons** page (search, switch set or weight, click to copy as HTML, Blade, Node or a bare name), or from a terminal:
+
+```bash
+npx facade icons --search arrow
+npx facade icons --list ph-fill
+```
+
+`facade check` reports any icon name that doesn't exist. Licences ship in `dist/icons/LICENSE-*.txt`, and `facade icons` copies them next to the sprites.
+
+## 7. Product accent
 
 Products may override only the accent pair:
 

@@ -41,6 +41,14 @@ describe('facade check', () => {
     ]);
   });
 
+  it('flags icon names that do not exist, and ignores sprite references', () => {
+    expect(rules('<i data-gs-icon="lucide:house"></i> <x-gs::icon name="ph-bold:gear" />')).toEqual(
+      [],
+    );
+    expect(rules('<i data-gs-icon="lucide:hosue"></i>')).toEqual(['unknown-icon']);
+    expect(rules('<svg><use href="/icons/lucide.svg#bed"></use></svg>')).toEqual([]);
+  });
+
   it('every playground source section passes', () => {
     const dir = resolve(import.meta.dirname, '../../playground/src/sections');
     for (const f of readdirSync(dir)) {

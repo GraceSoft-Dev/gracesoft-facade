@@ -292,7 +292,13 @@ A grid of `gs-plan` (feature one with `gs-plan--featured` and `gs-plan__flag`). 
 
 ### Icons
 
-GraceSoft uses **Lucide** (ISC licence) as inline SVG with `stroke="currentColor"`. Size with `gs-icon`, `gs-icon--sm`, `gs-icon--lg`. Decorative icons get `aria-hidden="true"`; icon-only buttons get an `aria-label`.
+Two icon libraries ship with every install of Facade: **Lucide** (ISC; outline, 2,100+ icons) and **Phosphor** (MIT; 1,500 icons in six weights). Name icons `<set>:<icon>`: `lucide:house`, `ph:house` (regular), `ph-thin:`, `ph-light:`, `ph-bold:`, `ph-fill:`, `ph-duotone:`.
+
+- **Markup:** `<i data-gs-icon="lucide:house"></i>` (add `data-gs-icon-label="Home"` when the icon carries meaning). `facade.js` swaps it for an SVG that uses a same-origin sprite.
+- **Blade:** `<x-gs::icon name="ph-bold:gear" label="Settings" />`. **Node/SSR:** `icon('lucide:house')` from `@gracesoft/facade/icons` returns inline SVG.
+- **Find icons:** the playground's icon browser (search, then click to copy), or `npx facade icons --search arrow`.
+
+Icons take `currentColor`. Size them with `gs-icon` (1.25em), `gs-icon--sm`, `gs-icon--lg`. Use **Lucide** for interface chrome (navigation, actions) and **Phosphor** when you need weight or fill variation (status, emphasis, illustration). Don't mix both libraries inside one control. Decorative icons are `aria-hidden="true"` by default; icon-only buttons need an `aria-label`.
 
 ---
 

@@ -24,6 +24,12 @@ return [
     'icons_url' => '/',
 
     /*
+     | URL of the Lucide/Phosphor sprites for <x-gs::icon>. Copy them with
+     | `npx facade icons --out public/icons` (add --scan resources to ship only icons you use).
+     */
+    'icons_sprite_url' => '/icons/',
+
+    /*
      | <meta name="theme-color">.
      */
     'theme_color' => '#372aac',

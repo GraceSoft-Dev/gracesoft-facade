@@ -12,7 +12,7 @@ Paste this into the product's `CLAUDE.md` (or install the `gracesoft-facade` ski
 6. Fonts: `font-sans` (default UI), `font-display` (one headline per view, or `gs-display`), `font-mono` (IDs, dates, code, or `gs-meta`).
 7. Every page supports light and dark. Don't use `dark:` to pick colours; role utilities already switch.
 8. Accessibility is required: visible labels, real `<button>`/`<a>` elements, `aria-label` on icon-only buttons, `aria-hidden="true"` on decorative icons, `alt` on images, keyboard operable, no colour-only meaning.
-9. Icons are Lucide, inline SVG, `stroke="currentColor"`, class `gs-icon`. Never load icons, fonts or scripts from a CDN.
+9. Icons: Lucide and Phosphor ship with Facade. Write `<i data-gs-icon="lucide:house"></i>` (sets: `lucide`, `ph`, `ph-thin`, `ph-light`, `ph-bold`, `ph-fill`, `ph-duotone`); in Blade use `<x-gs::icon name="lucide:house" />`. Add `data-gs-icon-label` / `label` only when the icon has meaning. Only use names that exist (`npx facade icons --search <term>`; `facade check` flags unknown ones). Never load icons, fonts or scripts from a CDN.
 10. Copy: sentence case, plain verbs on buttons ("Save settings"), errors that say how to fix the problem.
 
 ## Components

@@ -6,6 +6,7 @@ import { initBanners } from './banner';
 import { initButtons } from './button';
 import { initDialogs } from './dialog';
 import { initFields } from './fields';
+import { initIcons } from './icons';
 import { initLogos } from './logo';
 import { initNav } from './nav';
 import { initStage } from './stage';
@@ -16,6 +17,15 @@ export { dismiss, initBanners, isDismissed } from './banner';
 export { initButtons, resetFormLoading, setButtonLoading } from './button';
 export { closeDialog, initDialogs, openDialog } from './dialog';
 export { initFields, linkField, setFieldError } from './fields';
+export {
+  createIcon,
+  ICON_SETS,
+  iconBase,
+  iconHTML,
+  initIcons,
+  renderIcons,
+  type IconOptions,
+} from './icons';
 export { initNav, setNavOpen } from './nav';
 export { toast, type ToastOptions, type ToastVariant } from './toast';
 export { darkVariant, initLogos, updateLogos } from './logo';
@@ -45,6 +55,7 @@ export {
 /** Initialise every Facade behaviour. Idempotent. */
 export function initFacade(): void {
   initTheme();
+  initIcons();
   initLogos();
   initStage();
   initBanners();

@@ -267,3 +267,31 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 - The report pages' long command overflowed at 320/768px and then became a keyboard-unreachable scroll region (axe). Playground code blocks now wrap.
 
 **Size:** `components.css` grew from 8.4 to 9.6 KiB gzip (`facade.css` 11.5 → 12.7 KiB) for the 30 new variants; `size-baseline.json` updated deliberately.
+
+## Icons: Lucide + Phosphor (2026-10-20)
+
+**Built**
+
+- **Always included:** `lucide-static` (ISC, 2,159 icons) and `@phosphor-icons/core` (MIT, 1,512 icons × 6 weights) are `dependencies` of `@gracesoft/facade`, so any install pulls them in. They're SVG assets only; nothing runs in the browser from them.
+- **One naming scheme:** `<set>:<icon>` with sets `lucide`, `ph`, `ph-thin`, `ph-light`, `ph-bold`, `ph-fill`, `ph-duotone`.
+- **Sprites:** `scripts/build-icons.mjs` (part of `pnpm build`) writes `dist/icons/<set>.svg` (one `<symbol id="name">` per icon, root fill/stroke kept so everything is `currentColor`), `index.json` (names + Lucide search tags) and both licences. Full sprites are 97–225 KiB gzip each and are only fetched when an icon from that set is used.
+- **Ways in:**
+  - Markup `<i data-gs-icon="lucide:house" data-gs-icon-label="Home">`, which `facade.js` turns into `<svg class="gs-icon"><use href="/icons/lucide.svg#house">`. A MutationObserver picks up placeholders added later. The JS API is `createIcon`, `iconHTML` and `renderIcons`, and `<html data-gs-icons>` sets the sprite URL.
+  - Node `@gracesoft/facade/icons`: `icon()` (inline SVG for SSR), `listIcons`, `buildSprite`, `scanIconNames` (typed).
+  - Blade `<x-gs::icon name label class>` (sprite URL in `config('facade.icons_sprite_url')`).
+  - CLI `facade icons`: `--out` copies full sprites; `--scan <dirs>` / `--only <names>` build trimmed sprites; `--search` and `--list` find names.
+  - Playground **Icons** page: search (names + Lucide tags), set/weight switch, "Show more" paging, click to copy as HTML / Blade / Node / name. A kitchen-sink section shows all weights and icons inside components.
+- `facade check` now reports unknown icon names (and ignores `*.svg#id` sprite refs when looking for raw colours).
+- Docs: `INTEGRATION.md` §6 Icons, `BRAND.md` icon guidance (Lucide for interface chrome, Phosphor for weight/fill variation), `AI-RULES.md` rule 9, Blade README, README exports.
+
+**Tests:** `tests/unit/icons.test.ts` (sets, inline output, errors, sprites, dist contents/licences, scan + trimmed sprites), `icons-browser.test.ts` (placeholder upgrade, base URL, labels, escaping), checker and package/tarball tests updated; `tests/e2e/icons.spec.ts`: every placeholder paints (non-zero `<use>` bounding box) from all 7 sprites, `currentColor` inheritance, search/set switch/clipboard copy in HTML and Blade formats, paging. The icon pages are in the axe, CSP, responsive and visual suites. Blade: `<x-gs::icon>` test.
+
+**Decision**
+
+- "Zero runtime dependencies" becomes "only the two icon asset packages": `package.test.ts` now pins exactly those two. `pnpm audit --prod` stays in CI.
+
+**Size:** `facade.js` 4.3 → 5.1 KiB gzip for the icon renderer; `size-baseline.json` updated deliberately. Icon sprites aren't part of the CSS/JS budget: they load on demand per set, and `--scan` trims them.
+
+**Fixed along the way:** the brand webpage rendered HTML inside inline code as live markup (marked v18 hands code spans over unescaped), so examples like `<html …>` or `<dialog>` were injected into the page. The new icon example exposed it as a 404 on Linux. `build-docs.mjs` now escapes code spans; `tests/unit/guide.test.ts` guards it.
+
+**Verified in a clean consumer:** installing only the packed `@gracesoft/facade` tarball into the Astro scratch app pulled in both icon packages; `npx facade icons --scan src` built 3 trimmed sprites; `icon()` rendered inline during Astro SSR.

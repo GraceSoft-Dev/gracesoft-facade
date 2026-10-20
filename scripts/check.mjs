@@ -6,11 +6,21 @@
 //   - Tailwind arbitrary values (bg-[#fff], text-[13px], font-['X'])
 //   - Tailwind default palette classes (bg-gray-500, text-indigo-600, …)
 //   - font-family declarations naming fonts directly
+//   - icon names (lucide:…, ph:…, ph-bold:…) that don't exist
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { listIcons } from './icons-lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
+
+const ICON_REF =
+  /(?<![\w-])(lucide|ph-thin|ph-light|ph-bold|ph-fill|ph-duotone|ph):([a-z0-9][a-z0-9-]*)/g;
+const iconCache = new Map();
+function iconNames(set) {
+  if (!iconCache.has(set)) iconCache.set(set, new Set(listIcons(set)));
+  return iconCache.get(set);
+}
 
 function knownClasses() {
   const css = [resolve(here, '../dist/components.css'), resolve(here, '../src/components')]
@@ -51,13 +61,20 @@ export function checkSource(text, file = 'input', classes = knownClasses()) {
     .replace(/<meta[^>]*>/g, (s) => ' '.repeat(s.length))
     .replace(/&#x?[0-9a-f]+;/gi, (s) => ' '.repeat(s.length));
   for (const m of stripped.matchAll(RAW_COLOUR)) {
-    // `href="#add"` is a fragment link, not a colour.
-    if (/href\s*=\s*["']$/.test(stripped.slice(Math.max(0, m.index - 8), m.index))) continue;
+    // `href="#add"` is a fragment link and `lucide.svg#bed` a sprite reference, not colours.
+    const before = stripped.slice(Math.max(0, m.index - 8), m.index);
+    if (/href\s*=\s*["']$|\.svg$/.test(before)) continue;
     add(m.index, 'raw-colour', m[0]);
   }
 
   for (const m of text.matchAll(/font-family\s*:\s*(?!var\(|inherit|initial|unset)[^;}"]+/g))
     add(m.index, 'font-name', m[0].trim());
+
+  // Icon names (lucide:house, ph-bold:gear, …) must exist in the shipped sets.
+  for (const m of text.matchAll(ICON_REF)) {
+    const [, set, icon] = m;
+    if (!iconNames(set).has(icon)) add(m.index, 'unknown-icon', `${set}:${icon}`);
+  }
 
   return problems;
 }

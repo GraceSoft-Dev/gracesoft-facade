@@ -31,6 +31,7 @@ export const SECTION_ORDER = [
   'table',
   'empty',
   'pricing',
+  'icons',
   'navigation',
 ];
 
@@ -44,6 +45,7 @@ const sections = SECTION_ORDER.map((slug) => {
 const NAV = [
   ['Kitchen sink', '/playground/'],
   ['Components', '/playground/components/'],
+  ['Icons', '/playground/icons.html'],
   ['Theming', '/playground/theme.html'],
   ['Brand', '/playground/brand.html'],
 ];
@@ -100,6 +102,47 @@ writeFileSync(
   }),
 );
 
+// Icon browser: search every Lucide/Phosphor icon and copy its snippet (playground/icons.js).
+writeFileSync(
+  pg('icons.html'),
+  page({
+    title: 'Icons',
+    path: '/playground/icons.html',
+    content: `<p class="pg-lead">Every Lucide and Phosphor icon that ships with Facade. Click an icon to copy its snippet.</p>
+<form class="pg-icon-controls" role="search" data-pg-icon-form>
+  <div class="gs-field">
+    <label class="gs-label" for="pg-icon-q">Search</label>
+    <input class="gs-input" id="pg-icon-q" type="search" placeholder="house, arrow, user…" autocomplete="off" data-pg-icon-q />
+  </div>
+  <div class="gs-field">
+    <label class="gs-label" for="pg-icon-set">Set</label>
+    <select class="gs-select" id="pg-icon-set" data-pg-icon-set>
+      <option value="lucide">Lucide</option>
+      <option value="ph">Phosphor (regular)</option>
+      <option value="ph-thin">Phosphor thin</option>
+      <option value="ph-light">Phosphor light</option>
+      <option value="ph-bold">Phosphor bold</option>
+      <option value="ph-fill">Phosphor fill</option>
+      <option value="ph-duotone">Phosphor duotone</option>
+    </select>
+  </div>
+  <div class="gs-field">
+    <label class="gs-label" for="pg-icon-format">Copy as</label>
+    <select class="gs-select" id="pg-icon-format" data-pg-icon-format>
+      <option value="html">HTML (data-gs-icon)</option>
+      <option value="blade">Blade (&lt;x-gs::icon&gt;)</option>
+      <option value="name">Name only</option>
+      <option value="node">Node (icon())</option>
+    </select>
+  </div>
+</form>
+<p class="gs-meta" aria-live="polite" data-pg-icon-count></p>
+<ul class="pg-icon-grid" data-pg-icon-grid></ul>
+<div class="pg-row"><button type="button" class="gs-btn gs-btn--secondary" data-pg-icon-more hidden>Show more</button></div>
+<script type="module" src="/playground/icons.js"></script>`,
+  }),
+);
+
 // Placeholder Lighthouse report pages (linked from the footer). Replace with real reports by
 // saving Lighthouse HTML output to playground/reports/lighthouse-{mobile,desktop}.html.
 mkdirSync(pg('reports'), { recursive: true });
@@ -129,6 +172,7 @@ export const PLAYGROUND_PAGES = [
   '/playground/',
   '/playground/components/',
   ...sections.map((s) => `/playground/components/${s.slug}.html`),
+  '/playground/icons.html',
   '/playground/theme.html',
   '/playground/brand.html',
   '/playground/tokens-only.html',

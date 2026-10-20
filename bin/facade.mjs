@@ -14,10 +14,20 @@ Commands:
   check   Lint templates/CSS against the Facade rules (unknown gs-* classes, raw colours,
           inline styles, arbitrary values, Tailwind default palette, font names).
           Usage: facade check <files…>
+  icons   Lucide + Phosphor icon sprites for <use> / data-gs-icon.
+          facade icons --out public/icons                  all sets, all icons
+          facade icons --out public/icons --scan resources only icons your files reference
+          facade icons --only lucide:house,ph-bold:gear    just these
+          facade icons --search arrow                      find names
+          facade icons --list ph-fill                      list a set
+          Sets: lucide, ph, ph-thin, ph-light, ph-bold, ph-fill, ph-duotone
   skill   Install the GraceSoft UI rules as a Claude skill.
           Options: --dir <skills dir> (.claude/skills)`;
 
-if (command === 'brand') {
+if (command === 'icons') {
+  const { main } = await import('../scripts/icons-cli.mjs');
+  await main(args);
+} else if (command === 'brand') {
   const { main } = await import('../scripts/brand.mjs');
   await main(args);
 } else if (command === 'check') {

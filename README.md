@@ -1,8 +1,9 @@
 # GraceSoft Facade
 
 GraceSoft's shared UI framework: brand tokens, self-hosted fonts, `gs-*` components, light/dark/system
-theming, brand assets and product-stage tags for every GraceSoft product. Works with Tailwind CSS v4 or
-without any build step. Zero runtime dependencies, no third-party requests, strict-CSP friendly.
+theming, Lucide + Phosphor icons, brand assets and product-stage tags for every GraceSoft product.
+Works with Tailwind CSS v4 or without any build step. No third-party requests, strict-CSP friendly;
+the only dependencies are the two icon libraries (SVG assets, no runtime JS).
 
 ```css
 /* app.css (Laravel, SvelteKit, Astro, React…) */
@@ -36,7 +37,9 @@ without any build step. Zero runtime dependencies, no third-party requests, stri
 | `@gracesoft/facade/facade.js`          | Behaviour (theme, stage, logos, dialogs, toasts, nav, forms); auto-initialises |
 | `@gracesoft/facade/theme-init.js`      | Inline head script (apply theme before paint); hash in `theme-init.json`       |
 | `@gracesoft/facade/server`             | Node helpers: `headTags`, `htmlAttributes`, `logoHTML`, `stageFromEnv`, …      |
-| `facade` CLI                           | `facade brand` (favicons), `facade check` (lint templates), `facade skill`     |
+| `@gracesoft/facade/icons`              | Node: `icon('lucide:house')` inline SVG, `listIcons`, `buildSprite`            |
+| `@gracesoft/facade/icons/*.svg`        | Lucide + Phosphor (6 weights) sprites; `<i data-gs-icon="ph-bold:gear">`       |
+| `facade` CLI                           | `facade brand`, `facade icons`, `facade check`, `facade skill`                 |
 
 ## Development
 
@@ -59,4 +62,4 @@ Playground pages: `/playground/` (kitchen sink), `/playground/components/`, `/pl
 ## Licence
 
 Code: [MIT](LICENSE). Fonts: SIL Open Font License 1.1 (`dist/fonts/OFL.txt`).
-Icons in markup: Lucide (ISC).
+Icons: Lucide (ISC) and Phosphor (MIT), installed as dependencies; licences in `dist/icons/`.
