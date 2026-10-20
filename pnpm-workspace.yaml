@@ -1,2 +1,5 @@
 packages:
+  # The root is the published package (@gracesoft-dev/facade); it must be listed so Changesets
+  # can version it. The example app is a private consumer used in CI.
+  - '.'
   - examples/*

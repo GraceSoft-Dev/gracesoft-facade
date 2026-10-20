@@ -302,3 +302,7 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 - `INTEGRATION.md` install section now covers the `.npmrc`, `npm login` with a `read:packages` token, and CI access.
 - Unchanged: CSS classes (`gs-*`), tokens (`--gs-*`), CLI name (`facade`), Composer name `gracesoft/facade-blade` (Composer vendor names aren't tied to the GitHub org).
 - Remaining by hand: transfer the repo to `GraceSoft-Dev`, then `git remote set-url origin https://github.com/GraceSoft-Dev/gracesoft-facade.git`.
+
+## Fix: Release workflow couldn't version the package (2026-10-20)
+
+The first `Release` run on GitHub failed with _Found changeset … for package @gracesoft-dev/facade which is not in the workspace_. `pnpm-workspace.yaml` listed only `examples/*`, so Changesets didn't treat the root package as a workspace package. Added `'.'` to the workspace. Verified locally that `changeset version` bumps to **1.0.0** and writes the changelog (then reverted, so the workflow does it). CI and `ci-docker.sh` now run `changeset status` so this fails in CI instead of at release time.

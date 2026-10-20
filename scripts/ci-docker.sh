@@ -16,6 +16,7 @@ tar -C /src \
 corepack enable >/dev/null 2>&1 || npm install -g pnpm@9 >/dev/null
 export CI=1
 pnpm install --frozen-lockfile
+pnpm exec changeset status
 pnpm lint
 pnpm build
 pnpm typecheck

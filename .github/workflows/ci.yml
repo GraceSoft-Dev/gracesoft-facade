@@ -37,6 +37,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Changesets can version the package
+        run: pnpm exec changeset status
       - name: Lint
         run: pnpm lint
       - name: Build
