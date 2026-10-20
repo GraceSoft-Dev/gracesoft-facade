@@ -1,6 +1,6 @@
 {
   "name": "@gracesoft-dev/facade",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "GraceSoft's shared UI framework: brand tokens, components, theming and brand assets for every GraceSoft product.",
   "license": "MIT",
   "author": "GraceSoft",
