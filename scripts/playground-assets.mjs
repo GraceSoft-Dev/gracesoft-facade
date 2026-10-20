@@ -2,7 +2,7 @@
 //  1. favicons + brand copies, generated with the real `facade brand` command
 //  2. pages from playground/src: a kitchen sink (index.html, every section) and one page per
 //     component (components/<slug>.html), all sharing playground/src/layout.html
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { themeToggleHTML } from '../dist/server.js';
@@ -100,6 +100,31 @@ writeFileSync(
   }),
 );
 
+// Placeholder Lighthouse report pages (linked from the footer). Replace with real reports by
+// saving Lighthouse HTML output to playground/reports/lighthouse-{mobile,desktop}.html.
+mkdirSync(pg('reports'), { recursive: true });
+for (const [form, flag] of [
+  ['mobile', ''],
+  ['desktop', ' --preset=desktop'],
+]) {
+  const title = `Lighthouse report (${form})`;
+  const file = pg('reports', `lighthouse-${form}.html`);
+  // Never overwrite a real report.
+  if (existsSync(file) && !readFileSync(file, 'utf8').includes('data-pg-placeholder')) continue;
+  const content = `<div class="gs-empty gs-empty--neutral" data-pg-placeholder>
+  <div class="gs-empty__icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+  </div>
+  <h2 class="gs-empty__title">No ${form} report yet</h2>
+  <p class="gs-empty__body">This is a placeholder. Run Lighthouse against the deployed playground and save the HTML report here.</p>
+  <pre class="pg-code"><code>npx lighthouse https://preview.gracesoft.dev/facade/playground/${flag} --output html --output-path playground/reports/lighthouse-${form}.html</code></pre>
+</div>`;
+  writeFileSync(
+    file,
+    page({ title, content, path: `/playground/reports/lighthouse-${form}.html` }),
+  );
+}
+
 export const PLAYGROUND_PAGES = [
   '/playground/',
   '/playground/components/',
@@ -108,5 +133,7 @@ export const PLAYGROUND_PAGES = [
   '/playground/brand.html',
   '/playground/tokens-only.html',
   '/playground/guide/',
+  '/playground/reports/lighthouse-mobile.html',
+  '/playground/reports/lighthouse-desktop.html',
 ];
 writeFileSync(pg('pages.json'), JSON.stringify(PLAYGROUND_PAGES, null, 2) + '\n');

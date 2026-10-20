@@ -244,3 +244,26 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 **Needs a human**
 
 - Publishing the Blade package: Composer can't install from a sub-folder of a Git repo. Split `adapters/blade` into its own repo (`git subtree split --prefix adapters/blade`) and tag it, or register it on Packagist.
+
+## Improvements: colour variants, full-height pages, report links (2026-10-20)
+
+**Built**
+
+- **Full-height page:** new `gs-page` utility (on `<body>`): flex column, `min-height: 100dvh` (with a `100vh` fallback), `<main>`/`gs-page__main` takes the spare height. Pure CSS, so it holds from the first paint. Applied to every playground page and the brand webpage.
+- **Alerts:** `gs-alert--brand` (accent-subtle background, new `--gs-accent-border`, accent icon). Toasts take `variant: 'brand'` (Lucide "sparkles"); the Blade `<x-gs::alert>` supports it too.
+- **Cards:** colour variables (`--gs-card-bg/-border/-divider/-footer-bg/-accent`) with `gs-card--neutral/brand/success/warning/danger/info`. The title takes the colour; the footer is tinted to match. Combined with `--flat`/`--elevated`, a colour keeps its tint and drops the border.
+- **Tables:** `gs-table--neutral/brand/success/warning/danger/info` tint the header and (via `:has()`) the frame; `gs-table__row--*` colour single rows, overriding stripes while hover still shows.
+- **Empty states:** muted `gs-empty--neutral/brand/success/warning/danger/info`: the subtle colour mixed 50% with the page background, plus a coloured dashed border and icon.
+- **Footer:** a second `gs-footer__links` group, "Lighthouse reports", linking to `/playground/reports/lighthouse-mobile.html` and `-desktop.html`. These are generated placeholder pages (a neutral empty state with the `npx lighthouse` command). The generator never overwrites a real report saved in their place.
+- Token `--gs-accent-border` (Tailwind `border-accent-border`); docs (`BRAND.md`, `AI-RULES.md`) list every new class; changeset `colour-variants` (minor).
+
+**Tests added**
+
+- Contrast: muted text on `--gs-accent-subtle` and on every semantic subtle colour, both themes.
+- E2E: `gs-page` fills a 1400px-tall viewport before scripts run, with the footer at the bottom; the report links resolve; every card/empty/row colour renders a distinct background, and brand alerts match brand table headers. The new pages join the axe, CSP, responsive and visual suites.
+
+**Fixed along the way**
+
+- The report pages' long command overflowed at 320/768px and then became a keyboard-unreachable scroll region (axe). Playground code blocks now wrap.
+
+**Size:** `components.css` grew from 8.4 to 9.6 KiB gzip (`facade.css` 11.5 → 12.7 KiB) for the 30 new variants; `size-baseline.json` updated deliberately.

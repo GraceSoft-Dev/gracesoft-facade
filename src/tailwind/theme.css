@@ -24,6 +24,7 @@
   --color-accent-hover: var(--gs-accent-hover);
   --color-accent-text: var(--gs-accent-text);
   --color-accent-subtle: var(--gs-accent-subtle);
+  --color-accent-border: var(--gs-accent-border);
   --color-bg: var(--gs-bg);
   --color-bg-alt: var(--gs-bg-alt);
   --color-surface: var(--gs-surface);

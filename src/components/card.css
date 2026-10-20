@@ -5,15 +5,22 @@
  *            <footer class="gs-card__footer">…</footer>
  *          </article>
  * Modifiers: --elevated (shadow), --interactive (whole card is a link/button target), --flat (no border)
+ * Colours: --neutral, --brand (brand purple), --success, --warning, --danger, --info (tinted surface)
  */
 @layer components {
   .gs-card {
+    --gs-card-bg: var(--gs-surface);
+    --gs-card-border: var(--gs-border);
+    --gs-card-divider: var(--gs-border);
+    --gs-card-footer-bg: var(--gs-bg-alt);
+    --gs-card-accent: var(--gs-text);
+
     display: flex;
     flex-direction: column;
     min-inline-size: 0;
-    border: var(--gs-border-width) solid var(--gs-border);
+    border: var(--gs-border-width) solid var(--gs-card-border);
     border-radius: var(--gs-radius-lg);
-    background-color: var(--gs-surface);
+    background-color: var(--gs-card-bg);
     color: var(--gs-text);
     overflow: hidden;
   }
@@ -37,12 +44,13 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--gs-space-3);
-    border-block-start: var(--gs-border-width) solid var(--gs-border);
-    background-color: var(--gs-bg-alt);
+    border-block-start: var(--gs-border-width) solid var(--gs-card-divider);
+    background-color: var(--gs-card-footer-bg);
   }
 
   .gs-card__title {
     margin: 0;
+    color: var(--gs-card-accent);
     font-size: var(--gs-text-lg);
     font-weight: var(--gs-font-weight-bold);
     line-height: var(--gs-leading-snug);
@@ -62,13 +70,75 @@
   }
 
   .gs-card--elevated {
-    border-color: transparent;
+    --gs-card-border: transparent;
+
     box-shadow: var(--gs-shadow-md);
   }
 
   .gs-card--flat {
-    border-color: transparent;
-    background-color: var(--gs-bg-alt);
+    --gs-card-bg: var(--gs-bg-alt);
+    --gs-card-border: transparent;
+  }
+
+  /* Colours come after --flat/--elevated so they win when combined (only the border is dropped). */
+  .gs-card--neutral {
+    --gs-card-bg: var(--gs-bg-alt);
+    --gs-card-footer-bg: var(--gs-surface-hover);
+  }
+
+  .gs-card--brand {
+    --gs-card-divider: var(--gs-accent-border);
+    --gs-card-bg: var(--gs-accent-subtle);
+    --gs-card-footer-bg: transparent;
+    --gs-card-accent: var(--gs-accent-text);
+  }
+
+  .gs-card--success {
+    --gs-card-divider: var(--gs-success-border);
+    --gs-card-bg: var(--gs-success-subtle);
+    --gs-card-footer-bg: transparent;
+    --gs-card-accent: var(--gs-success-text);
+  }
+
+  .gs-card--warning {
+    --gs-card-divider: var(--gs-warning-border);
+    --gs-card-bg: var(--gs-warning-subtle);
+    --gs-card-footer-bg: transparent;
+    --gs-card-accent: var(--gs-warning-text);
+  }
+
+  .gs-card--danger {
+    --gs-card-divider: var(--gs-danger-border);
+    --gs-card-bg: var(--gs-danger-subtle);
+    --gs-card-footer-bg: transparent;
+    --gs-card-accent: var(--gs-danger-text);
+  }
+
+  .gs-card--info {
+    --gs-card-divider: var(--gs-info-border);
+    --gs-card-bg: var(--gs-info-subtle);
+    --gs-card-footer-bg: transparent;
+    --gs-card-accent: var(--gs-info-text);
+  }
+
+  .gs-card--brand:not(.gs-card--flat, .gs-card--elevated) {
+    --gs-card-border: var(--gs-accent-border);
+  }
+
+  .gs-card--success:not(.gs-card--flat, .gs-card--elevated) {
+    --gs-card-border: var(--gs-success-border);
+  }
+
+  .gs-card--warning:not(.gs-card--flat, .gs-card--elevated) {
+    --gs-card-border: var(--gs-warning-border);
+  }
+
+  .gs-card--danger:not(.gs-card--flat, .gs-card--elevated) {
+    --gs-card-border: var(--gs-danger-border);
+  }
+
+  .gs-card--info:not(.gs-card--flat, .gs-card--elevated) {
+    --gs-card-border: var(--gs-info-border);
   }
 
   .gs-card--interactive {

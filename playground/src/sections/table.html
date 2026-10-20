@@ -45,3 +45,110 @@
     </tbody>
   </table>
 </div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Brand table · row colours</h3>
+  <div class="gs-table-wrap" role="region" aria-label="Deployments" tabindex="0">
+    <table class="gs-table gs-table--brand">
+      <thead>
+        <tr>
+          <th scope="col">Row class</th>
+          <th scope="col">Deployment</th>
+          <th scope="col" class="gs-num">Duration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="gs-table__row--neutral">
+          <td class="gs-meta">gs-table__row--neutral</td>
+          <td>Queued</td>
+          <td class="gs-num">—</td>
+        </tr>
+        <tr class="gs-table__row--brand">
+          <td class="gs-meta">gs-table__row--brand</td>
+          <td>Current release</td>
+          <td class="gs-num">42s</td>
+        </tr>
+        <tr class="gs-table__row--success">
+          <td class="gs-meta">gs-table__row--success</td>
+          <td>Deployed</td>
+          <td class="gs-num">38s</td>
+        </tr>
+        <tr class="gs-table__row--warning">
+          <td class="gs-meta">gs-table__row--warning</td>
+          <td>Slow build</td>
+          <td class="gs-num">4m 12s</td>
+        </tr>
+        <tr class="gs-table__row--danger">
+          <td class="gs-meta">gs-table__row--danger</td>
+          <td>Failed</td>
+          <td class="gs-num">17s</td>
+        </tr>
+        <tr class="gs-table__row--info">
+          <td class="gs-meta">gs-table__row--info</td>
+          <td>Preview</td>
+          <td class="gs-num">51s</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Neutral · success · danger tables</h3>
+  <div class="pg-grid">
+    <div class="gs-table-wrap" role="region" aria-label="Plan usage" tabindex="0">
+      <table class="gs-table gs-table--neutral gs-table--compact">
+        <thead>
+          <tr>
+            <th scope="col">Resource</th>
+            <th scope="col" class="gs-num">Used</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Storage</td>
+            <td class="gs-num">8.2 GB</td>
+          </tr>
+          <tr>
+            <td>Seats</td>
+            <td class="gs-num">4 / 5</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gs-table-wrap" role="region" aria-label="Passing checks" tabindex="0">
+      <table class="gs-table gs-table--success gs-table--compact">
+        <thead>
+          <tr>
+            <th scope="col">Check</th>
+            <th scope="col">Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Contrast</td>
+            <td>Pass</td>
+          </tr>
+          <tr>
+            <td>axe-core</td>
+            <td>Pass</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gs-table-wrap" role="region" aria-label="Failed payments" tabindex="0">
+      <table class="gs-table gs-table--danger gs-table--compact">
+        <thead>
+          <tr>
+            <th scope="col">Invoice</th>
+            <th scope="col" class="gs-num">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="gs-meta">INV-2026-0144</td>
+            <td class="gs-num">$12,900.00</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

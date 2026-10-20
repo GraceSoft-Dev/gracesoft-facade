@@ -54,6 +54,28 @@
       <p class="gs-alert__body">You have used 92% of your plan. <a href="#alerts">Upgrade</a></p>
     </div>
   </div>
+  <div class="gs-alert gs-alert--brand" role="status">
+    <svg
+      class="gs-alert__icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path
+        d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"
+      />
+    </svg>
+    <div class="gs-alert__content">
+      <p class="gs-alert__title">New in Capture</p>
+      <p class="gs-alert__body">
+        Projects can now be shared with a link. <a href="#alerts">See what's new</a>
+      </p>
+    </div>
+  </div>
   <div class="gs-alert gs-alert--danger" role="alert">
     <svg
       class="gs-alert__icon"
@@ -99,6 +121,9 @@
     <button type="button" class="gs-btn gs-btn--secondary" data-pg-toast="info">Info toast</button>
     <button type="button" class="gs-btn gs-btn--secondary" data-pg-toast="danger">
       Error toast
+    </button>
+    <button type="button" class="gs-btn gs-btn--secondary" data-pg-toast="brand">
+      Brand toast
     </button>
   </div>
 </div>

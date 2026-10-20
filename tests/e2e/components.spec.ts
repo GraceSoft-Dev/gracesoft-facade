@@ -131,7 +131,7 @@ test.describe('table', () => {
   test('scrolls horizontally inside its container on small screens', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await page.goto('/playground/components/table.html');
-    const wrap = page.locator('.gs-table-wrap');
+    const wrap = page.locator('.gs-table-wrap').first();
     const { scroll, client } = await wrap.evaluate((el) => ({
       scroll: el.scrollWidth,
       client: el.clientWidth,
@@ -193,6 +193,62 @@ test.describe('responsive', () => {
       });
     }
   }
+});
+
+test.describe('page shell', () => {
+  test('gs-page fills the viewport from the first paint; footer sits at the bottom', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 1400 });
+    // Check before any script runs: the layout is pure CSS.
+    await page.goto('/playground/reports/lighthouse-desktop.html', { waitUntil: 'commit' });
+    await page.waitForSelector('footer.gs-footer', { state: 'attached' });
+    await page.evaluate(() => document.fonts.ready);
+    const { bodyHeight, footerBottom, viewport } = await page.evaluate(() => ({
+      bodyHeight: document.body.getBoundingClientRect().height,
+      footerBottom: document.querySelector('footer')!.getBoundingClientRect().bottom,
+      viewport: window.innerHeight,
+    }));
+    expect(bodyHeight).toBeGreaterThanOrEqual(viewport);
+    expect(Math.round(footerBottom)).toBe(viewport);
+  });
+
+  test('footer links to the mobile and desktop Lighthouse reports', async ({ page, request }) => {
+    await page.goto('/playground/');
+    const reports = page.getByRole('navigation', { name: 'Lighthouse reports' });
+    for (const name of ['Lighthouse report (mobile)', 'Lighthouse report (desktop)']) {
+      const href = await reports.getByRole('link', { name }).getAttribute('href');
+      expect((await request.get(href!)).status(), name).toBe(200);
+    }
+  });
+});
+
+test.describe('colour variants', () => {
+  const bg = (page: import('@playwright/test').Page, selector: string) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((el) => getComputedStyle(el).backgroundColor);
+
+  test('cards, empty states, alerts, table headers and rows differ per colour', async ({
+    page,
+  }) => {
+    await page.goto('/playground/');
+    const variants = ['neutral', 'brand', 'success', 'warning', 'danger', 'info'];
+    const groups: Record<string, string[]> = {
+      card: variants.map((v) => `.gs-card--${v}`),
+      empty: variants.map((v) => `.gs-empty--${v}`),
+      row: variants.map((v) => `tr.gs-table__row--${v}`),
+    };
+    for (const [name, selectors] of Object.entries(groups)) {
+      const colours = await Promise.all(selectors.map((s) => bg(page, s)));
+      expect(new Set(colours).size, name).toBe(variants.length);
+    }
+    const brandAlert = await bg(page, '.gs-alert--brand');
+    const infoAlert = await bg(page, '.gs-alert--info');
+    expect(brandAlert).not.toBe(infoAlert);
+    expect(await bg(page, '.gs-table--brand thead th')).toBe(brandAlert);
+  });
 });
 
 test.describe('motion', () => {

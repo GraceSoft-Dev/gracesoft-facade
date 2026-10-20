@@ -128,28 +128,29 @@ Two scales carry the brand: **Purple** and **Black**. Dark mode is a different a
 
 **Always use role tokens in product code.** They switch automatically between light and dark. Palette tokens are for illustration only.
 
-| Role                   | Token                                     | Light         | Dark                   | Tailwind               |
-| ---------------------- | ----------------------------------------- | ------------- | ---------------------- | ---------------------- |
-| Page background        | `--gs-bg`                                 | White         | Black 950              | `bg-bg`                |
-| Alternate background   | `--gs-bg-alt`                             | Black 50      | Black 900              | `bg-bg-alt`            |
-| Card / elevated        | `--gs-surface`                            | White         | Black 900              | `bg-surface`           |
-| Hover surface          | `--gs-surface-hover`                      | Black 100     | Black 800              | `bg-surface-hover`     |
-| Pressed surface        | `--gs-surface-active`                     | Black 200     | Black 700              | —                      |
-| Modal backdrop         | `--gs-overlay`                            | 50% black     | 70% black              | `bg-overlay`           |
-| Divider (decorative)   | `--gs-border`                             | Black 200     | Black 700              | `border-border`        |
-| Control border (≥3:1)  | `--gs-border-strong`                      | Black 500     | Black 500              | `border-border-strong` |
-| Text                   | `--gs-text`                               | Black 900     | Black 50               | `text-fg`              |
-| Muted text             | `--gs-text-muted`                         | Black 700     | Black 300              | `text-fg-muted`        |
-| Disabled / placeholder | `--gs-text-disabled`                      | Black 500     | Black 500              | `text-fg-disabled`     |
-| Inverse text           | `--gs-text-inverse`                       | Black 50      | Black 900              | `text-fg-inverse`      |
-| Brand                  | `--gs-brand`                              | Purple 600    | Purple 600             | `bg-brand`             |
-| Accent fill            | `--gs-accent`                             | Purple 600    | Purple 600             | `bg-accent`            |
-| Text on accent         | `--gs-accent-contrast`                    | White         | Black 50               | `text-accent-contrast` |
-| Accent hover / pressed | `--gs-accent-hover`, `--gs-accent-active` | derived       | derived                | `bg-accent-hover`      |
-| Links / accent text    | `--gs-accent-text`                        | Purple 600    | ≈ Purple 300 (derived) | `text-accent-text`     |
-| Link hover             | `--gs-accent-text-hover`                  | derived       | ≈ Purple 200 (derived) | —                      |
-| Accent tint            | `--gs-accent-subtle`                      | derived       | derived                | `bg-accent-subtle`     |
-| Focus ring             | `--gs-focus-ring`                         | = accent text | = accent text          | `ring-focus`           |
+| Role                       | Token                                     | Light         | Dark                   | Tailwind               |
+| -------------------------- | ----------------------------------------- | ------------- | ---------------------- | ---------------------- |
+| Page background            | `--gs-bg`                                 | White         | Black 950              | `bg-bg`                |
+| Alternate background       | `--gs-bg-alt`                             | Black 50      | Black 900              | `bg-bg-alt`            |
+| Card / elevated            | `--gs-surface`                            | White         | Black 900              | `bg-surface`           |
+| Hover surface              | `--gs-surface-hover`                      | Black 100     | Black 800              | `bg-surface-hover`     |
+| Pressed surface            | `--gs-surface-active`                     | Black 200     | Black 700              | —                      |
+| Modal backdrop             | `--gs-overlay`                            | 50% black     | 70% black              | `bg-overlay`           |
+| Divider (decorative)       | `--gs-border`                             | Black 200     | Black 700              | `border-border`        |
+| Control border (≥3:1)      | `--gs-border-strong`                      | Black 500     | Black 500              | `border-border-strong` |
+| Text                       | `--gs-text`                               | Black 900     | Black 50               | `text-fg`              |
+| Muted text                 | `--gs-text-muted`                         | Black 700     | Black 300              | `text-fg-muted`        |
+| Disabled / placeholder     | `--gs-text-disabled`                      | Black 500     | Black 500              | `text-fg-disabled`     |
+| Inverse text               | `--gs-text-inverse`                       | Black 50      | Black 900              | `text-fg-inverse`      |
+| Brand                      | `--gs-brand`                              | Purple 600    | Purple 600             | `bg-brand`             |
+| Accent fill                | `--gs-accent`                             | Purple 600    | Purple 600             | `bg-accent`            |
+| Text on accent             | `--gs-accent-contrast`                    | White         | Black 50               | `text-accent-contrast` |
+| Accent hover / pressed     | `--gs-accent-hover`, `--gs-accent-active` | derived       | derived                | `bg-accent-hover`      |
+| Links / accent text        | `--gs-accent-text`                        | Purple 600    | ≈ Purple 300 (derived) | `text-accent-text`     |
+| Link hover                 | `--gs-accent-text-hover`                  | derived       | ≈ Purple 200 (derived) | —                      |
+| Accent tint                | `--gs-accent-subtle`                      | derived       | derived                | `bg-accent-subtle`     |
+| Accent border (decorative) | `--gs-accent-border`                      | derived       | derived                | `border-accent-border` |
+| Focus ring                 | `--gs-focus-ring`                         | = accent text | = accent text          | `ring-focus`           |
 
 Semantic roles exist for `success`, `warning`, `danger` and `info`, each with five tokens:
 
@@ -251,7 +252,7 @@ Variants `gs-btn--primary` (one per view, the main action), `gs-btn--secondary` 
 
 ### Cards: `gs-card`
 
-Parts `gs-card__header`, `gs-card__title`, `gs-card__subtitle`, `gs-card__body`, `gs-card__footer`, `gs-card__media`. Modifiers `gs-card--elevated`, `gs-card--flat`, `gs-card--interactive` (make the whole card a target with `gs-card__link`).
+Parts `gs-card__header`, `gs-card__title`, `gs-card__subtitle`, `gs-card__body`, `gs-card__footer`, `gs-card__media`. Modifiers `gs-card--elevated`, `gs-card--flat`, `gs-card--interactive` (make the whole card a target with `gs-card__link`). Colours tint the surface, border, title and footer: `gs-card--neutral`, `gs-card--brand` (brand purple; feature or recommended option), `gs-card--success`, `gs-card--warning`, `gs-card--danger`, `gs-card--info`. Combined with `--flat` or `--elevated`, a colour keeps its tint and drops the border.
 
 ### Badges and tags
 
@@ -259,7 +260,7 @@ Parts `gs-card__header`, `gs-card__title`, `gs-card__subtitle`, `gs-card__body`,
 
 ### Alerts and toasts
 
-`gs-alert` with `gs-alert--info` (the default look), `gs-alert--success`, `gs-alert--warning`, `gs-alert--danger`, `gs-alert--neutral`; parts `gs-alert__icon`, `gs-alert__content`, `gs-alert__title`, `gs-alert__body`, `gs-alert__close`. Use `role="status"`, or `role="alert"` only for urgent errors. Toasts (`toast(message, { variant, title })`) appear in `gs-toast-region` as `gs-toast`, are announced politely, never take focus and dismiss after 5 seconds (paused on hover/focus). Never put the only copy of important information in a toast.
+`gs-alert` with `gs-alert--info` (the default look), `gs-alert--success`, `gs-alert--warning`, `gs-alert--danger`, `gs-alert--neutral`, `gs-alert--brand` (brand purple: announcements and product news, not status); parts `gs-alert__icon`, `gs-alert__content`, `gs-alert__title`, `gs-alert__body`, `gs-alert__close`. Use `role="status"`, or `role="alert"` only for urgent errors. Toasts (`toast(message, { variant, title })`) appear in `gs-toast-region` as `gs-toast`, are announced politely, never take focus and dismiss after 5 seconds (paused on hover/focus). Never put the only copy of important information in a toast.
 
 ### Dialog: `gs-dialog`
 
@@ -271,15 +272,15 @@ Native `<dialog>` with `gs-dialog__header`, `gs-dialog__title`, `gs-dialog__clos
 
 ### Footer: `gs-footer`
 
-`gs-footer__inner` with `gs-footer__brand` (+ `gs-footer__tagline`), `gs-footer__links` (always Terms of Service and Privacy Policy) and `gs-footer__meta` (copyright).
+`gs-footer__inner` with `gs-footer__brand` (+ `gs-footer__tagline`), `gs-footer__links` (always Terms of Service and Privacy Policy; add more `gs-footer__links` groups, each with its own `aria-label`, e.g. the playground's "Lighthouse reports" links for mobile and desktop) and `gs-footer__meta` (copyright).
 
 ### Table: `gs-table`
 
-Always wrap in `gs-table-wrap` (`role="region"`, `aria-label`, `tabindex="0"`) so it scrolls on small screens. Modifiers `gs-table--striped`, `gs-table--hover`, `gs-table--compact`; right-align numbers with `gs-num`.
+Always wrap in `gs-table-wrap` (`role="region"`, `aria-label`, `tabindex="0"`) so it scrolls on small screens. Modifiers `gs-table--striped`, `gs-table--hover`, `gs-table--compact`; right-align numbers with `gs-num`. Table colours tint the header and frame: `gs-table--neutral`, `gs-table--brand`, `gs-table--success`, `gs-table--warning`, `gs-table--danger`, `gs-table--info`. Row colours highlight single rows (they override striping; hover still shows): `gs-table__row--neutral`, `gs-table__row--brand`, `gs-table__row--success`, `gs-table__row--warning`, `gs-table__row--danger`, `gs-table__row--info`. Pair status colours with text (never colour alone).
 
 ### Empty state: `gs-empty`
 
-`gs-empty__icon`, `gs-empty__title`, `gs-empty__body`, `gs-empty__actions`. Explain what will appear and offer the next step.
+`gs-empty__icon`, `gs-empty__title`, `gs-empty__body`, `gs-empty__actions`. Explain what will appear and offer the next step. Muted colours (a soft tint, coloured dashed border and icon): `gs-empty--neutral`, `gs-empty--brand` (onboarding, first run), `gs-empty--success` (all done), `gs-empty--warning`, `gs-empty--danger` (failed to load), `gs-empty--info`.
 
 ### Pricing: `gs-pricing`
 
@@ -287,7 +288,7 @@ A grid of `gs-plan` (feature one with `gs-plan--featured` and `gs-plan__flag`). 
 
 ### Brand, theme and utilities
 
-`gs-logo`, `gs-logo--wordmark`, `gs-logo-swap`, `gs-logo-swap__light`, `gs-logo-swap__dark`; `gs-theme-toggle` with `gs-theme-toggle__icon`, `gs-theme-toggle__icon--light`, `gs-theme-toggle__icon--dark`, `gs-theme-toggle__icon--system`; `gs-theme-switch`; `gs-banner`. Utilities: `gs-container`, `gs-display` (headline type), `gs-meta` (technical metadata), `gs-sr-only` (screen-reader only), `gs-skip-link`.
+`gs-logo`, `gs-logo--wordmark`, `gs-logo-swap`, `gs-logo-swap__light`, `gs-logo-swap__dark`; `gs-theme-toggle` with `gs-theme-toggle__icon`, `gs-theme-toggle__icon--light`, `gs-theme-toggle__icon--dark`, `gs-theme-toggle__icon--system`; `gs-theme-switch`; `gs-banner`. Utilities: `gs-page` (on `<body>`: fills the viewport from first paint so the footer sits at the bottom; `<main>` or `gs-page__main` takes the spare height), `gs-container`, `gs-display` (headline type), `gs-meta` (technical metadata), `gs-sr-only` (screen-reader only), `gs-skip-link`.
 
 ### Icons
 

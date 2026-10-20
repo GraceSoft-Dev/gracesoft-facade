@@ -4,7 +4,8 @@
  *     <svg class="gs-alert__icon" aria-hidden="true">…</svg>
  *     <div class="gs-alert__content"><p class="gs-alert__title">Saved</p><p class="gs-alert__body">…</p></div>
  *   </div>
- *   Use role="alert" only for urgent errors. Variants: --info (default), --success, --warning, --danger, --neutral
+ *   Use role="alert" only for urgent errors.
+ *   Variants: --info (default), --success, --warning, --danger, --neutral, --brand (brand purple)
  *
  * gs-toast: transient message in a .gs-toast-region (created by toast() in facade.js).
  */
@@ -55,6 +56,13 @@
     --gs-alert-bg: var(--gs-bg-alt);
     --gs-alert-border: var(--gs-border);
     --gs-alert-accent: var(--gs-text-muted);
+  }
+
+  /* Brand purple (follows the product accent when one is set). */
+  .gs-alert--brand {
+    --gs-alert-bg: var(--gs-accent-subtle);
+    --gs-alert-border: var(--gs-accent-border);
+    --gs-alert-accent: var(--gs-accent-text);
   }
 
   .gs-alert__icon {

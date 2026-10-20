@@ -148,7 +148,13 @@ fieldset.pg-row {
 }
 
 .pg-code {
+  box-sizing: border-box;
+  max-inline-size: 100%;
   margin: 0;
+
+  /* Wrap long commands rather than scroll: no unreachable scroll region for keyboard users. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   padding: var(--gs-space-3) var(--gs-space-4);
   border-radius: var(--gs-radius-md);
   background-color: var(--gs-bg-alt);

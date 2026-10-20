@@ -86,6 +86,10 @@ class ComponentsTest extends TestCase
         $this->assertStringContainsString('class="gs-alert gs-alert--danger"', $alert);
         $this->assertStringContainsString('role="alert"', $alert);
         $this->assertStringContainsString('<p class="gs-alert__title">Payment failed</p>', $alert);
+        $brand = $this->render('<x-gs::alert variant="brand" title="New">Shared links.</x-gs::alert>');
+        $this->assertStringContainsString('class="gs-alert gs-alert--brand"', $brand);
+        $this->assertStringContainsString('role="status"', $brand);
+        $this->assertStringContainsString('M9.94 15.5', $brand);
         $this->assertStringContainsString(
             '<h3 class="gs-empty__title">No projects</h3>',
             $this->render('<x-gs::empty title="No projects">Create one.</x-gs::empty>'),

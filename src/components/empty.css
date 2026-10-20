@@ -6,18 +6,68 @@
  *     <p class="gs-empty__body">Create your first project to get started.</p>
  *     <div class="gs-empty__actions"><a class="gs-btn gs-btn--primary" href="/new">New project</a></div>
  *   </div>
+ * Muted colours: --neutral, --brand, --success, --warning, --danger, --info. The tint is the
+ * semantic subtle colour softened halfway towards the page background, which only moves it further
+ * from the text colour, so contrast stays above the tested subtle pairs.
  */
 @layer components {
   .gs-empty {
+    --gs-empty-bg: transparent;
+    --gs-empty-border: var(--gs-border-strong);
+    --gs-empty-icon-bg: var(--gs-accent-subtle);
+    --gs-empty-icon-fg: var(--gs-accent-text);
+
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--gs-space-2);
     padding: var(--gs-space-12) var(--gs-space-6);
-    border: var(--gs-border-width) dashed var(--gs-border-strong);
+    border: var(--gs-border-width) dashed var(--gs-empty-border);
     border-radius: var(--gs-radius-lg);
+    background-color: var(--gs-empty-bg);
     color: var(--gs-text);
     text-align: center;
+  }
+
+  .gs-empty--neutral {
+    --gs-empty-bg: var(--gs-bg-alt);
+    --gs-empty-icon-bg: var(--gs-surface-hover);
+    --gs-empty-icon-fg: var(--gs-text-muted);
+  }
+
+  .gs-empty--brand {
+    --gs-empty-bg: color-mix(in srgb, var(--gs-accent-subtle) 50%, var(--gs-bg));
+    --gs-empty-border: var(--gs-accent-border);
+    --gs-empty-icon-bg: var(--gs-surface);
+    --gs-empty-icon-fg: var(--gs-accent-text);
+  }
+
+  .gs-empty--success {
+    --gs-empty-bg: color-mix(in srgb, var(--gs-success-subtle) 50%, var(--gs-bg));
+    --gs-empty-border: var(--gs-success-border);
+    --gs-empty-icon-bg: var(--gs-surface);
+    --gs-empty-icon-fg: var(--gs-success-text);
+  }
+
+  .gs-empty--warning {
+    --gs-empty-bg: color-mix(in srgb, var(--gs-warning-subtle) 50%, var(--gs-bg));
+    --gs-empty-border: var(--gs-warning-border);
+    --gs-empty-icon-bg: var(--gs-surface);
+    --gs-empty-icon-fg: var(--gs-warning-text);
+  }
+
+  .gs-empty--danger {
+    --gs-empty-bg: color-mix(in srgb, var(--gs-danger-subtle) 50%, var(--gs-bg));
+    --gs-empty-border: var(--gs-danger-border);
+    --gs-empty-icon-bg: var(--gs-surface);
+    --gs-empty-icon-fg: var(--gs-danger-text);
+  }
+
+  .gs-empty--info {
+    --gs-empty-bg: color-mix(in srgb, var(--gs-info-subtle) 50%, var(--gs-bg));
+    --gs-empty-border: var(--gs-info-border);
+    --gs-empty-icon-bg: var(--gs-surface);
+    --gs-empty-icon-fg: var(--gs-info-text);
   }
 
   .gs-empty__icon {
@@ -28,8 +78,8 @@
     block-size: 3rem;
     margin-block-end: var(--gs-space-2);
     border-radius: var(--gs-radius-full);
-    background-color: var(--gs-accent-subtle);
-    color: var(--gs-accent-text);
+    background-color: var(--gs-empty-icon-bg);
+    color: var(--gs-empty-icon-fg);
   }
 
   .gs-empty__icon svg {

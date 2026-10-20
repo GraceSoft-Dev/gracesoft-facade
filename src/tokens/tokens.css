@@ -112,6 +112,12 @@
     color-mix(in srgb, var(--gs-accent) 8%, var(--gs-white)),
     color-mix(in srgb, var(--gs-accent) 22%, var(--gs-black-950))
   );
+
+  /* Decorative border for accent-tinted surfaces (brand alerts, cards, tables, empty states). */
+  --gs-accent-border: light-dark(
+    color-mix(in srgb, var(--gs-accent) 35%, var(--gs-white)),
+    color-mix(in srgb, var(--gs-accent) 70%, var(--gs-black-950))
+  );
   --gs-focus-ring: var(--gs-accent-text);
 
   /* ── Role tokens: semantic ────────────────────────────────────── */

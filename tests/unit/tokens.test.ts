@@ -24,11 +24,15 @@ function pairs(): [string, string, number][] {
   list.push(['--gs-danger-contrast', '--gs-danger-active', 4.5]);
   list.push(['--gs-accent-text', '--gs-accent-subtle', 4.5]);
   list.push(['--gs-text', '--gs-accent-subtle', 4.5]);
+  list.push(['--gs-text-muted', '--gs-accent-subtle', 4.5]);
+  list.push(['--gs-text-muted', '--gs-surface-active', 3]);
   list.push(['--gs-text-inverse', '--gs-text', 4.5]);
   for (const s of ['success', 'warning', 'danger', 'info']) {
     list.push([`--gs-${s}-contrast`, `--gs-${s}`, 4.5]);
     list.push([`--gs-${s}-text`, `--gs-${s}-subtle`, 4.5]);
     list.push(['--gs-text', `--gs-${s}-subtle`, 4.5]);
+    // Coloured cards, tables, rows and empty states put muted text on tinted backgrounds.
+    list.push(['--gs-text-muted', `--gs-${s}-subtle`, 4.5]);
   }
   list.push(['--gs-danger-contrast', '--gs-danger-hover', 4.5]);
   return list;
@@ -50,6 +54,7 @@ describe('tokens.css', () => {
       '--gs-accent-text',
       '--gs-accent-text-hover',
       '--gs-accent-subtle',
+      '--gs-accent-border',
       '--gs-shadow-color',
       '--gs-shadow-color-strong',
       ...['success', 'warning', 'danger', 'info'].flatMap((s) =>

@@ -104,7 +104,7 @@ const page = `<!doctype html>
     <link rel="stylesheet" href="/playground/guide/guide.css" />
     <script type="module" src="/dist/facade.js"></script>
   </head>
-  <body>
+  <body class="gs-page">
     <a class="gs-skip-link" href="#guide">Skip to content</a>
     <header class="gs-header">
       <div class="gs-header__inner">
@@ -132,6 +132,10 @@ const page = `<!doctype html>
     </main>
     <footer class="gs-footer">
       <div class="gs-footer__inner">
+        <nav class="gs-footer__links" aria-label="Lighthouse reports">
+          <a href="/playground/reports/lighthouse-mobile.html">Lighthouse report (mobile)</a>
+          <a href="/playground/reports/lighthouse-desktop.html">Lighthouse report (desktop)</a>
+        </nav>
         <p class="gs-footer__meta">Generated from docs/BRAND.md · GraceSoft Facade</p>
       </div>
     </footer>

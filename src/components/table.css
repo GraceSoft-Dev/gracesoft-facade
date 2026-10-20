@@ -4,11 +4,15 @@
  *     <table class="gs-table">…</table>
  *   </div>
  * Modifiers: --striped, --hover, --compact · Cells: .gs-num (right-aligned, tabular figures)
+ * Table colours (header + frame): --neutral, --brand, --success, --warning, --danger, --info
+ * Row colours: <tr class="gs-table__row--brand"> (also --neutral, --success, --warning, --danger, --info)
  */
 @layer components {
   .gs-table-wrap {
+    --gs-table-frame: var(--gs-border);
+
     max-inline-size: 100%;
-    border: var(--gs-border-width) solid var(--gs-border);
+    border: var(--gs-border-width) solid var(--gs-table-frame);
     border-radius: var(--gs-radius-lg);
     background-color: var(--gs-surface);
     overflow-x: auto;
@@ -20,6 +24,9 @@
   }
 
   .gs-table {
+    --gs-table-head-bg: var(--gs-bg-alt);
+    --gs-table-head-fg: var(--gs-text-muted);
+
     inline-size: 100%;
     border-collapse: collapse;
     color: var(--gs-text);
@@ -41,8 +48,8 @@
   }
 
   .gs-table thead th {
-    background-color: var(--gs-bg-alt);
-    color: var(--gs-text-muted);
+    background-color: var(--gs-table-head-bg);
+    color: var(--gs-table-head-fg);
     font-size: var(--gs-text-xs);
     font-weight: var(--gs-font-weight-semibold);
     letter-spacing: var(--gs-tracking-wide);
@@ -56,6 +63,88 @@
 
   .gs-table--striped tbody tr:nth-child(even) {
     background-color: var(--gs-bg-alt);
+  }
+
+  /* ── Table colours: tinted header, matching frame ───────────────── */
+
+  .gs-table--neutral {
+    --gs-table-head-bg: var(--gs-surface-hover);
+    --gs-table-head-fg: var(--gs-text);
+  }
+
+  .gs-table--brand {
+    --gs-table-head-bg: var(--gs-accent-subtle);
+    --gs-table-head-fg: var(--gs-accent-text);
+  }
+
+  .gs-table--success {
+    --gs-table-head-bg: var(--gs-success-subtle);
+    --gs-table-head-fg: var(--gs-success-text);
+  }
+
+  .gs-table--warning {
+    --gs-table-head-bg: var(--gs-warning-subtle);
+    --gs-table-head-fg: var(--gs-warning-text);
+  }
+
+  .gs-table--danger {
+    --gs-table-head-bg: var(--gs-danger-subtle);
+    --gs-table-head-fg: var(--gs-danger-text);
+  }
+
+  .gs-table--info {
+    --gs-table-head-bg: var(--gs-info-subtle);
+    --gs-table-head-fg: var(--gs-info-text);
+  }
+
+  .gs-table-wrap:has(> .gs-table--neutral) {
+    --gs-table-frame: var(--gs-border-strong);
+  }
+
+  .gs-table-wrap:has(> .gs-table--brand) {
+    --gs-table-frame: var(--gs-accent-border);
+  }
+
+  .gs-table-wrap:has(> .gs-table--success) {
+    --gs-table-frame: var(--gs-success-border);
+  }
+
+  .gs-table-wrap:has(> .gs-table--warning) {
+    --gs-table-frame: var(--gs-warning-border);
+  }
+
+  .gs-table-wrap:has(> .gs-table--danger) {
+    --gs-table-frame: var(--gs-danger-border);
+  }
+
+  .gs-table-wrap:has(> .gs-table--info) {
+    --gs-table-frame: var(--gs-info-border);
+  }
+
+  /* ── Row colours (after striping so they win; before hover so hover still shows) ── */
+
+  .gs-table tbody tr.gs-table__row--neutral {
+    background-color: var(--gs-bg-alt);
+  }
+
+  .gs-table tbody tr.gs-table__row--brand {
+    background-color: var(--gs-accent-subtle);
+  }
+
+  .gs-table tbody tr.gs-table__row--success {
+    background-color: var(--gs-success-subtle);
+  }
+
+  .gs-table tbody tr.gs-table__row--warning {
+    background-color: var(--gs-warning-subtle);
+  }
+
+  .gs-table tbody tr.gs-table__row--danger {
+    background-color: var(--gs-danger-subtle);
+  }
+
+  .gs-table tbody tr.gs-table__row--info {
+    background-color: var(--gs-info-subtle);
   }
 
   .gs-table--hover tbody tr:hover {

@@ -30,6 +30,8 @@ export function playgroundPages(): string[] {
       '/playground/brand.html',
       '/playground/tokens-only.html',
       '/playground/guide/',
+      '/playground/reports/lighthouse-mobile.html',
+      '/playground/reports/lighthouse-desktop.html',
     ];
   }
 }

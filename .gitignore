@@ -173,3 +173,5 @@ adapters/blade/vendor/
 adapters/blade/composer.lock
 adapters/blade/.phpunit.cache/
 
+playground/reports/
+

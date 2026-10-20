@@ -28,6 +28,20 @@
     color: var(--gs-text-muted);
   }
 
+  /* Page shell: fills the viewport from first paint, so the footer sits at the bottom of short
+     pages. Put it on <body> (or a root wrapper); <main> (or .gs-page__main) takes the spare height. */
+  .gs-page {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
+  }
+
+  .gs-page > main,
+  .gs-page__main {
+    flex: 1 0 auto;
+  }
+
   .gs-container {
     width: 100%;
     max-width: var(--gs-container-xl);

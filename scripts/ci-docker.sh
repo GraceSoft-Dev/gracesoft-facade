@@ -19,6 +19,7 @@ pnpm install --frozen-lockfile
 pnpm lint
 pnpm build
 pnpm typecheck
+pnpm size
 pnpm --filter "./examples/*" build
 pnpm test
 if [ "${UPDATE_SNAPSHOTS:-0}" = "1" ]; then

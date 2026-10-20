@@ -47,6 +47,7 @@ document.addEventListener('click', (event) => {
       success: ['Saved', 'Your settings were updated.'],
       info: ['Heads up', 'A new version is available.'],
       danger: ['Upload failed', 'The file is larger than 25 MB.'],
+      brand: ['New in Capture', 'Projects can now be shared with a link.'],
     };
     const [title, message] = messages[variant];
     toast(message, { variant, title });
