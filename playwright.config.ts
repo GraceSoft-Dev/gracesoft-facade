@@ -14,7 +14,8 @@ export default defineConfig({
   snapshotPathTemplate: '{testDir}/__screenshots__/{platform}/{testFilePath}/{arg}{ext}',
   expect: {
     // Long full-page captures (the brand guide) can exceed the 5s default under parallel load.
-    toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: 'disabled', timeout: 15_000 },
+    timeout: 15_000,
+    toHaveScreenshot: { maxDiffPixelRatio: 0.01, animations: 'disabled' },
   },
   use: {
     baseURL: `http://localhost:${PORT}`,
