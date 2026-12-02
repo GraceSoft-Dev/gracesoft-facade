@@ -1,7 +1,7 @@
 # GraceSoft Facade — 02 · Milestones
 
 > Delivery plan from empty repo to v1.0. Each milestone ends with clear **exit criteria**; don't start the next one until they pass.
-> Status: **M0–M7, M10 (Blade) implemented; M8 and the M9 publish need a person** · Owner: D.L. · Last updated: 2026-10-19 · Log: `docs/PROGRESS.md`
+> Status: **Stable**: `@gracesoft-dev/facade@1.0.0` published 2026-10-20 and declared stable 2026-12-02. Still open: M8 pilot, M6 playground hosting, manual checklist items. · Owner: D.L. · Last updated: 2026-12-02 · Log: `docs/PROGRESS.md`
 
 ---
 
@@ -136,7 +136,7 @@ Build in this order, each with light/dark/disabled/focus states:
 
 - [ ] All checklist items in `03-test-checklist.md` pass — all 🤖 items automated and green; manual browser/device items remain
 - [x] Changelog + migration notes (`CHANGELOG.md`, pending `.changeset/facade-v1.md` major bump)
-- [ ] Tag and publish `1.0.0` — after M8; blocked until the package scope matches the GitHub owner (see PROGRESS)
+- [x] Tag and publish `1.0.0` — published to GitHub Packages as `@gracesoft-dev/facade@1.0.0` on 2026-10-20 (ahead of the M8 pilot); declared stable 2026-12-02
 - [ ] Build-in-public post / LinkedIn announcement
 
 **Exit criteria:** `@gracesoft-dev/facade@1.0.0` published; Footing depends on it.

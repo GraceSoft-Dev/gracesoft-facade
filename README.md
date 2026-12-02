@@ -5,6 +5,8 @@ theming, Lucide + Phosphor icons, brand assets and product-stage tags for every 
 Works with Tailwind CSS v4 or without any build step. No third-party requests, strict-CSP friendly;
 the only dependencies are the two icon libraries (SVG assets, no runtime JS).
 
+**Status: stable.** `@gracesoft-dev/facade@1.0.0` is published on GitHub Packages. Setup: [docs/USING-FACADE.md](docs/USING-FACADE.md).
+
 ```css
 /* app.css (Laravel, SvelteKit, Astro, React…) */
 @import '@gracesoft-dev/facade/tailwind.css';

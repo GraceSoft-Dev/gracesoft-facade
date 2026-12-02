@@ -14,14 +14,14 @@ Checklist boxes are ticked in that file as each milestone lands; this file recor
 | M6 Playground              | ✅ Done (deploy pending: needs hosting)      |
 | M7 Brand guideline & rules | ✅ Done (AI smoke test: needs fresh session) |
 | M8 Pilot adoption          | ⏸ Waiting: needs a pilot product repo        |
-| M9 v1.0 release            | 🟡 Prepared; publish blocked (see M9)        |
+| M9 v1.0 release            | ✅ 1.0.0 published 2026-10-20; stable        |
 | M10 Adapters               | ✅ Blade done (split repo to publish)        |
 
 ### What still needs a person
 
 1. **M8 pilot:** choose the pilot (Footing or Capture), integrate using `docs/INTEGRATION.md` and remove local styles. Neither repo is on this machine.
-2. **Package scope:** resolved in code (2026-10-20). The org is `GraceSoft-Dev` (`GraceSoft` was taken) and the package is now `@gracesoft-dev/facade`. Still to do by hand: transfer the repo from `gsDavina` to `GraceSoft-Dev`, then run `git remote set-url origin https://github.com/GraceSoft-Dev/gracesoft-facade.git`.
-3. **Publish 1.0.0** after the pilot: run the `Release` workflow (the pending changeset bumps to 1.0.0).
+2. ~~**Package scope**~~: done. Repo transferred to `GraceSoft-Dev`; package is `@gracesoft-dev/facade`.
+3. ~~**Publish 1.0.0**~~: done. Published 2026-10-20 (before the pilot); declared **stable** 2026-12-02.
 4. **Deploy the playground and brand webpage:** enable GitHub Pages and run `Deploy playground`, or host `site/` at `preview.gracesoft.dev/facade` (`BASE=/facade/ pnpm build:site`).
 5. **Blade adapter:** split `adapters/blade` into its own repo or put it on Packagist.
 6. **Manual checks** in `_internal-docs/03-test-checklist.md`: Firefox, Safari, a mobile device, a screen reader, favicon/iOS icon, link previews, and the fresh-session AI smoke test (`docs/AI-SMOKE-TEST.md`).
@@ -310,3 +310,10 @@ The first `Release` run on GitHub failed with _Found changeset … for package @
 Follow-up: `changeset status` failed in CI (it needs git history to diff against `main`; CI checks out one commit), and `status --since=HEAD` doesn't catch the workspace error. CI now runs the real `changeset version` and then `git checkout -- .`. Verified locally that this fails on the old workspace config and passes on the fixed one.
 
 Follow-up 2: the CI dry run failed on the "Version packages" PR itself (_No unreleased changesets found_), because that branch has already consumed them. The step now runs only when `.changeset/` holds a changeset other than README; tested in Linux against both `main` and `changeset-release/main`. The Release workflow itself worked: it opened the PR with version **1.0.0**.
+
+## Declared stable (2026-12-02)
+
+- `@gracesoft-dev/facade@1.0.0` was published to GitHub Packages on 2026-10-20 (dist-tag `latest`). The project is now flagged **stable**.
+- Status lines updated: `README.md`, `_internal-docs/01-tech-stack.md`, `02-milestones.md` (M9 publish ticked), `03-test-checklist.md` (1.0.0 sign-off row).
+- The playground itself now runs as `stable`, so pages show no beta badge or banner. The stage selector in the controls bar still previews every stage, and the Brand & stage demo page (`playground/brand.html`) stays on `beta` on purpose, since it demonstrates the feature.
+- Still open (not blockers for stable): M8 pilot in a real product, hosting the playground/brand page, Blade adapter repo split, and the manual browser/device/screen-reader checks and AI smoke test.

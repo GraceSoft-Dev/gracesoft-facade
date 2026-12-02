@@ -1,7 +1,7 @@
 # GraceSoft Facade — 03 · Test Checklist
 
 > Release gate for every Facade version. Items marked 🤖 are automated in CI; everything else is checked manually in the playground.
-> Status: **In progress (0.1.0)** · Owner: D.L. · Last updated: 2026-10-19
+> Status: **Stable (1.0.0)** · Owner: D.L. · Last updated: 2026-12-02
 >
 > Ticked items were verified on 2026-10-19; the test or method is noted in _italics_. Unticked items need a person, a device or an external service.
 
@@ -146,3 +146,4 @@ Component-specific:
 | Version | Date       | Browsers tested                        | Failures / notes                                                                 | Signed off |
 | ------- | ---------- | -------------------------------------- | -------------------------------------------------------------------------------- | ---------- |
 | 0.1.0   | 2026-10-19 | Chromium (Windows, Linux via Docker)   | All automated items green. Manual items above, AI smoke test, publishing pending | —          |
+| 1.0.0   | 2026-12-02 | Chromium (Windows, Linux via Docker)   | Published 2026-10-20, declared stable 2026-12-02. All automated items green; manual browser/device items and AI smoke test not yet recorded here | D.L. (stable) |

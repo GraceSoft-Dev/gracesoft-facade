@@ -1,7 +1,7 @@
 # GraceSoft Facade — 01 · Tech Stack
 
 > GraceSoft's shared UI framework: brand tokens, components, theming and brand assets for every GraceSoft product.
-> Status: **Planning** · Owner: D.L. · Last updated: 2026-10-19
+> Status: **Stable** (v1.0.0, published 2026-10-20) · Owner: D.L. · Last updated: 2026-12-02
 
 ---
 
