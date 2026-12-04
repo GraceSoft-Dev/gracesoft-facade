@@ -1,0 +1,1553 @@
+{
+  "$comment": "V2 migration map: every public v1 name → its v2 name. tokens.to = v2 token (rewritten by `facade migrate`); to null + value = no v2 equivalent, the compat file defines it from value. Classes stay as deprecated aliases for 2.x and are removed in 3.0.",
+  "version": 1,
+  "from": "1.0.0",
+  "tokens": {
+    "--gs-amber-100": {
+      "to": "--gs-color-amber-100",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-amber-300": {
+      "to": "--gs-color-amber-300",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-amber-50": {
+      "to": "--gs-color-amber-50",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-amber-600": {
+      "to": "--gs-color-amber-600",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-amber-700": {
+      "to": "--gs-color-amber-700",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-amber-900": {
+      "to": "--gs-color-amber-900",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-black-100": {
+      "to": "--gs-color-black-100"
+    },
+    "--gs-black-200": {
+      "to": "--gs-color-black-200"
+    },
+    "--gs-black-300": {
+      "to": "--gs-color-black-300"
+    },
+    "--gs-black-400": {
+      "to": "--gs-color-black-400"
+    },
+    "--gs-black-50": {
+      "to": "--gs-color-black-50"
+    },
+    "--gs-black-500": {
+      "to": "--gs-color-black-500"
+    },
+    "--gs-black-600": {
+      "to": "--gs-color-black-600"
+    },
+    "--gs-black-700": {
+      "to": "--gs-color-black-700"
+    },
+    "--gs-black-800": {
+      "to": "--gs-color-black-800"
+    },
+    "--gs-black-900": {
+      "to": "--gs-color-black-900"
+    },
+    "--gs-black-950": {
+      "to": "--gs-color-black-950"
+    },
+    "--gs-blue-100": {
+      "to": "--gs-color-blue-100",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-blue-300": {
+      "to": "--gs-color-blue-300",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-blue-50": {
+      "to": "--gs-color-blue-50",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-blue-600": {
+      "to": "--gs-color-blue-600",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-blue-700": {
+      "to": "--gs-color-blue-700",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-blue-900": {
+      "to": "--gs-color-blue-900",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-green-100": {
+      "to": "--gs-color-green-100",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-green-300": {
+      "to": "--gs-color-green-300",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-green-50": {
+      "to": "--gs-color-green-50",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-green-600": {
+      "to": "--gs-color-green-600",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-green-700": {
+      "to": "--gs-color-green-700",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-green-900": {
+      "to": "--gs-color-green-900",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-purple-100": {
+      "to": "--gs-color-purple-100"
+    },
+    "--gs-purple-200": {
+      "to": "--gs-color-purple-200"
+    },
+    "--gs-purple-300": {
+      "to": "--gs-color-purple-300"
+    },
+    "--gs-purple-400": {
+      "to": "--gs-color-purple-400"
+    },
+    "--gs-purple-50": {
+      "to": "--gs-color-purple-50"
+    },
+    "--gs-purple-500": {
+      "to": "--gs-color-purple-500"
+    },
+    "--gs-purple-600": {
+      "to": "--gs-color-purple-600"
+    },
+    "--gs-purple-700": {
+      "to": "--gs-color-purple-700"
+    },
+    "--gs-purple-800": {
+      "to": "--gs-color-purple-800"
+    },
+    "--gs-purple-900": {
+      "to": "--gs-color-purple-900"
+    },
+    "--gs-purple-950": {
+      "to": "--gs-color-purple-950"
+    },
+    "--gs-red-100": {
+      "to": "--gs-color-red-100",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-red-300": {
+      "to": "--gs-color-red-300",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-red-50": {
+      "to": "--gs-color-red-50",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-red-600": {
+      "to": "--gs-color-red-600",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-red-700": {
+      "to": "--gs-color-red-700",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-red-900": {
+      "to": "--gs-color-red-900",
+      "note": "status hues re-based on the static scale (values change)"
+    },
+    "--gs-white": {
+      "to": "--gs-color-white"
+    },
+    "--gs-bg": {
+      "to": "--gs-color-bg"
+    },
+    "--gs-bg-alt": {
+      "to": "--gs-color-bg-alt"
+    },
+    "--gs-surface": {
+      "to": "--gs-color-surface"
+    },
+    "--gs-surface-hover": {
+      "to": "--gs-color-surface-hover"
+    },
+    "--gs-overlay": {
+      "to": "--gs-color-backdrop"
+    },
+    "--gs-border": {
+      "to": "--gs-color-border"
+    },
+    "--gs-border-strong": {
+      "to": "--gs-color-border-strong"
+    },
+    "--gs-text": {
+      "to": "--gs-color-text"
+    },
+    "--gs-text-muted": {
+      "to": "--gs-color-text-muted"
+    },
+    "--gs-text-disabled": {
+      "to": "--gs-color-text-disabled"
+    },
+    "--gs-brand": {
+      "to": "--gs-color-purple-600"
+    },
+    "--gs-accent": {
+      "to": "--gs-color-accent-fill"
+    },
+    "--gs-accent-contrast": {
+      "to": "--gs-color-on-accent"
+    },
+    "--gs-accent-hover": {
+      "to": "--gs-color-accent-fill-hover"
+    },
+    "--gs-accent-text": {
+      "to": "--gs-color-accent"
+    },
+    "--gs-accent-text-hover": {
+      "to": "--gs-color-accent-hover"
+    },
+    "--gs-accent-subtle": {
+      "to": "--gs-color-accent-subtle"
+    },
+    "--gs-focus-ring": {
+      "to": "--gs-focus-ring-color"
+    },
+    "--gs-font-display": {
+      "to": "--gs-font-serif"
+    },
+    "--gs-tracking-wider": {
+      "to": "--gs-tracking-caps"
+    },
+    "--gs-border-width": {
+      "to": "--gs-border-width-thin"
+    },
+    "--gs-focus-width": {
+      "to": "--gs-focus-ring-width"
+    },
+    "--gs-focus-offset": {
+      "to": "--gs-focus-ring-offset"
+    },
+    "--gs-shadow-color": {
+      "to": "--gs-color-shadow"
+    },
+    "--gs-shadow-sm": {
+      "to": "--gs-shadow-s"
+    },
+    "--gs-shadow-md": {
+      "to": "--gs-shadow-m"
+    },
+    "--gs-shadow-lg": {
+      "to": "--gs-shadow-l"
+    },
+    "--gs-ease-in": {
+      "to": "--gs-ease-accelerate"
+    },
+    "--gs-ease-out": {
+      "to": "--gs-ease-decelerate"
+    },
+    "--gs-container-sm": {
+      "to": "--gs-container-s"
+    },
+    "--gs-container-md": {
+      "to": "--gs-container-m"
+    },
+    "--gs-container-lg": {
+      "to": "--gs-container-l"
+    },
+    "--gs-radius-sm": {
+      "to": "--gs-radius-s"
+    },
+    "--gs-radius-md": {
+      "to": "--gs-radius-m"
+    },
+    "--gs-radius-lg": {
+      "to": "--gs-radius-m",
+      "note": "12px → fluid 8–12px"
+    },
+    "--gs-radius-xl": {
+      "to": "--gs-radius-l"
+    },
+    "--gs-success": {
+      "to": "--gs-color-success-fill"
+    },
+    "--gs-success-contrast": {
+      "to": "--gs-color-on-success"
+    },
+    "--gs-success-subtle": {
+      "to": "--gs-color-success-subtle"
+    },
+    "--gs-success-text": {
+      "to": "--gs-color-success"
+    },
+    "--gs-success-border": {
+      "to": "--gs-color-success-border"
+    },
+    "--gs-warning": {
+      "to": "--gs-color-warning-fill"
+    },
+    "--gs-warning-contrast": {
+      "to": "--gs-color-on-warning"
+    },
+    "--gs-warning-subtle": {
+      "to": "--gs-color-warning-subtle"
+    },
+    "--gs-warning-text": {
+      "to": "--gs-color-warning"
+    },
+    "--gs-warning-border": {
+      "to": "--gs-color-warning-border"
+    },
+    "--gs-info": {
+      "to": "--gs-color-info-fill"
+    },
+    "--gs-info-contrast": {
+      "to": "--gs-color-on-info"
+    },
+    "--gs-info-subtle": {
+      "to": "--gs-color-info-subtle"
+    },
+    "--gs-info-text": {
+      "to": "--gs-color-info"
+    },
+    "--gs-info-border": {
+      "to": "--gs-color-info-border"
+    },
+    "--gs-danger": {
+      "to": "--gs-color-error-fill"
+    },
+    "--gs-danger-contrast": {
+      "to": "--gs-color-on-error"
+    },
+    "--gs-danger-subtle": {
+      "to": "--gs-color-error-subtle"
+    },
+    "--gs-danger-text": {
+      "to": "--gs-color-error"
+    },
+    "--gs-danger-border": {
+      "to": "--gs-color-error-border"
+    },
+    "--gs-danger-hover": {
+      "to": null,
+      "value": "color-mix(in srgb, var(--gs-color-error-fill) 85%, var(--gs-color-black-950))",
+      "note": "no static equivalent"
+    },
+    "--gs-danger-active": {
+      "to": null,
+      "value": "color-mix(in srgb, var(--gs-color-error-fill) 70%, var(--gs-color-black-950))",
+      "note": "no static equivalent"
+    },
+    "--gs-accent-active": {
+      "to": null,
+      "value": "color-mix(in srgb, var(--gs-color-accent-fill-hover) 85%, var(--gs-color-black-950))",
+      "note": "no static equivalent"
+    },
+    "--gs-accent-border": {
+      "to": null,
+      "value": "light-dark(var(--gs-color-purple-200), var(--gs-color-purple-700))",
+      "note": "no static equivalent"
+    },
+    "--gs-surface-active": {
+      "to": null,
+      "value": "light-dark(var(--gs-color-black-200), var(--gs-color-black-700))",
+      "note": "no static equivalent"
+    },
+    "--gs-text-inverse": {
+      "to": null,
+      "value": "light-dark(var(--gs-color-black-50), var(--gs-color-black-900))",
+      "note": "no static equivalent"
+    },
+    "--gs-shadow-color-strong": {
+      "to": null,
+      "value": "light-dark(rgb(0 0 0 / 16%), rgb(0 0 0 / 80%))",
+      "note": "no static equivalent"
+    },
+    "--gs-z-banner": {
+      "to": null,
+      "value": "calc(var(--gs-z-sticky) + 1)",
+      "note": "no static equivalent: sits just above the sticky header"
+    },
+    "--gs-text-xs": {
+      "to": "--gs-step--2",
+      "note": "nearest fluid step (visual change)"
+    },
+    "--gs-text-sm": {
+      "to": "--gs-step--1",
+      "note": "nearest fluid step (visual change)"
+    },
+    "--gs-text-base": {
+      "to": "--gs-step-0",
+      "note": "nearest fluid step (visual change)"
+    },
+    "--gs-text-lg": {
+      "to": "--gs-step-1",
+      "note": "nearest fluid step (visual change)"
+    },
+    "--gs-text-xl": {
+      "to": "--gs-step-1",
+      "note": "nearest fluid step (visual change)"
+    },
+    "--gs-text-2xl": {
+      "to": "--gs-step-2",
+      "note": "nearest fluid step (visual change)"
+    },
+    "--gs-text-3xl": {
+      "to": "--gs-step-3",
+      "note": "nearest fluid step (visual change)"
+    },
+    "--gs-text-4xl": {
+      "to": "--gs-step-3",
+      "note": "nearest fluid step (visual change)"
+    },
+    "--gs-text-5xl": {
+      "to": "--gs-step-4",
+      "note": "nearest fluid step (visual change)"
+    },
+    "--gs-text-6xl": {
+      "to": "--gs-step-5",
+      "note": "nearest fluid step (visual change)"
+    },
+    "--gs-space-1": {
+      "to": "--gs-space-3xs",
+      "note": "nearest fluid space (visual change)"
+    },
+    "--gs-space-2": {
+      "to": "--gs-space-2xs",
+      "note": "nearest fluid space (visual change)"
+    },
+    "--gs-space-3": {
+      "to": "--gs-space-xs",
+      "note": "nearest fluid space (visual change)"
+    },
+    "--gs-space-4": {
+      "to": "--gs-space-s",
+      "note": "nearest fluid space (visual change)"
+    },
+    "--gs-space-5": {
+      "to": "--gs-space-s-m",
+      "note": "nearest fluid space (visual change)"
+    },
+    "--gs-space-6": {
+      "to": "--gs-space-m",
+      "note": "nearest fluid space (visual change)"
+    },
+    "--gs-space-8": {
+      "to": "--gs-space-l",
+      "note": "nearest fluid space (visual change)"
+    },
+    "--gs-space-10": {
+      "to": "--gs-space-l-xl",
+      "note": "nearest fluid space (visual change)"
+    },
+    "--gs-space-12": {
+      "to": "--gs-space-xl",
+      "note": "nearest fluid space (visual change)"
+    },
+    "--gs-space-16": {
+      "to": "--gs-space-2xl",
+      "note": "nearest fluid space (visual change)"
+    },
+    "--gs-space-20": {
+      "to": "--gs-space-2xl-3xl",
+      "note": "nearest fluid space (visual change)"
+    },
+    "--gs-space-24": {
+      "to": "--gs-space-3xl",
+      "note": "nearest fluid space (visual change)"
+    },
+    "--gs-space-0": {
+      "to": null,
+      "value": "0"
+    },
+    "--gs-space-px": {
+      "to": null,
+      "value": "1px"
+    },
+    "--gs-space-0-5": {
+      "to": null,
+      "value": "0.125rem"
+    },
+    "--gs-space-1-5": {
+      "to": null,
+      "value": "0.375rem"
+    },
+    "--gs-space-unit": {
+      "to": null,
+      "value": "0.25rem",
+      "note": "kept for the Tailwind bridge (--spacing)"
+    },
+    "--gs-container-xl": {
+      "to": "--gs-container-xl",
+      "note": "unchanged name"
+    },
+    "--gs-duration-base": {
+      "to": "--gs-duration-base",
+      "note": "unchanged name"
+    },
+    "--gs-duration-fast": {
+      "to": "--gs-duration-fast",
+      "note": "unchanged name"
+    },
+    "--gs-duration-instant": {
+      "to": "--gs-duration-instant",
+      "note": "unchanged name"
+    },
+    "--gs-duration-slow": {
+      "to": "--gs-duration-slow",
+      "note": "unchanged name"
+    },
+    "--gs-ease-standard": {
+      "to": "--gs-ease-standard",
+      "note": "unchanged name"
+    },
+    "--gs-font-mono": {
+      "to": "--gs-font-mono",
+      "note": "unchanged name"
+    },
+    "--gs-font-sans": {
+      "to": "--gs-font-sans",
+      "note": "unchanged name"
+    },
+    "--gs-font-weight-bold": {
+      "to": "--gs-font-weight-bold",
+      "note": "unchanged name"
+    },
+    "--gs-font-weight-extrabold": {
+      "to": "--gs-font-weight-extrabold",
+      "note": "unchanged name"
+    },
+    "--gs-font-weight-light": {
+      "to": "--gs-font-weight-light",
+      "note": "unchanged name"
+    },
+    "--gs-font-weight-medium": {
+      "to": "--gs-font-weight-medium",
+      "note": "unchanged name"
+    },
+    "--gs-font-weight-regular": {
+      "to": "--gs-font-weight-regular",
+      "note": "unchanged name"
+    },
+    "--gs-font-weight-semibold": {
+      "to": "--gs-font-weight-semibold",
+      "note": "unchanged name"
+    },
+    "--gs-leading-normal": {
+      "to": "--gs-leading-normal",
+      "note": "unchanged name"
+    },
+    "--gs-leading-relaxed": {
+      "to": "--gs-leading-relaxed",
+      "note": "unchanged name"
+    },
+    "--gs-leading-snug": {
+      "to": "--gs-leading-snug",
+      "note": "unchanged name"
+    },
+    "--gs-leading-tight": {
+      "to": "--gs-leading-tight",
+      "note": "unchanged name"
+    },
+    "--gs-radius-full": {
+      "to": "--gs-radius-full",
+      "note": "unchanged name"
+    },
+    "--gs-radius-none": {
+      "to": "--gs-radius-none",
+      "note": "unchanged name"
+    },
+    "--gs-tracking-normal": {
+      "to": "--gs-tracking-normal",
+      "note": "unchanged name"
+    },
+    "--gs-tracking-tight": {
+      "to": "--gs-tracking-tight",
+      "note": "unchanged name"
+    },
+    "--gs-tracking-wide": {
+      "to": "--gs-tracking-wide",
+      "note": "unchanged name"
+    },
+    "--gs-z-base": {
+      "to": "--gs-z-base",
+      "note": "unchanged name"
+    },
+    "--gs-z-dropdown": {
+      "to": "--gs-z-dropdown",
+      "note": "unchanged name"
+    },
+    "--gs-z-modal": {
+      "to": "--gs-z-modal",
+      "note": "unchanged name"
+    },
+    "--gs-z-overlay": {
+      "to": "--gs-z-overlay",
+      "note": "unchanged name"
+    },
+    "--gs-z-sticky": {
+      "to": "--gs-z-sticky",
+      "note": "unchanged name"
+    },
+    "--gs-z-toast": {
+      "to": "--gs-z-toast",
+      "note": "unchanged name"
+    }
+  },
+  "componentTokens": {
+    "--gs-alert-accent": {
+      "to": "--gs-alert-accent",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-alert-bg": {
+      "to": "--gs-alert-bg",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-alert-border": {
+      "to": "--gs-alert-border",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-badge-bg": {
+      "to": "--gs-badge-bg",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-badge-border": {
+      "to": "--gs-badge-border",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-badge-fg": {
+      "to": "--gs-badge-fg",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-btn-bg": {
+      "to": "--gs-btn-bg",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-btn-bg-active": {
+      "to": "--gs-btn-bg-active",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-btn-bg-hover": {
+      "to": "--gs-btn-bg-hover",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-btn-border": {
+      "to": "--gs-btn-border",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-btn-fg": {
+      "to": "--gs-btn-fg",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-btn-height": {
+      "to": "--gs-btn-height",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-btn-px": {
+      "to": "--gs-btn-px",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-card-accent": {
+      "to": "--gs-card-accent",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-card-bg": {
+      "to": "--gs-card-bg",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-card-border": {
+      "to": "--gs-card-border",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-card-divider": {
+      "to": "--gs-card-divider",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-card-footer-bg": {
+      "to": "--gs-card-footer-bg",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-empty-bg": {
+      "to": "--gs-empty-bg",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-empty-border": {
+      "to": "--gs-empty-border",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-empty-icon-bg": {
+      "to": "--gs-empty-icon-bg",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-empty-icon-fg": {
+      "to": "--gs-empty-icon-fg",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-logo-size": {
+      "to": "--gs-logo-size",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-table-frame": {
+      "to": "--gs-table-frame",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-table-head-bg": {
+      "to": "--gs-table-head-bg",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    },
+    "--gs-table-head-fg": {
+      "to": "--gs-table-head-fg",
+      "note": "component-scoped; still honoured by the gs-* alias classes"
+    }
+  },
+  "classes": {
+    "gs-alert": {
+      "alias": true
+    },
+    "gs-alert--brand": {
+      "alias": true
+    },
+    "gs-alert--danger": {
+      "alias": true
+    },
+    "gs-alert--info": {
+      "alias": true
+    },
+    "gs-alert--neutral": {
+      "alias": true
+    },
+    "gs-alert--success": {
+      "alias": true
+    },
+    "gs-alert--warning": {
+      "alias": true
+    },
+    "gs-alert__body": {
+      "alias": true
+    },
+    "gs-alert__close": {
+      "alias": true
+    },
+    "gs-alert__content": {
+      "alias": true
+    },
+    "gs-alert__icon": {
+      "alias": true
+    },
+    "gs-alert__title": {
+      "alias": true
+    },
+    "gs-badge": {
+      "alias": true
+    },
+    "gs-badge--accent": {
+      "alias": true
+    },
+    "gs-badge--danger": {
+      "alias": true
+    },
+    "gs-badge--info": {
+      "alias": true
+    },
+    "gs-badge--neutral": {
+      "alias": true
+    },
+    "gs-badge--success": {
+      "alias": true
+    },
+    "gs-badge--warning": {
+      "alias": true
+    },
+    "gs-badge__dot": {
+      "alias": true
+    },
+    "gs-banner": {
+      "alias": true
+    },
+    "gs-banner--stage": {
+      "alias": true
+    },
+    "gs-banner__body": {
+      "alias": true
+    },
+    "gs-banner__close": {
+      "alias": true
+    },
+    "gs-banner__link": {
+      "alias": true
+    },
+    "gs-btn": {
+      "alias": true,
+      "v2": "<button> (classless) — gs-btn variants stay"
+    },
+    "gs-btn--block": {
+      "alias": true,
+      "v2": "<button> (classless) — gs-btn variants stay"
+    },
+    "gs-btn--danger": {
+      "alias": true,
+      "v2": "<button> (classless) — gs-btn variants stay"
+    },
+    "gs-btn--ghost": {
+      "alias": true,
+      "v2": "<button> (classless) — gs-btn variants stay"
+    },
+    "gs-btn--icon": {
+      "alias": true,
+      "v2": "<button> (classless) — gs-btn variants stay"
+    },
+    "gs-btn--lg": {
+      "alias": true,
+      "v2": "<button> (classless) — gs-btn variants stay"
+    },
+    "gs-btn--primary": {
+      "alias": true,
+      "v2": "<button> (classless) — gs-btn variants stay"
+    },
+    "gs-btn--secondary": {
+      "alias": true,
+      "v2": "<button> (classless) — gs-btn variants stay"
+    },
+    "gs-btn--sm": {
+      "alias": true,
+      "v2": "<button> (classless) — gs-btn variants stay"
+    },
+    "gs-card": {
+      "alias": true
+    },
+    "gs-card--brand": {
+      "alias": true
+    },
+    "gs-card--danger": {
+      "alias": true
+    },
+    "gs-card--elevated": {
+      "alias": true
+    },
+    "gs-card--flat": {
+      "alias": true
+    },
+    "gs-card--info": {
+      "alias": true
+    },
+    "gs-card--interactive": {
+      "alias": true
+    },
+    "gs-card--neutral": {
+      "alias": true
+    },
+    "gs-card--success": {
+      "alias": true
+    },
+    "gs-card--warning": {
+      "alias": true
+    },
+    "gs-card__body": {
+      "alias": true
+    },
+    "gs-card__footer": {
+      "alias": true
+    },
+    "gs-card__header": {
+      "alias": true
+    },
+    "gs-card__link": {
+      "alias": true
+    },
+    "gs-card__media": {
+      "alias": true
+    },
+    "gs-card__subtitle": {
+      "alias": true
+    },
+    "gs-card__title": {
+      "alias": true
+    },
+    "gs-check": {
+      "alias": true
+    },
+    "gs-checkbox": {
+      "alias": true
+    },
+    "gs-container": {
+      "alias": true,
+      "v2": "container (utilities.css) or the page grid"
+    },
+    "gs-dialog": {
+      "alias": true,
+      "v2": "dialog[data-component=\"modal\"]"
+    },
+    "gs-dialog--lg": {
+      "alias": true,
+      "v2": "dialog[data-component=\"modal\"]"
+    },
+    "gs-dialog--sm": {
+      "alias": true,
+      "v2": "dialog[data-component=\"modal\"]"
+    },
+    "gs-dialog__body": {
+      "alias": true,
+      "v2": "dialog[data-component=\"modal\"]"
+    },
+    "gs-dialog__close": {
+      "alias": true,
+      "v2": "dialog[data-component=\"modal\"]"
+    },
+    "gs-dialog__footer": {
+      "alias": true,
+      "v2": "dialog[data-component=\"modal\"]"
+    },
+    "gs-dialog__header": {
+      "alias": true,
+      "v2": "dialog[data-component=\"modal\"]"
+    },
+    "gs-dialog__title": {
+      "alias": true,
+      "v2": "dialog[data-component=\"modal\"]"
+    },
+    "gs-display": {
+      "alias": true
+    },
+    "gs-empty": {
+      "alias": true
+    },
+    "gs-empty--brand": {
+      "alias": true
+    },
+    "gs-empty--danger": {
+      "alias": true
+    },
+    "gs-empty--info": {
+      "alias": true
+    },
+    "gs-empty--neutral": {
+      "alias": true
+    },
+    "gs-empty--success": {
+      "alias": true
+    },
+    "gs-empty--warning": {
+      "alias": true
+    },
+    "gs-empty__actions": {
+      "alias": true
+    },
+    "gs-empty__body": {
+      "alias": true
+    },
+    "gs-empty__icon": {
+      "alias": true
+    },
+    "gs-empty__title": {
+      "alias": true
+    },
+    "gs-error": {
+      "alias": true
+    },
+    "gs-field": {
+      "alias": true
+    },
+    "gs-fieldset": {
+      "alias": true
+    },
+    "gs-footer": {
+      "alias": true,
+      "v2": "footer[data-site-footer]"
+    },
+    "gs-footer__brand": {
+      "alias": true,
+      "v2": "footer[data-site-footer]"
+    },
+    "gs-footer__inner": {
+      "alias": true,
+      "v2": "footer[data-site-footer]"
+    },
+    "gs-footer__links": {
+      "alias": true,
+      "v2": "footer[data-site-footer]"
+    },
+    "gs-footer__meta": {
+      "alias": true,
+      "v2": "footer[data-site-footer]"
+    },
+    "gs-footer__tagline": {
+      "alias": true,
+      "v2": "footer[data-site-footer]"
+    },
+    "gs-header": {
+      "alias": true,
+      "v2": "header[data-site-header]"
+    },
+    "gs-header__actions": {
+      "alias": true,
+      "v2": "header[data-site-header]"
+    },
+    "gs-header__brand": {
+      "alias": true,
+      "v2": "header[data-site-header]"
+    },
+    "gs-header__inner": {
+      "alias": true,
+      "v2": "header[data-site-header]"
+    },
+    "gs-header__menu-toggle": {
+      "alias": true,
+      "v2": "header[data-site-header]"
+    },
+    "gs-header__nav": {
+      "alias": true,
+      "v2": "header[data-site-header]"
+    },
+    "gs-help": {
+      "alias": true
+    },
+    "gs-icon": {
+      "alias": true
+    },
+    "gs-icon--lg": {
+      "alias": true
+    },
+    "gs-icon--sm": {
+      "alias": true
+    },
+    "gs-input": {
+      "alias": true,
+      "v2": "classless <input>"
+    },
+    "gs-label": {
+      "alias": true
+    },
+    "gs-label__hint": {
+      "alias": true
+    },
+    "gs-legend": {
+      "alias": true
+    },
+    "gs-logo": {
+      "alias": true
+    },
+    "gs-logo--wordmark": {
+      "alias": true
+    },
+    "gs-logo-swap": {
+      "alias": true
+    },
+    "gs-logo-swap__dark": {
+      "alias": true
+    },
+    "gs-logo-swap__light": {
+      "alias": true
+    },
+    "gs-meta": {
+      "alias": true
+    },
+    "gs-nav": {
+      "alias": true,
+      "v2": "nav[data-component=\"menu\"]"
+    },
+    "gs-nav__link": {
+      "alias": true,
+      "v2": "nav[data-component=\"menu\"]"
+    },
+    "gs-num": {
+      "alias": true
+    },
+    "gs-page": {
+      "alias": true
+    },
+    "gs-page__main": {
+      "alias": true
+    },
+    "gs-plan": {
+      "alias": true
+    },
+    "gs-plan--featured": {
+      "alias": true
+    },
+    "gs-plan__amount": {
+      "alias": true
+    },
+    "gs-plan__cta": {
+      "alias": true
+    },
+    "gs-plan__desc": {
+      "alias": true
+    },
+    "gs-plan__feature--excluded": {
+      "alias": true
+    },
+    "gs-plan__features": {
+      "alias": true
+    },
+    "gs-plan__flag": {
+      "alias": true
+    },
+    "gs-plan__name": {
+      "alias": true
+    },
+    "gs-plan__period": {
+      "alias": true
+    },
+    "gs-plan__price": {
+      "alias": true
+    },
+    "gs-pricing": {
+      "alias": true
+    },
+    "gs-radio": {
+      "alias": true
+    },
+    "gs-select": {
+      "alias": true,
+      "v2": "classless <select>"
+    },
+    "gs-skip-link": {
+      "alias": true,
+      "v2": "a[data-skip-link]"
+    },
+    "gs-spinner": {
+      "alias": true
+    },
+    "gs-sr-only": {
+      "alias": true,
+      "v2": "visually-hidden"
+    },
+    "gs-stage-badge": {
+      "alias": true
+    },
+    "gs-stage-badge--alpha": {
+      "alias": true
+    },
+    "gs-stage-badge--beta": {
+      "alias": true
+    },
+    "gs-stage-badge--early-access": {
+      "alias": true
+    },
+    "gs-stage-badge--preview": {
+      "alias": true
+    },
+    "gs-switch": {
+      "alias": true
+    },
+    "gs-table": {
+      "alias": true
+    },
+    "gs-table--brand": {
+      "alias": true
+    },
+    "gs-table--compact": {
+      "alias": true
+    },
+    "gs-table--danger": {
+      "alias": true
+    },
+    "gs-table--hover": {
+      "alias": true
+    },
+    "gs-table--info": {
+      "alias": true
+    },
+    "gs-table--neutral": {
+      "alias": true
+    },
+    "gs-table--striped": {
+      "alias": true
+    },
+    "gs-table--success": {
+      "alias": true
+    },
+    "gs-table--warning": {
+      "alias": true
+    },
+    "gs-table-wrap": {
+      "alias": true
+    },
+    "gs-table__row--brand": {
+      "alias": true
+    },
+    "gs-table__row--danger": {
+      "alias": true
+    },
+    "gs-table__row--info": {
+      "alias": true
+    },
+    "gs-table__row--neutral": {
+      "alias": true
+    },
+    "gs-table__row--success": {
+      "alias": true
+    },
+    "gs-table__row--warning": {
+      "alias": true
+    },
+    "gs-tag": {
+      "alias": true
+    },
+    "gs-tag__remove": {
+      "alias": true
+    },
+    "gs-textarea": {
+      "alias": true,
+      "v2": "classless <textarea>"
+    },
+    "gs-theme-switch": {
+      "alias": true,
+      "v2": "fieldset[data-site-theme] (theme switcher)"
+    },
+    "gs-theme-toggle": {
+      "alias": true,
+      "v2": "fieldset[data-site-theme] (theme switcher)"
+    },
+    "gs-theme-toggle__icon": {
+      "alias": true,
+      "v2": "fieldset[data-site-theme] (theme switcher)"
+    },
+    "gs-theme-toggle__icon--dark": {
+      "alias": true,
+      "v2": "fieldset[data-site-theme] (theme switcher)"
+    },
+    "gs-theme-toggle__icon--light": {
+      "alias": true,
+      "v2": "fieldset[data-site-theme] (theme switcher)"
+    },
+    "gs-theme-toggle__icon--system": {
+      "alias": true,
+      "v2": "fieldset[data-site-theme] (theme switcher)"
+    },
+    "gs-toast": {
+      "alias": true,
+      "v2": "data-component=\"toast\""
+    },
+    "gs-toast-region": {
+      "alias": true
+    }
+  },
+  "attributes": {
+    "data-gs-announcer": {
+      "to": "data-gs-announcer"
+    },
+    "data-gs-dialog-close": {
+      "to": "data-gs-dialog-close"
+    },
+    "data-gs-dialog-open": {
+      "to": "data-gs-dialog-open"
+    },
+    "data-gs-dialog-static": {
+      "to": "data-gs-dialog-static"
+    },
+    "data-gs-dismiss": {
+      "to": "data-gs-dismiss"
+    },
+    "data-gs-dismissible": {
+      "to": "data-gs-dismissible"
+    },
+    "data-gs-feedback-link": {
+      "to": "data-gs-feedback-link"
+    },
+    "data-gs-feedback-url": {
+      "to": "data-gs-feedback-url"
+    },
+    "data-gs-icon": {
+      "to": "data-gs-icon",
+      "note": "data-icon (static) is accepted as well"
+    },
+    "data-gs-icon-label": {
+      "to": "data-gs-icon-label"
+    },
+    "data-gs-icons": {
+      "to": "data-gs-icons"
+    },
+    "data-gs-loading": {
+      "to": "data-gs-loading"
+    },
+    "data-gs-logo": {
+      "to": "data-gs-logo"
+    },
+    "data-gs-logo-dark": {
+      "to": "data-gs-logo-dark"
+    },
+    "data-gs-nav-toggle": {
+      "to": "data-gs-nav-toggle"
+    },
+    "data-gs-no-auto-init": {
+      "to": "data-gs-no-auto-init"
+    },
+    "data-gs-stage": {
+      "to": "data-gs-stage"
+    },
+    "data-gs-stage-badge": {
+      "to": "data-gs-stage-badge"
+    },
+    "data-gs-stage-banner": {
+      "to": "data-gs-stage-banner"
+    },
+    "data-gs-theme-choice": {
+      "to": "data-gs-theme-choice"
+    },
+    "data-gs-theme-set": {
+      "to": "data-gs-theme-set"
+    },
+    "data-gs-theme-toggle": {
+      "to": "data-gs-theme-toggle"
+    }
+  },
+  "jsExports": {
+    "ICON_SETS": {
+      "to": "ICON_SETS"
+    },
+    "IconOptions": {
+      "to": "IconOptions"
+    },
+    "STAGES": {
+      "to": "STAGES"
+    },
+    "STAGE_LABELS": {
+      "to": "STAGE_LABELS"
+    },
+    "Stage": {
+      "to": "Stage"
+    },
+    "THEME_EVENT": {
+      "to": "THEME_EVENT"
+    },
+    "THEME_STORAGE_KEY": {
+      "to": "THEME_STORAGE_KEY"
+    },
+    "Theme": {
+      "to": "Theme"
+    },
+    "ThemeChoice": {
+      "to": "ThemeChoice"
+    },
+    "ToastOptions": {
+      "to": "ToastOptions"
+    },
+    "ToastVariant": {
+      "to": "ToastVariant"
+    },
+    "announce": {
+      "to": "announce"
+    },
+    "applyTheme": {
+      "to": "applyTheme"
+    },
+    "closeDialog": {
+      "to": "closeDialog"
+    },
+    "createIcon": {
+      "to": "createIcon"
+    },
+    "cycleTheme": {
+      "to": "cycleTheme"
+    },
+    "darkVariant": {
+      "to": "darkVariant"
+    },
+    "dismiss": {
+      "to": "dismiss"
+    },
+    "getFeedbackUrl": {
+      "to": "getFeedbackUrl"
+    },
+    "getStage": {
+      "to": "getStage"
+    },
+    "getThemeChoice": {
+      "to": "getThemeChoice"
+    },
+    "iconBase": {
+      "to": "iconBase"
+    },
+    "iconHTML": {
+      "to": "iconHTML"
+    },
+    "initBanners": {
+      "to": "initBanners"
+    },
+    "initButtons": {
+      "to": "initButtons"
+    },
+    "initDialogs": {
+      "to": "initDialogs"
+    },
+    "initFacade": {
+      "to": "initFacade"
+    },
+    "initFields": {
+      "to": "initFields"
+    },
+    "initIcons": {
+      "to": "initIcons"
+    },
+    "initLogos": {
+      "to": "initLogos"
+    },
+    "initNav": {
+      "to": "initNav"
+    },
+    "initStage": {
+      "to": "initStage"
+    },
+    "initTheme": {
+      "to": "initTheme"
+    },
+    "isDismissed": {
+      "to": "isDismissed"
+    },
+    "linkField": {
+      "to": "linkField"
+    },
+    "normaliseStage": {
+      "to": "normaliseStage"
+    },
+    "openDialog": {
+      "to": "openDialog"
+    },
+    "renderIcons": {
+      "to": "renderIcons"
+    },
+    "renderStage": {
+      "to": "renderStage"
+    },
+    "resetFormLoading": {
+      "to": "resetFormLoading"
+    },
+    "resolveTheme": {
+      "to": "resolveTheme"
+    },
+    "setButtonLoading": {
+      "to": "setButtonLoading"
+    },
+    "setFieldError": {
+      "to": "setFieldError"
+    },
+    "setNavOpen": {
+      "to": "setNavOpen"
+    },
+    "setTheme": {
+      "to": "setTheme"
+    },
+    "toast": {
+      "to": "toast"
+    },
+    "updateLogos": {
+      "to": "updateLogos"
+    }
+  },
+  "serverExports": {
+    "HeadOptions": {
+      "to": "HeadOptions"
+    },
+    "LogoOptions": {
+      "to": "LogoOptions"
+    },
+    "feedbackUrlFromEnv": {
+      "to": "feedbackUrlFromEnv"
+    },
+    "headTags": {
+      "to": "headTags"
+    },
+    "htmlAttributes": {
+      "to": "htmlAttributes"
+    },
+    "logoHTML": {
+      "to": "logoHTML"
+    },
+    "stageBadgeHTML": {
+      "to": "stageBadgeHTML"
+    },
+    "stageFromEnv": {
+      "to": "stageFromEnv"
+    },
+    "themeInit": {
+      "to": "themeInit"
+    },
+    "themeToggleHTML": {
+      "to": "themeToggleHTML"
+    }
+  },
+  "events": {
+    "gs:themechange": {
+      "to": "gs:themechange",
+      "alias": "facade:theme-change",
+      "note": "both fire in 2.x"
+    }
+  },
+  "storageKeys": {
+    "localStorage:gs-theme": {
+      "to": "localStorage:gs-theme",
+      "note": "facade:theme is read once as a fallback"
+    },
+    "sessionStorage:gs-dismissed:*": {
+      "to": "sessionStorage:gs-dismissed:*"
+    }
+  },
+  "cli": {
+    "brand": {
+      "to": "brand"
+    },
+    "check": {
+      "to": "check"
+    },
+    "icons": {
+      "to": "icons"
+    },
+    "skill": {
+      "to": "skill"
+    }
+  },
+  "blade": {
+    "x-gs::alert": {
+      "to": "x-gs::alert"
+    },
+    "x-gs::badge": {
+      "to": "x-gs::badge"
+    },
+    "x-gs::button": {
+      "to": "x-gs::button"
+    },
+    "x-gs::card": {
+      "to": "x-gs::card"
+    },
+    "x-gs::check": {
+      "to": "x-gs::check"
+    },
+    "x-gs::dialog": {
+      "to": "x-gs::dialog"
+    },
+    "x-gs::empty": {
+      "to": "x-gs::empty"
+    },
+    "x-gs::field": {
+      "to": "x-gs::field"
+    },
+    "x-gs::head": {
+      "to": "x-gs::head"
+    },
+    "x-gs::icon": {
+      "to": "x-gs::icon"
+    },
+    "x-gs::logo": {
+      "to": "x-gs::logo"
+    },
+    "x-gs::stage-badge": {
+      "to": "x-gs::stage-badge"
+    },
+    "x-gs::stage-banner": {
+      "to": "x-gs::stage-banner"
+    },
+    "x-gs::theme-toggle": {
+      "to": "x-gs::theme-toggle"
+    }
+  }
+}

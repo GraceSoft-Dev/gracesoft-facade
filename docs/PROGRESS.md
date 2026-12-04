@@ -3,6 +3,8 @@
 Running log of implementation against [`_internal-docs/02-milestones.md`](../_internal-docs/02-milestones.md).
 Checklist boxes are ticked in that file as each milestone lands; this file records what was built, decisions taken along the way, and anything that needs a human.
 
+> **Facade 2.0** has its own log: [`PROGRESS-V2.md`](PROGRESS-V2.md).
+
 | Milestone                  | Status                                       |
 | -------------------------- | -------------------------------------------- |
 | M0 Foundation              | ✅ Done                                      |

@@ -2,6 +2,8 @@
 
 > Delivery plan from empty repo to v1.0. Each milestone ends with clear **exit criteria**; don't start the next one until they pass.
 > Status: **Stable**: `@gracesoft-dev/facade@1.0.0` published 2026-10-20 and declared stable 2026-12-02. Still open: M8 pilot, M6 playground hosting, manual checklist items. · Owner: D.L. · Last updated: 2026-12-02 · Log: `docs/PROGRESS.md`
+>
+> **Next:** Facade 2.0 is planned in `06-v2-milestones.md` (test gate `07-v2-test-checklist.md`, log `docs/PROGRESS-V2.md`).
 
 ---
 

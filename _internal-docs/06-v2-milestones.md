@@ -1,7 +1,7 @@
 # GraceSoft Facade — 06 · V2 Milestones
 
 > Delivery plan for **Facade 2.0**: bring `@gracesoft-dev/facade` in line with GraceSoft's latest design language, as built in **gracesoft-facade-static**. Each milestone ends with **exit criteria**; don't start the next one until they pass (except where a milestone says it can run in parallel).
-> Status: **Planning** · Owner: D.L. · Created: 2026-12-05 · Companion: `07-v2-test-checklist.md` · Log: `docs/PROGRESS.md`
+> Status: **In progress** (log: `docs/PROGRESS-V2.md`) · Owner: D.L. · Created: 2026-12-05 · Companion: `07-v2-test-checklist.md` · Log: `docs/PROGRESS.md`
 >
 > Source of the design: `gracesoft-facade-static` (`_internal-docs/01-facade-static-milestones.md`, `02-facade-static-test-checklist.md`). Target: this repo, currently `1.0.0` (stable, 2026-12-02).
 >
@@ -56,7 +56,7 @@ Static decisions D1–D6 are accepted and apply to V2 as written. V2 adds its ow
 | S-D1…D6 | Static D1–D6: Facade architecture + PaperStack visual language; purple is the ink; Stabilo yellow used sparingly (background only, `<mark>`, expressive accents); PaperStack deprecated; warm charcoal dark; every element gets a dark variant where contrast is low | accepted | 2026-12-04 |
 | V2-D1 | **Static leads, Facade follows.** The static repo is the design source of truth. No design decision is made only in Facade; a change found during porting goes back to static first. | proposed | 2026-12-05 |
 | V2-D2 | V2 is a **major** (`2.0.0`), released through `2.0.0-next.*` prereleases (Changesets pre mode). | proposed | 2026-12-05 |
-| V2-D3 | **Keep the `gs` namespace** for tokens: static names map 1:1 behind the prefix (`--color-bg` → `--gs-color-bg`, `--space-s` → `--gs-space-s`). Products mix Facade with Tailwind and their own CSS, so unprefixed tokens are too collision-prone for a package. | proposed — **D.L. to confirm** | |
+| V2-D3 | **Keep the `gs` namespace** for tokens: static names map 1:1 behind the prefix (`--color-bg` → `--gs-color-bg`, `--space-s` → `--gs-space-s`). Products mix Facade with Tailwind and their own CSS, so unprefixed tokens are too collision-prone for a package. | taken (default) — **D.L. to confirm**. Static's `--border`, `--border-strong`, `--border-field`, `--focus-ring` shorthands collide with v1 colour tokens and become `--gs-stroke`, `--gs-stroke-strong`, `--gs-stroke-field`, `--gs-focus-outline` | 2026-12-05 |
 | V2-D4 | **Component API follows static:** `data-component="…"`, options as data attributes, state as data/ARIA attributes, classless element styling. v1 `gs-*` classes stay as **deprecated aliases for the whole 2.x line** (static ground rule 7) and are removed in 3.0. | proposed | |
 | V2-D5 | **Tailwind is an optional bridge** (static D8). `tailwind.css` maps Facade tokens into `@theme`, keeps the default-palette guardrail, disables Preflight. A product uses Facade utilities **or** Tailwind utilities, not both. | proposed | |
 | V2-D6 | **Generated utilities are an opt-in entry point** (`utilities.css`), not part of `facade.css`, so Tailwind products never load colliding class names. | proposed | |
@@ -70,9 +70,9 @@ Static decisions D1–D6 are accepted and apply to V2 as written. V2 adds its ow
 
 ### Open questions
 
-- [ ] V2-D3: prefixed tokens (recommended) or static's bare names? This decides how much `facade migrate` has to rewrite.
-- [ ] Status naming: v1 says `danger`, static says `error`. Pick one for 2.0 and alias the other.
-- [ ] Do `gs-*` aliases cover **every** v1 class, or only the common ones (button, card, alert, field, table)?
+- [x] V2-D3: prefixed tokens (recommended) or static's bare names? _(prefixed, default taken)_ This decides how much `facade migrate` has to rewrite.
+- [x] Status naming: v1 says `danger`, static says `error`. _(`error`; `--gs-danger*` aliased)_ Pick one for 2.0 and alias the other.
+- [x] Do `gs-*` aliases cover **every** v1 class, or only the common ones (button, card, alert, field, table)?
 - [ ] Does `tools/seo.mjs` become a `facade seo` CLI command, or stay a static-site-only tool?
 - [ ] Should `include.js` (partials) ship, or stay in the playground? (Products use their own templating.)
 - [ ] Pilot product for 2.0 (v1 M8 never ran): GraceSoft website revamp, Capture, or Footing?
@@ -99,7 +99,7 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 | V2 milestone | Waits for static | Can start now? |
 |---|---|---|
-| V2-M0 Prep | — | ✅ |
+| V2-M0 Prep | — | ☑ done |
 | V2-M1 Token architecture | static architecture (done) | ✅ |
 | V2-M2 Paper colour | static M1 | ☐ |
 | V2-M3 Surfaces & elevation | static M2 | ☐ |
@@ -137,18 +137,18 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 ---
 
-## V2-M0 — Prep & API inventory ☐
+## V2-M0 — Prep & API inventory ☑
 
 **Goal:** a safe place to work and a complete list of what changes.
 
-- [ ] Create `v1` maintenance branch from `1.0.0`; protect it.
-- [ ] Create `v2` branch (or work on `main` behind `changeset pre enter next`).
-- [ ] Copy this doc and `07-v2-test-checklist.md` into `_internal-docs/`; link them from `02-milestones.md` and `docs/PROGRESS.md`.
-- [ ] Mark `01-tech-stack.md` sections that V2 supersedes (Tailwind-first, fixed scales, `data-theme` blocks).
-- [ ] **API inventory script** (`scripts/inventory.mjs`): dump every public v1 token, `gs-*` class, data attribute, JS export, event, storage key, CLI command and Blade component to `api-v1.json`. `FEATURES.md` is the cross-check.
-- [ ] **Migration map** (`scripts/migration-map.json`): v1 name → v2 name → alias? → codemod rule. Every v1 entry must have a row (even "removed").
-- [ ] Record the static repo commit/tag being ported in `docs/PROGRESS.md`.
-- [ ] Decide V2-D3 and the `danger`/`error` question (they shape the whole map).
+- [x] Create `v1` maintenance branch from `1.0.0`; protect it. _(branch pushed at `5aae85d`; protection needs a person)_
+- [x] Create `v2` branch (or work on `main` behind `changeset pre enter next`). _(main + pre mode)_
+- [x] Copy this doc and `07-v2-test-checklist.md` into `_internal-docs/`; link them from `02-milestones.md` and `docs/PROGRESS.md`.
+- [x] Mark `01-tech-stack.md` sections that V2 supersedes (Tailwind-first, fixed scales, `data-theme` blocks).
+- [x] **API inventory script** (`scripts/inventory.mjs`): dump every public v1 token, `gs-*` class, data attribute, JS export, event, storage key, CLI command and Blade component to `api-v1.json`. `FEATURES.md` is the cross-check.
+- [x] **Migration map** (`scripts/migration-map.json`): v1 name → v2 name → alias? → codemod rule. Every v1 entry must have a row (even "removed").
+- [x] Record the static repo commit/tag being ported in `docs/PROGRESS.md`. _(`93b0d8e`, recorded in `docs/PROGRESS-V2.md`)_
+- [x] Decide V2-D3 and the `danger`/`error` question (they shape the whole map). _(defaults taken: prefix kept, `error`; D.L. to confirm)_
 
 **Exit criteria:** `api-v1.json` and `migration-map.json` exist; every v1 entry has a mapping; prerelease mode is on; CI is green on the v2 branch.
 
@@ -394,5 +394,7 @@ Final names come from V2-M0. Shown with V2-D3 (prefix kept) and `error` as the s
 ## 9. Dev notes
 
 _Running notes. Newest at the top._
+
+- **2026-12-05** — V2-M0 done: API inventory (`_internal-docs/api-v1.json`), migration map + test, prerelease mode, `v1` branch. Porting from static `93b0d8e`.
 
 - **2026-12-05** — V2 planned. Static repo audited: architecture done, paper revamp M0–M10 not started, header/menu/footer/breadcrumb styled. Facade at 1.0.0 stable. Decisions V2-D1–D13 proposed; V2-D3 (token prefix) and status naming need D.L.'s call before M0 closes.

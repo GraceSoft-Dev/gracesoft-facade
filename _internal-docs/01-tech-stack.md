@@ -2,6 +2,8 @@
 
 > GraceSoft's shared UI framework: brand tokens, components, theming and brand assets for every GraceSoft product.
 > Status: **Stable** (v1.0.0, published 2026-10-20) · Owner: D.L. · Last updated: 2026-12-02
+>
+> **Superseded for 2.0** by `06-v2-milestones.md`: §2 (layers: now `@layer facade.reset, facade.tokens, facade.base, facade.components, facade.utilities`, components driven by `data-component` and element styles), §3 (Tailwind is an optional bridge, not the required utility framework) and the fixed 4px / type scales (now fluid Utopia tokens). The rest still applies.
 
 ---
 
