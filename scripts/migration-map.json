@@ -339,12 +339,12 @@
     },
     "--gs-danger-hover": {
       "to": null,
-      "value": "color-mix(in srgb, var(--gs-color-error-fill) 85%, var(--gs-color-black-950))",
+      "value": "light-dark(color-mix(in srgb, var(--gs-color-error-fill) 85%, var(--gs-color-black-950)), color-mix(in srgb, var(--gs-color-error-fill) 85%, var(--gs-color-white)))",
       "note": "no static equivalent"
     },
     "--gs-danger-active": {
       "to": null,
-      "value": "color-mix(in srgb, var(--gs-color-error-fill) 70%, var(--gs-color-black-950))",
+      "value": "light-dark(color-mix(in srgb, var(--gs-color-error-fill) 70%, var(--gs-color-black-950)), color-mix(in srgb, var(--gs-color-error-fill) 70%, var(--gs-color-white)))",
       "note": "no static equivalent"
     },
     "--gs-accent-active": {

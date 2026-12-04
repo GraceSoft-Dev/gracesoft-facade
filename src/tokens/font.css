@@ -1,0 +1,55 @@
+/*
+ * GraceSoft Facade: font tokens (families, weights, leading, tracking, measure).
+ * Ported from gracesoft-facade-static styles/tokens/font.css (93b0d8e) behind the --gs- prefix.
+ * Sizes live in type.css (generated). The @font-face rules are in src/fonts/fonts.css (same
+ * Montserrat / Playfair Display / Source Code Pro variable WOFF2 files, Latin + Latin Ext),
+ * which also declares the metric-matched "… Fallback" faces named in the stacks below.
+ */
+
+:root {
+  /* Families */
+  --gs-font-sans:
+    'Montserrat', 'Montserrat Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    roboto, 'Helvetica Neue', arial, sans-serif;
+  --gs-font-serif:
+    'Playfair Display', 'Playfair Display Fallback', ui-serif, georgia, cambria, 'Times New Roman',
+    times, serif;
+  --gs-font-mono:
+    'Source Code Pro', 'Source Code Pro Fallback', ui-monospace, sfmono-regular, menlo, consolas,
+    'Liberation Mono', monospace;
+
+  /* Family roles */
+  --gs-font-body: var(--gs-font-sans);
+  --gs-font-heading: var(--gs-font-serif); /* h1–h3; h4–h6 use --gs-font-sans */
+  --gs-font-code: var(--gs-font-mono);
+
+  /* Weights (standard CSS names). Montserrat 100–900, Source Code Pro 200–900,
+     Playfair Display 400–900. */
+  --gs-font-weight-thin: 100;
+  --gs-font-weight-extralight: 200;
+  --gs-font-weight-light: 300;
+  --gs-font-weight-regular: 400;
+  --gs-font-weight-medium: 500;
+  --gs-font-weight-semibold: 600;
+  --gs-font-weight-bold: 700;
+  --gs-font-weight-extrabold: 800;
+  --gs-font-weight-black: 900;
+
+  /* Line height (leading) */
+  --gs-leading-none: 1;
+  --gs-leading-tight: 1.1;
+  --gs-leading-snug: 1.25;
+  --gs-leading-normal: 1.5;
+  --gs-leading-relaxed: 1.65;
+
+  /* Letter spacing (tracking) */
+  --gs-tracking-tight: -0.02em;
+  --gs-tracking-normal: 0;
+  --gs-tracking-wide: 0.02em;
+  --gs-tracking-caps: 0.08em; /* uppercase labels / eyebrows */
+
+  /* Measure (line length) */
+  --gs-measure-narrow: 45ch;
+  --gs-measure: 65ch;
+  --gs-measure-wide: 80ch;
+}

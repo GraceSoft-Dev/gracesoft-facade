@@ -7,7 +7,7 @@ Running log of the V2 revamp against [`_internal-docs/06-v2-milestones.md`](../_
 | Milestone                                  | Status                         |
 | ------------------------------------------ | ------------------------------ |
 | V2-M0 Prep & API inventory                 | ✅ Done                        |
-| V2-M1 Token architecture                   | ☐                              |
+| V2-M1 Token architecture                   | ✅ Done                        |
 | V2-M2 Paper colour                         | ⏸ Gated: static M1 not started |
 | V2-M3 Surfaces, elevation, texture         | ⏸ Gated: static M2 not started |
 | V2-M4 Registers & density                  | ⏸ Gated: static M3 not started |
@@ -54,3 +54,25 @@ The plan left a few calls open. To keep moving, the recommended option was taken
 **Decisions**
 
 - `api-v1.json` lives in `_internal-docs/` and is never regenerated: it is the frozen 1.x surface that the map is tested against. `scripts/inventory.mjs` stays for re-running against the `v1` branch.
+
+## V2-M1 — Token architecture (2026-12-05)
+
+**Built**
+
+- `scripts/tokens/tokens.config.mjs` + `generate.mjs`: static's Utopia generator, ported with every token behind `--gs-` (`--gs-step-*`, `--gs-text-{h1…h6,body,code,small,button}-*`, `--gs-space-*`, `--gs-grid-*`, `--gs-container-*`, `--gs-clamp-*`, radius / icon / control / header sizes). Output is run through Prettier; `--check` fails on stale files and `tests/unit/parity.test.ts` runs the same check.
+- `src/tokens/` split like static: hand-written `color.css`, `font.css`, `system.css`; generated `type.css`, `space.css`, `grid.css`, `container.css`, `clamp.css`; `tokens.css` imports them (inlined by `build-css.mjs`).
+- Colour roles are static's `light-dark()` roles. `[data-theme]` sets `color-scheme` on any element, so a region can be themed.
+- **Accent scale (V2-D9):** the accent roles read `--gs-color-accent-{50,100,200,300,600,700,800,950}`, which default to purple. A product re-points those eight shades; every accent role follows in both themes.
+- `src/tokens/compat-v1.css`, generated from `scripts/migration-map.json`: all 167 1.x tokens alias their 2.x role (or a value where static has none). 1.x components render unchanged apart from static's values.
+- `src/utilities/utilities.css` (generated, 2.8k lines): static's utility classes on prefixed tokens, shipped as the opt-in `@gracesoft-dev/facade/utilities.css` (V2-D6).
+- `docs/TOKENS.md`: generated reference of every token by file (441 rows).
+- `vendor/facade-static/` + `scripts/sync-static.mjs`: text snapshot of the static repo at `93b0d8e` (`SOURCE.json`), so parity tests and the V2 playground build in CI without the sibling checkout.
+- Tests: `tokens.test.ts` rewritten as the 2.x contrast audit (static's pair list in both themes, 3 sample accent scales, a rejected too-light accent, the 1.x pairs through the aliases); `parity.test.ts` checks every static token exists behind the prefix with the same value (colours resolved in both themes). Token helper reads the split files and `var()` fallbacks.
+- Stylelint: raw colours only in `color.css` / `compat-v1.css`; primitive swatches (`--gs-color-purple-*`, 1.x `--gs-purple-*`, …, the accent scale) banned outside `src/tokens` and the Tailwind theme.
+
+**Decisions**
+
+- Static's element styles read `--text-button-*`, which static never defines (buttons inherit body text). Facade defines `--gs-text-button-*` to render the same way. **Feed back to static.**
+- The contrast audit runs in `pnpm test` (CI), not `pnpm build`: it needs the TS resolver. `pnpm build` runs the generated-files check instead.
+- 1.x `--gs-danger-hover/active` aliases lighten in dark mode (the error fill is light there; darkening it failed 4.5:1 under its black label).
+- Visual baselines regenerated: 1.x pages now show static's leading, tracking, status hues and z-index values.

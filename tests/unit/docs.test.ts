@@ -3,13 +3,13 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { readTokens } from '../helpers/tokens';
 
 const root = resolve(import.meta.dirname, '../..');
 const read = (p: string) => readFileSync(resolve(root, p), 'utf8');
 
-const tokens = [...read('src/tokens/tokens.css').matchAll(/^\s*(--gs-[\w-]+)\s*:/gm)].map(
-  (m) => m[1],
-);
+// Every token tokens.css defines (2.x roles, scales and the 1.x aliases).
+const tokens = [...readTokens().keys()];
 
 const componentCss = readdirSync(resolve(root, 'src/components'))
   .filter((f) => f.endsWith('.css'))
@@ -33,8 +33,11 @@ describe('docs/BRAND.md', () => {
     expect(blocks).toContain('gs-btn');
   });
 
-  it('documents every design token', () => {
-    const missing = tokens.filter((t) => !brand.includes(`\`${t}\``));
+  it('documents every design token (here or in the generated TOKENS.md)', () => {
+    const reference = read('docs/TOKENS.md');
+    const missing = tokens.filter(
+      (t) => !brand.includes(`\`${t}\``) && !reference.includes(`\`${t}\``),
+    );
     expect(missing).toEqual([]);
   });
 

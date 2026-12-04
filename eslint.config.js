@@ -12,6 +12,7 @@ export default tseslint.config(
       'site/**',
       'examples/**/dist/**',
       'adapters/**/vendor/**',
+      'vendor/**',
     ],
   },
   js.configs.recommended,

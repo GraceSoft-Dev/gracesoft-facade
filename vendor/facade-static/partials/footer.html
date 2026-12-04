@@ -1,0 +1,159 @@
+<!--
+    Site footer partial. Included with <div data-include="partials/footer.html"></div>.
+
+    Anatomy (industry standard):
+      1. Brand block: logo, tagline, contact, social links
+      2. Link groups (sitemap-style) — collapse into accordions below the breakpoint
+      3. Newsletter sign-up
+      4. Bottom bar: copyright, legal links, locale picker, back-to-top
+
+    Behaviour: scripts/components/footer.js
+    Styles:    styles/facade.css → "Site footer" (mobile-first; columns from 768px)
+    Icons:     [data-icon] spans, Lucide for UI and Phosphor ("ph:") for brand logos
+-->
+<footer data-component="footer" data-breakpoint="768" data-site-footer>
+    <div data-footer-top>
+
+        <!-- 1. Brand -->
+        <section data-footer-brand aria-label="About GraceSoft">
+            <a href="index.html" data-site-brand>
+                <img src="assets/wm.svg" alt="" width="160" height="32" loading="lazy" data-theme-logo="light">
+                <img src="assets/wm-w.svg" alt="" width="160" height="32" loading="lazy" data-theme-logo="dark">
+                <span class="visually-hidden">GraceSoft Facade home</span>
+            </a>
+            <p>Semantic, accessible UI building blocks — plain HTML and JavaScript.</p>
+            <address>
+                <a href="mailto:hello@example.com"><span data-icon="mail"></span>hello@example.com</a><br>
+                <a href="tel:+6500000000"><span data-icon="phone"></span>+65 0000 0000</a><br>
+                <span><span data-icon="map-pin"></span>Singapore</span>
+            </address>
+
+            <ul data-footer-social aria-label="Social media" role="list">
+                <li>
+                    <a href="https://github.com/" rel="noopener noreferrer" target="_blank">
+                        <span data-icon="ph:github-logo"></span>
+                        <span class="visually-hidden">GitHub (opens in a new tab)</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.linkedin.com/" rel="noopener noreferrer" target="_blank">
+                        <span data-icon="ph:linkedin-logo"></span>
+                        <span class="visually-hidden">LinkedIn (opens in a new tab)</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://x.com/" rel="noopener noreferrer" target="_blank">
+                        <span data-icon="ph:x-logo"></span>
+                        <span class="visually-hidden">X (opens in a new tab)</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.youtube.com/" rel="noopener noreferrer" target="_blank">
+                        <span data-icon="ph:youtube-logo"></span>
+                        <span class="visually-hidden">YouTube (opens in a new tab)</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 2. Link groups -->
+        <nav aria-label="Footer" data-footer-nav>
+            <details data-footer-group open>
+                <summary>
+                    <h2>Elements</h2>
+                    <span data-icon="chevron-down" data-footer-chevron></span>
+                </summary>
+                <ul>
+                    <li><a href="elements/sections.html">Sections</a></li>
+                    <li><a href="elements/text.html">Text content</a></li>
+                    <li><a href="elements/media.html">Media</a></li>
+                    <li><a href="elements/forms.html">Forms</a></li>
+                    <li><a href="elements/index.html">All elements</a></li>
+                </ul>
+            </details>
+
+            <details data-footer-group open>
+                <summary>
+                    <h2>Components</h2>
+                    <span data-icon="chevron-down" data-footer-chevron></span>
+                </summary>
+                <ul>
+                    <li><a href="components/accordion.html">Accordion</a></li>
+                    <li><a href="components/tabs.html">Tabs</a></li>
+                    <li><a href="components/modal.html">Modal</a></li>
+                    <li><a href="components/carousel.html">Carousel</a></li>
+                    <li><a href="components/index.html">All components</a></li>
+                </ul>
+            </details>
+
+            <details data-footer-group open>
+                <summary>
+                    <h2>Resources</h2>
+                    <span data-icon="chevron-down" data-footer-chevron></span>
+                </summary>
+                <ul>
+                    <li><a href="layout/menu.html">Menu docs</a></li>
+                    <li><a href="layout/footer.html">Footer docs</a></li>
+                    <li><a href="https://www.w3.org/WAI/ARIA/apg/">ARIA practices</a></li>
+                    <li><a href="https://developer.mozilla.org/">MDN</a></li>
+                </ul>
+            </details>
+
+            <details data-footer-group open>
+                <summary>
+                    <h2>Company</h2>
+                    <span data-icon="chevron-down" data-footer-chevron></span>
+                </summary>
+                <ul>
+                    <li><a href="index.html" data-placeholder>About</a></li>
+                    <li><a href="index.html" data-placeholder>Careers</a></li>
+                    <li><a href="index.html" data-placeholder>Contact</a></li>
+                    <li><a href="index.html" data-placeholder>Press</a></li>
+                </ul>
+            </details>
+        </nav>
+
+        <!-- 3. Newsletter -->
+        <section data-footer-newsletter aria-labelledby="footer-newsletter-title">
+            <h2 id="footer-newsletter-title">Stay in the loop</h2>
+            <p id="footer-newsletter-desc">Monthly updates. No spam, unsubscribe any time.</p>
+            <form action="#" method="post" data-newsletter novalidate
+                aria-describedby="footer-newsletter-desc">
+                <label for="footer-newsletter-email">Email address</label>
+                <div data-newsletter-row>
+                    <input type="email" id="footer-newsletter-email" name="email" autocomplete="email" required
+                        aria-describedby="footer-newsletter-status">
+                    <button type="submit">Subscribe</button>
+                </div>
+                <p id="footer-newsletter-status" role="status" data-newsletter-status></p>
+            </form>
+        </section>
+    </div>
+
+    <!-- 4. Bottom bar -->
+    <div data-footer-bottom>
+        <p><small>© <span data-footer-year>2026</span> GraceSoft. All rights reserved.</small></p>
+
+        <nav aria-label="Legal">
+            <ul>
+                <li><a href="index.html" data-placeholder>Privacy</a></li>
+                <li><a href="index.html" data-placeholder>Terms</a></li>
+                <li><a href="index.html" data-placeholder>Cookies</a></li>
+                <li><a href="index.html" data-placeholder>Accessibility</a></li>
+                <li><a href="sitemap.xml">Sitemap</a></li>
+            </ul>
+        </nav>
+
+        <form data-footer-locale aria-label="Language">
+            <label for="footer-locale">Language</label>
+            <select id="footer-locale" name="locale">
+                <option value="en" selected>English</option>
+                <option value="zh" lang="zh">中文</option>
+                <option value="ms" lang="ms">Bahasa Melayu</option>
+                <option value="ta" lang="ta">தமிழ்</option>
+            </select>
+        </form>
+
+        <a href="#main" data-back-to-top><span data-icon="arrow-up"></span>Back to top</a>
+    </div>
+</footer>

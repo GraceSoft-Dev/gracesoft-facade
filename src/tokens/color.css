@@ -1,0 +1,295 @@
+/*
+ * GraceSoft Facade: colour tokens.
+ * Ported from gracesoft-facade-static styles/tokens/color.css (93b0d8e) behind the --gs- prefix.
+ *
+ * Three layers:
+ *   1. Primitives  --gs-color-{purple|black|red|amber|green|blue}-{50…950}, --gs-color-white.
+ *                  Raw swatches, never theme-aware. Only token files may use them.
+ *   2. Accent      --gs-color-accent-{50…950}: the shades the accent roles read. They default to
+ *                  purple; a product re-points them to its own scale (docs/BRAND.md, V2-D9).
+ *   3. Roles       --gs-color-bg, --gs-color-text, --gs-color-accent, … What components use.
+ *                  Each role is light-dark(<light swatch>, <dark swatch>).
+ *
+ * Theming
+ *   light-dark() picks a value from the `color-scheme` of the element where the token is USED:
+ *   - default: follows the OS (color-scheme: light dark on :root)
+ *   - force a theme for the page:   <html data-theme="light|dark">
+ *   - force a theme for one region: <section data-theme="dark">
+ *
+ * Contrast (WCAG 2.2): every text role clears AA (4.5:1) on every surface role of its theme,
+ * except --gs-color-text-disabled (large text / UI only, ≥ 3:1). Checked in
+ * tests/unit/tokens.test.ts for both themes; ratios noted as light | dark.
+ */
+
+/* ── 1. Primitives ─────────────────────────────────────────────────────── */
+
+:root {
+  --gs-color-white: #fff;
+
+  --gs-color-purple-50: #f2f1fb;
+  --gs-color-purple-100: #e4e2f7;
+  --gs-color-purple-200: #c9c5ef;
+  --gs-color-purple-300: #a79fe4;
+  --gs-color-purple-400: #7c71d6;
+  --gs-color-purple-500: #5a4cc7;
+  --gs-color-purple-600: #372aac;
+  --gs-color-purple-700: #2e2392;
+  --gs-color-purple-800: #251c78;
+  --gs-color-purple-900: #1c155e;
+  --gs-color-purple-950: #120e3f;
+
+  --gs-color-black-50: #f5f5f5;
+  --gs-color-black-100: #e5e5e5;
+  --gs-color-black-200: #ccc;
+  --gs-color-black-300: #b3b3b3;
+  --gs-color-black-400: #999;
+  --gs-color-black-500: #808080;
+  --gs-color-black-600: #666;
+  --gs-color-black-700: #4d4d4d;
+  --gs-color-black-800: #333;
+  --gs-color-black-900: #1a1a1a;
+  --gs-color-black-950: #000;
+
+  /* Status hues: only used through the status roles below. */
+  --gs-color-red-50: #fef2f2;
+  --gs-color-red-100: #fee2e2;
+  --gs-color-red-200: #fecaca;
+  --gs-color-red-300: #fca5a5;
+  --gs-color-red-400: #f87171;
+  --gs-color-red-500: #ef4444;
+  --gs-color-red-600: #dc2626;
+  --gs-color-red-700: #b91c1c;
+  --gs-color-red-800: #991b1b;
+  --gs-color-red-900: #7f1d1d;
+  --gs-color-red-950: #450a0a;
+
+  --gs-color-amber-50: #fffbeb;
+  --gs-color-amber-100: #fef3c7;
+  --gs-color-amber-200: #fde68a;
+  --gs-color-amber-300: #fcd34d;
+  --gs-color-amber-400: #fbbf24;
+  --gs-color-amber-500: #f59e0b;
+  --gs-color-amber-600: #d97706;
+  --gs-color-amber-700: #b45309;
+  --gs-color-amber-800: #92400e;
+  --gs-color-amber-900: #78350f;
+  --gs-color-amber-950: #451a03;
+
+  --gs-color-green-50: #f0fdf4;
+  --gs-color-green-100: #dcfce7;
+  --gs-color-green-200: #bbf7d0;
+  --gs-color-green-300: #86efac;
+  --gs-color-green-400: #4ade80;
+  --gs-color-green-500: #22c55e;
+  --gs-color-green-600: #16a34a;
+  --gs-color-green-700: #15803d;
+  --gs-color-green-800: #166534;
+  --gs-color-green-900: #14532d;
+  --gs-color-green-950: #052e16;
+
+  --gs-color-blue-50: #eff6ff;
+  --gs-color-blue-100: #dbeafe;
+  --gs-color-blue-200: #bfdbfe;
+  --gs-color-blue-300: #93c5fd;
+  --gs-color-blue-400: #60a5fa;
+  --gs-color-blue-500: #3b82f6;
+  --gs-color-blue-600: #2563eb;
+  --gs-color-blue-700: #1d4ed8;
+  --gs-color-blue-800: #1e40af;
+  --gs-color-blue-900: #1e3a8a;
+  --gs-color-blue-950: #172554;
+}
+
+/* ── Theme switching ───────────────────────────────────────────────────── */
+
+:root {
+  color-scheme: light dark; /* follow the OS until the user picks */
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* ── 2. Accent scale (per-product override point) ─────────────────────────
+   A product swaps these for its own hues. Keep the same contrast as purple: the 600 shade is
+   text on light surfaces (≥ 4.5:1 on Black 100), the 300 shade is text on dark ones (≥ 4.5:1 on
+   Black 800), and Black 50 text must clear 4.5:1 on 600 and 700. */
+
+:root {
+  --gs-color-accent-50: var(--gs-color-purple-50);
+  --gs-color-accent-100: var(--gs-color-purple-100);
+  --gs-color-accent-200: var(--gs-color-purple-200);
+  --gs-color-accent-300: var(--gs-color-purple-300);
+  --gs-color-accent-600: var(--gs-color-purple-600);
+  --gs-color-accent-700: var(--gs-color-purple-700);
+  --gs-color-accent-800: var(--gs-color-purple-800);
+  --gs-color-accent-950: var(--gs-color-purple-950);
+}
+
+/* ── 3. Roles ──────────────────────────────────────────────────────────── */
+
+:root {
+  /* Surfaces */
+  --gs-color-bg: light-dark(var(--gs-color-white), var(--gs-color-black-950));
+  --gs-color-bg-alt: light-dark(var(--gs-color-black-50), var(--gs-color-black-900));
+  --gs-color-surface: light-dark(
+    var(--gs-color-white),
+    var(--gs-color-black-900)
+  ); /* elevated / card */
+
+  --gs-color-surface-hover: light-dark(
+    var(--gs-color-black-100),
+    var(--gs-color-black-800)
+  ); /* hover / secondary surface */
+
+  --gs-color-border: light-dark(
+    var(--gs-color-black-200),
+    var(--gs-color-black-700)
+  ); /* decorative dividers only */
+
+  --gs-color-border-strong: light-dark(
+    var(--gs-color-black-500),
+    var(--gs-color-black-500)
+  ); /* UI boundaries, ≥ 3:1: 3.1–4.0 | 3.2–5.3 */
+
+  --gs-color-border-field: light-dark(
+    var(--gs-color-black-300),
+    var(--gs-color-black-600)
+  ); /* soft form-field / control edge; hover uses -strong */
+
+  /* Text */
+  --gs-color-text: light-dark(
+    var(--gs-color-black-900),
+    var(--gs-color-black-50)
+  ); /* 13.8–17.4 | 11.6–19.3 */
+
+  --gs-color-text-muted: light-dark(
+    var(--gs-color-black-700),
+    var(--gs-color-black-300)
+  ); /* 6.7–8.5 | 6.0–10.0 */
+
+  --gs-color-text-disabled: light-dark(
+    var(--gs-color-black-500),
+    var(--gs-color-black-500)
+  ); /* 3.1–4.0 | 3.2–5.3, large text / UI only */
+
+  --gs-color-placeholder: var(--gs-color-text-disabled);
+
+  /* Accent
+     Dark: avoid Purple 400 and darker as text/icon colour (≈1.3–4.3:1).
+     Light: avoid Purple 400 and lighter as text colour for the same reason. */
+  --gs-color-accent: light-dark(
+    var(--gs-color-accent-600),
+    var(--gs-color-accent-300)
+  ); /* text, links, icons: 8.0–10.1 | 5.2–8.7 */
+
+  --gs-color-accent-hover: light-dark(
+    var(--gs-color-accent-700),
+    var(--gs-color-accent-200)
+  ); /* hover / active text: 9.4–11.9 | 7.6–12.7 */
+
+  --gs-color-accent-fill: var(--gs-color-accent-600); /* primary button fill (both themes) */
+  --gs-color-accent-fill-hover: var(--gs-color-accent-700);
+  --gs-color-on-accent: var(--gs-color-black-50); /* text on accent fill: 9.2 (600) / 10.9 (700) */
+  --gs-color-accent-subtle: light-dark(
+    var(--gs-color-accent-50),
+    var(--gs-color-accent-950)
+  ); /* tinted background, pair with --gs-color-text */
+
+  /* Links */
+  --gs-color-link: var(--gs-color-accent);
+  --gs-color-link-hover: var(--gs-color-accent-hover);
+
+  /* Focus & selection */
+  --gs-color-focus-ring: light-dark(var(--gs-color-accent-600), var(--gs-color-accent-300));
+  --gs-color-selection-bg: light-dark(
+    var(--gs-color-accent-100),
+    var(--gs-color-accent-800)
+  ); /* with --gs-color-selection-text: 13.7 | 12.7 */
+
+  --gs-color-selection-text: var(--gs-color-text);
+
+  /* Overlays */
+  --gs-color-backdrop: light-dark(rgb(0 0 0 / 40%), rgb(0 0 0 / 70%));
+  --gs-color-shadow: light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 60%));
+
+  /* Status
+     Per status:  --gs-color-{s}          text / icon          (≥ 4.5:1 on every surface and its -subtle)
+                  --gs-color-{s}-subtle   tinted background    (pair with --gs-color-text or -{s})
+                  --gs-color-{s}-border   UI boundary          (≥ 3:1 on bg, bg-alt, surface)
+                  --gs-color-{s}-fill     solid badge / banner (≥ 3:1 on bg)
+                  --gs-color-on-{s}       text on the fill     (≥ 4.5:1)
+     Never let colour be the only cue (WCAG 1.4.1): pair it with an icon or a word. */
+  --gs-color-error: light-dark(
+    var(--gs-color-red-700),
+    var(--gs-color-red-300)
+  ); /* 5.1–6.5 | 6.7–11.1 */
+
+  --gs-color-error-subtle: light-dark(var(--gs-color-red-50), var(--gs-color-red-950));
+  --gs-color-error-border: light-dark(
+    var(--gs-color-red-600),
+    var(--gs-color-red-400)
+  ); /* 3.8–4.8 | 4.6–7.6 */
+
+  --gs-color-error-fill: light-dark(var(--gs-color-red-700), var(--gs-color-red-400));
+  --gs-color-on-error: light-dark(var(--gs-color-white), var(--gs-color-black-950)); /* 6.5 | 7.6 */
+
+  --gs-color-warning: light-dark(
+    var(--gs-color-amber-800),
+    var(--gs-color-amber-300)
+  ); /* 5.6–7.1 | 8.8–14.6 */
+
+  --gs-color-warning-subtle: light-dark(var(--gs-color-amber-50), var(--gs-color-amber-950));
+  --gs-color-warning-border: light-dark(
+    var(--gs-color-amber-700),
+    var(--gs-color-amber-400)
+  ); /* 4.0–5.0 | 7.6–12.6 */
+
+  --gs-color-warning-fill: light-dark(var(--gs-color-amber-700), var(--gs-color-amber-400));
+  --gs-color-on-warning: light-dark(
+    var(--gs-color-white),
+    var(--gs-color-black-950)
+  ); /* 5.0 | 12.6 */
+
+  --gs-color-success: light-dark(
+    var(--gs-color-green-800),
+    var(--gs-color-green-300)
+  ); /* 5.7–7.1 | 9.0–15.0 */
+
+  --gs-color-success-subtle: light-dark(var(--gs-color-green-50), var(--gs-color-green-950));
+  --gs-color-success-border: light-dark(
+    var(--gs-color-green-700),
+    var(--gs-color-green-400)
+  ); /* 4.0–5.0 | 7.3–12.1 */
+
+  --gs-color-success-fill: light-dark(var(--gs-color-green-700), var(--gs-color-green-400));
+  --gs-color-on-success: light-dark(
+    var(--gs-color-white),
+    var(--gs-color-black-950)
+  ); /* 5.0 | 12.1 */
+
+  --gs-color-info: light-dark(
+    var(--gs-color-blue-700),
+    var(--gs-color-blue-300)
+  ); /* 5.3–6.7 | 7.0–11.7 */
+
+  --gs-color-info-subtle: light-dark(var(--gs-color-blue-50), var(--gs-color-blue-950));
+  --gs-color-info-border: light-dark(
+    var(--gs-color-blue-600),
+    var(--gs-color-blue-400)
+  ); /* 4.1–5.2 | 5.0–8.3 */
+
+  --gs-color-info-fill: light-dark(var(--gs-color-blue-700), var(--gs-color-blue-400));
+  --gs-color-on-info: light-dark(var(--gs-color-white), var(--gs-color-black-950)); /* 6.7 | 8.3 */
+
+  /*
+   * Known gap (from static, pending static M1 / D6): the Purple 600 button fill is 2.1:1
+   * against the dark background (Black 950). Its label passes, but WCAG 1.4.11 asks for 3:1
+   * between a component's boundary and its surroundings, so dark-mode buttons get a
+   * --gs-color-accent border (see src/base/elements.css).
+   */
+}

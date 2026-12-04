@@ -1,0 +1,87 @@
+/*
+ * GraceSoft Facade: system tokens (the reusable non-colour, non-type values).
+ * Ported from gracesoft-facade-static styles/tokens/system.css (93b0d8e) behind the --gs- prefix.
+ * Fluid radius / icon / control sizes are in clamp.css (generated).
+ *
+ * Renamed against static (they would collide with 1.x colour tokens of the same name):
+ *   --border → --gs-stroke · --border-strong → --gs-stroke-strong ·
+ *   --border-field → --gs-stroke-field · --focus-ring → --gs-focus-outline
+ */
+
+:root {
+  /* Breakpoints (reference only; custom properties can't be used inside @media).
+     Match these in media queries: (width >= 40rem), (width >= 64rem), (width >= 90rem). */
+  --gs-breakpoint-tablet: 40rem; /* 640px */
+  --gs-breakpoint-desktop: 64rem; /* 1024px */
+  --gs-breakpoint-large: 90rem; /* 1440px */
+
+  /* Borders */
+  --gs-border-width-thin: 1px;
+  --gs-border-width-thick: 2px;
+  --gs-stroke: var(--gs-border-width-thin) solid var(--gs-color-border);
+  --gs-stroke-strong: var(--gs-border-width-thin) solid var(--gs-color-border-strong);
+  --gs-stroke-field: var(--gs-border-width-thin) solid var(--gs-color-border-field);
+
+  /* Radius (fluid s/m/l in clamp.css) */
+  --gs-radius-none: 0;
+  --gs-radius-full: 9999px; /* pills */
+  --gs-radius-round: 50%; /* circles */
+
+  /* Focus ring (WCAG 2.4.13: ≥ 2px, ≥ 3:1) */
+  --gs-focus-ring-width: 2px;
+  --gs-focus-ring-offset: 2px;
+  --gs-focus-ring-color: var(--gs-color-focus-ring);
+  --gs-focus-outline: var(--gs-focus-ring-width) solid var(--gs-focus-ring-color);
+
+  /* Elevation */
+  --gs-shadow-s: 0 1px 2px var(--gs-color-shadow);
+  --gs-shadow-m: 0 4px 12px var(--gs-color-shadow);
+  --gs-shadow-l: 0 12px 32px var(--gs-color-shadow);
+
+  /* Layering. Native <dialog> and [popover] use the top layer and ignore z-index. */
+  --gs-z-below: -1;
+  --gs-z-base: 0;
+  --gs-z-raised: 1;
+  --gs-z-dropdown: 1000;
+  --gs-z-sticky: 1100;
+  --gs-z-overlay: 1200;
+  --gs-z-modal: 1300;
+  --gs-z-toast: 1400;
+  --gs-z-tooltip: 1500;
+
+  /* Motion */
+  --gs-duration-instant: 0ms;
+  --gs-duration-fast: 120ms;
+  --gs-duration-base: 200ms;
+  --gs-duration-slow: 320ms;
+  --gs-duration-slower: 480ms;
+  --gs-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --gs-ease-decelerate: cubic-bezier(0, 0, 0, 1); /* entering */
+  --gs-ease-accelerate: cubic-bezier(0.3, 0, 1, 1); /* leaving */
+  --gs-ease-emphasized: cubic-bezier(0.2, 0, 0, 1.2);
+
+  /* Opacity */
+  --gs-opacity-disabled: 0.5;
+  --gs-opacity-muted: 0.7;
+  --gs-opacity-hover: 0.8;
+
+  /* Aspect ratios */
+  --gs-ratio-square: 1;
+  --gs-ratio-photo: 4 / 3;
+  --gs-ratio-video: 16 / 9;
+  --gs-ratio-social: 1200 / 630;
+  --gs-ratio-portrait: 3 / 4;
+
+  /* Hit target (WCAG 2.5.8 minimum 24px; 44px recommended for touch) */
+  --gs-target-min: 24px;
+  --gs-target-comfortable: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --gs-duration-fast: 0ms;
+    --gs-duration-base: 0ms;
+    --gs-duration-slow: 0ms;
+    --gs-duration-slower: 0ms;
+  }
+}

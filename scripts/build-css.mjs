@@ -26,13 +26,15 @@ function inline(file, seen = new Set()) {
 
 mkdirSync(dist('fonts'), { recursive: true });
 
-const tokens = readFileSync(src('tokens/tokens.css'), 'utf8');
+const tokens = inline(src('tokens/tokens.css'));
+const utilities = readFileSync(src('utilities/utilities.css'), 'utf8');
 const fonts = readFileSync(src('fonts/fonts.css'), 'utf8');
 const components = inline(src('components/index.css'));
 const tailwind = readFileSync(src('tailwind/tailwind.css'), 'utf8');
 
 writeFileSync(dist('tokens.css'), banner('tokens') + tokens);
 writeFileSync(dist('fonts.css'), banner('fonts') + fonts);
+writeFileSync(dist('utilities.css'), banner('utilities') + utilities);
 writeFileSync(dist('components.css'), banner('components') + components);
 writeFileSync(dist('facade.css'), banner('facade') + [tokens, fonts, components].join('\n'));
 writeFileSync(dist('tailwind.css'), banner('tailwind') + tailwind);

@@ -1,0 +1,65 @@
+<!--
+    Site header partial. Included with <div data-include="partials/header.html"></div>.
+    Paths are root-relative; core/include.js rebases them for the current page.
+
+    Layout (styles/facade.css → "Site header"):
+      mobile  (< 640px)    brand · menu toggle / search · theme
+      tablet  (< 1200px)   brand · search · theme · menu toggle
+      desktop (≥ 1200px)   brand · primary nav · search · theme, one row
+    The breakpoint matches the menu's data-breakpoint (scripts/config/navigation.js).
+    Icons are [data-icon] spans (scripts/core/icons.js); every control keeps a text name.
+-->
+<a href="#main" data-skip-link>Skip to main content</a>
+
+<header data-site-header>
+    <a href="index.html" data-site-brand>
+        <!-- Two wordmarks; CSS shows the one that contrasts with the active theme. -->
+        <img src="assets/wm.svg" alt="" width="160" height="32" data-theme-logo="light">
+        <img src="assets/wm-w.svg" alt="" width="160" height="32" data-theme-logo="dark">
+        <span class="visually-hidden">GraceSoft Facade home</span>
+    </a>
+
+    <!-- Rendered from scripts/config/navigation.js → menus.primary -->
+    <nav data-component="menu" data-config="primary" aria-label="Primary">
+        <!-- No-JS fallback: plain links. Replaced when the menu renders. -->
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="elements/index.html">Elements</a></li>
+            <li><a href="components/index.html">Components</a></li>
+            <li><a href="layout/menu.html">Menu</a></li>
+            <li><a href="layout/footer.html">Footer</a></li>
+        </ul>
+    </nav>
+
+    <search data-site-search aria-label="Site">
+        <form action="index.html" method="get">
+            <label for="site-search-q" class="visually-hidden">Search the site</label>
+            <input type="search" id="site-search-q" name="q" placeholder="Search…" autocomplete="off"
+                enterkeyhint="search">
+            <button type="submit">
+                <span data-icon="search"></span>
+                <span data-label>Search</span>
+            </button>
+        </form>
+    </search>
+
+    <!-- Light/dark: see scripts/components/theme-switcher.js and styles/tokens/color.css -->
+    <fieldset data-component="theme-switcher" data-site-theme>
+        <legend class="visually-hidden">Theme</legend>
+        <label>
+            <input type="radio" name="site-theme" value="system" checked>
+            <span data-icon="monitor"></span>
+            <span data-label>System</span>
+        </label>
+        <label>
+            <input type="radio" name="site-theme" value="light">
+            <span data-icon="sun"></span>
+            <span data-label>Light</span>
+        </label>
+        <label>
+            <input type="radio" name="site-theme" value="dark">
+            <span data-icon="moon"></span>
+            <span data-label>Dark</span>
+        </label>
+    </fieldset>
+</header>

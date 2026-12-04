@@ -1,34 +1,34 @@
 {
   "tokens.css": {
-    "raw": 10893,
-    "gzip": 2655
+    "raw": 34891,
+    "gzip": 8736
   },
   "fonts.css": {
-    "raw": 5879,
-    "gzip": 906
+    "raw": 5888,
+    "gzip": 907
   },
   "components.css": {
-    "raw": 55418,
-    "gzip": 9881
+    "raw": 55427,
+    "gzip": 9882
   },
   "facade.css": {
-    "raw": 72021,
-    "gzip": 13024
+    "raw": 96019,
+    "gzip": 18993
   },
   "tailwind-theme.css": {
-    "raw": 6209,
+    "raw": 6222,
     "gzip": 1435
   },
   "facade.js": {
-    "raw": 14344,
-    "gzip": 5182
+    "raw": 14337,
+    "gzip": 5180
   },
   "theme-init.js": {
     "raw": 326,
     "gzip": 223
   },
   "server.js": {
-    "raw": 3788,
-    "gzip": 1667
+    "raw": 3773,
+    "gzip": 1658
   }
 }

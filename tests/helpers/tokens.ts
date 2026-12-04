@@ -1,28 +1,57 @@
-// Minimal evaluator for tokens.css: resolves var(), light-dark() and color-mix(in srgb, …)
-// so contrast can be checked in CI without a browser.
+// Minimal evaluator for the token files: resolves var() (with fallbacks), light-dark() and
+// color-mix(in srgb, …) so contrast can be checked in CI without a browser.
 import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 
 export type Theme = 'light' | 'dark';
 export type RGBA = { r: number; g: number; b: number; a: number };
 
 const tokensPath = resolve(import.meta.dirname, '../../src/tokens/tokens.css');
 
-/** Declarations from the first `:root { … }` block. */
-export function readTokens(css = readFileSync(tokensPath, 'utf8')): Map<string, string> {
+/** The token CSS with relative `@import './x.css';` inlined, as scripts/build-css.mjs does. */
+export function readTokenCss(file = tokensPath): string {
+  return readFileSync(file, 'utf8').replace(
+    /@import\s+(?:url\()?["'](\.{1,2}\/[^"']+)["']\)?\s*;/g,
+    (_m, rel: string) => readTokenCss(resolve(dirname(file), rel)),
+  );
+}
+
+/**
+ * Declarations from every top-level `:root { … }` block. Blocks inside @media are skipped, so
+ * values are the defaults. Later declarations win, as in the cascade.
+ */
+export function readTokens(css = readTokenCss()): Map<string, string> {
   const body = css.replace(/\/\*[\s\S]*?\*\//g, '');
-  const start = body.indexOf('{', body.indexOf(':root')) + 1;
-  let depth = 1;
-  let i = start;
-  for (; i < body.length && depth > 0; i++) {
-    if (body[i] === '{') depth++;
-    if (body[i] === '}') depth--;
-  }
-  const block = body.slice(start, i - 1);
   const tokens = new Map<string, string>();
-  for (const decl of splitTop(block, ';')) {
-    const m = decl.match(/^\s*(--[\w-]+)\s*:\s*([\s\S]+?)\s*$/);
-    if (m) tokens.set(m[1], m[2].replace(/\s+/g, ' '));
+  let depth = 0;
+  let selectorStart = 0;
+  for (let i = 0; i < body.length; i++) {
+    const ch = body[i];
+    if (ch === '}') {
+      depth--;
+      selectorStart = i + 1;
+    } else if (ch === ';' && depth === 0) {
+      selectorStart = i + 1;
+    } else if (ch === '{') {
+      const selector = body.slice(selectorStart, i).trim();
+      if (depth === 0 && selector === ':root') {
+        let d = 1;
+        let j = i + 1;
+        for (; j < body.length && d > 0; j++) {
+          if (body[j] === '{') d++;
+          if (body[j] === '}') d--;
+        }
+        for (const decl of splitTop(body.slice(i + 1, j - 1), ';')) {
+          const m = decl.match(/^\s*(--[\w-]+)\s*:\s*([\s\S]+?)\s*$/);
+          if (m) tokens.set(m[1], m[2].replace(/\s+/g, ' '));
+        }
+        i = j - 1;
+        selectorStart = j;
+        continue;
+      }
+      depth++;
+      selectorStart = i + 1;
+    }
   }
   return tokens;
 }
@@ -61,6 +90,10 @@ export class TokenResolver {
     private overrides: Record<string, string> = {},
   ) {}
 
+  has(name: string): boolean {
+    return name in this.overrides || this.tokens.has(name);
+  }
+
   raw(name: string): string {
     const v = this.overrides[name] ?? this.tokens.get(name);
     if (v === undefined) throw new Error(`Unknown token ${name}`);
@@ -80,6 +113,7 @@ export class TokenResolver {
     const args = splitTop(inner, ',');
     switch (name) {
       case 'var':
+        if (!this.has(args[0]) && args.length > 1) return this.evaluate(args.slice(1).join(','));
         return this.evaluate(this.raw(args[0]));
       case 'light-dark':
         return this.evaluate(this.theme === 'light' ? args[0] : args[1]);

@@ -100,7 +100,7 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 | V2 milestone | Waits for static | Can start now? |
 |---|---|---|
 | V2-M0 Prep | — | ☑ done |
-| V2-M1 Token architecture | static architecture (done) | ✅ |
+| V2-M1 Token architecture | static architecture (done) | ☑ done |
 | V2-M2 Paper colour | static M1 | ☐ |
 | V2-M3 Surfaces & elevation | static M2 | ☐ |
 | V2-M4 Registers & density | static M3 | ☐ |
@@ -152,18 +152,18 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 **Exit criteria:** `api-v1.json` and `migration-map.json` exist; every v1 entry has a mapping; prerelease mode is on; CI is green on the v2 branch.
 
-## V2-M1 — Token architecture ☐
+## V2-M1 — Token architecture ◐ _(browserslist + Lightning CSS land with the M5 build rework)_
 
 **Goal:** static's token system inside the package, under the `gs` prefix, with v1 still working through aliases.
 
-- [ ] Port `tools/tokens.config.mjs` + `tools/tokens.mjs` into `scripts/tokens/`; generator emits prefixed tokens (`--gs-step-*`, `--gs-space-*`, `--gs-grid-*`, `--gs-container-*`, `--gs-clamp-*`).
-- [ ] Split `src/tokens/tokens.css` into `color.css`, `font.css`, `type.css`, `space.css`, `grid.css`, `container.css`, `clamp.css`, `system.css` (static layout).
-- [ ] Colour roles rewritten as `light-dark()`; `:root { color-scheme: light dark }`, `[data-theme]` sets `color-scheme` on any element.
-- [ ] System tokens: borders, focus ring (2px, ≥ 3:1), z-index, motion (zeroed under reduced motion), ratios, hit targets.
-- [ ] `tokens-v1-compat.css`: every v1 `--gs-*` token as an alias of its v2 role (from the migration map). Included in `facade.css` for 2.x; flagged by `facade check`.
-- [ ] **Contrast audit as a build gate:** extend `tests/unit/tokens.test.ts` (130+ pairs today) with static's pair list; resolve `light-dark()` for both schemes; run in `pnpm build`; fail on any miss.
-- [ ] Per-product accent (V2-D9): sample accents run through the audit in both themes.
-- [ ] Stylelint: raw colours allowed only in `src/tokens/color.css`; ban primitive tokens (`--gs-color-{purple,black,paper,red,amber,green,blue}-*`) outside token files.
+- [x] Port `tools/tokens.config.mjs` + `tools/tokens.mjs` into `scripts/tokens/`; generator emits prefixed tokens (`--gs-step-*`, `--gs-space-*`, `--gs-grid-*`, `--gs-container-*`, `--gs-clamp-*`).
+- [x] Split `src/tokens/tokens.css` into `color.css`, `font.css`, `type.css`, `space.css`, `grid.css`, `container.css`, `clamp.css`, `system.css` (static layout).
+- [x] Colour roles rewritten as `light-dark()`; `:root { color-scheme: light dark }`, `[data-theme]` sets `color-scheme` on any element.
+- [x] System tokens: borders, focus ring (2px, ≥ 3:1), z-index, motion (zeroed under reduced motion), ratios, hit targets.
+- [x] `tokens-v1-compat.css`: every v1 `--gs-*` token as an alias of its v2 role (from the migration map). Included in `facade.css` for 2.x; flagged by `facade check`. _(as src/tokens/compat-v1.css, generated from the map; facade check flagging lands in M10)_
+- [x] **Contrast audit as a build gate:** extend `tests/unit/tokens.test.ts` (130+ pairs today) with static's pair list; resolve `light-dark()` for both schemes; run in `pnpm build`; fail on any miss. _(runs in pnpm test / CI; pnpm build runs the generated-files check)_
+- [x] Per-product accent (V2-D9): sample accents run through the audit in both themes. _(accent scale --gs-color-accent-{shade}; teal, pink, blue samples)_
+- [x] Stylelint: raw colours allowed only in `src/tokens/color.css`; ban primitive tokens (`--gs-color-{purple,black,paper,red,amber,green,blue}-*`) outside token files.
 - [ ] `browserslist` + Lightning CSS targets set to the V2 floor (V2-D13).
 
 **Exit criteria:** `tokens.css` alone renders a no-build page in light, dark and OS mode; audit passes with zero failures; every v1 token still resolves through the compat file.

@@ -35,14 +35,15 @@ writeFileSync(
 );
 
 // ── Brand webpage ────────────────────────────────────────────────────
-const tokensCss = read('src/tokens/tokens.css');
-const colourTokens = [...tokensCss.matchAll(/^\s*(--gs-[\w-]+)\s*:/gm)]
-  .map((m) => m[1])
-  .filter((t) =>
-    /^--gs-(white|purple|black|green|amber|red|blue|bg|surface|overlay|border(?!-width)|text(?!-(xs|sm|base|lg|\d?xl)$)|brand|accent|focus-ring|success|warning|danger|info)/.test(
-      t,
-    ),
-  );
+// 2.x colour tokens (color.css) plus the 1.x colour aliases (compat-v1.css).
+const tokensCss = read('src/tokens/color.css') + read('src/tokens/compat-v1.css');
+const colourTokens = [
+  ...new Set([...tokensCss.matchAll(/^\s*(--gs-[\w-]+)\s*:/gm)].map((m) => m[1])),
+].filter((t) =>
+  /^--gs-(color-|white|purple|black|green|amber|red|blue|bg|surface|overlay|border(?!-width)|text(?!-(xs|sm|base|lg|\d?xl)$)|brand|accent|focus-ring|success|warning|danger|info)/.test(
+    t,
+  ),
+);
 const swatchClass = (t) => `bp-swatch--${t.slice(5)}`;
 
 const slugify = (text) =>

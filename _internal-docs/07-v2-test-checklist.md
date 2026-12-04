@@ -50,7 +50,7 @@
 
 ## 1. Parity with Facade Static
 
-- [ ] 🤖 Every static colour, type, space, grid, container, clamp and system token has a V2 counterpart with the **same value** (prefix-mapped; static tag recorded in `PROGRESS.md`)
+- [x] 🤖 Every static colour, type, space, grid, container, clamp and system token has a V2 counterpart with the **same value** (prefix-mapped; static tag recorded in `PROGRESS.md`) _(tests/unit/parity.test.ts, static 93b0d8e)_
 - [ ] 🤖 Screenshot diff: each static page vs its V2 playground page, light + dark, under threshold
 - [ ] Every static component's behaviour (keyboard, ARIA, events) matches in V2
 - [ ] Any intentional difference is listed in `PROGRESS.md` **and** fed back to the static repo (V2-D1)
@@ -58,32 +58,32 @@
 
 ## 2. Tokens & contrast
 
-- [ ] 🤖 Every colour role is `light-dark()`; no role defined twice under `[data-theme]` blocks
+- [x] 🤖 Every colour role is `light-dark()`; no role defined twice under `[data-theme]` blocks _(tokens.test.ts: light and dark value per role)_
 - [ ] 🤖 Contrast audit runs in `pnpm build` and fails the build on any miss (break one role on purpose to prove it)
-- [ ] 🤖 Audit covers both themes × every surface role:
-  - [ ] body, muted, link text ≥ 4.5:1 on bg, bg-alt, surface, surface-hover
-  - [ ] large text, disabled text ≥ 3:1
-  - [ ] `on-*` text on every `*-fill` ≥ 4.5:1
-  - [ ] fills, field borders, status borders, focus ring vs neighbouring surface ≥ 3:1
+- [x] 🤖 Audit covers both themes × every surface role: _(tokens.test.ts)_
+  - [x] body, muted, link text ≥ 4.5:1 on bg, bg-alt, surface, surface-hover _(tokens.test.ts)_
+  - [x] large text, disabled text ≥ 3:1 _(tokens.test.ts)_
+  - [x] `on-*` text on every `*-fill` ≥ 4.5:1 _(tokens.test.ts)_
+  - [x] fills, field borders, status borders, focus ring vs neighbouring surface ≥ 3:1 _(tokens.test.ts (field border is decorative in static; border-strong is the 3:1 edge))_
   - [ ] `<mark>` text on highlight ≥ 4.5:1 in both themes
-  - [ ] placeholder meets its target
-- [ ] 🤖 Sample product accents pass the audit in both themes (V2-D9)
-- [ ] 🤖 Stylelint: raw colours only in `color.css`; no primitive tokens outside token files
+  - [x] placeholder meets its target _(= text-disabled, 3:1)_
+- [x] 🤖 Sample product accents pass the audit in both themes (V2-D9) _(teal, pink, blue accent scales)_
+- [x] 🤖 Stylelint: raw colours only in `color.css`; no primitive tokens outside token files _(.stylelintrc.json overrides)_
 - [ ] Ratio comments in `color.css` match the audit output
-- [ ] Fluid tokens hit the spec at each tier start (320 / 640 / 1024 / 1440) and interpolate between
+- [x] Fluid tokens hit the spec at each tier start (320 / 640 / 1024 / 1440) and interpolate between _(parity.test.ts: h1–h6 and body at 320/640/1024/1440)_
 - [ ] Fluid values still scale with user zoom / browser font size
-- [ ] Re-running the token generator produces no diff (idempotent)
+- [x] Re-running the token generator produces no diff (idempotent) _(parity.test.ts: generated files match; generate.mjs --check)_
 - [ ] `tokens.css` alone renders a no-build page with zero external requests
 
 ## 3. Fonts (unchanged from v1 — regression check)
 
-- [ ] 🤖 Zero requests to any external font host
+- [x] 🤖 Zero requests to any external font host _(e2e tokens.spec.ts + security.spec.ts (unchanged))_
 - [ ] 🤖 Only the subsets a page uses are downloaded (`unicode-range`)
 - [ ] `font-display: swap`; 🤖 CLS < 0.1 with delayed fonts
 - [ ] Latin Extended glyphs render in all three families
 - [ ] Playfair readable at the smallest heading size used; h4–h6 stay sans
 - [ ] `tabular-nums` lines up in tables, prices and stats
-- [ ] 🤖 `OFL.txt` in the published package
+- [x] 🤖 `OFL.txt` in the published package _(pack.test.ts (unchanged))_
 
 ## 4. Theming & dark mode
 

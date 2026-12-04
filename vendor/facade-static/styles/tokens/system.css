@@ -1,0 +1,89 @@
+/*
+ * System tokens — the reusable non-colour, non-type values.
+ * Fluid radius / icon / control sizes live in styles/tokens/clamp.css (generated).
+ */
+
+:root {
+    /* Breakpoints (reference only — custom properties can't be used inside @media).
+       Match these in media queries: (width >= 40rem), (width >= 64rem), (width >= 90rem). */
+    --breakpoint-tablet: 40rem;
+    /* 640px */
+    --breakpoint-desktop: 64rem;
+    /* 1024px */
+    --breakpoint-large: 90rem;
+    /* 1440px */
+
+    /* Borders */
+    --border-width-thin: 1px;
+    --border-width-thick: 2px;
+    --border: var(--border-width-thin) solid var(--color-border);
+    --border-strong: var(--border-width-thin) solid var(--color-border-strong);
+    --border-field: var(--border-width-thin) solid var(--color-border-field);
+
+    /* Radius (fluid s/m/l in clamp.css) */
+    --radius-none: 0;
+    --radius-full: 9999px;
+    /* pills */
+    --radius-round: 50%;
+    /* circles */
+
+    /* Focus ring (WCAG 2.4.13: ≥ 2px, ≥ 3:1) */
+    --focus-ring-width: 2px;
+    --focus-ring-offset: 2px;
+    --focus-ring-color: var(--color-focus-ring);
+    --focus-ring: var(--focus-ring-width) solid var(--focus-ring-color);
+
+    /* Elevation */
+    --shadow-s: 0 1px 2px var(--color-shadow);
+    --shadow-m: 0 4px 12px var(--color-shadow);
+    --shadow-l: 0 12px 32px var(--color-shadow);
+
+    /* Layering. Native <dialog> and [popover] use the top layer and ignore z-index. */
+    --z-below: -1;
+    --z-base: 0;
+    --z-raised: 1;
+    --z-dropdown: 1000;
+    --z-sticky: 1100;
+    --z-overlay: 1200;
+    --z-modal: 1300;
+    --z-toast: 1400;
+    --z-tooltip: 1500;
+
+    /* Motion */
+    --duration-instant: 0ms;
+    --duration-fast: 120ms;
+    --duration-base: 200ms;
+    --duration-slow: 320ms;
+    --duration-slower: 480ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-decelerate: cubic-bezier(0, 0, 0, 1);
+    /* entering */
+    --ease-accelerate: cubic-bezier(0.3, 0, 1, 1);
+    /* leaving */
+    --ease-emphasized: cubic-bezier(0.2, 0, 0, 1.2);
+
+    /* Opacity */
+    --opacity-disabled: 0.5;
+    --opacity-muted: 0.7;
+    --opacity-hover: 0.8;
+
+    /* Aspect ratios */
+    --ratio-square: 1;
+    --ratio-photo: 4 / 3;
+    --ratio-video: 16 / 9;
+    --ratio-social: 1200 / 630;
+    --ratio-portrait: 3 / 4;
+
+    /* Hit target (WCAG 2.5.8 minimum 24px; 44px recommended for touch) */
+    --target-min: 24px;
+    --target-comfortable: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --duration-fast: 0ms;
+        --duration-base: 0ms;
+        --duration-slow: 0ms;
+        --duration-slower: 0ms;
+    }
+}
