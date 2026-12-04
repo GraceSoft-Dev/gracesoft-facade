@@ -23,6 +23,7 @@
     "docs/INTEGRATION.md",
     "docs/USING-FACADE.md",
     "docs/FEATURES.md",
+    "docs/MIGRATION-v2.md",
     "docs/TOKENS.md",
     "docs/AI-RULES.md",
     "scripts/check.mjs",

@@ -14,7 +14,30 @@
 - Be **vibe-coding friendly**: short, predictable class names and hard guardrails, so AI-generated UI stays on-brand.
 - Stay true to GraceSoft's **privacy-first, security-first** positioning: no third-party requests, CSP-friendly, accessible by default.
 
-## 2. Architecture (layers)
+## 2.0 architecture (current)
+
+| Layer | What it is | Ships as | Works without Tailwind? |
+|---|---|---|---|
+| `facade.reset` | Modern reset (replaces Tailwind Preflight) | `facade.css` | ✅ |
+| `facade.tokens` | Utopia fluid type/space/grid/container tokens, `light-dark()` colour roles, 1.x aliases (`compat-v1.css`) | `tokens.css`, `facade.css` | ✅ |
+| `facade.base` | Classless element styles from static + Facade-only fixes (`src/base/facade.css`) | `facade.css` | ✅ |
+| `facade.components` | Static's site header, menu, theme switcher, footer, breadcrumb; 1.x `gs-*` classes as aliases; `static-gaps.css` | `components.css`, `facade.css` | ✅ |
+| `facade.utilities` | Static's utility classes (opt-in, V2-D6) | `utilities.css` | ✅ (not with Tailwind) |
+| Tailwind bridge | `@theme` mapping 2.x and 1.x names, palette removed, no Preflight; order `theme, base, facade, components, utilities` | `tailwind.css`, `tailwind-theme.css` | — |
+| Runtime | `initFacade()` + lazy `data-component` registry (17 components, one chunk each), `data-icon` hosts, theme, stages | `facade.js`, `components/*.js` | ✅ |
+| Server + adapters | `@gracesoft-dev/facade/server`, Blade; kept identical by the drift test | `server.js`, `adapters/blade` | ✅ |
+
+| Area | 2.0 choice |
+|---|---|
+| CSS build | Lightning CSS (`scripts/build-css.mjs`) with the package `browserslist`: Chrome/Edge 123+, Firefox 120+, Safari/iOS 17.5+ (V2-D13) |
+| Design source | `gracesoft-facade-static`, vendored at `vendor/facade-static` and ported by `scripts/port-static.mjs` (CSS) and `scripts/port-playground.mjs` (pages) |
+| Tailwind | Optional bridge, not required (V2-D6) |
+| Tooling | `facade check` (2.x rules), `facade migrate` (`migration-map.json`), `facade icons`, `facade brand`, `facade skill` |
+| Tests | Vitest (unit, parity, ported, drift fixtures), Playwright (axe, security, responsive, visual on 1.x + 2.x playground pages), PHPUnit (Blade + drift) |
+
+The 1.x tables below are kept for history.
+
+## 2. Architecture (layers) (1.x)
 
 | Layer | What it is | Depends on | Works without Tailwind? |
 |---|---|---|---|

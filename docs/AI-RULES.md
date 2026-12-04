@@ -15,6 +15,17 @@ Paste this into the product's `CLAUDE.md` (or install the `gracesoft-facade` ski
 9. Icons: Lucide and Phosphor ship with Facade. Write `<i data-gs-icon="lucide:house"></i>` (sets: `lucide`, `ph`, `ph-thin`, `ph-light`, `ph-bold`, `ph-fill`, `ph-duotone`); in Blade use `<x-gs::icon name="lucide:house" />`. Add `data-gs-icon-label` / `label` only when the icon has meaning. Only use names that exist (`npx facade icons --search <term>`; `facade check` flags unknown ones). Never load icons, fonts or scripts from a CDN.
 10. Copy: sentence case, plain verbs on buttons ("Save settings"), errors that say how to fix the problem.
 
+## Facade 2.x
+
+Everything above keeps working for the whole 2.x line. These rules add the 2.x API; `npx facade check` enforces them.
+
+11. **Role tokens only.** In plain CSS use 2.x names: `--gs-color-text`, `--gs-color-text-muted`, `--gs-color-bg`, `--gs-color-bg-alt`, `--gs-color-surface`, `--gs-color-border`, `--gs-color-accent` (+ `-fill`, `-subtle`), `--gs-color-link`, and `--gs-color-{success,warning,error,info}` (+ `-subtle`, `-border`, `-fill`, and `--gs-color-on-*` for text on a fill). Spacing is `--gs-space-{3xs,2xs,xs,s,m,l,xl,2xl,3xl}` (fluid pairs such as `--gs-space-s-m`). Never use a primitive (`--gs-color-purple-600`) except when defining a token. 1.x names (`--gs-text`, `--gs-space-4`) still work, but `facade check` warns; `npx facade migrate` renames them.
+12. **Never set text in yellow, amber or the highlighter colour.** It is unreadable on paper. Those colours are for backgrounds and marks only.
+13. **Behaviour comes from `data-component`**, never from hand-written JS: `accordion`, `carousel`, `combobox`, `disclosure`, `dismissible`, `dropdown`, `footer`, `form-validation`, `menu`, `modal`, `sortable-table`, `stepper`, `tabs`, `theme-switcher`, `toaster`, `tooltip`, `tree-view`. Any other name is an error. Content added later initialises by itself.
+14. **2.x icons:** `<span data-icon="mail"></span>` (Lucide by default), `<span data-icon="ph:github-logo" data-icon-weight="bold"></span>` for Phosphor. They are decorative unless you add `data-icon-label="…"`.
+15. **Utilities: Tailwind or Facade, not both.** With Tailwind v4, load the bridge and use Tailwind for layout. Without Tailwind, import `@gracesoft-dev/facade/utilities.css` and use its classes (`p-s`, `gap-m`, `bg-alt`, `container-fixed-l`).
+16. Wide tables sit in a scroll region: `<div role="region" aria-labelledby="caption-id" tabindex="0" data-table-scroll>` (or `gs-table-wrap`).
+
 ## Components
 
 | Need                 | Use                                                                                                                                                                                                                                                                                                                      |
@@ -72,4 +83,21 @@ Paste this into the product's `CLAUDE.md` (or install the `gracesoft-facade` ski
     <button class="gs-btn gs-btn--primary" type="submit">Send invite</button>
   </footer>
 </section>
+```
+
+## 2.x example
+
+```html
+<div data-component="tabs">
+  <div role="tablist" aria-label="Account">
+    <button type="button" role="tab" aria-selected="true" aria-controls="tab-profile">
+      <span data-icon="user"></span> Profile
+    </button>
+    <button type="button" role="tab" aria-controls="tab-billing">
+      <span data-icon="credit-card"></span> Billing
+    </button>
+  </div>
+  <div role="tabpanel" id="tab-profile"><p>Profile settings.</p></div>
+  <div role="tabpanel" id="tab-billing"><p>Billing settings.</p></div>
+</div>
 ```

@@ -23,10 +23,12 @@ the only dependencies are the two icon libraries (SVG assets, no runtime JS).
 | [docs/FEATURES.md](docs/FEATURES.md)           | Every feature, function, CLI option, attribute and component (reference)         |
 | [docs/USING-FACADE.md](docs/USING-FACADE.md)   | Step-by-step setup for a product repo in GraceSoft-Dev (install, Laravel, CI)    |
 | [docs/INTEGRATION.md](docs/INTEGRATION.md)     | Install, `<head>` + CSP, `brand/` folder, `facade brand`, stages, JS API, accent |
+| [docs/MIGRATION-v2.md](docs/MIGRATION-v2.md)   | Moving a product from 1.x to 2.x: what changes, `facade migrate`, timeline       |
 | [docs/BRAND.md](docs/BRAND.md)                 | Brand & design guideline: logo, colour, type, spacing, every component           |
 | [docs/AI-RULES.md](docs/AI-RULES.md)           | Short rules to paste into a product's `CLAUDE.md` (or `facade skill`)            |
 | [docs/AI-SMOKE-TEST.md](docs/AI-SMOKE-TEST.md) | How to verify the AI rules with a fresh session                                  |
 | [docs/PROGRESS.md](docs/PROGRESS.md)           | Implementation log and decisions                                                 |
+| [docs/PROGRESS-V2.md](docs/PROGRESS-V2.md)     | 2.x implementation log and decisions                                             |
 
 ## What's in the package
 

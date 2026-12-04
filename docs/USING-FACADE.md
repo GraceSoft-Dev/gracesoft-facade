@@ -73,7 +73,9 @@ npm install -D sharp png-to-ico
 @source '../views';
 ```
 
-This brings in Tailwind v4, the tokens, fonts and components, and removes Tailwind's default colour palette.
+This brings in Tailwind v4, the tokens, fonts, reset, element styles and components, and removes Tailwind's default colour palette. Tailwind's Preflight is not loaded: Facade's reset replaces it. Facade sits in `@layer facade`, below Tailwind's utilities, so `gs-btn w-full` is full width and your own unlayered CSS wins over both.
+
+No Tailwind? Import `@gracesoft-dev/facade/facade.css` instead, plus `@gracesoft-dev/facade/utilities.css` for Facade's own utility classes. Upgrading from 1.x: see [MIGRATION-v2.md](MIGRATION-v2.md).
 
 **5.2 Behaviour.** Add to `resources/js/app.js`:
 
@@ -99,7 +101,7 @@ import '@gracesoft-dev/facade/facade.js';
 ```
 
 - `facade brand` writes the favicons, `site.webmanifest`, `public/brand/` and `public/brand/head.html`.
-- `facade icons --scan resources` builds icon sprites containing only the icons your views use.
+- `facade icons --scan resources` builds icon sprites containing only the icons your views use. It finds `lucide:house` names and 2.x `data-icon` hosts. 2.x hosts load sprites from `/icons/` (change it with `<html data-gs-icons="…">`).
 
 Add the generated files to `.gitignore`:
 

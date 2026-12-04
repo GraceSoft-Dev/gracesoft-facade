@@ -328,15 +328,15 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 **Exit criteria:** migrating the v1 playground with `facade migrate` produces pages that pass `facade check` with zero errors; Blade PHPUnit + drift tests green on PHP 8.3 and 8.4.
 
-## V2-M11 — Docs & AI rules ☐
+## V2-M11 — Docs & AI rules ◐ _(BRAND.md rewrite gated: static M1–M4)_
 
 - [ ] `BRAND.md` rewrite: paper principles, purple ink, highlighter rules (D3), registers, density, elevation, dark mode (D5, D6), every token and component.
-- [ ] `AI-RULES.md` + Claude skill: data-attribute API, role tokens only, register choice per page type, no yellow text, Facade-or-Tailwind utilities.
-- [ ] `FEATURES.md` regenerated; sync test updated.
-- [ ] `USING-FACADE.md` and `INTEGRATION.md`: with and without Tailwind; Laravel and Astro.
-- [ ] **`MIGRATION-v2.md`**: breaking changes, browser floor, `facade migrate`, alias removal timeline (3.0), manual steps.
+- [x] `AI-RULES.md` + Claude skill _(register choice waits for registers, static M3)_: data-attribute API, role tokens only, register choice per page type, no yellow text, Facade-or-Tailwind utilities.
+- [x] `FEATURES.md` regenerated; sync test updated.
+- [x] `USING-FACADE.md` and `INTEGRATION.md`: with and without Tailwind; Laravel and Astro.
+- [x] **`MIGRATION-v2.md`**: breaking changes, browser floor, `facade migrate`, alias removal timeline (3.0), manual steps.
 - [ ] Brand webpage regenerated from `BRAND.md`.
-- [ ] `01-tech-stack.md` updated (architecture table, Tailwind stance, build).
+- [x] `01-tech-stack.md` updated (architecture table, Tailwind stance, build).
 - [ ] Static repo README updated to point at the package once 2.0 ships.
 
 **Exit criteria:** docs tests green; a fresh Claude Code session given only `AI-RULES.md` builds a sample page that passes `facade check` (AI smoke test).

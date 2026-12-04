@@ -17,7 +17,7 @@ Running log of the V2 revamp against [`_internal-docs/06-v2-milestones.md`](../_
 | V2-M8 Brand, theme & stages                | ◐ Theme done; stage/brand look gated (static M1)                         |
 | V2-M9 Playground, templates & tests        | ◐ Static page set on Facade + suites done; controls/templates pending    |
 | V2-M10 Adapters & tooling                  | ◐ migrate, check rules, drift test done; Blade components gated (M7)     |
-| V2-M11 Docs & AI rules                     | ☐                                                                        |
+| V2-M11 Docs & AI rules                     | ◐ AI rules, migration guide, setup docs done; BRAND.md gated (static M1) |
 | V2-M12 Prerelease, pilot & 2.0.0           | ☐                                                                        |
 
 ### What still needs a person
@@ -129,6 +129,21 @@ Layers, reset, element styles and the bridge are done. Prose, legal kit, print a
 
 - Static's toast/stepper/form/footer demo copy uses an em dash ("Demo — nothing was sent"); Facade's ports use a colon.
 - 2.x components are behaviour only until M7 styles them (static ships styles for the header, menu, theme switcher, footer and breadcrumb only).
+
+## V2-M11 (part) — Docs & AI rules (2026-12-05)
+
+**Built**
+
+- `docs/MIGRATION-v2.md` (shipped in the package, linked from the README): what breaks (cascade layers, no Preflight, browser floor, re-based status colours, element styles, check warnings), what's opt-in, the six steps with `facade migrate` and `facade check`, the manual steps (1.x token overrides, storage, CSP), and the 3.0 timeline (aliases removed per V2-D4; events and the `facade:theme` fallback to be decided).
+- `docs/AI-RULES.md` (and the generated skill): rules 11–16 for 2.x: role tokens only (2.x names; primitives only in token definitions), no yellow/amber text, behaviour through the 17 `data-component` names, `data-icon` hosts, Tailwind or Facade utilities (not both), table scroll regions. A 2.x example is linted by `check.test.ts` like the 1.x one.
+- `docs/USING-FACADE.md`: what the bridge brings (reset, element styles, no Preflight, layer order), the no-Tailwind path, `data-icon` hosts and `facade icons --scan`.
+- `_internal-docs/01-tech-stack.md`: the 2.0 architecture and toolchain table above the 1.x one.
+
+**Gated / needs a person**
+
+- `BRAND.md` rewrite (paper, purple ink, highlighter, registers, density, elevation): static M1–M4 haven't started.
+- The AI smoke test (a fresh session given only `AI-RULES.md` builds a page that passes `facade check`): run it by hand, see `docs/AI-SMOKE-TEST.md`.
+- Static's README pointing at the package: once 2.0 ships.
 
 ## V2-M10 (part) — check rules, drift test, server head (2026-12-05)
 
