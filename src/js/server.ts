@@ -63,6 +63,11 @@ export interface HeadOptions {
   themeColor?: string;
   /** Browser UI colour in dark mode (default #000000, the 2.x dark background). */
   themeColorDark?: string;
+  /**
+   * URL path where `dist/fonts/` is served. When set, the body face (Montserrat, Latin) is
+   * preloaded so text doesn't swap late. Omit for no preload.
+   */
+  fontsUrl?: string;
 }
 
 /**
@@ -74,6 +79,11 @@ export function headTags(options: HeadOptions = {}): string {
   const nonce = options.nonce ? ` nonce="${escape(options.nonce)}"` : '';
   const tags = [
     `<script${nonce}>${themeInit().script}</script>`,
+    ...(options.fontsUrl
+      ? [
+          `<link rel="preload" href="${escape(options.fontsUrl.replace(/\/?$/, '/'))}montserrat-latin-normal.woff2" as="font" type="font/woff2" crossorigin>`,
+        ]
+      : []),
     `<link rel="icon" href="${base}favicon.ico" sizes="48x48">`,
     `<link rel="icon" href="${base}favicon-32.png" type="image/png" sizes="32x32">`,
     `<link rel="apple-touch-icon" href="${base}apple-touch-icon.png">`,

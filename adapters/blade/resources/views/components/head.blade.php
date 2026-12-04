@@ -8,6 +8,7 @@
     $brand = rtrim(config('facade.brand_url', '/brand/'), '/').'/';
 @endphp
 <script @if($nonce) nonce="{{ $nonce }}" @endif>{!! $init['script'] !!}</script>
+@if(config('facade.fonts_url'))<link rel="preload" href="{{ rtrim(config('facade.fonts_url'), '/') }}/montserrat-latin-normal.woff2" as="font" type="font/woff2" crossorigin>@endif
 <link rel="icon" href="{{ $icons }}favicon.ico" sizes="48x48">
 <link rel="icon" href="{{ $icons }}favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{{ $icons }}apple-touch-icon.png">

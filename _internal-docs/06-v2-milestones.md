@@ -319,12 +319,12 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 ## V2-M10 — Adapters & tooling ◐
 
-- [ ] Blade (`adapters/blade`): update existing components to V2 markup; add components for the new set (start with modal, tabs, accordion, dropdown, breadcrumb, pagination); `register`/`density` props on `<x-gs::head>`.
-- [ ] `server.ts`: head tags (theme-init, theme-color pair, fonts preload, register/density attributes), stage, logos.
-- [ ] Drift test: Blade output == `@gracesoft-dev/facade/server` output == playground markup.
-- [ ] `facade check` V2 rules: primitives outside tokens, deprecated `gs-*` classes and v1 tokens (warning), yellow as text colour, Tailwind default palette, inline styles, unknown icons, unknown `data-component` names.
+- [ ] Blade (`adapters/blade`) _(gated: static M6–M7 designs the components first; `fonts_url` + theme-color pair done)_: update existing components to V2 markup; add components for the new set (start with modal, tabs, accordion, dropdown, breadcrumb, pagination); `register`/`density` props on `<x-gs::head>`.
+- [ ] `server.ts`: head tags (theme-init, theme-color pair, fonts preload, register/density attributes), stage, logos. _(all but register/density, gated on static M3)_
+- [x] Drift test: Blade output == `@gracesoft-dev/facade/server` output == playground markup. _(Blade == server for head, stage, html attributes, logos, theme toggle: `drift.json` + `DriftTest.php`; the playground leg joins when Blade gains the 2.x components, M7)_
+- [x] `facade check` V2 rules: primitives outside tokens, deprecated `gs-*` classes and v1 tokens (warning), yellow as text colour, Tailwind default palette, inline styles, unknown icons, unknown `data-component` names.
 - [x] **`facade migrate`** codemod: rewrites tokens, classes, attributes and imports in `.html`, `.blade.php`, `.astro`, `.svelte`, `.jsx/.tsx`, `.css` using `migration-map.json`; `--dry-run` prints a diff; idempotent.
-- [ ] `facade icons` unchanged; check it still trims sprites from V2 markup.
+- [x] `facade icons` unchanged; check it still trims sprites from V2 markup. _(it didn't: bare `data-icon="mail"` and `data-icon-weight` hosts were missed; fixed)_
 
 **Exit criteria:** migrating the v1 playground with `facade migrate` produces pages that pass `facade check` with zero errors; Blade PHPUnit + drift tests green on PHP 8.3 and 8.4.
 

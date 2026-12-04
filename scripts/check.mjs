@@ -7,10 +7,13 @@
 //   - Tailwind default palette classes (bg-gray-500, text-indigo-600, …)
 //   - font-family declarations naming fonts directly
 //   - icon names (lucide:…, ph:…, ph-bold:…) that don't exist
+//   - 2.x (V2-M10): unknown data-component names; yellow/amber/highlighter as a text colour
+//   - 2.x warnings (don't fail the run): 1.x tokens `facade migrate` renames, gs-* classes with
+//     a 2.x pattern, colour primitives (--gs-color-purple-600) used outside a token definition
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { listIcons } from './icons-lib.mjs';
+import { listIcons, scanIconHosts } from './icons-lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 
@@ -32,6 +35,48 @@ function knownClasses() {
   );
 }
 
+const map = JSON.parse(readFileSync(resolve(here, 'migration-map.json'), 'utf8'));
+const RENAMED = new Map(
+  Object.entries(map.tokens)
+    .filter(([from, row]) => row.to && row.to !== from)
+    .map(([from, row]) => [from, row.to]),
+);
+const CLASS_HINTS = new Map(
+  Object.entries(map.classes)
+    .filter(([, row]) => row.v2)
+    .map(([name, row]) => [name, row.v2]),
+);
+
+let componentNames;
+function knownComponents() {
+  if (componentNames) return componentNames;
+  const built = resolve(here, '../dist/components.json');
+  const source = resolve(here, '../src/js/core/registry.ts');
+  if (existsSync(built)) componentNames = new Set(JSON.parse(readFileSync(built, 'utf8')));
+  else if (existsSync(source))
+    componentNames = new Set(
+      [...readFileSync(source, 'utf8').matchAll(/^\s+'?([a-z-]+)'?: \(\) => import\(/gm)].map(
+        (m) => m[1],
+      ),
+    );
+  else componentNames = null;
+  return componentNames;
+}
+
+const TOKEN = /--gs-[a-z0-9]+(?:-[a-z0-9]+)*/g;
+const PRIMITIVE = /var\(\s*(--gs-color-(?:purple|amber|blue|green|red|black|yellow)-\d{2,3})\b/g;
+// Text set in the highlighter/amber family is unreadable on paper (static AI rules: no yellow text).
+const YELLOW = 'amber|yellow|highlight';
+const YELLOW_TEXT = new RegExp(
+  `(?<![\\w-])color\\s*:\\s*[^;}"]*var\\(\\s*--gs-(?:color-)?(?:${YELLOW})[\\w-]*`,
+  'g',
+);
+// Numbered shades (text-amber-600) are already reported as default-palette classes.
+const YELLOW_TEXT_CLASS = new RegExp(
+  `(?<![\\w-])(?:[a-z]+:)*text-(?:${YELLOW})(?:-(?!\\d)[a-z-]+)?(?![\\w-])`,
+  'g',
+);
+
 const DEFAULT_PALETTE =
   /(?<![\w-])(?:[a-z]+:)*(?:bg|text|border|ring|fill|stroke|from|via|to|outline|decoration|divide|placeholder|accent|caret|shadow)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|fuchsia|pink|rose)-\d{2,3}(?![\w-])/g;
 const RAW_COLOUR = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/gi;
@@ -40,7 +85,9 @@ const ARBITRARY = /(?<![\w-])(?:[a-z]+:)*[a-z-]+-\[[^\]]+\]/g;
 export function checkSource(text, file = 'input', classes = knownClasses()) {
   const problems = [];
   const lineOf = (index) => text.slice(0, index).split('\n').length;
-  const add = (index, rule, detail) => problems.push({ file, line: lineOf(index), rule, detail });
+  const add = (index, rule, detail, severity = 'error') =>
+    problems.push({ file, line: lineOf(index), rule, detail, severity });
+  const warn = (index, rule, detail) => add(index, rule, detail, 'warning');
 
   // Class attributes: class="…", className="…", class:list, :class
   for (const m of text.matchAll(/\b(?:class|className)\s*=\s*(["'`{])([\s\S]*?)(?:\1|})/g)) {
@@ -51,16 +98,50 @@ export function checkSource(text, file = 'input', classes = knownClasses()) {
     }
     for (const c of value.matchAll(ARBITRARY)) add(start + c.index, 'arbitrary-value', c[0]);
     for (const c of value.matchAll(DEFAULT_PALETTE)) add(start + c.index, 'default-palette', c[0]);
+    for (const c of value.matchAll(YELLOW_TEXT_CLASS)) add(start + c.index, 'yellow-text', c[0]);
+    for (const c of value.matchAll(/(?<![\w-])(gs-[a-z0-9_-]+)/g)) {
+      const hint = CLASS_HINTS.get(c[1]);
+      if (hint) warn(start + c.index, 'deprecated-class', `${c[1]} (2.x: ${hint})`);
+    }
+  }
+
+  // data-component="tabs" / data-component="menu dropdown": names the runtime registers.
+  const components = knownComponents();
+  if (components)
+    for (const m of text.matchAll(/\bdata-component\s*=\s*["']([^"']*)["']/g)) {
+      const start = m.index + m[0].indexOf(m[1]);
+      // Names only: prose such as data-component="…" in docs isn't markup.
+      for (const c of m[1].matchAll(/[^\s]+/g))
+        if (/^[a-z][a-z0-9-]*$/.test(c[0]) && !components.has(c[0]))
+          add(start + c.index, 'unknown-component', c[0]);
+    }
+
+  for (const m of text.matchAll(YELLOW_TEXT)) add(m.index, 'yellow-text', m[0].trim());
+
+  for (const m of text.matchAll(TOKEN)) {
+    const to = RENAMED.get(m[0]);
+    if (to) warn(m.index, 'deprecated-token', `${m[0]} → ${to} (facade migrate)`);
+  }
+
+  // Primitives belong in token definitions (--gs-color-accent: var(--gs-color-purple-600));
+  // everywhere else a role token says what the colour is for.
+  for (const m of text.matchAll(PRIMITIVE)) {
+    const decl = text.slice(0, m.index).split(/[;{}]/).pop().trimStart();
+    if (!decl.startsWith('--')) warn(m.index, 'primitive-token', m[1]);
   }
 
   for (const m of text.matchAll(/\sstyle\s*=\s*["{]/g)) add(m.index, 'inline-style', 'style=');
 
   // Colours anywhere except inside SVG presentation attributes (fill/stroke="currentColor" are fine),
-  // <meta> (theme-color needs a hex) and colour pickers (<input type="color"> takes a hex value).
+  // <meta> (theme-color needs a hex) and colour pickers (<input type="color"> and its <datalist>
+  // presets take hex values).
   const stripped = text
     .replace(/<svg[\s\S]*?<\/svg>/g, (s) => ' '.repeat(s.length))
     .replace(/<meta[^>]*>/g, (s) => ' '.repeat(s.length))
     .replace(/<input\b[^>]*\btype\s*=\s*["']color["'][^>]*>/gi, (s) => ' '.repeat(s.length))
+    .replace(/<datalist\b[\s\S]*?<\/datalist>/gi, (s) => ' '.repeat(s.length))
+    // A table cell or text that is only "#1001" is an ID, not a colour.
+    .replace(/>\s*#\d+\s*</g, (s) => ' '.repeat(s.length))
     .replace(/&#x?[0-9a-f]+;/gi, (s) => ' '.repeat(s.length));
   for (const m of stripped.matchAll(RAW_COLOUR)) {
     // `href="#add"` is a fragment link and `lucide.svg#bed` a sprite reference, not colours.
@@ -77,6 +158,14 @@ export function checkSource(text, file = 'input', classes = knownClasses()) {
     const [, set, icon] = m;
     if (!iconNames(set).has(icon)) add(m.index, 'unknown-icon', `${set}:${icon}`);
   }
+  // 2.x hosts: data-icon="mail" (Lucide), data-icon="ph:x" data-icon-weight="bold" (ph-bold:x).
+  const sets = new Set(['lucide', 'ph', 'ph-thin', 'ph-light', 'ph-bold', 'ph-fill', 'ph-duotone']);
+  for (const host of scanIconHosts(text)) {
+    const [set, icon] = host.name.split(':');
+    if (host.name === host.spec && sets.has(set)) continue; // a full set:icon name, checked above
+    if (!sets.has(set) || !iconNames(set).has(icon))
+      add(host.index, 'unknown-icon', `${host.spec} (${host.name})`);
+  }
 
   return problems;
 }
@@ -89,11 +178,18 @@ export function main(argv = process.argv.slice(2)) {
   }
   const classes = knownClasses();
   const problems = argv.flatMap((f) => checkSource(readFileSync(f, 'utf8'), f, classes));
-  for (const p of problems) console.log(`${p.file}:${p.line}  ${p.rule}  ${p.detail}`);
-  if (problems.length) {
-    console.log(`\n${problems.length} problem(s).`);
+  for (const p of problems)
+    console.log(
+      `${p.file}:${p.line}  ${p.severity === 'warning' ? 'warning  ' : ''}${p.rule}  ${p.detail}`,
+    );
+  const errors = problems.filter((p) => p.severity !== 'warning').length;
+  const warnings = problems.length - errors;
+  if (errors) {
+    console.log(`\n${errors} problem(s)${warnings ? `, ${warnings} warning(s)` : ''}.`);
     process.exitCode = 1;
   } else {
-    console.log(`facade check: ${argv.length} file(s) OK`);
+    console.log(
+      `facade check: ${argv.length} file(s) OK${warnings ? ` (${warnings} warning(s))` : ''}`,
+    );
   }
 }

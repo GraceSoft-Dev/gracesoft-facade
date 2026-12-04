@@ -1,4 +1,9 @@
+// @vitest-environment node
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+// @ts-expect-error untyped build script
+import { checkSource } from '../../scripts/check.mjs';
 // @ts-expect-error untyped build script
 import { portPage, staticPages, v2Url } from '../../scripts/port-playground.mjs';
 
@@ -89,5 +94,13 @@ describe('port-playground (V2-M9)', () => {
       '<div role="region" aria-labelledby="c" tabindex="0" data-table-scroll>\n<table><caption id="c">x</caption></table></div>',
     ).html;
     expect(wrapped.match(/data-table-scroll/g)).toHaveLength(1);
+  });
+
+  it('every ported static page passes facade check, warnings included', () => {
+    const vendor = resolve(import.meta.dirname, '../../vendor/facade-static');
+    for (const page of staticPages() as string[]) {
+      const { html } = port(readFileSync(resolve(vendor, page), 'utf8'), page);
+      expect(checkSource(html, page)).toEqual([]);
+    }
   });
 });

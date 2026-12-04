@@ -63,6 +63,14 @@ describe('@gracesoft-dev/facade/server', () => {
     expect(headTags()).toContain('content="#000000" data-gs-scheme="dark"');
   });
 
+  it('preloads the body face only when fontsUrl is set', () => {
+    expect(headTags()).not.toContain('rel="preload"');
+    const tags = headTags({ fontsUrl: '/assets/fonts' }).split('\n');
+    expect(tags[1]).toBe(
+      '<link rel="preload" href="/assets/fonts/montserrat-latin-normal.woff2" as="font" type="font/woff2" crossorigin>',
+    );
+  });
+
   it('renders a no-flash logo pair only when the .dark file exists', () => {
     const dir = mkdtempSync(join(tmpdir(), 'facade-brand-'));
     try {

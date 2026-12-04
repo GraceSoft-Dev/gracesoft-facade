@@ -1,0 +1,129 @@
+[
+  {
+    "name": "head",
+    "compare": "tags",
+    "blade": "<x-gs::head nonce=\"abc123\" title=\"Capture\" description=\"Notes & tasks\" />",
+    "config": {},
+    "html": "<script nonce=\"abc123\">(function(){let e=document.documentElement,t=`system`;try{let e=localStorage.getItem(`gs-theme`);e===null&&(e=localStorage.getItem(`facade:theme`),(e===`light`||e===`dark`)&&localStorage.setItem(`gs-theme`,e),localStorage.removeItem(`facade:theme`)),(e===`light`||e===`dark`)&&(t=e)}catch{}let n=t===`system`?window.matchMedia&&window.matchMedia(`(prefers-color-scheme: dark)`).matches?`dark`:`light`:t;e.setAttribute(`data-theme`,n),e.setAttribute(`data-gs-theme-choice`,t)})();</script>\n<link rel=\"icon\" href=\"/favicon.ico\" sizes=\"48x48\">\n<link rel=\"icon\" href=\"/favicon-32.png\" type=\"image/png\" sizes=\"32x32\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\n<link rel=\"manifest\" href=\"/site.webmanifest\">\n<meta name=\"theme-color\" media=\"(prefers-color-scheme: light)\" content=\"#372aac\" data-gs-scheme=\"light\">\n<meta name=\"theme-color\" media=\"(prefers-color-scheme: dark)\" content=\"#000000\" data-gs-scheme=\"dark\">\n<meta property=\"og:title\" content=\"Capture\">\n<meta name=\"description\" content=\"Notes &amp; tasks\">\n<meta property=\"og:description\" content=\"Notes &amp; tasks\">\n<meta property=\"og:url\" content=\"http://localhost\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:image\" content=\"http://localhost/brand/og.png\">\n<meta property=\"og:image:width\" content=\"1200\">\n<meta property=\"og:image:height\" content=\"630\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">"
+  },
+  {
+    "name": "head-theme-colors",
+    "compare": "tags",
+    "blade": "<x-gs::head nonce=\"n\" />",
+    "config": {
+      "facade.theme_color": "#123456",
+      "facade.theme_color_dark": "#0a0a0a"
+    },
+    "html": "<script nonce=\"n\">(function(){let e=document.documentElement,t=`system`;try{let e=localStorage.getItem(`gs-theme`);e===null&&(e=localStorage.getItem(`facade:theme`),(e===`light`||e===`dark`)&&localStorage.setItem(`gs-theme`,e),localStorage.removeItem(`facade:theme`)),(e===`light`||e===`dark`)&&(t=e)}catch{}let n=t===`system`?window.matchMedia&&window.matchMedia(`(prefers-color-scheme: dark)`).matches?`dark`:`light`:t;e.setAttribute(`data-theme`,n),e.setAttribute(`data-gs-theme-choice`,t)})();</script>\n<link rel=\"icon\" href=\"/favicon.ico\" sizes=\"48x48\">\n<link rel=\"icon\" href=\"/favicon-32.png\" type=\"image/png\" sizes=\"32x32\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\n<link rel=\"manifest\" href=\"/site.webmanifest\">\n<meta name=\"theme-color\" media=\"(prefers-color-scheme: light)\" content=\"#123456\" data-gs-scheme=\"light\">\n<meta name=\"theme-color\" media=\"(prefers-color-scheme: dark)\" content=\"#0a0a0a\" data-gs-scheme=\"dark\">\n<meta property=\"og:url\" content=\"http://localhost\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:image\" content=\"http://localhost/brand/og.png\">\n<meta property=\"og:image:width\" content=\"1200\">\n<meta property=\"og:image:height\" content=\"630\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">"
+  },
+  {
+    "name": "head-fonts-preload",
+    "compare": "tags",
+    "blade": "<x-gs::head nonce=\"n\" />",
+    "config": {
+      "facade.fonts_url": "/vendor/facade/fonts"
+    },
+    "html": "<script nonce=\"n\">(function(){let e=document.documentElement,t=`system`;try{let e=localStorage.getItem(`gs-theme`);e===null&&(e=localStorage.getItem(`facade:theme`),(e===`light`||e===`dark`)&&localStorage.setItem(`gs-theme`,e),localStorage.removeItem(`facade:theme`)),(e===`light`||e===`dark`)&&(t=e)}catch{}let n=t===`system`?window.matchMedia&&window.matchMedia(`(prefers-color-scheme: dark)`).matches?`dark`:`light`:t;e.setAttribute(`data-theme`,n),e.setAttribute(`data-gs-theme-choice`,t)})();</script>\n<link rel=\"preload\" href=\"/vendor/facade/fonts/montserrat-latin-normal.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n<link rel=\"icon\" href=\"/favicon.ico\" sizes=\"48x48\">\n<link rel=\"icon\" href=\"/favicon-32.png\" type=\"image/png\" sizes=\"32x32\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">\n<link rel=\"manifest\" href=\"/site.webmanifest\">\n<meta name=\"theme-color\" media=\"(prefers-color-scheme: light)\" content=\"#372aac\" data-gs-scheme=\"light\">\n<meta name=\"theme-color\" media=\"(prefers-color-scheme: dark)\" content=\"#000000\" data-gs-scheme=\"dark\">\n<meta property=\"og:url\" content=\"http://localhost\">\n<meta property=\"og:type\" content=\"website\">\n<meta property=\"og:image\" content=\"http://localhost/brand/og.png\">\n<meta property=\"og:image:width\" content=\"1200\">\n<meta property=\"og:image:height\" content=\"630\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">"
+  },
+  {
+    "name": "stage-badge-alpha",
+    "compare": "exact",
+    "blade": "<x-gs::stage-badge />",
+    "config": {
+      "facade.stage": "alpha"
+    },
+    "html": "<span class=\"gs-stage-badge gs-stage-badge--alpha\" data-gs-stage-badge>Alpha</span>"
+  },
+  {
+    "name": "html-attributes-alpha",
+    "compare": "exact",
+    "blade": "<html lang=\"en\"@facadeHtmlAttributes>",
+    "config": {
+      "facade.stage": "alpha",
+      "facade.feedback_url": "https://example.com/feedback?a=1&b=2"
+    },
+    "html": "<html lang=\"en\" data-gs-stage=\"alpha\" data-gs-feedback-url=\"https://example.com/feedback?a=1&amp;b=2\">"
+  },
+  {
+    "name": "stage-badge-beta",
+    "compare": "exact",
+    "blade": "<x-gs::stage-badge />",
+    "config": {
+      "facade.stage": "beta"
+    },
+    "html": "<span class=\"gs-stage-badge gs-stage-badge--beta\" data-gs-stage-badge>Beta</span>"
+  },
+  {
+    "name": "html-attributes-beta",
+    "compare": "exact",
+    "blade": "<html lang=\"en\"@facadeHtmlAttributes>",
+    "config": {
+      "facade.stage": "beta",
+      "facade.feedback_url": "https://example.com/feedback?a=1&b=2"
+    },
+    "html": "<html lang=\"en\" data-gs-stage=\"beta\" data-gs-feedback-url=\"https://example.com/feedback?a=1&amp;b=2\">"
+  },
+  {
+    "name": "stage-badge-early_access",
+    "compare": "exact",
+    "blade": "<x-gs::stage-badge />",
+    "config": {
+      "facade.stage": "early_access"
+    },
+    "html": "<span class=\"gs-stage-badge gs-stage-badge--early-access\" data-gs-stage-badge>Early access</span>"
+  },
+  {
+    "name": "html-attributes-early_access",
+    "compare": "exact",
+    "blade": "<html lang=\"en\"@facadeHtmlAttributes>",
+    "config": {
+      "facade.stage": "early_access",
+      "facade.feedback_url": "https://example.com/feedback?a=1&b=2"
+    },
+    "html": "<html lang=\"en\" data-gs-stage=\"early-access\" data-gs-feedback-url=\"https://example.com/feedback?a=1&amp;b=2\">"
+  },
+  {
+    "name": "stage-badge-stable",
+    "compare": "exact",
+    "blade": "<x-gs::stage-badge />",
+    "config": {
+      "facade.stage": "stable"
+    },
+    "html": ""
+  },
+  {
+    "name": "html-attributes-stable",
+    "compare": "exact",
+    "blade": "<html lang=\"en\"@facadeHtmlAttributes>",
+    "config": {
+      "facade.stage": "stable",
+      "facade.feedback_url": "https://example.com/feedback?a=1&b=2"
+    },
+    "html": "<html lang=\"en\">"
+  },
+  {
+    "name": "logo",
+    "compare": "exact",
+    "blade": "<x-gs::logo alt=\"GraceSoft\" />",
+    "config": {
+      "facade.brand_url": "/brand/"
+    },
+    "html": "<img class=\"gs-logo gs-logo--logo\" src=\"/brand/logo.svg\" alt=\"GraceSoft\" data-gs-logo data-gs-logo-dark=\"none\">"
+  },
+  {
+    "name": "wordmark",
+    "compare": "exact",
+    "blade": "<x-gs::logo kind=\"wordmark\" alt=\"GraceSoft Capture\" />",
+    "config": {
+      "facade.brand_url": "/assets/brand"
+    },
+    "html": "<img class=\"gs-logo gs-logo--wordmark\" src=\"/assets/brand/wordmark.svg\" alt=\"GraceSoft Capture\" data-gs-logo data-gs-logo-dark=\"none\">"
+  },
+  {
+    "name": "theme-toggle",
+    "compare": "exact",
+    "blade": "<x-gs::theme-toggle />",
+    "config": {},
+    "html": "<button type=\"button\" class=\"gs-theme-toggle\" data-gs-theme-toggle aria-label=\"Theme\"><svg class=\"gs-theme-toggle__icon gs-theme-toggle__icon--light\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/></svg><svg class=\"gs-theme-toggle__icon gs-theme-toggle__icon--dark\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg><svg class=\"gs-theme-toggle__icon gs-theme-toggle__icon--system\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/></svg></button>"
+  }
+]

@@ -124,7 +124,7 @@
 - [ ] Runtime switch updates without reload
 - [ ] Compact: targets ≥ 24px; primary touch actions ≥ 44px
 - [ ] Highlighter (D3):
-  - [ ] 🤖 yellow never used as a text colour (`facade check` rule)
+  - [x] 🤖 yellow never used as a text colour (`facade check` rule) _(`yellow-text`: amber/yellow/highlight in `color:` and `text-*` classes)_
   - [ ] editorial and quiet: yellow only on `<mark>`
   - [ ] expressive: decorative yellow at most once or twice per screen
 
@@ -292,23 +292,23 @@ Element-specific:
 - [ ] 🤖 Every row in `migration-map.json` marked "alias" resolves in a page that loads only `facade.css`
 - [ ] 🤖 The v1 playground, unmodified, renders without broken layout on V2 (aliases)
 - [ ] 🤖 `facade migrate --dry-run` on the v1 playground lists every change; real run is idempotent (second run = no diff)
-- [ ] 🤖 Migrated v1 playground passes `facade check` with zero errors
+- [x] 🤖 Migrated v1 playground passes `facade check` with zero errors _(migrate.test.ts)_
 - [ ] `facade migrate` handles `.html`, `.blade.php`, `.astro`, `.svelte`, `.jsx/.tsx`, `.css`
-- [ ] `facade check` warns (not errors) on deprecated classes and tokens, with the V2 replacement in the message
+- [x] `facade check` warns (not errors) on deprecated classes and tokens, with the V2 replacement in the message
 - [ ] A saved `gs-theme` choice from v1 survives the upgrade
 - [ ] `MIGRATION-v2.md` covers every breaking item in `api-v1.json` marked "removed" or "changed"
 
 ## 16. Adapters & server helpers
 
 - [ ] 🤖 Blade PHPUnit green on PHP 8.3 and 8.4
-- [ ] 🤖 Drift test: Blade == `server` helpers == playground markup for every shared component
+- [x] 🤖 Drift test: Blade == `server` helpers == playground markup for every shared component _(Blade == server today; playground leg with M7)_
 - [ ] `<x-gs::head>` outputs theme-init (nonce), theme-color pair, font preload, register/density attributes
 - [ ] New Blade components (modal, tabs, accordion, dropdown, breadcrumb, pagination) work in a fresh Laravel app
 - [ ] 🤖 `server` helpers covered by unit tests
 
 ## 17. Tooling
 
-- [ ] 🤖 `facade check` V2 rules each have a passing and a failing fixture: primitives outside tokens, yellow as text, Tailwind default palette, inline styles, unknown icons, unknown `data-component`, deprecated names
+- [x] 🤖 `facade check` V2 rules each have a passing and a failing fixture: primitives outside tokens, yellow as text, Tailwind default palette, inline styles, unknown icons, unknown `data-component`, deprecated names
 - [ ] 🤖 `facade icons --scan` trims sprites from V2 markup
 - [ ] `facade seo` (if built) is idempotent and only edits between its markers
 

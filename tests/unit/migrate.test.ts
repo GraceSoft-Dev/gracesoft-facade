@@ -62,10 +62,12 @@ describe('facade migrate', () => {
     const dir = resolve(root, 'playground/components');
     const pages = readdirSync(dir).filter((f) => f.endsWith('.html'));
     expect(pages.length).toBeGreaterThan(5);
-    const problems = pages.flatMap((p) =>
+    const problems: { rule: string; severity: string }[] = pages.flatMap((p) =>
       checkSource(migrate(readFileSync(join(dir, p), 'utf8')).text, p),
     );
-    expect(problems).toEqual([]);
+    // Zero errors (exit criterion); warnings only point at 2.x patterns, never at a 1.x token.
+    expect(problems.filter((p) => p.severity === 'error')).toEqual([]);
+    expect(problems.filter((p) => p.rule === 'deprecated-token')).toEqual([]);
   });
 
   it('CLI writes files, and --dry-run does not', () => {

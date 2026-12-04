@@ -113,9 +113,39 @@ export function icon(name, options = {}) {
   return `<svg class="${escape(cls)}" xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"${attrString(attrs)} data-icon="${set}:${id}"${a11y}>${body}</svg>`;
 }
 
-/** Find every `set:icon` reference in text (templates, scripts). */
+// 2.x hosts (<span data-icon="mail">, data-icon="ph:github-logo" data-icon-weight="bold"):
+// same resolution as iconSpec() in src/js/icons.ts.
+const V2_PACKS = { lucide: 'lucide', lu: 'lucide', ph: 'ph', phosphor: 'ph' };
+const V2_WEIGHTS = ['thin', 'light', 'bold', 'fill', 'duotone'];
+
+/** Every 2.x `data-icon` host in text, resolved to `set:icon`, with its source index. */
+export function scanIconHosts(text) {
+  const out = [];
+  for (const tag of text.matchAll(/<[a-z][^>]*?\sdata-icon\s*=\s*["']([^"']+)["'][^>]*>/gi)) {
+    const spec = tag[1].trim();
+    const weight = /\sdata-icon-weight\s*=\s*["']([a-z]+)["']/.exec(tag[0])?.[1];
+    const [rawPack, name] = spec.includes(':') ? spec.split(':', 2) : ['lucide', spec];
+    const pack = V2_PACKS[rawPack];
+    // A full sprite name (data-icon="ph-bold:gear" on a rendered <svg>) is already a set.
+    const set = pack
+      ? pack === 'ph' && V2_WEIGHTS.includes(weight)
+        ? `ph-${weight}`
+        : pack
+      : rawPack;
+    out.push({ spec, name: `${set}:${name}`, index: tag.index + tag[0].indexOf(tag[1]) });
+  }
+  return out;
+}
+
+/** Find every icon reference in text (templates, scripts): `set:icon` and 2.x data-icon hosts. */
 export function scanIconNames(text) {
   const sets = Object.keys(iconSets()).sort((a, b) => b.length - a.length);
   const re = new RegExp(`(?<![\\w-])(${sets.join('|')}):([a-z0-9][a-z0-9-]*)`, 'g');
-  return [...new Set([...text.matchAll(re)].map((m) => `${m[1]}:${m[2]}`))];
+  const known = new Set(sets);
+  const hosts = scanIconHosts(text)
+    .map((h) => h.name)
+    .filter((n) => known.has(n.split(':')[0]));
+  // Host specs resolve through their weight (ph:x + bold → ph-bold:x): don't also count them raw.
+  const rest = text.replace(/\sdata-icon\s*=\s*(["'])[^"']*\1/gi, '');
+  return [...new Set([...hosts, ...[...rest.matchAll(re)].map((m) => `${m[1]}:${m[2]}`)])];
 }

@@ -7,6 +7,8 @@ for (const theme of ['light', 'dark'] as const) {
   test.describe(`axe ${theme}`, () => {
     for (const path of playgroundPages()) {
       test(`${slug(path)} (${theme})`, async ({ page }) => {
+        // The 2.x reference pages are long: axe needs more than 30s on a loaded CI runner.
+        test.slow(path.startsWith('/playground/v2/'));
         await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
         await page.goto(path);
         await page.evaluate(() => document.fonts.ready);

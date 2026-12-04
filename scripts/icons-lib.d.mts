@@ -32,5 +32,8 @@ export function readIcon(name: string): {
   body: string;
 };
 export function buildSprite(set: IconSet | string, only?: string[]): string;
+/** Every icon reference: `set:icon` strings and 2.x `data-icon` hosts (resolved to `set:icon`). */
 export function scanIconNames(text: string): string[];
+/** 2.x `data-icon` hosts: `data-icon="mail"` → lucide:mail; `ph:x` + `data-icon-weight="bold"` → ph-bold:x. */
+export function scanIconHosts(text: string): { spec: string; name: string; index: number }[];
 export function pkgDir(name: string): string;

@@ -34,6 +34,12 @@ writeFileSync(
   JSON.stringify({ script, sha256, csp: `'sha256-${sha256}'` }, null, 2) + '\n',
 );
 
+// components.json: the data-component names the runtime registers (read by `facade check`).
+const registry = readFileSync(resolve(root, 'src/js/core/registry.ts'), 'utf8');
+const components = [...registry.matchAll(/^\s+'?([a-z-]+)'?: \(\) => import\(/gm)].map((m) => m[1]);
+if (components.length < 10) throw new Error('components.json: registry loaders not found');
+writeFileSync(dist('components.json'), JSON.stringify(components.sort(), null, 2) + '\n');
+
 const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
 const missing = Object.values(pkg.exports)
   .flatMap((p) => (typeof p === 'string' ? [p] : Object.values(p)))

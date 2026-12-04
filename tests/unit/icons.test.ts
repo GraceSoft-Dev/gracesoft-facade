@@ -82,6 +82,15 @@ describe('@gracesoft-dev/facade/icons (Node)', () => {
     ).toEqual(['lucide:house', 'ph-bold:gear', 'ph:user']);
   });
 
+  it('scans 2.x data-icon hosts the way the runtime resolves them (V2-M10)', () => {
+    expect(
+      scanIconNames(
+        `<span data-icon="mail"></span><span data-icon-weight="bold" data-icon="ph:github-logo"></span>
+         <span data-icon="phosphor:moon"></span><span data-icon="lu:sun" data-icon-weight="bold"></span>`,
+      ),
+    ).toEqual(['lucide:mail', 'ph-bold:github-logo', 'ph:moon', 'lucide:sun']);
+  });
+
   it('facade icons --scan builds trimmed sprites from what a project uses', () => {
     const src = join(tmp, 'src');
     mkdirSync(join(src, 'views'), { recursive: true });

@@ -27,7 +27,7 @@ component it exposes. Setup: [USING-FACADE.md](USING-FACADE.md). Design rules: [
 | **Product stages**        | `alpha`, `beta`, `early-access`, `preview`, `stable`: badge, dismissible banner and "Send feedback" link from one setting.                                                                                                                                       |
 | **Accessibility**         | WCAG 2.2 AA tested with axe in both themes; keyboard support (focus trap, Esc, focus return); screen-reader announcements; reduced motion respected.                                                                                                             |
 | **Privacy & security**    | No third-party requests, no cookies, works under a strict Content Security Policy (nonce or published hash).                                                                                                                                                     |
-| **Linting**               | `facade check` flags raw colours, invented `gs-*` classes, inline styles, Tailwind arbitrary values / default palette, font names and unknown icons.                                                                                                             |
+| **Linting**               | `facade check` flags raw colours, invented `gs-*` classes, inline styles, Tailwind arbitrary values / default palette, font names, unknown icons and `data-component` names, and yellow text.                                                                    |
 | **AI-ready**              | `AI-RULES.md` and a Claude skill (`facade skill`) so AI-written UI stays on-brand.                                                                                                                                                                               |
 | **Laravel**               | Optional Blade components (`<x-gs::…>`) that output the same markup.                                                                                                                                                                                             |
 
@@ -272,17 +272,17 @@ page first uses it; content added later is initialised, and removed content is t
 import { headTags, htmlAttributes, logoHTML } from '@gracesoft-dev/facade/server';
 ```
 
-| Function / constant                                                                       | Description                                                                                                                 |
-| ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `headTags({ nonce?, base?, title?, description?, url?, siteName?, themeColor? }): string` | Everything for `<head>`: theme-init script first (with nonce), favicons, manifest, Open Graph (`og:image` = `brand/og.png`) |
-| `htmlAttributes({ stage?, feedbackUrl?, env? }): string`                                  | ` data-gs-stage="beta" data-gs-feedback-url="…"` for `<html>` (empty when stable)                                           |
-| `stageFromEnv(env?): Stage`                                                               | Reads `GRACESOFT_STAGE`                                                                                                     |
-| `feedbackUrlFromEnv(env?): string \| null`                                                | Reads `GRACESOFT_FEEDBACK_URL` (validated)                                                                                  |
-| `logoHTML({ alt, kind?, brandUrl?, brandDir?, className? }): string`                      | Logo/wordmark markup; light/dark pair (no flash) when the `.dark.svg` file exists                                           |
-| `stageBadgeHTML(stage?): string`                                                          | Stage badge markup ('' when stable)                                                                                         |
-| `themeToggleHTML(): string`                                                               | The 3-state theme toggle button                                                                                             |
-| `themeInit(): { script, sha256, csp }`                                                    | The inline script and its CSP hash                                                                                          |
-| `normaliseStage(value)`, `STAGES`, `STAGE_LABELS`, `STAGE_MESSAGES`                       | Stage helpers and copy                                                                                                      |
+| Function / constant                                                                                                   | Description                                                                                                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `headTags({ nonce?, base?, title?, description?, url?, siteName?, themeColor?, themeColorDark?, fontsUrl? }): string` | Everything for `<head>`: theme-init script first (with nonce), body-font preload when `fontsUrl` is set, favicons, manifest, a theme-color per scheme, Open Graph (`og:image` = `brand/og.png`) |
+| `htmlAttributes({ stage?, feedbackUrl?, env? }): string`                                                              | ` data-gs-stage="beta" data-gs-feedback-url="…"` for `<html>` (empty when stable)                                                                                                               |
+| `stageFromEnv(env?): Stage`                                                                                           | Reads `GRACESOFT_STAGE`                                                                                                                                                                         |
+| `feedbackUrlFromEnv(env?): string \| null`                                                                            | Reads `GRACESOFT_FEEDBACK_URL` (validated)                                                                                                                                                      |
+| `logoHTML({ alt, kind?, brandUrl?, brandDir?, className? }): string`                                                  | Logo/wordmark markup; light/dark pair (no flash) when the `.dark.svg` file exists                                                                                                               |
+| `stageBadgeHTML(stage?): string`                                                                                      | Stage badge markup ('' when stable)                                                                                                                                                             |
+| `themeToggleHTML(): string`                                                                                           | The 3-state theme toggle button                                                                                                                                                                 |
+| `themeInit(): { script, sha256, csp }`                                                                                | The inline script and its CSP hash                                                                                                                                                              |
+| `normaliseStage(value)`, `STAGES`, `STAGE_LABELS`, `STAGE_MESSAGES`                                                   | Stage helpers and copy                                                                                                                                                                          |
 
 ---
 
@@ -292,17 +292,18 @@ import { headTags, htmlAttributes, logoHTML } from '@gracesoft-dev/facade/server
 import { icon, listIcons } from '@gracesoft-dev/facade/icons';
 ```
 
-| Function / constant                      | Description                                                                 |
-| ---------------------------------------- | --------------------------------------------------------------------------- |
-| `icon(name, { label?, class? }): string` | Inline SVG for one icon (no sprite needed), e.g. for SSR                    |
-| `listIcons(set): string[]`               | All icon names in a set                                                     |
-| `iconSets()`                             | The seven sets with label, licence and source folder                        |
-| `parseIconName(name)`                    | `'ph-bold:gear'` → `{ set: 'ph-bold', icon: 'gear' }` (throws if malformed) |
-| `readIcon(name)`                         | `{ viewBox, attrs, body }` for one icon                                     |
-| `buildSprite(set, only?): string`        | An SVG sprite (`<symbol id="name">` per icon)                               |
-| `scanIconNames(text): string[]`          | Every `set:name` reference in a string                                      |
-| `pkgDir(name): string`                   | Folder of an installed package                                              |
-| `PHOSPHOR_WEIGHTS`                       | `regular`, `thin`, `light`, `bold`, `fill`, `duotone`                       |
+| Function / constant                      | Description                                                                                                                                   |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `icon(name, { label?, class? }): string` | Inline SVG for one icon (no sprite needed), e.g. for SSR                                                                                      |
+| `listIcons(set): string[]`               | All icon names in a set                                                                                                                       |
+| `iconSets()`                             | The seven sets with label, licence and source folder                                                                                          |
+| `parseIconName(name)`                    | `'ph-bold:gear'` → `{ set: 'ph-bold', icon: 'gear' }` (throws if malformed)                                                                   |
+| `readIcon(name)`                         | `{ viewBox, attrs, body }` for one icon                                                                                                       |
+| `buildSprite(set, only?): string`        | An SVG sprite (`<symbol id="name">` per icon)                                                                                                 |
+| `scanIconNames(text): string[]`          | Every `set:name` reference in a string, plus 2.x `data-icon` hosts                                                                            |
+| `scanIconHosts(text)`                    | 2.x `data-icon` hosts resolved like the runtime (`mail` → `lucide:mail`, `ph:x` + `data-icon-weight="bold"` → `ph-bold:x`), with source index |
+| `pkgDir(name): string`                   | Folder of an installed package                                                                                                                |
+| `PHOSPHOR_WEIGHTS`                       | `regular`, `thin`, `light`, `bold`, `fill`, `duotone`                                                                                         |
 
 Programmatic favicon generation: `import { generateBrand } from '@gracesoft-dev/facade/brand'` takes the same options as `facade brand`.
 
@@ -349,7 +350,13 @@ npx facade check resources/views/welcome.blade.php resources/css/app.css
 
 Reports, with file and line: unknown `gs-*` classes, raw colours (hex/rgb/hsl/oklch…), inline `style`
 attributes, Tailwind arbitrary values (`bg-[#fff]`), Tailwind default palette classes (`bg-gray-500`),
-hard-coded font names, and icon names that don't exist. Exits non-zero on problems, so it works in CI.
+hard-coded font names, and icon names that don't exist (`lucide:house` strings and 2.x `data-icon`
+hosts). 2.x rules: unknown `data-component` names, and yellow, amber or highlighter used as a text
+colour (unreadable on paper). Exits non-zero on problems, so it works in CI.
+
+Warnings don't fail the run; they point at the 2.x way: 1.x tokens that `facade migrate` renames,
+`gs-*` classes with a 2.x pattern, and colour primitives (`var(--gs-color-purple-600)`) used
+outside a token definition, where a role token (`--gs-color-accent`) says what the colour is for.
 
 ### `facade migrate`: move from 1.x to 2.x names
 
@@ -395,7 +402,8 @@ Optional Composer package for Laravel; outputs exactly the same markup as the CS
 | `@facadeHtmlAttributes`                           | Directive for `<html>`: stage + feedback URL                                                                                              |
 
 Config (`config/facade.php`): `stage` (`GRACESOFT_STAGE`), `feedback_url` (`GRACESOFT_FEEDBACK_URL`),
-`brand_path`, `brand_url`, `icons_url`, `icons_sprite_url`, `theme_color`.
+`brand_path`, `brand_url`, `icons_url`, `icons_sprite_url`, `theme_color`, `theme_color_dark`,
+`fonts_url` (`FACADE_FONTS_URL`: preload the body font from where `dist/fonts/` is served).
 
 ---
 

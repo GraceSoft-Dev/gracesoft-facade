@@ -34,4 +34,10 @@ return [
      */
     'theme_color' => '#372aac',
     'theme_color_dark' => '#000000',
+
+    /*
+     | URL path where @gracesoft-dev/facade's dist/fonts/ is served. When set, <x-gs::head>
+     | preloads the body face (Montserrat, Latin) so text doesn't swap late. Null: no preload.
+     */
+    'fonts_url' => env('FACADE_FONTS_URL'),
 ];

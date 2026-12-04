@@ -1,3 +1,4 @@
+import { availableParallelism } from 'node:os';
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4321;
@@ -7,6 +8,11 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
+  // One dev server serves every page: on big CI hosts (pnpm ci:docker on a 32-core machine)
+  // 16 workers starve it and screenshots/axe time out. GitHub's 4-core runners use 2 anyway.
+  workers: process.env.CI
+    ? Math.min(6, Math.max(1, Math.floor(availableParallelism() / 2)))
+    : undefined,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   // Baselines are per-platform because font rasterisation differs between OSes.
   // CI creates missing Linux baselines on first run; commit them via the "Update snapshots" workflow.

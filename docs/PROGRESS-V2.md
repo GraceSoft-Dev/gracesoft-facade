@@ -16,7 +16,7 @@ Running log of the V2 revamp against [`_internal-docs/06-v2-milestones.md`](../_
 | V2-M7 Components                           | ◐ Header, menu, footer, breadcrumb ported; the rest gated (static M6–M7) |
 | V2-M8 Brand, theme & stages                | ◐ Theme done; stage/brand look gated (static M1)                         |
 | V2-M9 Playground, templates & tests        | ◐ Static page set on Facade + suites done; controls/templates pending    |
-| V2-M10 Adapters & tooling                  | ◐ `facade migrate` done                                                  |
+| V2-M10 Adapters & tooling                  | ◐ migrate, check rules, drift test done; Blade components gated (M7)     |
 | V2-M11 Docs & AI rules                     | ☐                                                                        |
 | V2-M12 Prerelease, pilot & 2.0.0           | ☐                                                                        |
 
@@ -129,6 +129,19 @@ Layers, reset, element styles and the bridge are done. Prose, legal kit, print a
 
 - Static's toast/stepper/form/footer demo copy uses an em dash ("Demo — nothing was sent"); Facade's ports use a colon.
 - 2.x components are behaviour only until M7 styles them (static ships styles for the header, menu, theme switcher, footer and breadcrumb only).
+
+## V2-M10 (part) — check rules, drift test, server head (2026-12-05)
+
+**Built**
+
+- `facade check` 2.x rules. Errors: `unknown-component` (names from the registry, shipped as `dist/components.json`), `yellow-text` (amber, yellow or highlighter in `color:` or a `text-*` class), and unknown 2.x `data-icon` hosts. Warnings, which don't fail the run: `deprecated-token` (1.x tokens `facade migrate` renames, with the new name), `deprecated-class` (`gs-*` classes with a 2.x pattern), `primitive-token` (`var(--gs-color-purple-600)` outside a custom-property definition). The CLI prints warnings separately and exits 1 on errors only. Fewer false positives: `<datalist>` colour presets, `#1001`-style IDs in text, `data-component="…"` in prose. All 33 ported static pages pass with no warnings (test).
+- **`facade icons` missed V2 markup:** `scanIconNames()` didn't see bare `data-icon="mail"` (Lucide) or `data-icon-weight`, so `facade icons --scan` would have dropped them from trimmed sprites. New `scanIconHosts()` resolves hosts exactly as the runtime's `iconSpec()` does.
+- **Drift test:** `scripts/drift-fixtures.mjs` renders `headTags`, `stageBadgeHTML`, `htmlAttributes`, `logoHTML` and `themeToggleHTML` from `dist/server.js` into `adapters/blade/tests/fixtures/drift.json` (14 cases, every stage). `DriftTest.php` renders the matching Blade and compares (head: same tags, theme script first). `tests/unit/drift.test.ts` fails if the fixture is stale.
+- `headTags({ fontsUrl })` / `facade.fonts_url` (`FACADE_FONTS_URL`): opt-in preload of the body face. Static doesn't preload; Facade 1.x relied on `font-display: swap`.
+
+**Gated**
+
+- Blade components for the 2.x set (modal, tabs, accordion, dropdown, breadcrumb, pagination) and V2 markup for the existing ones: static designs them first (M6–M7, V2-D1). `register` / `density` on `<x-gs::head>` and `headTags()`: static M3.
 
 ## V2-M9 (part) — 2.x playground (2026-12-05)
 
