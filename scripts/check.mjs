@@ -55,10 +55,12 @@ export function checkSource(text, file = 'input', classes = knownClasses()) {
 
   for (const m of text.matchAll(/\sstyle\s*=\s*["{]/g)) add(m.index, 'inline-style', 'style=');
 
-  // Colours anywhere except inside SVG presentation attributes (fill/stroke="currentColor" are fine).
+  // Colours anywhere except inside SVG presentation attributes (fill/stroke="currentColor" are fine),
+  // <meta> (theme-color needs a hex) and colour pickers (<input type="color"> takes a hex value).
   const stripped = text
     .replace(/<svg[\s\S]*?<\/svg>/g, (s) => ' '.repeat(s.length))
     .replace(/<meta[^>]*>/g, (s) => ' '.repeat(s.length))
+    .replace(/<input\b[^>]*\btype\s*=\s*["']color["'][^>]*>/gi, (s) => ' '.repeat(s.length))
     .replace(/&#x?[0-9a-f]+;/gi, (s) => ' '.repeat(s.length));
   for (const m of stripped.matchAll(RAW_COLOUR)) {
     // `href="#add"` is a fragment link and `lucide.svg#bed` a sprite reference, not colours.

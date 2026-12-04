@@ -248,7 +248,7 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 **Exit criteria:** every static component behaves identically in the V2 playground (keyboard + ARIA tests pass); unit tests for registry, events and each component; runs under `script-src 'self'` with only the hashed `theme-init.js` inline.
 
-## V2-M7 — Components ☐ _(per component, gated: static M6–M7)_
+## V2-M7 — Components ◐ _(header, menu, footer, breadcrumb ported; the rest gated: static M6–M7)_
 
 **Goal:** every component in paper style, both themes, all registers and densities, with a v1 alias where one existed.
 
@@ -260,11 +260,11 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 | Alert | both | ☐ | ☐ | `gs-alert*` | ☐ |
 | Toast | both | ☐ | ☐ | toast API | ☐ |
 | Modal / dialog | both | ☐ | ☐ | `gs-dialog` | ☐ |
-| Header / menu / mega menu | both | ◐ styled | ☐ | `gs-header`, `gs-nav` | ☐ |
-| Footer | both | ◐ styled | ☐ | `gs-footer` | ☐ |
+| Header / menu / mega menu | both | ◐ styled | ☑ CSS (M5) + JS (M6) | `gs-header`, `gs-nav` | ☐ |
+| Footer | both | ◐ styled | ☑ CSS (M5) + JS (M6) | `gs-footer` | ☐ |
 | Table / sortable table | both | ☐ | ☐ | `gs-table*` | ☐ |
 | Theme switcher | both | ☐ | ☐ | `gs-theme-toggle` | ☐ |
-| Breadcrumb | static | ◐ styled | ☐ | — | ☐ |
+| Breadcrumb | static | ◐ styled | ☑ CSS (M5) | — | ☐ |
 | Accordion | static | ☐ | ☐ | — | ☐ |
 | Carousel | static | ☐ | ☐ | — | ☐ |
 | Combobox | static | ☐ | ☐ | — | ☐ |
@@ -317,13 +317,13 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 **Exit criteria:** CI fails on visual regressions, a11y violations, CSP violations or third-party requests on any page in any mode.
 
-## V2-M10 — Adapters & tooling ☐
+## V2-M10 — Adapters & tooling ◐
 
 - [ ] Blade (`adapters/blade`): update existing components to V2 markup; add components for the new set (start with modal, tabs, accordion, dropdown, breadcrumb, pagination); `register`/`density` props on `<x-gs::head>`.
 - [ ] `server.ts`: head tags (theme-init, theme-color pair, fonts preload, register/density attributes), stage, logos.
 - [ ] Drift test: Blade output == `@gracesoft-dev/facade/server` output == playground markup.
 - [ ] `facade check` V2 rules: primitives outside tokens, deprecated `gs-*` classes and v1 tokens (warning), yellow as text colour, Tailwind default palette, inline styles, unknown icons, unknown `data-component` names.
-- [ ] **`facade migrate`** codemod: rewrites tokens, classes, attributes and imports in `.html`, `.blade.php`, `.astro`, `.svelte`, `.jsx/.tsx`, `.css` using `migration-map.json`; `--dry-run` prints a diff; idempotent.
+- [x] **`facade migrate`** codemod: rewrites tokens, classes, attributes and imports in `.html`, `.blade.php`, `.astro`, `.svelte`, `.jsx/.tsx`, `.css` using `migration-map.json`; `--dry-run` prints a diff; idempotent.
 - [ ] `facade icons` unchanged; check it still trims sprites from V2 markup.
 
 **Exit criteria:** migrating the v1 playground with `facade migrate` produces pages that pass `facade check` with zero errors; Blade PHPUnit + drift tests green on PHP 8.3 and 8.4.

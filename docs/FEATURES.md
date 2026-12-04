@@ -348,6 +348,19 @@ Reports, with file and line: unknown `gs-*` classes, raw colours (hex/rgb/hsl/ok
 attributes, Tailwind arbitrary values (`bg-[#fff]`), Tailwind default palette classes (`bg-gray-500`),
 hard-coded font names, and icon names that don't exist. Exits non-zero on problems, so it works in CI.
 
+### `facade migrate`: move from 1.x to 2.x names
+
+```bash
+npx facade migrate --dry-run resources src   # print what would change
+npx facade migrate resources src             # rewrite in place
+```
+
+Rewrites 1.x tokens to their 2.x names (`--gs-text` → `--gs-color-text`, `--gs-space-4` →
+`--gs-space-s`, `--gs-radius-md` → `--gs-radius-m`, …) in `.html`, `.blade.php`, `.astro`,
+`.svelte`, `.vue`, JS/TS and CSS, from `scripts/migration-map.json`. Notes what it leaves alone:
+1.x tokens with no 2.x equivalent and `gs-*` classes that have a 2.x pattern (both keep working).
+Skips `node_modules`, `dist`, `vendor` and dot-folders. Running it twice changes nothing.
+
 ### `facade skill`: AI rules for Claude Code
 
 ```bash

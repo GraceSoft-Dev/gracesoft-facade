@@ -26,6 +26,8 @@
     "docs/TOKENS.md",
     "docs/AI-RULES.md",
     "scripts/check.mjs",
+    "scripts/migration-map.json",
+    "scripts/migrate.mjs",
     "scripts/icons-lib.mjs",
     "scripts/icons-lib.d.mts",
     "scripts/icons-cli.mjs",

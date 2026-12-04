@@ -17,6 +17,15 @@ describe('facade check', () => {
     ).toEqual([]);
   });
 
+  it('allows hex values where HTML requires them', () => {
+    expect(
+      rules(
+        '<meta name="theme-color" content="#372aac"><input type="color" value="#372aac" aria-label="Accent">',
+      ),
+    ).toEqual([]);
+    expect(rules('<input type="text" value="#372aac">')).toEqual(['raw-colour']);
+  });
+
   it('flags invented gs-* classes', () => {
     expect(rules('<div class="gs-card gs-hero">')).toEqual(['unknown-gs-class']);
   });

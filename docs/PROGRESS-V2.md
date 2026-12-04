@@ -4,26 +4,28 @@ Running log of the V2 revamp against [`_internal-docs/06-v2-milestones.md`](../_
 
 **Design source:** `gracesoft-facade-static` at commit `93b0d8e` (2026-12-05, "Imported specs docs."). Every port below is from that commit; a later static change is ported from its own recorded commit.
 
-| Milestone                                  | Status                                          |
-| ------------------------------------------ | ----------------------------------------------- |
-| V2-M0 Prep & API inventory                 | ✅ Done                                         |
-| V2-M1 Token architecture                   | ✅ Done                                         |
-| V2-M2 Paper colour                         | ⏸ Gated: static M1 not started                  |
-| V2-M3 Surfaces, elevation, texture         | ⏸ Gated: static M2 not started                  |
-| V2-M4 Registers & density                  | ⏸ Gated: static M3 not started                  |
-| V2-M5 Base, prose, layers, Tailwind bridge | ◐ Layers + bridge done; prose gated (static M4) |
-| V2-M6 JS runtime                           | ✅ Done (V2 playground parity checked in M9)    |
-| V2-M7 Components                           | ☐                                               |
-| V2-M8 Brand, theme & stages                | ☐                                               |
-| V2-M9 Playground, templates & tests        | ☐                                               |
-| V2-M10 Adapters & tooling                  | ☐                                               |
-| V2-M11 Docs & AI rules                     | ☐                                               |
-| V2-M12 Prerelease, pilot & 2.0.0           | ☐                                               |
+| Milestone                                  | Status                                                                   |
+| ------------------------------------------ | ------------------------------------------------------------------------ |
+| V2-M0 Prep & API inventory                 | ✅ Done                                                                  |
+| V2-M1 Token architecture                   | ✅ Done                                                                  |
+| V2-M2 Paper colour                         | ⏸ Gated: static M1 not started                                           |
+| V2-M3 Surfaces, elevation, texture         | ⏸ Gated: static M2 not started                                           |
+| V2-M4 Registers & density                  | ⏸ Gated: static M3 not started                                           |
+| V2-M5 Base, prose, layers, Tailwind bridge | ◐ Layers + bridge done; prose gated (static M4)                          |
+| V2-M6 JS runtime                           | ✅ Done (V2 playground parity checked in M9)                             |
+| V2-M7 Components                           | ◐ Header, menu, footer, breadcrumb ported; the rest gated (static M6–M7) |
+| V2-M8 Brand, theme & stages                | ☐                                                                        |
+| V2-M9 Playground, templates & tests        | ☐                                                                        |
+| V2-M10 Adapters & tooling                  | ◐ `facade migrate` done                                                  |
+| V2-M11 Docs & AI rules                     | ☐                                                                        |
+| V2-M12 Prerelease, pilot & 2.0.0           | ☐                                                                        |
 
 ### What still needs a person
 
 1. **Confirm the defaults taken for open decisions** (see "Decisions taken" below): V2-D3 token prefix kept, `error` replaces `danger`, all `gs-*` classes aliased.
 2. **Protect the `v1` branch** on GitHub (Settings → Branches). It was pushed from `1.0.0` (`5aae85d`).
+3. **Static backlog (V2-D1):** add badge, empty state, pricing table, stage badge/banner and page shell to gracesoft-facade-static so they are designed there before Facade restyles them (M7).
+4. **Feed back to static:** `--text-button-*` is read but never defined; links inside text need an underline (WCAG 1.4.1); `--border*` / `--focus-ring` names collide with Facade 1.x tokens.
 
 ---
 
@@ -127,3 +129,16 @@ Layers, reset, element styles and the bridge are done. Prose, legal kit, print a
 
 - Static's toast/stepper/form/footer demo copy uses an em dash ("Demo — nothing was sent"); Facade's ports use a colon.
 - 2.x components are behaviour only until M7 styles them (static ships styles for the header, menu, theme switcher, footer and breadcrumb only).
+
+## V2-M10 (part) — `facade migrate` (2026-12-05)
+
+**Built**
+
+- `scripts/migrate.mjs` + `facade migrate [--dry-run] [--quiet] <files or folders…>`: rewrites 1.x tokens to 2.x names from `migration-map.json` in HTML, Blade, Astro, Svelte, Vue, JS/TS and CSS; notes 1.x-only tokens and classes with a 2.x pattern instead of guessing; skips `node_modules`, `dist`, `vendor`, dot-folders. Idempotent. Shipped in the package with the map.
+- **Tried on Facade's own 1.x component CSS, then reverted.** The rewrite was pixel-identical, but the Linux e2e caught a break: a product that overrides `--gs-accent` (1.x API) no longer re-themed `gs-btn`, because the component now read `--gs-color-accent-fill` directly. **Decision:** Facade's 1.x `gs-*` CSS keeps reading 1.x names for the whole 2.x line, so 1.x overrides keep working (V2-D4); it picks up 2.x values through the aliases. In a product, migrate rewrites overrides and usages together, so this doesn't arise.
+- `facade check` no longer flags hex values HTML requires: `<input type="color" value>` (it already skipped `<meta>`).
+- Tests: `tests/unit/migrate.test.ts`: CSS and markup rewrites, look-alike names left alone, idempotency over the whole static stylesheet, notes, CLI write/dry-run, and the M10 exit criterion: **the migrated 1.x playground passes `facade check` with zero problems**.
+
+**Still gated (M7)**
+
+Static has styled only the site header, menu, theme switcher, footer and breadcrumb (ported in M5, behaviour in M6). Every other component waits for static M6–M7 (V2-D1: design in static first). The 1.x-only components (badge, empty state, pricing, stage, logo, page shell) need adding to static's backlog: that is a request for D.L.

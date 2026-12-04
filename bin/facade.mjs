@@ -21,6 +21,9 @@ Commands:
           facade icons --search arrow                      find names
           facade icons --list ph-fill                      list a set
           Sets: lucide, ph, ph-thin, ph-light, ph-bold, ph-fill, ph-duotone
+  migrate Move 1.x token names to 2.x (HTML, Blade, Astro, Svelte, Vue, JS/TS, CSS), and
+          list gs-* classes that have a 2.x pattern. Idempotent.
+          Usage: facade migrate [--dry-run] [--quiet] <files or folders…>
   skill   Install the GraceSoft UI rules as a Claude skill.
           Options: --dir <skills dir> (.claude/skills)`;
 
@@ -33,6 +36,9 @@ if (command === 'icons') {
 } else if (command === 'check') {
   const { main } = await import('../scripts/check.mjs');
   main(args);
+} else if (command === 'migrate') {
+  const { main } = await import('../scripts/migrate.mjs');
+  process.exitCode = main(args);
 } else if (command === 'skill') {
   // Installs the AI rules as a Claude skill: .claude/skills/gracesoft-facade/SKILL.md
   const { cpSync } = await import('node:fs');
