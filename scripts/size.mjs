@@ -1,7 +1,7 @@
 // Records dist bundle sizes and fails on unexpected growth (checklist §10).
 //   node scripts/size.mjs            # compare against size-baseline.json (fails if > 10% growth)
 //   node scripts/size.mjs --update   # record the current sizes as the new baseline
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
@@ -17,7 +17,14 @@ const FILES = [
   'facade.js',
   'theme-init.js',
   'server.js',
+  // 2.x component chunks (V2-M6): each loads only when a page uses the component.
+  ...readdirSync(join(root, 'dist/components'))
+    .filter((f) => f.endsWith('.js'))
+    .sort()
+    .map((f) => `components/${f}`),
 ];
+/** Hard ceiling per lazy component chunk (gzip), on top of the growth check. */
+const CHUNK_LIMIT = 5 * 1024;
 const TOLERANCE = 0.1;
 
 const current = Object.fromEntries(
@@ -28,9 +35,17 @@ const current = Object.fromEntries(
 );
 
 const kb = (n) => `${(n / 1024).toFixed(1)} KiB`;
-console.log('file'.padEnd(22), 'raw'.padStart(10), 'gzip'.padStart(10));
+console.log('file'.padEnd(32), 'raw'.padStart(10), 'gzip'.padStart(10));
 for (const [f, s] of Object.entries(current))
-  console.log(f.padEnd(22), kb(s.raw).padStart(10), kb(s.gzip).padStart(10));
+  console.log(f.padEnd(32), kb(s.raw).padStart(10), kb(s.gzip).padStart(10));
+
+const heavy = Object.entries(current).filter(
+  ([f, s]) => f.startsWith('components/') && s.gzip > CHUNK_LIMIT,
+);
+if (heavy.length) {
+  for (const [f, s] of heavy) console.error(`${f}: ${kb(s.gzip)} gzip > ${kb(CHUNK_LIMIT)} limit`);
+  process.exit(1);
+}
 
 if (process.argv.includes('--update') || !existsSync(baselinePath)) {
   writeFileSync(baselinePath, JSON.stringify(current, null, 2) + '\n');

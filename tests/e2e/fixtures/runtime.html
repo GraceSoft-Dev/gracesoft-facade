@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-gs-icons="/dist/icons/">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Runtime fixture · Facade</title>
+    <script nonce="__NONCE__">
+      __THEME_INIT__;
+    </script>
+    <link rel="stylesheet" href="/dist/facade.css" />
+    <script type="module" src="/dist/facade.js"></script>
+  </head>
+  <body>
+    <main id="main" tabindex="-1">
+      <h1>2.x runtime</h1>
+      <nav data-component="menu" aria-label="Primary" data-breakpoint="600">
+        <button type="button" data-menu-toggle hidden>Menu</button>
+        <ul data-menu-list>
+          <li><a href="/tests/e2e/fixtures/runtime.html">Home</a></li>
+          <li data-menu-item>
+            <button type="button" data-menu-trigger>Products</button>
+            <div data-menu-panel>
+              <ul>
+                <li><a href="#a">Alpha</a></li>
+                <li><a href="#b">Beta</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </nav>
+      <div data-component="tabs">
+        <div role="tablist" aria-label="Demo">
+          <button type="button" role="tab" aria-controls="p1">One</button>
+          <button type="button" role="tab" aria-controls="p2">Two</button>
+        </div>
+        <div role="tabpanel" id="p1">Panel one</div>
+        <div role="tabpanel" id="p2">Panel two</div>
+      </div>
+      <button type="button" data-modal-open="dlg">Open dialog</button>
+      <dialog id="dlg" data-component="modal" aria-labelledby="dlg-title">
+        <h2 id="dlg-title">Dialog</h2>
+        <button type="button" data-modal-close>Close</button>
+      </dialog>
+      <p><span data-icon="search"></span> icon host</p>
+      <div id="later"></div>
+    </main>
+  </body>
+</html>

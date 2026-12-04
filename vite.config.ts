@@ -21,8 +21,10 @@ export default defineConfig({
     },
     rollupOptions: {
       external: [/^node:/],
-      // Code shared by facade.js and server.js gets a stable, readable name.
-      output: { chunkFileNames: '[name].js' },
+      // Shared code gets a stable, readable name; each 2.x component is its own lazy chunk.
+      output: {
+        chunkFileNames: (chunk) => (chunk.isDynamicEntry ? 'components/[name].js' : '[name].js'),
+      },
     },
   },
   test: {

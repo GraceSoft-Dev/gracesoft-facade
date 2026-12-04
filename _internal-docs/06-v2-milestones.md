@@ -232,19 +232,19 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 **Exit criteria:** no unlayered rules in `dist/`; a Tailwind v4 page with the bridge shows no reset fight and utilities override components; a policy page reads and prints cleanly.
 
-## V2-M6 — JS runtime ☐
+## V2-M6 — JS runtime ◐ _(runtime done; "identical in the V2 playground" closes with M9)_
 
 **Goal:** one TypeScript runtime with static's behaviour and v1's guarantees.
 
-- [ ] Port `scripts/core/registry.js` (lazy `data-component` init) and `utils.js` to `src/js/core/`; keep Vite code-splitting so each component is its own chunk.
-- [ ] Port each static component module to TS with `init(element)` + exported class: accordion, carousel, combobox, disclosure, dismissible, dropdown, footer, form-validation, menu, modal, sortable-table, stepper, tabs, theme-switcher, toast, tooltip, tree-view.
-- [ ] Merge with v1 modules where they overlap (decide the winner and record it): `dialog.ts`↔modal, `toast.ts`↔toast, `nav.ts`↔menu, `fields.ts`↔form-validation, `theme.ts`↔theme-switcher, `banner.ts`↔dismissible. Keep `announce.ts`, `button.ts` (loading), `stage.ts`, `stages.ts`, `logo.ts`, `icons.ts`.
-- [ ] `MutationObserver` init for content added later (v1 behaviour) applies to `data-component` too; no double-init; teardown on removal.
-- [ ] Events: `facade:<name>` CustomEvents, bubbling, documented and typed.
-- [ ] v1 JS exports kept as deprecated wrappers where names change (`createIcon`, toast API, theme API).
-- [ ] CSP: no inline styles set via `style=""` attribute strings; use CSSOM / custom properties only.
-- [ ] `dist/types/*.d.ts` for every public module.
-- [ ] Size budget re-baselined (`size-baseline.json`) with per-chunk limits.
+- [x] Port `scripts/core/registry.js` (lazy `data-component` init) and `utils.js` to `src/js/core/`; keep Vite code-splitting so each component is its own chunk. _(`src/js/core/`; one chunk per component in `dist/components/`)_
+- [x] Port each static component module to TS with `init(element)` + exported class: accordion, carousel, combobox, disclosure, dismissible, dropdown, footer, form-validation, menu, modal, sortable-table, stepper, tabs, theme-switcher, toast, tooltip, tree-view.
+- [x] Merge with v1 modules where they overlap (decide the winner and record it): `dialog.ts`↔modal, `toast.ts`↔toast, `nav.ts`↔menu, `fields.ts`↔form-validation, `theme.ts`↔theme-switcher, `banner.ts`↔dismissible. Keep `announce.ts`, `button.ts` (loading), `stage.ts`, `stages.ts`, `logo.ts`, `icons.ts`. _(both kept, see PROGRESS-V2)_
+- [x] `MutationObserver` init for content added later (v1 behaviour) applies to `data-component` too; no double-init; teardown on removal.
+- [x] Events: `facade:<name>` CustomEvents, bubbling, documented and typed.
+- [x] v1 JS exports kept as deprecated wrappers where names change (`createIcon`, toast API, theme API). _(no v1 export renamed; 2.x toast is `showToast`)_
+- [x] CSP: no inline styles set via `style=""` attribute strings; use CSSOM / custom properties only.
+- [x] `dist/types/*.d.ts` for every public module.
+- [x] Size budget re-baselined (`size-baseline.json`) with per-chunk limits. _(5 KiB gzip ceiling per chunk)_
 
 **Exit criteria:** every static component behaves identically in the V2 playground (keyboard + ARIA tests pass); unit tests for registry, events and each component; runs under `script-src 'self'` with only the hashed `theme-init.js` inline.
 

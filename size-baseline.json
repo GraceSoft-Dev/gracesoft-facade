@@ -8,20 +8,20 @@
     "gzip": 670
   },
   "components.css": {
-    "raw": 70789,
-    "gzip": 9856
+    "raw": 71067,
+    "gzip": 9931
   },
   "facade.css": {
-    "raw": 99397,
-    "gzip": 14645
+    "raw": 99675,
+    "gzip": 14720
   },
   "tailwind-theme.css": {
     "raw": 11692,
     "gzip": 2494
   },
   "facade.js": {
-    "raw": 14344,
-    "gzip": 5182
+    "raw": 16085,
+    "gzip": 5772
   },
   "theme-init.js": {
     "raw": 326,
@@ -30,5 +30,73 @@
   "server.js": {
     "raw": 3788,
     "gzip": 1667
+  },
+  "components/accordion.js": {
+    "raw": 2732,
+    "gzip": 1102
+  },
+  "components/carousel.js": {
+    "raw": 5486,
+    "gzip": 1756
+  },
+  "components/combobox.js": {
+    "raw": 5442,
+    "gzip": 1738
+  },
+  "components/disclosure.js": {
+    "raw": 1818,
+    "gzip": 804
+  },
+  "components/dismissible.js": {
+    "raw": 1297,
+    "gzip": 685
+  },
+  "components/dropdown.js": {
+    "raw": 3974,
+    "gzip": 1386
+  },
+  "components/footer.js": {
+    "raw": 2930,
+    "gzip": 1222
+  },
+  "components/form-validation.js": {
+    "raw": 4704,
+    "gzip": 1809
+  },
+  "components/menu.js": {
+    "raw": 11831,
+    "gzip": 3671
+  },
+  "components/modal.js": {
+    "raw": 2560,
+    "gzip": 1110
+  },
+  "components/sortable-table.js": {
+    "raw": 2356,
+    "gzip": 1081
+  },
+  "components/stepper.js": {
+    "raw": 3570,
+    "gzip": 1395
+  },
+  "components/tabs.js": {
+    "raw": 2778,
+    "gzip": 1132
+  },
+  "components/theme-switcher.js": {
+    "raw": 1129,
+    "gzip": 556
+  },
+  "components/toast.js": {
+    "raw": 3627,
+    "gzip": 1374
+  },
+  "components/tooltip.js": {
+    "raw": 2036,
+    "gzip": 796
+  },
+  "components/tree-view.js": {
+    "raw": 3287,
+    "gzip": 1216
   }
 }

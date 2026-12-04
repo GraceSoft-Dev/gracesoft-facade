@@ -177,6 +177,7 @@ import { setTheme, toast, createIcon } from '@gracesoft-dev/facade/facade.js';
 | `initIcons()`                                         | Render now and watch for placeholders added later                             |
 | `iconBase(): string`                                  | Sprite URL base (from `data-gs-icons`, default `/icons/`)                     |
 | `ICON_SETS`                                           | `['lucide', 'ph', 'ph-thin', 'ph-light', 'ph-bold', 'ph-fill', 'ph-duotone']` |
+| `iconSpec(spec, weight?): string                      | null`                                                                         | 2.x `data-icon` spec → sprite name: `'search'` → `'lucide:search'`, `'ph:house'` + `fill` → `'ph-fill:house'` |
 
 ### Notifications and announcements
 
@@ -220,6 +221,45 @@ import { setTheme, toast, createIcon } from '@gracesoft-dev/facade/facade.js';
 | `STAGES`, `STAGE_LABELS`              | The five stages and their labels                          |
 | `darkVariant(src): string`            | `/brand/logo.svg` → `/brand/logo.dark.svg`                |
 | `updateLogos(theme?)` / `initLogos()` | Swap `img[data-gs-logo]` for the theme                    |
+
+### 2.x components (`data-component`)
+
+Ported from the static design. Each loads its own chunk (`dist/components/<name>.js`) when a
+page first uses it; content added later is initialised, and removed content is torn down.
+
+| Component         | Markup hook                                                                          | Events (`facade:*`, bubbling, cancelable)             |
+| ----------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------- |
+| `accordion`       | `[data-accordion-trigger]`, `[data-accordion-panel]`                                 | `accordion-toggle`                                    |
+| `carousel`        | `[data-carousel-track]`, `-slide`, `-prev`, `-next`, `-dots`, `-play`                | `slide-change`                                        |
+| `combobox`        | `[data-combobox-input]`, `-listbox`, `-toggle`, `-value`, `-status`                  | `combobox-change`                                     |
+| `disclosure`      | button with `aria-controls`                                                          | `disclosure-toggle`                                   |
+| `dismissible`     | `[data-dismiss]`; `data-remember`                                                    | `dismiss`                                             |
+| `dropdown`        | `[data-dropdown-trigger]`, `[data-dropdown-menu]`                                    | `dropdown-open`, `dropdown-close`, `dropdown-select`  |
+| `footer`          | `[data-footer-group]`, `-year`, `-locale`, `[data-newsletter]`, `[data-back-to-top]` | `footer-subscribe`, `locale-change`                   |
+| `form-validation` | `[data-field]`, `[data-error]`, `[data-error-summary]`, `data-msg-*`, `data-match`   | `form-invalid`, `form-valid`                          |
+| `menu`            | `[data-menu-list]`, `-item`, `-trigger`, `-panel`, `-toggle`; `data-config`          | `menu-open`, `menu-close`, `menu-mode`, `menu-mobile` |
+| `modal`           | `<dialog>`; `[data-modal-open]`, `[data-modal-close]`                                | `modal-open`, `modal-close`                           |
+| `sortable-table`  | `<table>`; `data-sort-type`, `data-sort-value`, `data-sort="false"`                  | `table-sort`                                          |
+| `stepper`         | `<form>`; `[data-stepper-step]`, `-goto`, `-prev`, `-next`, `-submit`                | `step-change`, `stepper-submit`                       |
+| `tabs`            | `[role=tablist]`, `[role=tab]`, `[role=tabpanel]`                                    | `tab-change`                                          |
+| `theme-switcher`  | radios `system` / `light` / `dark`                                                   | `themechange` (plus `gs:themechange`)                 |
+| `toaster`         | region; `[data-toast]` triggers                                                      | `toast-show`, `toast-dismiss`                         |
+| `tooltip`         | `data-tooltip` or `aria-describedby`                                                 | none                                                  |
+| `tree-view`       | `[role=tree]`, `[role=treeitem]`, `[role=group]`                                     | `tree-select`, `tree-toggle`                          |
+
+| Function / constant                                             | Description                                                                  |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `COMPONENTS`                                                    | Names of the 17 shipped components                                           |
+| `initComponents(root?): Promise<void>`                          | Initialise every `[data-component]` under `root` (idempotent)                |
+| `watchComponents(root?): () => void`                            | Initialise now and as content is added; tear down removed content            |
+| `destroyComponents(root?)`                                      | Tear down instances whose element left the document (`destroy()` if present) |
+| `getInstance(element, name)`                                    | The component instance on an element, or `null`                              |
+| `register(name, loader)`                                        | Add or override a component: `register('chart', () => import('./chart'))`    |
+| `registerMenu(key, config)`                                     | Menu config for `<nav data-component="menu" data-config="key">`              |
+| `showToast({ title?, message?, variant?, duration?, action? })` | 2.x toast in the `toaster` region (lazy). 1.x `toast()` is unchanged         |
+| `markCurrentLinks(root?)`                                       | `aria-current="page"` on `nav` links to this page                            |
+| `isCurrentUrl(href): boolean`                                   | Does a link point at the current page?                                       |
+| `emit(element, name, detail?): boolean`                         | Dispatch `facade:<name>`; `false` when a listener cancelled it               |
 
 ---
 
@@ -345,12 +385,13 @@ Config (`config/facade.php`): `stage` (`GRACESOFT_STAGE`), `feedback_url` (`GRAC
 
 ## Storage, events and CSP
 
-| Item                  | Value                                                                                               |
-| --------------------- | --------------------------------------------------------------------------------------------------- |
-| `localStorage`        | `gs-theme` (`light` / `dark`; absent = system)                                                      |
-| `sessionStorage`      | `gs-dismissed:<key>` for dismissed banners                                                          |
-| Cookies               | None                                                                                                |
-| Events                | `gs:themechange` on `document` (`detail: { choice, theme }`)                                        |
-| Network               | Same-origin only (fonts, icon sprites); no third-party requests                                     |
-| CSP                   | Works with `default-src 'self'`; allow `theme-init.js` by nonce or by the hash in `theme-init.json` |
-| Environment variables | `GRACESOFT_STAGE`, `GRACESOFT_FEEDBACK_URL`                                                         |
+| Item                  | Value                                                                                                                                 |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `localStorage`        | `gs-theme` (`light` / `dark`; absent = system)                                                                                        |
+| `sessionStorage`      | `gs-dismissed:<key>` for dismissed banners                                                                                            |
+| `localStorage` (2.x)  | `facade:dismissed` (JSON list) for `dismissible` with `data-remember`                                                                 |
+| Cookies               | None                                                                                                                                  |
+| Events                | `gs:themechange` on `document` (`detail: { choice, theme }`); 2.x `facade:*` from components; `facade:ready` on `document` after init |
+| Network               | Same-origin only (fonts, icon sprites); no third-party requests                                                                       |
+| CSP                   | Works with `default-src 'self'`; allow `theme-init.js` by nonce or by the hash in `theme-init.json`                                   |
+| Environment variables | `GRACESOFT_STAGE`, `GRACESOFT_FEEDBACK_URL`                                                                                           |

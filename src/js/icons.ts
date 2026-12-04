@@ -88,10 +88,58 @@ function upgrade(el: Element): void {
   }
 }
 
-/** Replace every `[data-gs-icon]` placeholder under `root` with an SVG icon. */
+// 2.x hosts (static's markup): the element stays and receives the SVG, so it keeps its 1em box.
+//   <span data-icon="search"></span>                         → Lucide (default pack)
+//   <span data-icon="ph:github-logo" data-icon-weight="fill"></span>
+//   <span data-icon="mail" data-icon-label="Email"></span>   → meaningful (role="img")
+// Same-origin sprites instead of static's CDN (V2-D8). Hook: [data-icon-loaded].
+const HOST = '[data-icon]:not(svg)';
+const PACKS: Record<string, string> = { lucide: 'lucide', lu: 'lucide', ph: 'ph', phosphor: 'ph' };
+const WEIGHTS = ['thin', 'light', 'bold', 'fill', 'duotone'];
+
+/** The sprite name ("<set>:<icon>") for a 2.x data-icon spec, or null if it isn't valid. */
+export function iconSpec(spec: string, weight?: string): string | null {
+  const [rawPack, icon] = spec.includes(':') ? spec.split(':', 2) : ['lucide', spec];
+  const pack = PACKS[rawPack];
+  if (!pack || !icon || !/^[a-z0-9][a-z0-9-]*$/.test(icon)) return null;
+  const set = pack === 'ph' && weight && WEIGHTS.includes(weight) ? `ph-${weight}` : pack;
+  return `${set}:${icon}`;
+}
+
+function renderHost(host: HTMLElement): void {
+  const spec = host.dataset.icon;
+  if (!spec) return;
+  const key = `${spec}|${host.dataset.iconWeight ?? ''}`;
+  if (host.dataset.iconRendered === key) return;
+  const name = iconSpec(spec, host.dataset.iconWeight);
+  if (!name) {
+    host.dataset.iconError = '';
+    console.warn(`[facade] Unknown icon "${spec}"`);
+    return;
+  }
+  const label = host.dataset.iconLabel;
+  if (label) {
+    host.setAttribute('role', 'img');
+    host.setAttribute('aria-label', label);
+    host.removeAttribute('aria-hidden');
+  } else {
+    host.setAttribute('aria-hidden', 'true');
+  }
+  const svg = createIcon(name);
+  svg.removeAttribute('class');
+  svg.removeAttribute('data-icon');
+  host.replaceChildren(svg);
+  host.dataset.iconRendered = key;
+  host.dataset.iconLoaded = '';
+  delete host.dataset.iconError;
+}
+
+/** Replace every `[data-gs-icon]` placeholder, and fill every `[data-icon]` host, under `root`. */
 export function renderIcons(root: ParentNode = document): void {
   if (root instanceof Element && root.matches('[data-gs-icon]')) upgrade(root);
   root.querySelectorAll('[data-gs-icon]').forEach(upgrade);
+  if (root instanceof HTMLElement && root.matches(HOST)) renderHost(root);
+  root.querySelectorAll<HTMLElement>(HOST).forEach(renderHost);
 }
 
 /** Render placeholders now and whenever new ones are added to the page. */
@@ -99,10 +147,20 @@ export function initIcons(): void {
   renderIcons();
   if (observer || typeof MutationObserver === 'undefined') return;
   observer = new MutationObserver((records) => {
-    for (const r of records)
+    for (const r of records) {
+      if (r.type === 'attributes') {
+        if (r.target instanceof HTMLElement && r.target.matches(HOST)) renderHost(r.target);
+        continue;
+      }
       r.addedNodes.forEach((n) => {
         if (n instanceof Element) renderIcons(n);
       });
+    }
   });
-  observer.observe(document.documentElement, { childList: true, subtree: true });
+  observer.observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['data-icon', 'data-icon-weight'],
+  });
 }

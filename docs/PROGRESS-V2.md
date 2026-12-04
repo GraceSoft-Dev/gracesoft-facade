@@ -12,7 +12,7 @@ Running log of the V2 revamp against [`_internal-docs/06-v2-milestones.md`](../_
 | V2-M3 Surfaces, elevation, texture         | ⏸ Gated: static M2 not started                  |
 | V2-M4 Registers & density                  | ⏸ Gated: static M3 not started                  |
 | V2-M5 Base, prose, layers, Tailwind bridge | ◐ Layers + bridge done; prose gated (static M4) |
-| V2-M6 JS runtime                           | ☐                                               |
+| V2-M6 JS runtime                           | ✅ Done (V2 playground parity checked in M9)    |
 | V2-M7 Components                           | ☐                                               |
 | V2-M8 Brand, theme & stages                | ☐                                               |
 | V2-M9 Playground, templates & tests        | ☐                                               |
@@ -99,3 +99,31 @@ Layers, reset, element styles and the bridge are done. Prose, legal kit, print a
 - Stylelint: ported `src/base/**` files skip the formatting rules static doesn't follow; `.flow` and `.visually-hidden` join the allowed class names.
 - Lightning CSS normalises `0ms` to `0s`; the reduced-motion test compares numbers.
 - Visual baselines regenerated (reset + element styles shift spacing by a few pixels; no component changes).
+
+## V2-M6 — JS runtime (2026-12-05)
+
+**Built**
+
+- `src/js/core/`: TypeScript ports of static's `registry.js` and `utils.js` (`readOptions`, `emit`, `focusables`, `onMedia`, …) and the current-page helpers from `site.js`.
+- `src/js/components/`: all 17 static components in TypeScript with an exported class and a default `init(element)`: accordion, carousel, combobox, disclosure, dismissible, dropdown, footer, form-validation, menu, modal, sortable-table, stepper, tabs, theme-switcher, toaster, tooltip, tree-view.
+- **Lazy chunks:** `vite.config.ts` writes each component to `dist/components/<name>.js`; a page downloads only what its `data-component` attributes name. Largest chunk: menu, 3.7 KiB gzip. `scripts/size.mjs` tracks every chunk and fails any above 5 KiB gzip.
+- **Registry additions over static:** `watchComponents()` initialises content added later (MutationObserver, 1.x behaviour) and tears down removed content (`destroy()` where a component holds document listeners or timers). `initFacade()` runs it, marks current nav links, sets `<html data-ready>` and fires `facade:ready`.
+- **Icons:** static's `<span data-icon="search">` hosts (Lucide default, `ph:` + `data-icon-weight`) render from the same-origin sprites, not static's CDN (V2-D8). `iconSpec()` maps a spec to a sprite name.
+- **Menu configs:** `registerMenu(key, config)` + `data-config` replace static's site-specific `config/navigation.js`. The registry lives in core so registering a config doesn't load the menu chunk.
+- Exports: registry API, `registerMenu`, `showToast` (lazy), `markCurrentLinks`, `isCurrentUrl`, `emit`, `iconSpec` and every component class as a type. All documented in `docs/FEATURES.md`.
+- Tests: `tests/unit/runtime.test.ts` (33: registry once-only, multi-component, unknown warning, add/remove lifecycle, options, events, and ARIA + keyboard for every component); `tests/e2e/runtime.spec.ts` (real Chromium under the playground CSP: only used chunks load, no console errors, tabs/menu/modal from the keyboard, mobile menu, late content, icon hosts).
+
+**Decisions (where 1.x and static overlap)**
+
+| Overlap                                                | Taken                                                                                                                                                                         |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `theme.ts` ↔ theme-switcher                            | **1.x API wins.** The switcher calls `setTheme()` (`gs-theme` key, `gs:themechange`) and also emits static's `facade:themechange`. Static's `facade:theme` storage key is M8. |
+| `toast.ts` ↔ toaster                                   | **Both.** `toast()` keeps its 1.x signature and `gs-toast` markup; the static region is `data-component="toaster"` + `showToast()`. One API in 3.0.                           |
+| `dialog.ts` ↔ modal                                    | **Both.** `data-gs-dialog-*` / `openDialog()` unchanged; `data-modal-open` + `data-component="modal"` for 2.x markup.                                                         |
+| `nav.ts` ↔ menu                                        | **Both.** `data-gs-nav-toggle` for the 1.x header; the menu component for 2.x site headers.                                                                                   |
+| `fields.ts` ↔ form-validation                          | **Both.** `setFieldError()` for server errors on `.gs-field`; form-validation for client-side checks on `[data-field]`.                                                       |
+| `banner.ts` ↔ dismissible                              | **Both.** Session-only `gs-dismissed:*` for 1.x banners; `facade:dismissed` in localStorage for `data-remember`.                                                              |
+| Static `include.js` (HTML partials), `resolveFromRoot` | **Not ported.** Site-specific: products render their own header and footer on the server.                                                                                     |
+
+- Static's toast/stepper/form/footer demo copy uses an em dash ("Demo — nothing was sent"); Facade's ports use a colon.
+- 2.x components are behaviour only until M7 styles them (static ships styles for the header, menu, theme switcher, footer and breadcrumb only).

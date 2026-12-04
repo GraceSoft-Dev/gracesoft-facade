@@ -155,14 +155,14 @@
 
 ## 9. JS runtime
 
-- [ ] 🤖 Each `data-component` initialises once; content added later initialises (MutationObserver); removed content tears down
-- [ ] 🤖 Component chunks load lazily (only the components on the page are requested)
-- [ ] 🤖 `facade:<name>` events bubble with documented `detail`
-- [ ] Unknown `data-component` name logs one warning, doesn't throw
+- [x] 🤖 Each `data-component` initialises once; content added later initialises (MutationObserver); removed content tears down
+- [x] 🤖 Component chunks load lazily (only the components on the page are requested)
+- [x] 🤖 `facade:<name>` events bubble with documented `detail`
+- [x] Unknown `data-component` name logs one warning, doesn't throw
 - [ ] v1 JS exports still work (deprecated wrappers) and log a one-time deprecation in dev
-- [ ] 🤖 No `style=""` strings written by JS (runs under `style-src 'self'`)
+- [x] 🤖 No `style=""` strings written by JS (runs under `style-src 'self'`)
 - [ ] 🤖 Types: `pnpm typecheck` passes against `dist/types`
-- [ ] 🤖 Size budget per chunk and total within `size-baseline.json`
+- [x] 🤖 Size budget per chunk and total within `size-baseline.json`
 
 ## 10. Components
 
