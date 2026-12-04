@@ -1,0 +1,136 @@
+/*
+ * GraceSoft Facade: Site header: <header data-site-header> with brand, menu, search and theme switcher.
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/facade.css
+ * (93b0d8e), custom properties prefixed with --gs-. Do not edit: change static
+ * and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/* ───────────────────────────── Site header ─────────────────────────────
+   Mobile first, one grid, no DOM reordering (source order = reading order = tab order):
+
+     < 640px     [brand ········· menu]      640–1199px  [brand · search · theme · menu]
+                 [search ······· theme]      ≥ 1200px    [brand · nav ···· search · theme]
+
+   1200px (75rem) matches the primary menu's data-breakpoint (scripts/config/navigation.js):
+   below it the five-item bar, search and theme switcher can't share one row. */
+
+:where(header[data-site-header]) {
+  position: sticky;
+  top: 0;
+  z-index: var(--gs-z-sticky);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+  grid-template-areas:
+    'brand  nav'
+    'search theme';
+  gap: var(--gs-space-2xs) var(--gs-space-xs);
+  align-items: center;
+  min-block-size: var(--gs-header-height);
+  padding: var(--gs-space-2xs) var(--gs-grid-margin);
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-bg-alt);
+  box-shadow: var(--gs-shadow-s);
+}
+
+:where(header[data-site-header] [data-site-brand]) {
+  grid-area: brand;
+  justify-self: start;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--gs-target-comfortable);
+}
+
+:where(header[data-site-header] nav[data-component~='menu']) {
+  grid-area: nav;
+  justify-self: end;
+}
+
+:where(header[data-site-header] search[data-site-search]) {
+  grid-area: search;
+  min-inline-size: 0;
+}
+
+:where(header[data-site-header] fieldset[data-site-theme]) {
+  grid-area: theme;
+  justify-self: end;
+}
+
+@media (width >= 40rem) {
+  :where(header[data-site-header]) {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: 'brand search theme nav';
+    gap: var(--gs-space-s);
+  }
+
+  :where(header[data-site-header] search[data-site-search]) {
+    justify-self: end;
+    inline-size: min(100%, 22rem);
+  }
+}
+
+@media (width >= 75rem) {
+  :where(header[data-site-header]) {
+    grid-template-columns: auto minmax(0, 1fr) minmax(10rem, 18rem) auto;
+    grid-template-areas: 'brand nav search theme';
+  }
+
+  :where(header[data-site-header] nav[data-component~='menu']) {
+    justify-self: start;
+  }
+
+  :where(header[data-site-header] search[data-site-search]) {
+    inline-size: 100%;
+  }
+}
+
+/* Labels that collapse to icon-only on small screens. They stay in the accessibility
+   tree (visually hidden, not display:none), so every button keeps its name. */
+@media (width < 75rem) {
+  :where(header[data-site-header] [data-site-search] [data-label]) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ── Field + button groups (header search, footer newsletter) ──
+   The field and its button are joined into one control: no gap, squared inner corners,
+   one shared height. Side by side, a soft-bordered field next to a solid fill looks
+   shorter than the button even at the same height; joined, they share one outer edge. */
+
+:where(search[data-site-search] form[method='get']),
+:where(footer[data-site-footer] [data-newsletter-row]) {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+:where(search[data-site-search] input[type='search']),
+:where(footer[data-site-footer] [data-newsletter-row] input) {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  block-size: var(--gs-control-height);
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  border-inline-end-width: 0;
+}
+
+:where(search[data-site-search] button[type='submit']),
+:where(footer[data-site-footer] [data-newsletter-row] button) {
+  flex: none;
+  min-inline-size: var(--gs-control-height);
+  block-size: var(--gs-control-height);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+/* Keep the focused half's ring above its neighbour. */
+:where(search[data-site-search] form[method='get'], footer[data-site-footer] [data-newsletter-row])
+  > :focus-visible {
+  position: relative;
+  z-index: var(--gs-z-raised);
+}

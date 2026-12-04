@@ -38,16 +38,35 @@ One line in your main stylesheet (Laravel: `resources/css/app.css`):
 @source '../views';
 ```
 
-This brings in Tailwind, tokens, fonts, `gs-*` components and the theme mapping, and removes
-Tailwind's default palette. If you need to configure Tailwind yourself, import the pieces instead:
+This brings in Tailwind's theme and utilities, Facade's tokens, fonts, reset, element styles and
+components, and the theme mapping, and removes Tailwind's default palette. Layer order:
 
 ```css
-@import 'tailwindcss';
+@layer theme, base, facade, components, utilities;
+```
+
+so a Tailwind utility always beats a Facade component (`gs-btn w-full` is full width), and your own
+unlayered CSS beats both. **Preflight is not loaded:** Facade's reset (`@layer facade.reset`)
+replaces it, so the two never fight. If you configure Tailwind yourself, keep it that way and
+import the pieces instead of `tailwindcss`:
+
+```css
+@layer theme, base, facade, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
 @import '@gracesoft-dev/facade/tokens.css';
 @import '@gracesoft-dev/facade/fonts.css';
 @import '@gracesoft-dev/facade/components.css';
 @import '@gracesoft-dev/facade/tailwind-theme.css';
 ```
+
+**Never load Facade's `utilities.css` with Tailwind.** Both define `container`, `grid`,
+`rounded-*`, `font-*`, `leading-*`, `gap-*` and `text-*` with different meanings. With the bridge,
+Tailwind's names map to Facade tokens (`p-s`, `gap-m-l`, `text-h1`, `rounded-s`, `bg-error-subtle`;
+1.x names such as `bg-brand` and `text-fg` still work).
+
+The reset is on by default in `components.css` / `facade.css`. It sits in the lowest layer, so a
+product with its own reset (an existing Laravel app) wins over it without `!important`.
 
 ### Without a build step (Tauri, static HTML)
 
@@ -59,6 +78,8 @@ Copy `node_modules/@gracesoft-dev/facade/dist/` into your static folder and link
 ```
 
 `facade.css` = `tokens.css` + `fonts.css` + `components.css`. Keep `dist/fonts/` next to it.
+Without Tailwind you can add the opt-in utility classes (`p-s`, `gap-m`, `bg-alt`, …):
+`<link rel="stylesheet" href="/facade/utilities.css" />` (see `examples/plain`).
 
 ## 2. `<head>`
 

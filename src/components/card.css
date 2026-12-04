@@ -7,174 +7,172 @@
  * Modifiers: --elevated (shadow), --interactive (whole card is a link/button target), --flat (no border)
  * Colours: --neutral, --brand (brand purple), --success, --warning, --danger, --info (tinted surface)
  */
-@layer components {
-  .gs-card {
-    --gs-card-bg: var(--gs-surface);
-    --gs-card-border: var(--gs-border);
-    --gs-card-divider: var(--gs-border);
-    --gs-card-footer-bg: var(--gs-bg-alt);
-    --gs-card-accent: var(--gs-text);
+.gs-card {
+  --gs-card-bg: var(--gs-surface);
+  --gs-card-border: var(--gs-border);
+  --gs-card-divider: var(--gs-border);
+  --gs-card-footer-bg: var(--gs-bg-alt);
+  --gs-card-accent: var(--gs-text);
 
-    display: flex;
-    flex-direction: column;
-    min-inline-size: 0;
-    border: var(--gs-border-width) solid var(--gs-card-border);
-    border-radius: var(--gs-radius-lg);
-    background-color: var(--gs-card-bg);
-    color: var(--gs-text);
-    overflow: hidden;
-  }
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  border: var(--gs-border-width) solid var(--gs-card-border);
+  border-radius: var(--gs-radius-lg);
+  background-color: var(--gs-card-bg);
+  color: var(--gs-text);
+  overflow: hidden;
+}
 
-  .gs-card__header,
-  .gs-card__body,
-  .gs-card__footer {
-    padding: var(--gs-space-5) var(--gs-space-6);
-  }
+.gs-card__header,
+.gs-card__body,
+.gs-card__footer {
+  padding: var(--gs-space-5) var(--gs-space-6);
+}
 
-  .gs-card__header + .gs-card__body {
-    padding-block-start: 0;
-  }
+.gs-card__header + .gs-card__body {
+  padding-block-start: 0;
+}
 
-  .gs-card__body {
-    flex: 1;
-  }
+.gs-card__body {
+  flex: 1;
+}
 
-  .gs-card__footer {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--gs-space-3);
-    border-block-start: var(--gs-border-width) solid var(--gs-card-divider);
-    background-color: var(--gs-card-footer-bg);
-  }
+.gs-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gs-space-3);
+  border-block-start: var(--gs-border-width) solid var(--gs-card-divider);
+  background-color: var(--gs-card-footer-bg);
+}
 
-  .gs-card__title {
-    margin: 0;
-    color: var(--gs-card-accent);
-    font-size: var(--gs-text-lg);
-    font-weight: var(--gs-font-weight-bold);
-    line-height: var(--gs-leading-snug);
-  }
+.gs-card__title {
+  margin: 0;
+  color: var(--gs-card-accent);
+  font-size: var(--gs-text-lg);
+  font-weight: var(--gs-font-weight-bold);
+  line-height: var(--gs-leading-snug);
+}
 
-  .gs-card__subtitle {
-    margin: var(--gs-space-1) 0 0;
-    color: var(--gs-text-muted);
-    font-size: var(--gs-text-sm);
-  }
+.gs-card__subtitle {
+  margin: var(--gs-space-1) 0 0;
+  color: var(--gs-text-muted);
+  font-size: var(--gs-text-sm);
+}
 
-  .gs-card__media {
-    display: block;
-    inline-size: 100%;
-    block-size: auto;
-    object-fit: cover;
-  }
+.gs-card__media {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: cover;
+}
 
-  .gs-card--elevated {
-    --gs-card-border: transparent;
+.gs-card--elevated {
+  --gs-card-border: transparent;
 
-    box-shadow: var(--gs-shadow-md);
-  }
+  box-shadow: var(--gs-shadow-md);
+}
 
-  .gs-card--flat {
-    --gs-card-bg: var(--gs-bg-alt);
-    --gs-card-border: transparent;
-  }
+.gs-card--flat {
+  --gs-card-bg: var(--gs-bg-alt);
+  --gs-card-border: transparent;
+}
 
-  /* Colours come after --flat/--elevated so they win when combined (only the border is dropped). */
-  .gs-card--neutral {
-    --gs-card-bg: var(--gs-bg-alt);
-    --gs-card-footer-bg: var(--gs-surface-hover);
-  }
+/* Colours come after --flat/--elevated so they win when combined (only the border is dropped). */
+.gs-card--neutral {
+  --gs-card-bg: var(--gs-bg-alt);
+  --gs-card-footer-bg: var(--gs-surface-hover);
+}
 
-  .gs-card--brand {
-    --gs-card-divider: var(--gs-accent-border);
-    --gs-card-bg: var(--gs-accent-subtle);
-    --gs-card-footer-bg: transparent;
-    --gs-card-accent: var(--gs-accent-text);
-  }
+.gs-card--brand {
+  --gs-card-divider: var(--gs-accent-border);
+  --gs-card-bg: var(--gs-accent-subtle);
+  --gs-card-footer-bg: transparent;
+  --gs-card-accent: var(--gs-accent-text);
+}
 
-  .gs-card--success {
-    --gs-card-divider: var(--gs-success-border);
-    --gs-card-bg: var(--gs-success-subtle);
-    --gs-card-footer-bg: transparent;
-    --gs-card-accent: var(--gs-success-text);
-  }
+.gs-card--success {
+  --gs-card-divider: var(--gs-success-border);
+  --gs-card-bg: var(--gs-success-subtle);
+  --gs-card-footer-bg: transparent;
+  --gs-card-accent: var(--gs-success-text);
+}
 
-  .gs-card--warning {
-    --gs-card-divider: var(--gs-warning-border);
-    --gs-card-bg: var(--gs-warning-subtle);
-    --gs-card-footer-bg: transparent;
-    --gs-card-accent: var(--gs-warning-text);
-  }
+.gs-card--warning {
+  --gs-card-divider: var(--gs-warning-border);
+  --gs-card-bg: var(--gs-warning-subtle);
+  --gs-card-footer-bg: transparent;
+  --gs-card-accent: var(--gs-warning-text);
+}
 
-  .gs-card--danger {
-    --gs-card-divider: var(--gs-danger-border);
-    --gs-card-bg: var(--gs-danger-subtle);
-    --gs-card-footer-bg: transparent;
-    --gs-card-accent: var(--gs-danger-text);
-  }
+.gs-card--danger {
+  --gs-card-divider: var(--gs-danger-border);
+  --gs-card-bg: var(--gs-danger-subtle);
+  --gs-card-footer-bg: transparent;
+  --gs-card-accent: var(--gs-danger-text);
+}
 
-  .gs-card--info {
-    --gs-card-divider: var(--gs-info-border);
-    --gs-card-bg: var(--gs-info-subtle);
-    --gs-card-footer-bg: transparent;
-    --gs-card-accent: var(--gs-info-text);
-  }
+.gs-card--info {
+  --gs-card-divider: var(--gs-info-border);
+  --gs-card-bg: var(--gs-info-subtle);
+  --gs-card-footer-bg: transparent;
+  --gs-card-accent: var(--gs-info-text);
+}
 
-  .gs-card--brand:not(.gs-card--flat, .gs-card--elevated) {
-    --gs-card-border: var(--gs-accent-border);
-  }
+.gs-card--brand:not(.gs-card--flat, .gs-card--elevated) {
+  --gs-card-border: var(--gs-accent-border);
+}
 
-  .gs-card--success:not(.gs-card--flat, .gs-card--elevated) {
-    --gs-card-border: var(--gs-success-border);
-  }
+.gs-card--success:not(.gs-card--flat, .gs-card--elevated) {
+  --gs-card-border: var(--gs-success-border);
+}
 
-  .gs-card--warning:not(.gs-card--flat, .gs-card--elevated) {
-    --gs-card-border: var(--gs-warning-border);
-  }
+.gs-card--warning:not(.gs-card--flat, .gs-card--elevated) {
+  --gs-card-border: var(--gs-warning-border);
+}
 
-  .gs-card--danger:not(.gs-card--flat, .gs-card--elevated) {
-    --gs-card-border: var(--gs-danger-border);
-  }
+.gs-card--danger:not(.gs-card--flat, .gs-card--elevated) {
+  --gs-card-border: var(--gs-danger-border);
+}
 
-  .gs-card--info:not(.gs-card--flat, .gs-card--elevated) {
-    --gs-card-border: var(--gs-info-border);
-  }
+.gs-card--info:not(.gs-card--flat, .gs-card--elevated) {
+  --gs-card-border: var(--gs-info-border);
+}
 
-  .gs-card--interactive {
-    position: relative;
-    transition:
-      border-color var(--gs-duration-fast) var(--gs-ease-standard),
-      box-shadow var(--gs-duration-fast) var(--gs-ease-standard);
-  }
+.gs-card--interactive {
+  position: relative;
+  transition:
+    border-color var(--gs-duration-fast) var(--gs-ease-standard),
+    box-shadow var(--gs-duration-fast) var(--gs-ease-standard);
+}
 
-  .gs-card--interactive:hover {
-    border-color: var(--gs-border-strong);
-    box-shadow: var(--gs-shadow-md);
-  }
+.gs-card--interactive:hover {
+  border-color: var(--gs-border-strong);
+  box-shadow: var(--gs-shadow-md);
+}
 
-  .gs-card--interactive:active {
-    box-shadow: var(--gs-shadow-sm);
-  }
+.gs-card--interactive:active {
+  box-shadow: var(--gs-shadow-sm);
+}
 
-  .gs-card--interactive:focus-within {
-    outline: var(--gs-focus-width) solid var(--gs-focus-ring);
-    outline-offset: var(--gs-focus-offset);
-  }
+.gs-card--interactive:focus-within {
+  outline: var(--gs-focus-width) solid var(--gs-focus-ring);
+  outline-offset: var(--gs-focus-offset);
+}
 
-  /* Stretch the card's primary link over the whole card. */
-  .gs-card__link {
-    color: inherit;
-    text-decoration: none;
-  }
+/* Stretch the card's primary link over the whole card. */
+.gs-card__link {
+  color: inherit;
+  text-decoration: none;
+}
 
-  .gs-card__link:focus-visible {
-    outline: none;
-  }
+.gs-card__link:focus-visible {
+  outline: none;
+}
 
-  .gs-card--interactive .gs-card__link::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-  }
+.gs-card--interactive .gs-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }

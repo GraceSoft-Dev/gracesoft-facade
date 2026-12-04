@@ -1,0 +1,217 @@
+/*
+ * GraceSoft Facade: Menu: <nav data-component="menu">: bar, dropdown, flyout, mega panels, mobile sheet.
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/facade.css
+ * (93b0d8e), custom properties prefixed with --gs-. Do not edit: change static
+ * and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/* ───────────────────────────── Menu ─────────────────────────────
+   Desktop: horizontal bar with absolutely positioned dropdown / mega panels.
+   Mobile (nav[data-mode="mobile"]): a toggle opens the list as a full-width sheet under
+   the header; panels expand in place as an accordion. State comes from menu.js:
+   nav[data-mode], nav[data-mobile-open], [aria-expanded], li[data-open]. */
+
+:where(nav[data-component~='menu'] ul) {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: var(--gs-space-s);
+  align-items: center;
+  justify-content: space-between;
+}
+
+:where(nav[data-component~='menu'] ul a),
+:where(nav[data-component~='menu'] ul button) {
+  color: var(--gs-color-accent);
+  background-color: transparent;
+  padding: unset;
+  border: none;
+}
+
+:where(nav[data-component~='menu'] ul a:hover),
+:where(nav[data-component~='menu'] ul button:hover) {
+  color: var(--gs-color-accent-hover);
+}
+
+/* Current page: colour + underline, so it isn't signalled by colour alone (WCAG 1.4.1). */
+:where(nav[data-component~='menu'] ul a[aria-current='page']),
+:where(nav[data-component~='menu'] ul button[aria-current='page']) {
+  color: var(--gs-color-text);
+  text-decoration: underline;
+  text-decoration-color: var(--gs-color-accent);
+  text-decoration-thickness: var(--gs-border-width-thick);
+}
+
+/* Disclosure chevrons point down when closed, up when open. */
+:where(nav[data-component~='menu'] [data-menu-trigger] [data-icon]) {
+  transition: rotate var(--gs-duration-fast) var(--gs-ease-standard);
+}
+
+:where(nav[data-component~='menu'] [data-menu-trigger][aria-expanded='true'] [data-icon]) {
+  rotate: 180deg;
+}
+
+:where(nav[data-component~='menu'] [data-menu-split]) {
+  display: inline-flex;
+  gap: var(--gs-space-3xs);
+  align-items: center;
+}
+
+/* No-JS / pre-init fallback: the plain link list scrolls sideways instead of overflowing. */
+:where(header[data-site-header] nav[data-component~='menu']:not([data-mode]) > ul) {
+  overflow-x: auto;
+  padding-block: var(--gs-space-3xs);
+}
+
+:where([data-menu-panel]) {
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-bg-alt);
+  border-radius: var(--gs-radius-s);
+  box-shadow: var(--gs-shadow-s);
+  padding: var(--gs-space-2xs);
+  position: absolute;
+  top: 100%;
+  z-index: var(--gs-z-dropdown);
+}
+
+:where([data-menu-panel] [data-mega-heading]) {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  flex: 1 1 auto;
+  width: 100%;
+  padding: var(--gs-space-2xs) var(--gs-space-xs);
+  font-weight: var(--gs-text-h5-weight);
+}
+
+:where([data-menu-panel] ul) {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+:where([data-menu-panel] ul li) {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+:where([data-menu-panel] ul li a) {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  padding: var(--gs-space-2xs) var(--gs-space-xs);
+}
+
+:where([data-menu-panel] [data-mega-featured]) {
+  padding: var(--gs-space-2xs) var(--gs-space-xs);
+}
+
+/* ── Mobile toggle ── (the standard button, sized for touch) */
+
+:where(nav[data-component~='menu'] [data-menu-toggle]) {
+  gap: var(--gs-space-2xs);
+  min-block-size: var(--gs-control-height);
+}
+
+:where(
+  nav[data-component~='menu']
+    [data-menu-toggle][aria-expanded='true']
+    [data-menu-toggle-icon='closed']
+),
+:where(
+  nav[data-component~='menu']
+    [data-menu-toggle]:not([aria-expanded='true'])
+    [data-menu-toggle-icon='open']
+) {
+  display: none;
+}
+
+/* ── Mobile sheet ── */
+
+:where(nav[data-mode='mobile'] > [data-menu-list]) {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  max-block-size: calc(100dvh - var(--gs-site-header-offset));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--gs-space-2xs) var(--gs-grid-margin) var(--gs-space-m);
+  background-color: var(--gs-color-bg-alt);
+  border-block-start: var(--gs-stroke);
+  box-shadow: var(--gs-shadow-m);
+  transition:
+    opacity var(--gs-duration-base) var(--gs-ease-decelerate),
+    translate var(--gs-duration-base) var(--gs-ease-decelerate);
+}
+
+@starting-style {
+  :where(nav[data-mode='mobile'] > [data-menu-list]) {
+    opacity: 0;
+    translate: 0 calc(var(--gs-space-xs) * -1);
+  }
+}
+
+:where(nav[data-mode='mobile'] [data-menu-list] > li) {
+  border-block-end: var(--gs-stroke);
+}
+
+:where(nav[data-mode='mobile'] [data-menu-list] li) {
+  display: block;
+  inline-size: 100%;
+}
+
+/* Full-width rows with comfortable touch targets (WCAG 2.5.8). */
+:where(nav[data-mode='mobile'] [data-menu-list] a),
+:where(nav[data-mode='mobile'] [data-menu-list] [data-menu-trigger]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  inline-size: 100%;
+  min-block-size: var(--gs-target-comfortable);
+  padding-inline: var(--gs-space-2xs);
+  text-align: start;
+}
+
+:where(nav[data-mode='mobile'] [data-menu-split]) {
+  display: flex;
+  inline-size: 100%;
+}
+
+:where(nav[data-mode='mobile'] [data-menu-split] > a) {
+  flex: 1 1 auto;
+}
+
+:where(nav[data-mode='mobile'] [data-menu-split] > [data-menu-trigger]) {
+  flex: none;
+  inline-size: var(--gs-target-comfortable);
+  justify-content: center;
+}
+
+/* Panels expand in place instead of floating. */
+:where(nav[data-mode='mobile'] [data-menu-panel]) {
+  position: static;
+  box-shadow: none;
+  border-radius: 0;
+  background-color: transparent;
+  padding: 0 0 var(--gs-space-2xs) var(--gs-space-s);
+  border-inline-start: var(--gs-stroke);
+  margin-inline-start: var(--gs-space-2xs);
+}
+
+:where(nav[data-mode='mobile'] [data-mega-columns]) {
+  display: grid;
+  gap: var(--gs-space-2xs);
+}
+
+:where(nav[data-mode='mobile'] [data-menu-description]) {
+  display: block;
+  padding-inline: var(--gs-space-2xs);
+  color: var(--gs-color-text-muted);
+  font-size: var(--gs-step--1);
+}

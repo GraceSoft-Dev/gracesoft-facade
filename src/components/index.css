@@ -1,11 +1,24 @@
 /*
- * GraceSoft Facade: components (layer 3).
- * Plain CSS gs-* classes. Base element styles live in @layer base, components in @layer components,
- * so Tailwind utilities (and any unlayered product CSS) always win.
+ * GraceSoft Facade: components (@layer facade.components).
+ *
+ * 2.x components, ported from gracesoft-facade-static and styled through data attributes and
+ * ARIA state: site header, menu, theme switcher, site footer, breadcrumb.
+ *
+ * 1.x gs-* classes follow: deprecated aliases kept for the whole 2.x line (V2-D4), restyled on
+ * 2.x tokens. They are removed in 3.0.
+ *
+ * Built into dist/components.css after the reset (facade.reset) and element styles
+ * (facade.base), so classless elements get the design and components refine it.
  */
-@layer base, components;
 
-@import './base.css';
+/* 2.x (ported from static) */
+@import './site-header.css';
+@import './menu.css';
+@import './theme-switcher.css';
+@import './site-footer.css';
+@import './breadcrumb.css';
+
+/* 1.x gs-* aliases (deprecated) */
 @import './utilities.css';
 @import './icon.css';
 @import './button.css';

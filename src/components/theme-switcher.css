@@ -1,0 +1,87 @@
+/*
+ * GraceSoft Facade: Theme switcher: <fieldset data-site-theme data-component="theme-switcher">.
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/facade.css
+ * (93b0d8e), custom properties prefixed with --gs-. Do not edit: change static
+ * and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/* ───────────────────────────── Theme switcher ─────────────────────────────
+   A segmented control built on native radios: Tab in, arrows to move, Space to pick.
+   The radios are visually hidden but stay focusable; the label shows focus and state.
+   Text labels collapse to icons below the large breakpoint and stay as accessible names. */
+
+:where(fieldset[data-site-theme]) {
+  display: inline-flex;
+  gap: var(--gs-space-3xs);
+  margin: 0;
+  padding: var(--gs-space-3xs);
+  min-inline-size: 0;
+  background-color: var(--gs-color-surface);
+  border: var(--gs-stroke-field);
+  border-radius: var(--gs-radius-s);
+}
+
+:where(fieldset[data-site-theme] label) {
+  position: relative;
+  display: inline-flex;
+  gap: var(--gs-space-3xs);
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--gs-target-min);
+  min-block-size: var(--gs-target-min);
+  padding: var(--gs-space-3xs) var(--gs-space-2xs);
+  color: var(--gs-color-text-muted);
+  border-radius: var(--gs-radius-s);
+  cursor: pointer;
+  font-size: var(--gs-step--1);
+}
+
+:where(fieldset[data-site-theme] label:hover) {
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-surface-hover);
+}
+
+:where(fieldset[data-site-theme] input[type='radio']) {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+:where(fieldset[data-site-theme] label:has(input:checked)) {
+  color: var(--gs-color-on-accent);
+  background-color: var(--gs-color-accent-fill);
+}
+
+:where(fieldset[data-site-theme] label:has(input:focus-visible)) {
+  outline: var(--gs-focus-outline);
+  outline-offset: var(--gs-focus-ring-offset);
+}
+
+:where(fieldset[data-site-theme] [data-label]) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (width >= 90rem) {
+  :where(fieldset[data-site-theme] [data-label]) {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+
+/* Windows High Contrast / forced colours: backgrounds are dropped, so mark the
+   selected segment with a system-colour outline. */
+@media (forced-colors: active) {
+  :where(fieldset[data-site-theme] label:has(input:checked)) {
+    outline: var(--gs-border-width-thick) solid Highlight;
+  }
+}

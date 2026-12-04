@@ -1,0 +1,19 @@
+/*
+ * GraceSoft Facade: Facade-only element rules, layered with the ported element styles
+ * (facade.base). Each one closes a gap in gracesoft-facade-static; feed back and drop when
+ * static fixes it.
+ */
+
+/*
+ * WCAG 1.4.1 (axe link-in-text-block): static underlines links only on hover. A link inside
+ * running text must not rely on colour alone, so prose links keep their underline. Navigation,
+ * site chrome and classed links (buttons, cards) keep static's look.
+ */
+:where(p, li, dd, td, th, blockquote, figcaption, small, label, [role='alert'], [role='status'])
+  :where(a:not([class])) {
+  text-decoration: underline;
+}
+
+:where(nav, [data-site-header], [data-site-footer], [data-breadcrumb]) :where(a) {
+  text-decoration: none;
+}

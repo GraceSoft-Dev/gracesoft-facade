@@ -1,3 +1,5 @@
+// The optional Tailwind v4 bridge (V2-D5): compile dist/tailwind.css with the Tailwind CLI and
+// check the guardrails, the 2.x mapping, the 1.x names and the layer order.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -28,6 +30,11 @@ const classes = [
   'dark:bg-surface',
   'gs-btn',
   'w-full',
+  'p-s',
+  'gap-m-l',
+  'text-h1',
+  'bg-error-subtle',
+  'rounded-s',
 ];
 
 beforeAll(() => {
@@ -44,39 +51,57 @@ beforeAll(() => {
 
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
-describe('tailwind.css', () => {
+const rule = (selector: string, decl: string) =>
+  new RegExp(`${selector.replace(/[.\\[\]()]/g, '\\$&')}\\s*{\\s*${decl.replace(/[()]/g, '\\$&')}`);
+
+describe('tailwind.css (bridge)', () => {
   it('removes Tailwind default colours', () => {
     expect(css).not.toContain('.bg-indigo-600');
     expect(css).not.toContain('.text-red-500');
     expect(css).not.toMatch(/--color-indigo-|--color-red-/);
   });
 
-  it('generates GraceSoft utilities from tokens', () => {
-    expect(css).toMatch(/\.bg-brand\s*{\s*background-color: var\(--gs-brand\)/);
-    expect(css).toMatch(/\.text-fg\s*{\s*color: var\(--gs-text\)/);
-    expect(css).toMatch(/\.font-display\s*{\s*font-family: var\(--gs-font-display\)/);
-    expect(css).toMatch(/\.rounded-md\s*{\s*border-radius: var\(--gs-radius-md\)/);
+  it('keeps the 1.x utility names, now on 2.x tokens', () => {
+    expect(css).toMatch(rule('.bg-brand', 'background-color: var(--gs-color-purple-600)'));
+    expect(css).toMatch(rule('.text-fg', 'color: var(--gs-color-text)'));
+    expect(css).toMatch(rule('.font-display', 'font-family: var(--gs-font-serif)'));
+    expect(css).toMatch(rule('.rounded-md', 'border-radius: var(--gs-radius-m)'));
     expect(css).toContain('.shadow-md');
     expect(css).toContain('.p-4');
   });
 
-  it('binds dark: to data-theme="dark"', () => {
+  it('maps 2.x roles, fluid spacing, radius and text roles', () => {
+    expect(css).toMatch(rule('.bg-error-subtle', 'background-color: var(--gs-color-error-subtle)'));
+    expect(css).toMatch(rule('.p-s', 'padding: var(--gs-space-s)'));
+    expect(css).toMatch(rule('.gap-m-l', 'gap: var(--gs-space-m-l)'));
+    expect(css).toMatch(rule('.rounded-s', 'border-radius: var(--gs-radius-s)'));
+    expect(css).toMatch(rule('.text-h1', 'font-size: var(--gs-text-h1-size)'));
+  });
+
+  it('binds dark: to data-theme="dark", and to the OS when no theme is set', () => {
     expect(css).toMatch(
       /\.dark\\:bg-surface:where\(\[data-theme='dark'\], \[data-theme='dark'\] \*\)/,
     );
+    expect(css).toMatch(/@media \(prefers-color-scheme: dark\)/);
   });
 
-  it('places gs-* components in a lower layer than utilities so utilities win', () => {
-    expect(css).toContain('@layer theme, base, components, utilities;');
-    expect(css).toMatch(/@layer components\s*{[\s\S]*\.gs-btn\s*{/);
-    // `gs-btn w-full`: the utility lives in a later-declared layer, so it overrides the component
+  it('puts Facade in a layer below Tailwind utilities, so utilities win', () => {
+    expect(css).toContain('@layer theme, base, facade, components, utilities;');
+    expect(css).toMatch(/@layer facade\.components\s*{[\s\S]*\.gs-btn\s*{/);
+    // `gs-btn w-full`: the utility lives in a later layer, so it overrides the component
     // regardless of specificity or source order.
     expect(css).toMatch(/@layer utilities\s*{[\s\S]*\.w-full/);
   });
 
-  it('includes tokens and self-hosted fonts', () => {
+  it("replaces Preflight with Facade's reset", () => {
+    expect(css).not.toContain('::file-selector-button');
+    expect(css).toMatch(/@layer facade\.reset\s*{/);
+  });
+
+  it('includes tokens (and the 1.x aliases) and self-hosted fonts', () => {
+    expect(css).toContain('--gs-color-purple-600');
     expect(css).toContain('--gs-purple-600');
-    expect(css).toContain("font-family: 'Montserrat'");
+    expect(css).toMatch(/font-family: ["']?Montserrat["']?;/);
     expect(css).not.toMatch(/fonts\.googleapis|fonts\.gstatic/);
   });
 });

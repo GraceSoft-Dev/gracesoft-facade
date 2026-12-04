@@ -130,7 +130,7 @@
 
 ## 7. Base elements, prose, legal, print
 
-- [ ] Classless element styles apply with zero classes; `.flow` rhythm correct
+- [x] Classless element styles apply with zero classes; `.flow` rhythm correct
 - [ ] Skip link appears on focus and moves focus to `main`
 - [ ] Editorial body text stays within `--gs-measure`
 - [ ] Clause numbering correct and survives nesting
@@ -142,15 +142,15 @@
 
 ## 8. Cascade layers, Tailwind bridge, utilities
 
-- [ ] 🤖 No unlayered rules in `dist/*.css`; layer order `facade.reset → tokens → base → components → utilities`
-- [ ] 🤖 Bridge: `bg-indigo-600` produces no CSS; Facade colour utilities do
+- [x] 🤖 No unlayered rules in `dist/*.css`; layer order `facade.reset → tokens → base → components → utilities`
+- [x] 🤖 Bridge: `bg-indigo-600` produces no CSS; Facade colour utilities do
 - [ ] 🤖 Bridge `dark:` follows `data-theme="dark"` and the OS when unset
-- [ ] Bridge with Preflight disabled: no double reset, no reset fight
-- [ ] Tailwind utilities override Facade components (`w-full` on a button)
-- [ ] `utilities.css` is a separate export and **not** included in `facade.css`
-- [ ] Facade utilities beat component defaults when loaded
+- [x] Bridge with Preflight disabled: no double reset, no reset fight
+- [x] Tailwind utilities override Facade components (`w-full` on a button)
+- [x] `utilities.css` is a separate export and **not** included in `facade.css`
+- [x] Facade utilities beat component defaults when loaded _(layer order, tested)_
 - [ ] Collision list documented and matches the generated class names
-- [ ] 🤖 `examples/vite-app` (bridge) and `examples/plain` (no Tailwind) both build in CI
+- [x] 🤖 `examples/vite-app` (bridge) and `examples/plain` (no Tailwind) both build in CI
 - [ ] One-line import works in a fresh Laravel + Vite app and a fresh Astro app (packed tarball)
 
 ## 9. JS runtime
@@ -317,7 +317,7 @@ Element-specific:
 - [ ] 🤖 Every documented `exports` path resolves (Node and Vite)
 - [ ] 🤖 Tarball: only `dist/`, fonts, licences, `README`, `CHANGELOG`, documented docs and scripts; no source maps or tests unless intended
 - [ ] 🤖 Bundled CSS has no `@import` left and matches the unbundled look
-- [ ] 🤖 Lightning CSS targets match the browser floor
+- [x] 🤖 Lightning CSS targets match the browser floor
 - [ ] Changeset produces a major bump; prerelease tags (`next`) publish correctly; `pre exit` before 2.0.0
 - [ ] Installs from GitHub Packages in a clean Laravel and a clean Node project
 - [ ] Renovate/Dependabot template: a patch release auto-merges in a test product; a major does not

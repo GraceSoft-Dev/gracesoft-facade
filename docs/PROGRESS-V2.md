@@ -4,21 +4,21 @@ Running log of the V2 revamp against [`_internal-docs/06-v2-milestones.md`](../_
 
 **Design source:** `gracesoft-facade-static` at commit `93b0d8e` (2026-12-05, "Imported specs docs."). Every port below is from that commit; a later static change is ported from its own recorded commit.
 
-| Milestone                                  | Status                         |
-| ------------------------------------------ | ------------------------------ |
-| V2-M0 Prep & API inventory                 | ✅ Done                        |
-| V2-M1 Token architecture                   | ✅ Done                        |
-| V2-M2 Paper colour                         | ⏸ Gated: static M1 not started |
-| V2-M3 Surfaces, elevation, texture         | ⏸ Gated: static M2 not started |
-| V2-M4 Registers & density                  | ⏸ Gated: static M3 not started |
-| V2-M5 Base, prose, layers, Tailwind bridge | ☐                              |
-| V2-M6 JS runtime                           | ☐                              |
-| V2-M7 Components                           | ☐                              |
-| V2-M8 Brand, theme & stages                | ☐                              |
-| V2-M9 Playground, templates & tests        | ☐                              |
-| V2-M10 Adapters & tooling                  | ☐                              |
-| V2-M11 Docs & AI rules                     | ☐                              |
-| V2-M12 Prerelease, pilot & 2.0.0           | ☐                              |
+| Milestone                                  | Status                                          |
+| ------------------------------------------ | ----------------------------------------------- |
+| V2-M0 Prep & API inventory                 | ✅ Done                                         |
+| V2-M1 Token architecture                   | ✅ Done                                         |
+| V2-M2 Paper colour                         | ⏸ Gated: static M1 not started                  |
+| V2-M3 Surfaces, elevation, texture         | ⏸ Gated: static M2 not started                  |
+| V2-M4 Registers & density                  | ⏸ Gated: static M3 not started                  |
+| V2-M5 Base, prose, layers, Tailwind bridge | ◐ Layers + bridge done; prose gated (static M4) |
+| V2-M6 JS runtime                           | ☐                                               |
+| V2-M7 Components                           | ☐                                               |
+| V2-M8 Brand, theme & stages                | ☐                                               |
+| V2-M9 Playground, templates & tests        | ☐                                               |
+| V2-M10 Adapters & tooling                  | ☐                                               |
+| V2-M11 Docs & AI rules                     | ☐                                               |
+| V2-M12 Prerelease, pilot & 2.0.0           | ☐                                               |
 
 ### What still needs a person
 
@@ -76,3 +76,26 @@ The plan left a few calls open. To keep moving, the recommended option was taken
 - The contrast audit runs in `pnpm test` (CI), not `pnpm build`: it needs the TS resolver. `pnpm build` runs the generated-files check instead.
 - 1.x `--gs-danger-hover/active` aliases lighten in dark mode (the error fill is light there; darkening it failed 4.5:1 under its black label).
 - Visual baselines regenerated: 1.x pages now show static's leading, tracking, status hues and z-index values.
+
+## V2-M5 — Cascade layers, reset, base, Tailwind bridge (2026-12-05)
+
+Layers, reset, element styles and the bridge are done. Prose, legal kit, print and `<mark>` wait for static M4.
+
+**Built**
+
+- Every rule in `dist/` sits in `@layer facade.reset, facade.tokens, facade.base, facade.components, facade.utilities` (v1's `@layer components` is gone). `@font-face` and `@property` stay unlayered (no cascade). Each file restates the layer order first, so it holds whichever Facade file loads first.
+- **Lightning CSS** (V2-D13): `build-css.mjs` runs every file through Lightning CSS with the `browserslist` field (Chrome/Edge 123+, Firefox 120+, Safari/iOS 17.5+). Invalid CSS fails the build; output stays unminified.
+- `src/base/reset.css` (static's reset) and `scripts/port-static.mjs`: splits the vendored static `facade.css` by section banner into `src/base/elements.css` (classless `:where()` element styles, `.flow`, `.visually-hidden`, skip link) and `src/components/{site-header,menu,theme-switcher,site-footer,breadcrumb}.css`, prefixing every custom property. Generated files are not edited by hand; `--check` runs in `pnpm build` and `tests/unit/ported.test.ts`.
+- `src/base/facade.css`: Facade-only element rules. First one: links inside running text keep an underline (axe `link-in-text-block`, WCAG 1.4.1). Static underlines only on hover. **Feed back to static.**
+- 1.x `gs-*` component files lose their own `@layer components` wrapper; `components/index.css` loads the 2.x ports, then the 1.x aliases.
+- **Tailwind bridge** rewritten: Tailwind's theme and utilities only (no Preflight); layer order `theme, base, facade, components, utilities`; `dark:` follows `[data-theme="dark"]` and the OS when unset; `@theme` maps to 2.x roles, fluid space (`p-s`, `gap-m-l`), text roles (`text-h1`), radius (`rounded-s`) and keeps every 1.x name (`bg-brand`, `text-fg`, `rounded-md`, `text-2xl`).
+- `examples/plain`: a Vite app without Tailwind (`facade.css` + `utilities.css`); both examples build in CI.
+- Tests: `tailwind.test.ts` rewritten for the 2.x bridge (guardrail, 1.x and 2.x names, dark variant, layer order, no Preflight); `ported.test.ts` (ported files up to date, every `var(--gs-*)` without fallback is defined, no unlayered rules in any `dist/*.css`, utilities kept out of `facade.css`).
+- `docs/INTEGRATION.md`: layer order, Preflight, the collision list (`container`, `grid`, `rounded-*`, `font-*`, `leading-*`, `gap-*`, `text-*`) and the reset decision.
+
+**Decisions**
+
+- **Reset on by default** in `components.css` / `facade.css`. It is the lowest layer, so a product's own reset wins without `!important`; no separate entry needed.
+- Stylelint: ported `src/base/**` files skip the formatting rules static doesn't follow; `.flow` and `.visually-hidden` join the allowed class names.
+- Lightning CSS normalises `0ms` to `0s`; the reduced-motion test compares numbers.
+- Visual baselines regenerated (reset + element styles shift spacing by a few pixels; no component changes).

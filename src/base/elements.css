@@ -1,0 +1,334 @@
+/*
+ * GraceSoft Facade: Classless element styles (@layer facade.base): page, focus, headings, links, buttons, fields, icons, .visually-hidden, .flow, theme-aware logos, skip link.
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/facade.css
+ * (93b0d8e), custom properties prefixed with --gs-. Do not edit: change static
+ * and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/* ───────────────────────────── Page ───────────────────────────── */
+
+:where(html) {
+  /* How much of the viewport the sticky header covers, so in-page targets (#main,
+       :target, focused fields) scroll clear of it (WCAG 2.4.11 Focus Not Obscured).
+       Mobile header = two rows; see "Site header". */
+  --gs-site-header-offset: calc(var(--gs-control-height) * 2 + var(--gs-space-2xs) * 3);
+  scroll-padding-block-start: calc(var(--gs-site-header-offset) + var(--gs-space-s));
+}
+
+@media (width >= 40rem) {
+  :where(html) {
+    --gs-site-header-offset: var(--gs-header-height);
+  }
+}
+
+:where(body) {
+  font-family: var(--gs-text-body-family);
+  font-size: var(--gs-text-body-size);
+  font-weight: var(--gs-text-body-weight);
+  line-height: var(--gs-text-body-leading);
+  letter-spacing: var(--gs-text-body-tracking);
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-bg);
+  position: relative;
+}
+
+::selection {
+  color: var(--gs-color-selection-text);
+  background-color: var(--gs-color-selection-bg);
+}
+
+/* ───────────────────────────── Focus ─────────────────────────────
+   One visible ring for keyboard users (WCAG 2.4.7 / 2.4.13: ≥ 2px, ≥ 3:1), none for
+   mouse clicks. Skip-link / back-to-top targets (main[tabindex="-1"]) get no ring
+   round the whole page; widgets with roving tabindex keep theirs. */
+
+:where(:focus-visible) {
+  outline: var(--gs-focus-outline);
+  outline-offset: var(--gs-focus-ring-offset);
+}
+
+:where(:focus:not(:focus-visible)),
+:where(main[tabindex='-1']:focus) {
+  outline: none;
+}
+
+/* ───────────────────────────── Headings ───────────────────────────── */
+
+:where(h1) {
+  font-family: var(--gs-text-h1-family);
+  font-size: var(--gs-text-h1-size);
+  font-weight: var(--gs-text-h1-weight);
+  line-height: var(--gs-text-h1-leading);
+  letter-spacing: var(--gs-text-h1-tracking);
+}
+
+:where(h2) {
+  font-family: var(--gs-text-h2-family);
+  font-size: var(--gs-text-h2-size);
+  font-weight: var(--gs-text-h2-weight);
+  line-height: var(--gs-text-h2-leading);
+  letter-spacing: var(--gs-text-h2-tracking);
+}
+
+:where(h3) {
+  font-family: var(--gs-text-h3-family);
+  font-size: var(--gs-text-h3-size);
+  font-weight: var(--gs-text-h3-weight);
+  line-height: var(--gs-text-h3-leading);
+  letter-spacing: var(--gs-text-h3-tracking);
+}
+
+:where(h4) {
+  font-family: var(--gs-text-h4-family);
+  font-size: var(--gs-text-h4-size);
+  font-weight: var(--gs-text-h4-weight);
+  line-height: var(--gs-text-h4-leading);
+  letter-spacing: var(--gs-text-h4-tracking);
+}
+
+:where(h5) {
+  font-family: var(--gs-text-h5-family);
+  font-size: var(--gs-text-h5-size);
+  font-weight: var(--gs-text-h5-weight);
+  line-height: var(--gs-text-h5-leading);
+  letter-spacing: var(--gs-text-h5-tracking);
+}
+
+:where(h6) {
+  font-family: var(--gs-text-h6-family);
+  font-size: var(--gs-text-h6-size);
+  font-weight: var(--gs-text-h6-weight);
+  line-height: var(--gs-text-h6-leading);
+  letter-spacing: var(--gs-text-h6-tracking);
+}
+
+/* ───────────────────────────── Links & controls ───────────────────────────── */
+
+:where(a) {
+  color: var(--gs-color-link);
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+
+:where(a:active) {
+  cursor: pointer;
+}
+
+:where(a:hover) {
+  color: var(--gs-color-link-hover);
+  text-decoration: underline;
+}
+
+:where(button) {
+  font-family: var(--gs-text-button-family);
+  font-size: var(--gs-text-button-size);
+  font-weight: var(--gs-text-button-weight);
+  line-height: var(--gs-text-button-leading);
+  letter-spacing: var(--gs-text-button-tracking);
+  display: inline-flex;
+  gap: var(--gs-space-3xs);
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--gs-target-min);
+  color: var(--gs-color-on-accent);
+  background-color: var(--gs-color-accent-fill);
+  /* The fill is only 2.1:1 on the dark background, so dark mode adds an accent border
+       for the 3:1 boundary WCAG 1.4.11 asks for (see tokens/color.css "Known gap"). */
+  border: var(--gs-border-width-thin) solid light-dark(transparent, var(--gs-color-accent));
+  padding: var(--gs-space-2xs) var(--gs-space-xs);
+  cursor: pointer;
+  border-radius: var(--gs-radius-s);
+}
+
+:where(button:hover) {
+  background-color: var(--gs-color-accent-fill-hover);
+}
+
+:where(code, kbd, samp, pre, pre var, code var) {
+  font-family: var(--gs-font-code);
+}
+
+/* Relative to its context (85% of the parent, 12–20px): fine print in body copy, a
+   smaller aside inside a heading. Family, weight and leading are inherited. */
+:where(small) {
+  font-size: var(--gs-text-small-size);
+}
+
+/* Text fields and selects. Checkboxes, radios, ranges, colour, file and button-like
+   inputs keep their native rendering. */
+:where(
+  input:not(
+    [type='checkbox'],
+    [type='radio'],
+    [type='range'],
+    [type='color'],
+    [type='file'],
+    [type='hidden'],
+    [type='submit'],
+    [type='reset'],
+    [type='button'],
+    [type='image']
+  )
+),
+:where(select, textarea) {
+  font-family: var(--gs-text-body-family);
+  font-size: var(--gs-text-body-size);
+  font-weight: var(--gs-text-body-weight);
+  line-height: var(--gs-text-body-leading);
+  letter-spacing: var(--gs-text-body-tracking);
+  min-block-size: var(--gs-target-min);
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-surface);
+  /* Soft edge by default (--gs-stroke-field); it firms up on hover and gets the focus ring
+       on focus. Fields always carry a visible <label> or placeholder + icon button. */
+  border: var(--gs-stroke-field);
+  padding: var(--gs-space-2xs) var(--gs-space-xs);
+  border-radius: var(--gs-radius-s);
+  transition: border-color var(--gs-duration-fast) var(--gs-ease-standard);
+}
+
+:where(input, select, textarea):hover:not(:disabled, [aria-invalid='true']) {
+  border-color: var(--gs-color-border-strong);
+}
+
+:where(input, textarea)::placeholder {
+  color: var(--gs-color-placeholder);
+  opacity: 1;
+}
+
+:where(input, select, textarea)[aria-invalid='true'] {
+  border-color: var(--gs-color-error-border);
+}
+
+:where(input, select, textarea):disabled {
+  opacity: var(--gs-opacity-disabled);
+}
+
+/* ───────────────────────────── Icons ─────────────────────────────
+   <span data-icon="search"></span>, inlined by scripts/core/icons.js (Lucide by default,
+   "ph:" for Phosphor). The box is reserved before the SVG arrives, so nothing shifts;
+   size follows font-size (set --gs-icon-size or font-size to change it). */
+
+:where([data-icon]) {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--gs-icon-size, 1.25em);
+  block-size: var(--gs-icon-size, 1.25em);
+  line-height: 1;
+}
+
+:where([data-icon] > svg) {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* ───────────────────────────── Utilities ───────────────────────────── */
+
+:where(.visually-hidden) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  overflow: hidden;
+}
+
+/* ───────────────────────────── Flow ─────────────────────────────
+   Vertical rhythm between siblings ("lobotomised owl"). Put .flow on a container; its
+   children get --gs-flow-space above them (default --gs-space-s). Set --gs-flow-space on a child
+   to change the gap above that child only: the property doesn't inherit, so a nested
+   .flow never picks up its parent's spacing. */
+
+@property --gs-flow-space {
+  syntax: '*';
+  inherits: false;
+}
+
+:where(.flow > * + *) {
+  margin-block-start: var(--gs-flow-space, var(--gs-space-s));
+}
+
+/* Headings open a new block: more room above, tight to the content they introduce. */
+:where(.flow > :is(h2, h3)) {
+  --gs-flow-space: var(--gs-space-l);
+}
+
+:where(.flow > :is(h4, h5, h6)) {
+  --gs-flow-space: var(--gs-space-m);
+}
+
+:where(.flow > :is(h1, h2, h3, h4, h5, h6) + *) {
+  --gs-flow-space: var(--gs-space-2xs);
+}
+
+:where(.flow > :is(h1, h2, h3, h4, h5, h6) + :is(h2, h3, h4, h5, h6)) {
+  --gs-flow-space: var(--gs-space-xs);
+}
+
+/* Page level: sections are separated more than the blocks inside them. */
+:where(main.flow > :is(section, article, aside)) {
+  --gs-flow-space: var(--gs-space-xl);
+}
+
+/* The page's own breathing room under the sticky header and above the footer. */
+:where(main#main) {
+  padding-block: var(--gs-space-m) var(--gs-space-2xl);
+}
+
+/* ───────────────────────────── Theme-aware logos ─────────────────────────────
+   <img data-theme-logo="light"> on light surfaces, "dark" on dark ones. Follows the OS
+   unless <html data-theme> forces a theme. Not wrapped in :where(): these must beat the
+   reset's img { display: block }. */
+
+[data-theme-logo='dark'] {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) [data-theme-logo='light'] {
+    display: none;
+  }
+
+  :root:not([data-theme='light']) [data-theme-logo='dark'] {
+    display: block;
+  }
+}
+
+[data-theme='dark'] [data-theme-logo='light'] {
+  display: none;
+}
+
+[data-theme='dark'] [data-theme-logo='dark'] {
+  display: block;
+}
+
+/* Wordmarks: fixed height, natural width (beats the reset's img { height: auto }). */
+[data-site-brand] img {
+  inline-size: auto;
+  block-size: var(--gs-icon-l);
+  max-inline-size: none;
+}
+
+/* ───────────────────────────── Skip link ───────────────────────────── */
+
+:where(a[data-skip-link]) {
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-surface);
+  border-radius: var(--gs-radius-s);
+  box-shadow: var(--gs-shadow-m);
+  padding: var(--gs-space-2xs) var(--gs-space-xs);
+  position: fixed;
+  inset-inline-start: var(--gs-space-2xs);
+  top: 100%;
+  z-index: var(--gs-z-overlay);
+}
+
+/* Revealed on focus, above the sticky header (WCAG 2.4.1 / 2.4.11). */
+:where(a[data-skip-link]:focus) {
+  top: var(--gs-space-2xs);
+  text-decoration: underline;
+}

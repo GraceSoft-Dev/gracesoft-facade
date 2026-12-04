@@ -1,12 +1,21 @@
 /*
- * GraceSoft Facade for Tailwind CSS v4. One line in your app.css:
+ * GraceSoft Facade: optional Tailwind CSS v4 bridge (V2-D5). One line in your app.css:
  *
  *   @import '@gracesoft-dev/facade/tailwind.css';
  *
- * Includes Tailwind itself, Facade tokens, self-hosted fonts, gs-* components and the theme mapping.
+ * Loads Tailwind's theme and utilities WITHOUT Preflight (Facade's reset replaces it), Facade's
+ * tokens, fonts, element styles and components, and the @theme mapping. Layer order:
+ *
+ *   theme → base → facade (reset, tokens, base, components) → components → utilities
+ *
+ * so a Tailwind utility always beats a Facade component, and your own unlayered CSS beats both.
+ * Use Tailwind's utilities here, never Facade's utilities.css as well (V2-D6).
  * Add `@source` lines for your templates as usual.
  */
-@import 'tailwindcss';
+@layer theme, base, facade, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
 @import './tokens.css';
 @import './fonts.css';
 @import './components.css';

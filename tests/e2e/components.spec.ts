@@ -263,7 +263,7 @@ test.describe('motion', () => {
     const token = await page.evaluate(() =>
       getComputedStyle(document.documentElement).getPropertyValue('--gs-duration-base').trim(),
     );
-    expect(token).toBe('0ms');
+    expect(parseFloat(token)).toBe(0);
   });
 });
 

@@ -1,14 +1,27 @@
 /*
- * GraceSoft Facade: Tailwind v4 theme mapping (layer 4).
- * Maps Facade tokens into Tailwind's theme and removes Tailwind's default palette, fonts,
- * radii and shadows, so only GraceSoft values can be used (`bg-indigo-600` produces no CSS).
+ * GraceSoft Facade: Tailwind v4 theme mapping (part of the optional bridge, V2-D5).
+ * Maps Facade 2.x tokens into Tailwind's theme and removes Tailwind's default palette, fonts,
+ * radii and shadows, so only GraceSoft values exist (`bg-indigo-600` produces no CSS).
  *
  * Use via `@gracesoft-dev/facade/tailwind.css` (recommended), or import this file after your own
- * `@import "tailwindcss";` if you need to configure Tailwind yourself.
+ * Tailwind setup if you configure Tailwind yourself.
+ *
+ * 1.x utility names (bg-brand, text-fg, text-2xl, rounded-md, shadow-md, p-4, …) keep working and
+ * now read 2.x tokens. 2.x names follow Facade's roles: text-h1, p-s, gap-m-l, rounded-s, …
  */
 
-/* `dark:` follows the resolved theme on <html data-theme>, not just the OS preference. */
-@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+/* `dark:` follows <html data-theme> (or a themed region) and the OS when no theme is set. */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &:where(:not([data-theme='light'], [data-theme='light'] *)) {
+      @slot;
+    }
+  }
+}
 
 @theme inline {
   /* ── Colours: GraceSoft only ─────────────────────────────────── */
@@ -17,101 +30,165 @@
   --color-current: currentcolor;
   --color-inherit: inherit;
 
-  /* Roles (prefer these) */
-  --color-brand: var(--gs-brand);
-  --color-accent: var(--gs-accent);
-  --color-accent-contrast: var(--gs-accent-contrast);
-  --color-accent-hover: var(--gs-accent-hover);
-  --color-accent-text: var(--gs-accent-text);
-  --color-accent-subtle: var(--gs-accent-subtle);
-  --color-accent-border: var(--gs-accent-border);
-  --color-bg: var(--gs-bg);
-  --color-bg-alt: var(--gs-bg-alt);
-  --color-surface: var(--gs-surface);
-  --color-surface-hover: var(--gs-surface-hover);
-  --color-overlay: var(--gs-overlay);
-  --color-border: var(--gs-border);
-  --color-border-strong: var(--gs-border-strong);
-  --color-fg: var(--gs-text);
-  --color-fg-muted: var(--gs-text-muted);
-  --color-fg-disabled: var(--gs-text-disabled);
+  /* Surfaces and text */
+  --color-bg: var(--gs-color-bg);
+  --color-bg-alt: var(--gs-color-bg-alt);
+  --color-surface: var(--gs-color-surface);
+  --color-surface-hover: var(--gs-color-surface-hover);
+  --color-border: var(--gs-color-border);
+  --color-border-strong: var(--gs-color-border-strong);
+  --color-border-field: var(--gs-color-border-field);
+  --color-fg: var(--gs-color-text);
+  --color-fg-muted: var(--gs-color-text-muted);
+  --color-fg-disabled: var(--gs-color-text-disabled);
   --color-fg-inverse: var(--gs-text-inverse);
-  --color-focus: var(--gs-focus-ring);
-  --color-success: var(--gs-success);
-  --color-success-contrast: var(--gs-success-contrast);
-  --color-success-subtle: var(--gs-success-subtle);
-  --color-success-text: var(--gs-success-text);
-  --color-success-border: var(--gs-success-border);
-  --color-warning: var(--gs-warning);
-  --color-warning-contrast: var(--gs-warning-contrast);
-  --color-warning-subtle: var(--gs-warning-subtle);
-  --color-warning-text: var(--gs-warning-text);
-  --color-warning-border: var(--gs-warning-border);
-  --color-danger: var(--gs-danger);
-  --color-danger-contrast: var(--gs-danger-contrast);
-  --color-danger-subtle: var(--gs-danger-subtle);
-  --color-danger-text: var(--gs-danger-text);
-  --color-danger-border: var(--gs-danger-border);
-  --color-info: var(--gs-info);
-  --color-info-contrast: var(--gs-info-contrast);
-  --color-info-subtle: var(--gs-info-subtle);
-  --color-info-text: var(--gs-info-text);
-  --color-info-border: var(--gs-info-border);
+  --color-backdrop: var(--gs-color-backdrop);
+  --color-overlay: var(--gs-color-backdrop);
+  --color-focus: var(--gs-color-focus-ring);
+  --color-selection: var(--gs-color-selection-bg);
 
-  /* Brand palette (for illustration and one-offs; roles above adapt to dark mode, these do not) */
-  --color-white: var(--gs-white);
-  --color-purple-50: var(--gs-purple-50);
-  --color-purple-100: var(--gs-purple-100);
-  --color-purple-200: var(--gs-purple-200);
-  --color-purple-300: var(--gs-purple-300);
-  --color-purple-400: var(--gs-purple-400);
-  --color-purple-500: var(--gs-purple-500);
-  --color-purple-600: var(--gs-purple-600);
-  --color-purple-700: var(--gs-purple-700);
-  --color-purple-800: var(--gs-purple-800);
-  --color-purple-900: var(--gs-purple-900);
-  --color-purple-950: var(--gs-purple-950);
-  --color-black-50: var(--gs-black-50);
-  --color-black-100: var(--gs-black-100);
-  --color-black-200: var(--gs-black-200);
-  --color-black-300: var(--gs-black-300);
-  --color-black-400: var(--gs-black-400);
-  --color-black-500: var(--gs-black-500);
-  --color-black-600: var(--gs-black-600);
-  --color-black-700: var(--gs-black-700);
-  --color-black-800: var(--gs-black-800);
-  --color-black-900: var(--gs-black-900);
-  --color-black-950: var(--gs-black-950);
+  /* Accent (follows the product's accent scale) */
+  --color-brand: var(--gs-color-purple-600);
+  --color-accent: var(--gs-color-accent-fill);
+  --color-accent-hover: var(--gs-color-accent-fill-hover);
+  --color-accent-contrast: var(--gs-color-on-accent);
+  --color-on-accent: var(--gs-color-on-accent);
+  --color-accent-text: var(--gs-color-accent);
+  --color-accent-text-hover: var(--gs-color-accent-hover);
+  --color-accent-subtle: var(--gs-color-accent-subtle);
+  --color-accent-border: var(--gs-accent-border);
+  --color-link: var(--gs-color-link);
+  --color-link-hover: var(--gs-color-link-hover);
+
+  /* Status: {s} text, {s}-subtle, {s}-border, {s}-fill, on-{s}. `danger` aliases `error`. */
+  --color-error: var(--gs-color-error);
+  --color-error-subtle: var(--gs-color-error-subtle);
+  --color-error-border: var(--gs-color-error-border);
+  --color-error-fill: var(--gs-color-error-fill);
+  --color-on-error: var(--gs-color-on-error);
+  --color-warning: var(--gs-color-warning);
+  --color-warning-subtle: var(--gs-color-warning-subtle);
+  --color-warning-border: var(--gs-color-warning-border);
+  --color-warning-fill: var(--gs-color-warning-fill);
+  --color-on-warning: var(--gs-color-on-warning);
+  --color-success: var(--gs-color-success);
+  --color-success-subtle: var(--gs-color-success-subtle);
+  --color-success-border: var(--gs-color-success-border);
+  --color-success-fill: var(--gs-color-success-fill);
+  --color-on-success: var(--gs-color-on-success);
+  --color-info: var(--gs-color-info);
+  --color-info-subtle: var(--gs-color-info-subtle);
+  --color-info-border: var(--gs-color-info-border);
+  --color-info-fill: var(--gs-color-info-fill);
+  --color-on-info: var(--gs-color-on-info);
+
+  /* 1.x status names (deprecated): {s} was the fill, {s}-text the text colour */
+  --color-danger: var(--gs-color-error-fill);
+  --color-danger-contrast: var(--gs-color-on-error);
+  --color-danger-subtle: var(--gs-color-error-subtle);
+  --color-danger-text: var(--gs-color-error);
+  --color-danger-border: var(--gs-color-error-border);
+  --color-success-contrast: var(--gs-color-on-success);
+  --color-success-text: var(--gs-color-success);
+  --color-warning-contrast: var(--gs-color-on-warning);
+  --color-warning-text: var(--gs-color-warning);
+  --color-info-contrast: var(--gs-color-on-info);
+  --color-info-text: var(--gs-color-info);
+
+  /* Brand palette (illustration and one-offs; these do not adapt to dark mode) */
+  --color-white: var(--gs-color-white);
+  --color-purple-50: var(--gs-color-purple-50);
+  --color-purple-100: var(--gs-color-purple-100);
+  --color-purple-200: var(--gs-color-purple-200);
+  --color-purple-300: var(--gs-color-purple-300);
+  --color-purple-400: var(--gs-color-purple-400);
+  --color-purple-500: var(--gs-color-purple-500);
+  --color-purple-600: var(--gs-color-purple-600);
+  --color-purple-700: var(--gs-color-purple-700);
+  --color-purple-800: var(--gs-color-purple-800);
+  --color-purple-900: var(--gs-color-purple-900);
+  --color-purple-950: var(--gs-color-purple-950);
+  --color-black-50: var(--gs-color-black-50);
+  --color-black-100: var(--gs-color-black-100);
+  --color-black-200: var(--gs-color-black-200);
+  --color-black-300: var(--gs-color-black-300);
+  --color-black-400: var(--gs-color-black-400);
+  --color-black-500: var(--gs-color-black-500);
+  --color-black-600: var(--gs-color-black-600);
+  --color-black-700: var(--gs-color-black-700);
+  --color-black-800: var(--gs-color-black-800);
+  --color-black-900: var(--gs-color-black-900);
+  --color-black-950: var(--gs-color-black-950);
 
   /* ── Typography ─────────────────────────────────────────────── */
   --font-*: initial;
   --font-sans: var(--gs-font-sans);
-  --font-display: var(--gs-font-display);
+  --font-serif: var(--gs-font-serif);
+  --font-display: var(--gs-font-serif);
   --font-mono: var(--gs-font-mono);
 
   --text-*: initial;
-  --text-xs: var(--gs-text-xs);
+
+  /* 2.x text roles: size + line height (+ family/weight via font-* utilities) */
+  --text-h1: var(--gs-text-h1-size);
+  --text-h1--line-height: var(--gs-text-h1-leading);
+  --text-h1--letter-spacing: var(--gs-text-h1-tracking);
+  --text-h2: var(--gs-text-h2-size);
+  --text-h2--line-height: var(--gs-text-h2-leading);
+  --text-h2--letter-spacing: var(--gs-text-h2-tracking);
+  --text-h3: var(--gs-text-h3-size);
+  --text-h3--line-height: var(--gs-text-h3-leading);
+  --text-h4: var(--gs-text-h4-size);
+  --text-h4--line-height: var(--gs-text-h4-leading);
+  --text-h5: var(--gs-text-h5-size);
+  --text-h5--line-height: var(--gs-text-h5-leading);
+  --text-h6: var(--gs-text-h6-size);
+  --text-h6--line-height: var(--gs-text-h6-leading);
+  --text-body: var(--gs-text-body-size);
+  --text-body--line-height: var(--gs-text-body-leading);
+  --text-small: var(--gs-text-small-size);
+  --text-step--2: var(--gs-step--2);
+  --text-step--1: var(--gs-step--1);
+  --text-step-0: var(--gs-step-0);
+  --text-step-1: var(--gs-step-1);
+  --text-step-2: var(--gs-step-2);
+  --text-step-3: var(--gs-step-3);
+  --text-step-4: var(--gs-step-4);
+  --text-step-5: var(--gs-step-5);
+
+  /* 1.x sizes (deprecated): nearest fluid step */
+  --text-xs: var(--gs-step--2);
   --text-xs--line-height: var(--gs-leading-normal);
-  --text-sm: var(--gs-text-sm);
+  --text-sm: var(--gs-step--1);
   --text-sm--line-height: var(--gs-leading-normal);
-  --text-base: var(--gs-text-base);
+  --text-base: var(--gs-step-0);
   --text-base--line-height: var(--gs-leading-normal);
-  --text-lg: var(--gs-text-lg);
+  --text-lg: var(--gs-step-1);
   --text-lg--line-height: var(--gs-leading-normal);
-  --text-xl: var(--gs-text-xl);
+  --text-xl: var(--gs-step-1);
   --text-xl--line-height: var(--gs-leading-snug);
-  --text-2xl: var(--gs-text-2xl);
+  --text-2xl: var(--gs-step-2);
   --text-2xl--line-height: var(--gs-leading-snug);
-  --text-3xl: var(--gs-text-3xl);
+  --text-3xl: var(--gs-step-3);
   --text-3xl--line-height: var(--gs-leading-tight);
-  --text-4xl: var(--gs-text-4xl);
+  --text-4xl: var(--gs-step-3);
   --text-4xl--line-height: var(--gs-leading-tight);
-  --text-5xl: var(--gs-text-5xl);
+  --text-5xl: var(--gs-step-4);
   --text-5xl--line-height: var(--gs-leading-tight);
-  --text-6xl: var(--gs-text-6xl);
+  --text-6xl: var(--gs-step-5);
   --text-6xl--line-height: var(--gs-leading-tight);
 
+  --font-weight-*: initial;
+  --font-weight-light: var(--gs-font-weight-light);
+  --font-weight-regular: var(--gs-font-weight-regular);
+  --font-weight-normal: var(--gs-font-weight-regular);
+  --font-weight-medium: var(--gs-font-weight-medium);
+  --font-weight-semibold: var(--gs-font-weight-semibold);
+  --font-weight-bold: var(--gs-font-weight-bold);
+  --font-weight-extrabold: var(--gs-font-weight-extrabold);
+
   --leading-*: initial;
+  --leading-none: var(--gs-leading-none);
   --leading-tight: var(--gs-leading-tight);
   --leading-snug: var(--gs-leading-snug);
   --leading-normal: var(--gs-leading-normal);
@@ -121,30 +198,76 @@
   --tracking-tight: var(--gs-tracking-tight);
   --tracking-normal: var(--gs-tracking-normal);
   --tracking-wide: var(--gs-tracking-wide);
-  --tracking-wider: var(--gs-tracking-wider);
+  --tracking-caps: var(--gs-tracking-caps);
+  --tracking-wider: var(--gs-tracking-caps);
 
-  /* ── Spacing, radii, shadows, motion ────────────────────────── */
+  /* ── Spacing ────────────────────────────────────────────────── */
+  /* Numeric utilities (p-4) keep Tailwind's 0.25rem step; named ones (p-s, gap-m-l) are fluid. */
   --spacing: var(--gs-space-unit);
+  --spacing-3xs: var(--gs-space-3xs);
+  --spacing-2xs: var(--gs-space-2xs);
+  --spacing-xs: var(--gs-space-xs);
+  --spacing-s: var(--gs-space-s);
+  --spacing-m: var(--gs-space-m);
+  --spacing-l: var(--gs-space-l);
+  --spacing-xl: var(--gs-space-xl);
+  --spacing-2xl: var(--gs-space-2xl);
+  --spacing-3xl: var(--gs-space-3xl);
+  --spacing-3xs-2xs: var(--gs-space-3xs-2xs);
+  --spacing-2xs-xs: var(--gs-space-2xs-xs);
+  --spacing-xs-s: var(--gs-space-xs-s);
+  --spacing-s-m: var(--gs-space-s-m);
+  --spacing-m-l: var(--gs-space-m-l);
+  --spacing-l-xl: var(--gs-space-l-xl);
+  --spacing-xl-2xl: var(--gs-space-xl-2xl);
+  --spacing-2xl-3xl: var(--gs-space-2xl-3xl);
+  --spacing-s-l: var(--gs-space-s-l);
+  --spacing-s-xl: var(--gs-space-s-xl);
+  --spacing-m-2xl: var(--gs-space-m-2xl);
+  --spacing-l-3xl: var(--gs-space-l-3xl);
+  --spacing-gutter: var(--gs-grid-gutter);
+  --spacing-margin: var(--gs-grid-margin);
 
+  /* ── Radii, shadows, motion, layout ─────────────────────────── */
   --radius-*: initial;
-  --radius-sm: var(--gs-radius-sm);
-  --radius-md: var(--gs-radius-md);
-  --radius-lg: var(--gs-radius-lg);
-  --radius-xl: var(--gs-radius-xl);
+  --radius-s: var(--gs-radius-s);
+  --radius-m: var(--gs-radius-m);
+  --radius-l: var(--gs-radius-l);
   --radius-full: var(--gs-radius-full);
+  --radius-sm: var(--gs-radius-s);
+  --radius-md: var(--gs-radius-m);
+  --radius-lg: var(--gs-radius-m);
+  --radius-xl: var(--gs-radius-l);
 
   --shadow-*: initial;
-  --shadow-sm: var(--gs-shadow-sm);
-  --shadow-md: var(--gs-shadow-md);
-  --shadow-lg: var(--gs-shadow-lg);
+  --shadow-s: var(--gs-shadow-s);
+  --shadow-m: var(--gs-shadow-m);
+  --shadow-l: var(--gs-shadow-l);
+  --shadow-sm: var(--gs-shadow-s);
+  --shadow-md: var(--gs-shadow-m);
+  --shadow-lg: var(--gs-shadow-l);
 
   --ease-*: initial;
   --ease-standard: var(--gs-ease-standard);
-  --ease-in: var(--gs-ease-in);
-  --ease-out: var(--gs-ease-out);
+  --ease-decelerate: var(--gs-ease-decelerate);
+  --ease-accelerate: var(--gs-ease-accelerate);
+  --ease-emphasized: var(--gs-ease-emphasized);
+  --ease-in: var(--gs-ease-accelerate);
+  --ease-out: var(--gs-ease-decelerate);
 
-  --container-sm: var(--gs-container-sm);
-  --container-md: var(--gs-container-md);
-  --container-lg: var(--gs-container-lg);
+  --container-xs: var(--gs-container-xs);
+  --container-s: var(--gs-container-s);
+  --container-m: var(--gs-container-m);
+  --container-l: var(--gs-container-l);
   --container-xl: var(--gs-container-xl);
+  --container-2xl: var(--gs-container-2xl);
+  --container-sm: var(--gs-container-s);
+  --container-md: var(--gs-container-m);
+  --container-lg: var(--gs-container-l);
+  --container-prose: var(--gs-measure);
+
+  /* Facade's tiers, next to Tailwind's default sm/md/lg/xl/2xl breakpoints. */
+  --breakpoint-tablet: 40rem;
+  --breakpoint-desktop: 64rem;
+  --breakpoint-large: 90rem;
 }

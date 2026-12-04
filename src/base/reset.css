@@ -1,0 +1,189 @@
+/*
+ * GraceSoft Facade: reset (@layer facade.reset).
+ * Ported from gracesoft-facade-static styles/reset.css (93b0d8e). A modern, minimal reset:
+ * normalises box model, margins and media without stripping semantics. No visual design here.
+ * In the Tailwind bridge it replaces Preflight.
+ */
+
+/* 1. Predictable box sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margins */
+* {
+  margin: 0;
+}
+
+/* 3. Prevent font size inflation on mobile rotation */
+html {
+  text-size-adjust: none;
+}
+
+/* 4. Allow keyword-size animations (height: auto) where supported */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+/* 5. Sensible body defaults */
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizespeed;
+}
+
+/* 6. Tighter line height for headings and controls */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button,
+input,
+label {
+  line-height: 1.1;
+}
+
+/* 7. Balanced headings, pretty paragraphs */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+p,
+li,
+figcaption {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/* 8. Media defaults: block-level and never overflow */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+/* 9. Form controls inherit typography */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 10. Textareas without explicit rows get a usable height */
+textarea:not([rows]) {
+  min-height: 10em;
+}
+
+/* 11. Buttons and pointer affordance */
+button,
+[role='button'],
+label[for],
+select,
+summary,
+input[type='checkbox'],
+input[type='radio'],
+input[type='file'],
+input[type='submit'],
+input[type='reset'],
+input[type='button'] {
+  cursor: pointer;
+}
+
+:disabled,
+[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+/* 12. Links without a class keep a clean underline */
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+}
+
+/* 13. Lists with role="list" or in nav lose bullets (semantics are kept) */
+ul[role='list'],
+ol[role='list'],
+nav ul,
+nav ol {
+  list-style: none;
+  padding: 0;
+}
+
+/* 14. Tables collapse borders */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* 15. Anchor targets leave breathing room */
+:target {
+  scroll-margin-block: 5ex;
+}
+
+/* 16. Smooth scrolling only when the user allows motion */
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within {
+    scroll-behavior: smooth;
+  }
+}
+
+/* 17. Respect reduced motion everywhere */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 18. The hidden attribute always wins (components rely on it) */
+[hidden]:not([hidden='until-found']) {
+  display: none !important;
+}
+
+/* 19. Visually hidden utility: accessibility, not decoration */
+.visually-hidden:not(:focus, :active) {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* 20. Native dialog / popover start without UA margins inherited from * */
+dialog,
+[popover] {
+  margin: auto;
+}
+
+/* 21. Create a root stacking context */
+#root,
+#__next {
+  isolation: isolate;
+}

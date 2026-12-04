@@ -1,0 +1,249 @@
+/*
+ * GraceSoft Facade: Site footer: <footer data-site-footer> with brand, link groups, newsletter, bottom bar.
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/facade.css
+ * (93b0d8e), custom properties prefixed with --gs-. Do not edit: change static
+ * and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/* ───────────────────────────── Site footer ─────────────────────────────
+   Mobile first: everything stacks and link groups are accordions (footer.js closes
+   them below data-breakpoint="768" and sets footer[data-mode]). From 768px (48rem) the
+   groups become static columns; from 1024px brand · links · newsletter sit side by side. */
+
+:where(footer[data-site-footer]) {
+  display: grid;
+  gap: var(--gs-space-l);
+  padding: var(--gs-space-l) var(--gs-grid-margin) var(--gs-space-m);
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-bg-alt);
+  border-block-start: var(--gs-stroke);
+}
+
+:where(footer[data-site-footer] h2) {
+  font-size: var(--gs-text-h4-size);
+  font-weight: var(--gs-text-h4-weight);
+  line-height: var(--gs-text-h4-leading);
+  letter-spacing: var(--gs-text-h4-tracking);
+}
+
+:where(footer[data-site-footer] [data-footer-top]) {
+  display: grid;
+  gap: var(--gs-space-l);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ── Brand ── */
+
+:where(footer[data-site-footer] [data-footer-brand]) {
+  display: grid;
+  gap: var(--gs-space-s);
+  align-content: start;
+}
+
+:where(footer[data-site-footer] [data-site-brand]) {
+  justify-self: start;
+}
+
+:where(footer[data-site-footer] address) {
+  font-style: normal;
+}
+
+:where(footer[data-site-footer] address :is(a, span:has(> [data-icon]))) {
+  display: inline-flex;
+  gap: var(--gs-space-2xs);
+  align-items: center;
+  min-block-size: var(--gs-target-min);
+}
+
+:where(footer[data-site-footer] [data-footer-social]) {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-space-2xs);
+}
+
+:where(footer[data-site-footer] [data-footer-social] a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--gs-target-comfortable);
+  block-size: var(--gs-target-comfortable);
+  color: var(--gs-color-text);
+  border: var(--gs-stroke-field);
+  border-radius: var(--gs-radius-s);
+  --gs-icon-size: var(--gs-icon-m);
+}
+
+:where(footer[data-site-footer] [data-footer-social] a:hover) {
+  color: var(--gs-color-accent-hover);
+  background-color: var(--gs-color-surface-hover);
+}
+
+/* ── Link groups: accordions on mobile ── */
+
+:where(footer[data-site-footer] [data-footer-nav]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:where(footer[data-site-footer] [data-footer-group]) {
+  border-block-end: var(--gs-stroke);
+}
+
+:where(footer[data-site-footer] [data-footer-group] summary) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gs-space-xs);
+  min-block-size: var(--gs-target-comfortable);
+  list-style: none;
+}
+
+:where(footer[data-site-footer] [data-footer-group] summary::-webkit-details-marker) {
+  display: none;
+}
+
+:where(footer[data-site-footer] [data-footer-group] summary h2) {
+  margin: 0;
+}
+
+:where(footer[data-site-footer] [data-footer-chevron]) {
+  transition: rotate var(--gs-duration-fast) var(--gs-ease-standard);
+}
+
+:where(footer[data-site-footer] [data-footer-group][open] [data-footer-chevron]) {
+  rotate: 180deg;
+}
+
+:where(footer[data-site-footer] [data-footer-group] ul) {
+  list-style: none;
+  padding: 0 0 var(--gs-space-s);
+  display: grid;
+  gap: var(--gs-space-3xs);
+}
+
+:where(footer[data-site-footer] [data-footer-group] a) {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--gs-target-min);
+}
+
+/* ── Newsletter ── */
+
+:where(footer[data-site-footer] [data-footer-newsletter]) {
+  display: grid;
+  gap: var(--gs-space-2xs);
+  align-content: start;
+}
+
+:where(footer[data-site-footer] [data-footer-newsletter] h2) {
+  margin: 0;
+}
+
+:where(footer[data-site-footer] form[data-newsletter]) {
+  display: grid;
+  gap: var(--gs-space-3xs);
+}
+
+:where(footer[data-site-footer] [data-newsletter-status]) {
+  color: var(--gs-color-text-muted);
+  font-size: var(--gs-step--1);
+}
+
+:where(footer[data-site-footer] [data-newsletter-status]:empty) {
+  display: none;
+}
+
+/* ── Bottom bar ── */
+
+:where(footer[data-site-footer] [data-footer-bottom]) {
+  display: grid;
+  gap: var(--gs-space-s);
+  grid-template-columns: minmax(0, 1fr);
+  padding-block-start: var(--gs-space-s);
+  border-block-start: var(--gs-stroke);
+  color: var(--gs-color-text-muted);
+}
+
+:where(footer[data-site-footer] [data-footer-bottom] [aria-label='Legal'] ul) {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-space-3xs) var(--gs-space-s);
+  align-items: center;
+  justify-content: start;
+}
+
+:where(footer[data-site-footer] [data-footer-bottom] [aria-label='Legal'] a),
+:where(footer[data-site-footer] [data-footer-bottom] [data-back-to-top]) {
+  display: inline-flex;
+  gap: var(--gs-space-3xs);
+  align-items: center;
+  min-block-size: var(--gs-target-min);
+}
+
+:where(footer[data-site-footer] [data-footer-bottom] [data-back-to-top]) {
+  justify-self: start;
+}
+
+:where(footer[data-site-footer] [data-footer-bottom] [data-footer-locale]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-space-xs);
+  align-items: center;
+  justify-content: start;
+}
+
+@media (width >= 48rem) {
+  :where(footer[data-site-footer] [data-footer-top]) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  :where(footer[data-site-footer] [data-footer-nav]) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: var(--gs-space-m);
+  }
+
+  /* Columns, not accordions: footer.js keeps them open and inert to clicks. */
+  :where(footer[data-site-footer] [data-footer-group]) {
+    border-block-end: none;
+  }
+
+  :where(footer[data-site-footer] [data-footer-group][data-static] summary) {
+    cursor: default;
+    min-block-size: 0;
+    margin-block-end: var(--gs-space-2xs);
+  }
+
+  :where(footer[data-site-footer] [data-footer-group][data-static] [data-footer-chevron]) {
+    display: none;
+  }
+
+  :where(footer[data-site-footer] [data-footer-bottom]) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  :where(footer[data-site-footer] [data-footer-bottom] [aria-label='Legal'] ul) {
+    justify-content: end;
+  }
+
+  :where(footer[data-site-footer] [data-footer-bottom] [data-back-to-top]) {
+    justify-self: end;
+  }
+}
+
+@media (width >= 64rem) {
+  :where(footer[data-site-footer] [data-footer-top]) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  :where(footer[data-site-footer] [data-footer-nav]) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}

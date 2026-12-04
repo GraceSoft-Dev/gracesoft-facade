@@ -15,7 +15,7 @@
       "oklch"
     ],
     "selector-class-pattern": [
-      "^(gs-[a-z0-9]+(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?|dark)$",
+      "^(gs-[a-z0-9]+(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?|dark|visually-hidden|flow)$",
       {
         "message": "Facade classes must use the gs- prefix (gs-block__element--modifier)"
       }
@@ -88,6 +88,22 @@
       "files": ["src/fonts/fonts.css"],
       "rules": {
         "font-family-name-quotes": null
+      }
+    },
+    {
+      "files": ["src/base/**/*.css"],
+      "rules": {
+        "declaration-empty-line-before": null,
+        "comment-empty-line-before": null,
+        "property-no-deprecated": null,
+        "selector-id-pattern": null
+      }
+    },
+    {
+      "files": ["src/tailwind/**/*.css"],
+      "rules": {
+        "nesting-selector-no-missing-scoping-root": null,
+        "comment-empty-line-before": null
       }
     }
   ]

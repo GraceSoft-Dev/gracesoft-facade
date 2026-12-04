@@ -1,15 +1,31 @@
-// Assembles the CSS layers into dist/.
-// - tokens.css, fonts.css: copied as-is (fonts are copied alongside)
-// - components.css: every component file inlined into one stylesheet
-// - facade.css: tokens + fonts + components, for no-build consumers
-// - tailwind.css: Tailwind v4 entry that imports the files above and maps tokens via @theme
+// Assembles the CSS into dist/, every rule in a Facade cascade layer (V2-M5):
+//
+//   @layer facade.reset, facade.tokens, facade.base, facade.components, facade.utilities;
+//
+// - tokens.css      design tokens (facade.tokens)
+// - fonts.css       self-hosted @font-face (fonts are copied alongside; not layered: no cascade)
+// - components.css  reset + element styles + components (facade.reset / .base / .components)
+// - facade.css      tokens + fonts + components, for no-build consumers
+// - utilities.css   opt-in utility classes (facade.utilities); never with Tailwind (V2-D6)
+// - tailwind.css    Tailwind v4 bridge: Tailwind's theme + utilities (no Preflight) around Facade
+// - tailwind-theme.css   the @theme mapping on its own
+//
+// Every file goes through Lightning CSS with the browserslist targets in package.json (V2-D13):
+// invalid CSS fails the build; output stays readable (not minified).
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import browserslist from 'browserslist';
+import { browserslistToTargets, transform } from 'lightningcss';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const src = (p) => resolve(root, 'src', p);
 const dist = (p) => resolve(root, 'dist', p);
+const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
+const targets = browserslistToTargets(browserslist(pkg.browserslist));
+
+export const LAYERS =
+  '@layer facade.reset, facade.tokens, facade.base, facade.components, facade.utilities;';
 
 const banner = (name) =>
   `/*! @gracesoft-dev/facade — ${name} · https://github.com/GraceSoft-Dev/gracesoft-facade */\n`;
@@ -24,24 +40,62 @@ function inline(file, seen = new Set()) {
   );
 }
 
+/** `@property` registrations are global: keep them outside the layer block. */
+function layer(name, css) {
+  const props = [];
+  const body = css.replace(/@property\s+[\w-]+\s*\{[^}]*\}/g, (m) => {
+    props.push(m);
+    return '';
+  });
+  return `${props.join('\n')}\n@layer ${name} {\n${body}\n}\n`;
+}
+
+function lightning(name, code) {
+  const { code: out, warnings } = transform({
+    filename: name,
+    code: Buffer.from(code),
+    targets,
+    minify: false,
+    errorRecovery: false,
+  });
+  for (const w of warnings) console.warn(`lightningcss ${name}: ${w.message}`);
+  return out.toString();
+}
+
+// Lightning CSS drops the layer-order statement as redundant within one file; restate it so the
+// order holds whichever Facade file a page loads first.
+const write = (name, css) => writeFileSync(dist(name), banner(name.replace('.css', '')) + css);
+const ordered = (css) => `${LAYERS}\n${css}`;
+
 mkdirSync(dist('fonts'), { recursive: true });
 
-const tokens = inline(src('tokens/tokens.css'));
-const utilities = readFileSync(src('utilities/utilities.css'), 'utf8');
-const fonts = readFileSync(src('fonts/fonts.css'), 'utf8');
-const components = inline(src('components/index.css'));
-const tailwind = readFileSync(src('tailwind/tailwind.css'), 'utf8');
-
-writeFileSync(dist('tokens.css'), banner('tokens') + tokens);
-writeFileSync(dist('fonts.css'), banner('fonts') + fonts);
-writeFileSync(dist('utilities.css'), banner('utilities') + utilities);
-writeFileSync(dist('components.css'), banner('components') + components);
-writeFileSync(dist('facade.css'), banner('facade') + [tokens, fonts, components].join('\n'));
-writeFileSync(dist('tailwind.css'), banner('tailwind') + tailwind);
-writeFileSync(
-  dist('tailwind-theme.css'),
-  banner('tailwind-theme') + readFileSync(src('tailwind/theme.css'), 'utf8'),
+const tokens = lightning(
+  'tokens.css',
+  LAYERS + layer('facade.tokens', inline(src('tokens/tokens.css'))),
 );
+const fonts = lightning('fonts.css', readFileSync(src('fonts/fonts.css'), 'utf8'));
+const components = lightning(
+  'components.css',
+  [
+    LAYERS,
+    layer('facade.reset', inline(src('base/reset.css'))),
+    layer('facade.base', inline(src('base/elements.css')) + inline(src('base/facade.css'))),
+    layer('facade.components', inline(src('components/index.css'))),
+  ].join('\n'),
+);
+const utilities = lightning(
+  'utilities.css',
+  LAYERS + layer('facade.utilities', readFileSync(src('utilities/utilities.css'), 'utf8')),
+);
+
+write('tokens.css', ordered(tokens));
+write('fonts.css', fonts);
+write('components.css', ordered(components));
+write('utilities.css', ordered(utilities));
+write('facade.css', ordered([tokens, fonts, components].join('\n')));
+// The bridge files are Tailwind input (@theme, @custom-variant), not plain CSS: copied as-is.
+write('tailwind.css', readFileSync(src('tailwind/tailwind.css'), 'utf8'));
+write('tailwind-theme.css', readFileSync(src('tailwind/theme.css'), 'utf8'));
 
 cpSync(src('fonts/files'), dist('fonts'), { recursive: true });
 

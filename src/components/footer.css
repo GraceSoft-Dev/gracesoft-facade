@@ -10,58 +10,56 @@
  *     </div>
  *   </footer>
  */
-@layer components {
-  .gs-footer {
-    border-block-start: var(--gs-border-width) solid var(--gs-border);
-    background-color: var(--gs-bg-alt);
-    color: var(--gs-text-muted);
-    font-size: var(--gs-text-sm);
-  }
+.gs-footer {
+  border-block-start: var(--gs-border-width) solid var(--gs-border);
+  background-color: var(--gs-bg-alt);
+  color: var(--gs-text-muted);
+  font-size: var(--gs-text-sm);
+}
 
-  .gs-footer__inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--gs-space-4) var(--gs-space-8);
-    box-sizing: border-box;
-    max-inline-size: var(--gs-container-xl);
-    margin-inline: auto;
-    padding: var(--gs-space-8) var(--gs-space-4);
-  }
+.gs-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gs-space-4) var(--gs-space-8);
+  box-sizing: border-box;
+  max-inline-size: var(--gs-container-xl);
+  margin-inline: auto;
+  padding: var(--gs-space-8) var(--gs-space-4);
+}
 
-  .gs-footer__brand {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--gs-space-2);
-    margin-inline-end: auto;
-  }
+.gs-footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gs-space-2);
+  margin-inline-end: auto;
+}
 
-  .gs-footer__tagline {
-    margin: 0;
-  }
+.gs-footer__tagline {
+  margin: 0;
+}
 
-  .gs-footer__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--gs-space-1) var(--gs-space-5);
-  }
+.gs-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-space-1) var(--gs-space-5);
+}
 
-  .gs-footer__links a {
-    color: var(--gs-text-muted);
-    text-decoration: underline;
-    text-decoration-color: var(--gs-border-strong);
-  }
+.gs-footer__links a {
+  color: var(--gs-text-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--gs-border-strong);
+}
 
-  .gs-footer__links a:hover {
-    color: var(--gs-text);
-    text-decoration-color: currentcolor;
-  }
+.gs-footer__links a:hover {
+  color: var(--gs-text);
+  text-decoration-color: currentcolor;
+}
 
-  .gs-footer__meta {
-    flex-basis: 100%;
-    margin: 0;
-    font-family: var(--gs-font-mono);
-    font-size: var(--gs-text-xs);
-  }
+.gs-footer__meta {
+  flex-basis: 100%;
+  margin: 0;
+  font-family: var(--gs-font-mono);
+  font-size: var(--gs-text-xs);
 }

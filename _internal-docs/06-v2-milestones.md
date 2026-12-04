@@ -152,7 +152,7 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 **Exit criteria:** `api-v1.json` and `migration-map.json` exist; every v1 entry has a mapping; prerelease mode is on; CI is green on the v2 branch.
 
-## V2-M1 — Token architecture ◐ _(browserslist + Lightning CSS land with the M5 build rework)_
+## V2-M1 — Token architecture ☑
 
 **Goal:** static's token system inside the package, under the `gs` prefix, with v1 still working through aliases.
 
@@ -164,7 +164,7 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 - [x] **Contrast audit as a build gate:** extend `tests/unit/tokens.test.ts` (130+ pairs today) with static's pair list; resolve `light-dark()` for both schemes; run in `pnpm build`; fail on any miss. _(runs in pnpm test / CI; pnpm build runs the generated-files check)_
 - [x] Per-product accent (V2-D9): sample accents run through the audit in both themes. _(accent scale --gs-color-accent-{shade}; teal, pink, blue samples)_
 - [x] Stylelint: raw colours allowed only in `src/tokens/color.css`; ban primitive tokens (`--gs-color-{purple,black,paper,red,amber,green,blue}-*`) outside token files.
-- [ ] `browserslist` + Lightning CSS targets set to the V2 floor (V2-D13).
+- [x] `browserslist` + Lightning CSS targets set to the V2 floor (V2-D13).
 
 **Exit criteria:** `tokens.css` alone renders a no-build page in light, dark and OS mode; audit passes with zero failures; every v1 token still resolves through the compat file.
 
@@ -207,13 +207,13 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 **Exit criteria:** harness shows three clearly different registers with no component-specific CSS; compact controls still meet 24px (44px for primary touch actions).
 
-## V2-M5 — Base, prose, cascade layers, Tailwind bridge ☐ _(layers/reset now; prose gated: static M4–M5)_
+## V2-M5 — Base, prose, cascade layers, Tailwind bridge ◐ _(layers, reset, base, bridge done; prose & legal gated: static M4)_
 
 **Layers & base**
 
-- [ ] All CSS in `@layer facade.reset, facade.tokens, facade.base, facade.components, facade.utilities` (replaces v1's `@layer components`).
-- [ ] Port `reset.css` and the classless `:where()` element styles (headings, links, buttons, fields, `code`/`kbd`, `small`, `::selection`, focus, `.flow`, `.visually-hidden`, skip link, `main[tabindex="-1"]`).
-- [ ] Decide whether the reset is on by default or a separate entry (Laravel products may already have one).
+- [x] All CSS in `@layer facade.reset, facade.tokens, facade.base, facade.components, facade.utilities` (replaces v1's `@layer components`).
+- [x] Port `reset.css` and the classless `:where()` element styles (headings, links, buttons, fields, `code`/`kbd`, `small`, `::selection`, focus, `.flow`, `.visually-hidden`, skip link, `main[tabindex="-1"]`).
+- [x] Decide whether the reset is on by default or a separate entry (Laravel products may already have one).
 
 **Prose & legal** _(static M4)_
 
@@ -225,10 +225,10 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 **Tailwind bridge & utilities**
 
-- [ ] Rewrite `src/tailwind/theme.css`: `@theme` maps to V2 tokens; `--color-*: initial` guardrail kept; `dark:` variant follows `[data-theme="dark"]` **and** OS when unset.
-- [ ] Preflight disabled in the bridge (Facade's reset wins), documented.
-- [ ] Collision list (static M5: `container`, `grid`, `rounded-*`, `font-*`, `leading-*`, `gap-*`, `text-*`) documented; `utilities.css` is a separate export (V2-D6).
-- [ ] `examples/vite-app` rebuilt on the bridge; a second example without Tailwind (`examples/plain`).
+- [x] Rewrite `src/tailwind/theme.css`: `@theme` maps to V2 tokens; `--color-*: initial` guardrail kept; `dark:` variant follows `[data-theme="dark"]` **and** OS when unset.
+- [x] Preflight disabled in the bridge (Facade's reset wins), documented.
+- [x] Collision list (static M5: `container`, `grid`, `rounded-*`, `font-*`, `leading-*`, `gap-*`, `text-*`) documented; `utilities.css` is a separate export (V2-D6).
+- [x] `examples/vite-app` rebuilt on the bridge; a second example without Tailwind (`examples/plain`).
 
 **Exit criteria:** no unlayered rules in `dist/`; a Tailwind v4 page with the bridge shows no reset fight and utilities override components; a policy page reads and prints cleanly.
 
