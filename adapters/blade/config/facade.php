@@ -30,7 +30,8 @@ return [
     'icons_sprite_url' => '/icons/',
 
     /*
-     | <meta name="theme-color">.
+     | <meta name="theme-color">, one per colour scheme.
      */
     'theme_color' => '#372aac',
+    'theme_color_dark' => '#000000',
 ];

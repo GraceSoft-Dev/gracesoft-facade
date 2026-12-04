@@ -90,10 +90,10 @@
 - [ ] 🤖 No flash of wrong theme on hard reload (light, dark, system)
 - [ ] 🤖 Works under nonce CSP and under the published SHA-256 hash; hash matches shipped `theme-init.js`
 - [ ] Switcher cycles Light / Dark / System and updates immediately; accessible name + state announced
-- [ ] Choice persists under `gs-theme`; an existing `facade:theme` value is picked up once
+- [x] Choice persists under `gs-theme`; an existing `facade:theme` value is picked up once
 - [ ] Cross-tab sync; system mode follows OS changes live
 - [ ] `localStorage` blocked → falls back to system, no errors
-- [ ] `facade:theme-change` event fires with the new value
+- [x] `facade:theme-change` event fires with the new value
 - [ ] `data-theme` on a single section themes only that region
 - [ ] Dark mode (D5, D6):
   - [ ] background warm charcoal, not pure black

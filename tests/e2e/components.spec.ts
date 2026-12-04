@@ -3,6 +3,8 @@ import { playgroundPages, slug } from './pages';
 
 test.describe('buttons', () => {
   test('hover, active, focus-visible and disabled are visually distinct', async ({ page }) => {
+    // Sample settled states, not colours mid-transition.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/playground/components/buttons.html');
     const btn = page.getByRole('button', { name: 'Primary' }).first();
     const style = () =>

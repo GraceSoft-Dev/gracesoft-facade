@@ -5,6 +5,10 @@ export type Theme = 'light' | 'dark';
 
 export const THEME_STORAGE_KEY = 'gs-theme';
 export const THEME_EVENT = 'gs:themechange';
+/** 2.x name for the same event; both fire for the whole 2.x line. */
+export const THEME_CHANGE_EVENT = 'facade:theme-change';
+/** Key the static site used; read once and moved to THEME_STORAGE_KEY. */
+export const LEGACY_THEME_STORAGE_KEY = 'facade:theme';
 
 const ORDER: ThemeChoice[] = ['light', 'dark', 'system'];
 const LABELS: Record<ThemeChoice, string> = { light: 'Light', dark: 'Dark', system: 'System' };
@@ -17,7 +21,12 @@ const isChoice = (v: unknown): v is ThemeChoice => v === 'light' || v === 'dark'
 
 function readStored(): ThemeChoice {
   try {
-    const v = localStorage.getItem(THEME_STORAGE_KEY);
+    let v = localStorage.getItem(THEME_STORAGE_KEY);
+    if (v === null) {
+      v = localStorage.getItem(LEGACY_THEME_STORAGE_KEY);
+      if (v === 'light' || v === 'dark') localStorage.setItem(THEME_STORAGE_KEY, v);
+      localStorage.removeItem(LEGACY_THEME_STORAGE_KEY);
+    }
     return v === 'light' || v === 'dark' ? v : 'system';
   } catch {
     return memoryChoice;
@@ -67,6 +76,25 @@ function updateControls(choice: ThemeChoice): void {
   });
 }
 
+/**
+ * The browser UI follows an explicit choice, not just the OS: the per-scheme theme-color metas
+ * (from headTags / <x-gs::head>) get media "all" / "not all" for light or dark, and their
+ * prefers-color-scheme queries back for system.
+ */
+function syncThemeColor(choice: ThemeChoice, theme: Theme): void {
+  document
+    .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"][data-gs-scheme]')
+    .forEach((meta) => {
+      const scheme = meta.dataset.gsScheme;
+      meta.media =
+        choice === 'system'
+          ? `(prefers-color-scheme: ${scheme})`
+          : scheme === theme
+            ? 'all'
+            : 'not all';
+    });
+}
+
 /** Apply a choice to <html> and every theme control, without persisting it. */
 export function applyTheme(choice: ThemeChoice = getThemeChoice()): Theme {
   const theme = resolveTheme(choice);
@@ -74,7 +102,10 @@ export function applyTheme(choice: ThemeChoice = getThemeChoice()): Theme {
   root.setAttribute('data-theme', theme);
   root.setAttribute('data-gs-theme-choice', choice);
   updateControls(choice);
-  document.dispatchEvent(new CustomEvent(THEME_EVENT, { detail: { choice, theme } }));
+  syncThemeColor(choice, theme);
+  const detail = { choice, theme };
+  document.dispatchEvent(new CustomEvent(THEME_EVENT, { detail }));
+  document.dispatchEvent(new CustomEvent(THEME_CHANGE_EVENT, { detail }));
   return theme;
 }
 

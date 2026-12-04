@@ -59,7 +59,10 @@ export interface HeadOptions {
   /** Canonical URL of the page, used for og:url. */
   url?: string;
   siteName?: string;
+  /** Browser UI colour in light mode (default #372aac, brand purple). */
   themeColor?: string;
+  /** Browser UI colour in dark mode (default #000000, the 2.x dark background). */
+  themeColorDark?: string;
 }
 
 /**
@@ -75,7 +78,9 @@ export function headTags(options: HeadOptions = {}): string {
     `<link rel="icon" href="${base}favicon-32.png" type="image/png" sizes="32x32">`,
     `<link rel="apple-touch-icon" href="${base}apple-touch-icon.png">`,
     `<link rel="manifest" href="${base}site.webmanifest">`,
-    `<meta name="theme-color" content="${escape(options.themeColor ?? '#372aac')}">`,
+    // One per scheme. theme.ts re-points their media when the user picks light or dark.
+    `<meta name="theme-color" media="(prefers-color-scheme: light)" content="${escape(options.themeColor ?? '#372aac')}" data-gs-scheme="light">`,
+    `<meta name="theme-color" media="(prefers-color-scheme: dark)" content="${escape(options.themeColorDark ?? '#000000')}" data-gs-scheme="dark">`,
   ];
   if (options.title) tags.push(`<meta property="og:title" content="${escape(options.title)}">`);
   if (options.description) {

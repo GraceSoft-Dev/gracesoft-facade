@@ -191,6 +191,61 @@ describe('theme.ts', () => {
   });
 });
 
+describe('2.x theme (V2-M8)', () => {
+  const source = readFileSync(resolve(import.meta.dirname, '../../src/js/theme-init.ts'), 'utf8');
+
+  it('theme-init moves a static "facade:theme" choice to gs-theme once', () => {
+    localStorage.setItem('facade:theme', 'dark');
+    new Function(source)();
+    expect(root.getAttribute('data-theme')).toBe('dark');
+    expect(localStorage.getItem('gs-theme')).toBe('dark');
+    expect(localStorage.getItem('facade:theme')).toBeNull();
+  });
+
+  it('gs-theme wins over a leftover facade:theme', async () => {
+    localStorage.setItem('gs-theme', 'light');
+    localStorage.setItem('facade:theme', 'dark');
+    new Function(source)();
+    expect(root.getAttribute('data-theme')).toBe('light');
+    const { getThemeChoice } = await loadTheme();
+    expect(getThemeChoice()).toBe('light');
+  });
+
+  it('theme.ts reads the legacy key too', async () => {
+    localStorage.setItem('facade:theme', 'dark');
+    const { getThemeChoice } = await loadTheme();
+    expect(getThemeChoice()).toBe('dark');
+    expect(localStorage.getItem('gs-theme')).toBe('dark');
+  });
+
+  it('fires facade:theme-change alongside gs:themechange', async () => {
+    const { setTheme } = await loadTheme();
+    const v1 = vi.fn();
+    const v2 = vi.fn();
+    document.addEventListener('gs:themechange', v1, { once: true });
+    document.addEventListener('facade:theme-change', v2, { once: true });
+    setTheme('dark');
+    expect((v2.mock.calls[0][0] as CustomEvent).detail).toEqual({ choice: 'dark', theme: 'dark' });
+    expect((v1.mock.calls[0][0] as CustomEvent).detail).toEqual({ choice: 'dark', theme: 'dark' });
+  });
+
+  it('points the theme-color pair at an explicit choice, and back to the OS for system', async () => {
+    document.head.innerHTML = `
+      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#372aac" data-gs-scheme="light">
+      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" data-gs-scheme="dark">`;
+    const media = () =>
+      [...document.querySelectorAll<HTMLMetaElement>('meta[data-gs-scheme]')].map((m) => m.media);
+    const { setTheme } = await loadTheme();
+    setTheme('dark');
+    expect(media()).toEqual(['not all', 'all']);
+    setTheme('light');
+    expect(media()).toEqual(['all', 'not all']);
+    setTheme('system');
+    expect(media()).toEqual(['(prefers-color-scheme: light)', '(prefers-color-scheme: dark)']);
+    document.head.innerHTML = '';
+  });
+});
+
 describe('theme-init.json', () => {
   it('publishes a SHA-256 hash that matches the shipped theme-init.js', async () => {
     const { createHash } = await import('node:crypto');

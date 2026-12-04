@@ -20,16 +20,16 @@
     "gzip": 2494
   },
   "facade.js": {
-    "raw": 16085,
-    "gzip": 5772
+    "raw": 16157,
+    "gzip": 5813
   },
   "theme-init.js": {
-    "raw": 326,
-    "gzip": 223
+    "raw": 479,
+    "gzip": 257
   },
   "server.js": {
-    "raw": 3788,
-    "gzip": 1667
+    "raw": 3985,
+    "gzip": 1720
   },
   "components/accordion.js": {
     "raw": 2732,
@@ -85,11 +85,11 @@
   },
   "components/theme-switcher.js": {
     "raw": 1129,
-    "gzip": 556
+    "gzip": 557
   },
   "components/toast.js": {
-    "raw": 3627,
-    "gzip": 1374
+    "raw": 3650,
+    "gzip": 1386
   },
   "components/tooltip.js": {
     "raw": 2036,

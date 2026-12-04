@@ -51,6 +51,18 @@ describe('@gracesoft-dev/facade/server', () => {
     expect(headTags({ base: '/app' })).toContain('href="/app/apple-touch-icon.png"');
   });
 
+  it('renders a theme-color pair, one per scheme', () => {
+    const html = headTags({ themeColor: '#123456', themeColorDark: '#0a0a0a' });
+    expect(html).toContain(
+      '<meta name="theme-color" media="(prefers-color-scheme: light)" content="#123456" data-gs-scheme="light">',
+    );
+    expect(html).toContain(
+      '<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" data-gs-scheme="dark">',
+    );
+    expect(headTags()).toContain('content="#372aac" data-gs-scheme="light"');
+    expect(headTags()).toContain('content="#000000" data-gs-scheme="dark"');
+  });
+
   it('renders a no-flash logo pair only when the .dark file exists', () => {
     const dir = mkdtempSync(join(tmpdir(), 'facade-brand-'));
     try {

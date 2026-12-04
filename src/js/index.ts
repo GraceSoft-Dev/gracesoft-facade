@@ -84,6 +84,8 @@ export {
   initTheme,
   resolveTheme,
   setTheme,
+  LEGACY_THEME_STORAGE_KEY,
+  THEME_CHANGE_EVENT,
   THEME_EVENT,
   THEME_STORAGE_KEY,
   type Theme,

@@ -111,30 +111,31 @@ Components live in `@layer components`, so Tailwind utilities (e.g. `gs-btn w-fu
 
 `facade.js` reads these; add them to your markup and the behaviour comes for free.
 
-| Attribute                                 | On                          | Does                                                                 |
-| ----------------------------------------- | --------------------------- | -------------------------------------------------------------------- |
-| `data-theme="light\|dark"`                | `<html>`                    | Active theme (set by theme-init; don't set by hand)                  |
-| `data-gs-theme-choice`                    | `<html>`                    | The user's choice incl. `system` (set by theme-init)                 |
-| `data-gs-theme-toggle`                    | `<button>`                  | Cycles Light → Dark → System; keeps its `aria-label` current         |
-| `data-gs-theme-set="light\|dark\|system"` | `<button>`                  | Sets a theme; `aria-pressed` reflects it                             |
-| `data-gs-stage="beta"`                    | `<html>`                    | Product stage (`alpha`, `beta`, `early-access`, `preview`, `stable`) |
-| `data-gs-feedback-url="…"`                | `<html>`                    | URL for "Send feedback" (http(s), mailto or relative only)           |
-| `data-gs-stage-badge`                     | empty `<span>`              | Filled with the stage badge; hidden when stable                      |
-| `data-gs-stage-banner`                    | empty `<div>`               | Filled with the dismissible stage banner; hidden when stable         |
-| `data-gs-feedback-link`                   | `<a>`                       | Gets the feedback URL; hidden when none or stable                    |
-| `data-gs-dismissible="key"`               | banner/alert                | Remembers dismissal for the session                                  |
-| `data-gs-dismiss`                         | button inside it            | Dismisses the banner                                                 |
-| `data-gs-logo`                            | `<img>`                     | Swaps to `name.dark.svg` in dark mode, falls back if missing         |
-| `data-gs-logo-dark="url\|none"`           | `<img data-gs-logo>`        | Explicit dark file, or no swap                                       |
-| `data-gs-icon="lucide:house"`             | `<i>` / `<span>`            | Replaced with the icon (`set:name`)                                  |
-| `data-gs-icon-label="Home"`               | with `data-gs-icon`         | Makes the icon meaningful (`role="img"`), otherwise decorative       |
-| `data-gs-icons="/icons/"`                 | `<html>`                    | Where icon sprites are served (default `/icons/`)                    |
-| `data-gs-dialog-open="id"`                | button                      | Opens `<dialog id="id">` as a modal                                  |
-| `data-gs-dialog-close["=value"]`          | button in dialog            | Closes it (optional return value)                                    |
-| `data-gs-dialog-static`                   | `<dialog>`                  | Backdrop clicks don't close it                                       |
-| `data-gs-nav-toggle`                      | button with `aria-controls` | Opens/closes the mobile menu                                         |
-| `data-gs-loading`                         | `<form>`                    | Puts the submit button into loading state; blocks double submits     |
-| `data-gs-no-auto-init`                    | `<html>`                    | Stops `facade.js` auto-initialising (call `initFacade()` yourself)   |
+| Attribute                                 | On                          | Does                                                                                                         |
+| ----------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `data-theme="light\|dark"`                | `<html>`                    | Active theme (set by theme-init; don't set by hand)                                                          |
+| `data-gs-theme-choice`                    | `<html>`                    | The user's choice incl. `system` (set by theme-init)                                                         |
+| `data-gs-scheme`                          | `<meta name="theme-color">` | `light` / `dark`: which scheme the meta colours; `theme.ts` points its `media` at the user's explicit choice |
+| `data-gs-theme-toggle`                    | `<button>`                  | Cycles Light → Dark → System; keeps its `aria-label` current                                                 |
+| `data-gs-theme-set="light\|dark\|system"` | `<button>`                  | Sets a theme; `aria-pressed` reflects it                                                                     |
+| `data-gs-stage="beta"`                    | `<html>`                    | Product stage (`alpha`, `beta`, `early-access`, `preview`, `stable`)                                         |
+| `data-gs-feedback-url="…"`                | `<html>`                    | URL for "Send feedback" (http(s), mailto or relative only)                                                   |
+| `data-gs-stage-badge`                     | empty `<span>`              | Filled with the stage badge; hidden when stable                                                              |
+| `data-gs-stage-banner`                    | empty `<div>`               | Filled with the dismissible stage banner; hidden when stable                                                 |
+| `data-gs-feedback-link`                   | `<a>`                       | Gets the feedback URL; hidden when none or stable                                                            |
+| `data-gs-dismissible="key"`               | banner/alert                | Remembers dismissal for the session                                                                          |
+| `data-gs-dismiss`                         | button inside it            | Dismisses the banner                                                                                         |
+| `data-gs-logo`                            | `<img>`                     | Swaps to `name.dark.svg` in dark mode, falls back if missing                                                 |
+| `data-gs-logo-dark="url\|none"`           | `<img data-gs-logo>`        | Explicit dark file, or no swap                                                                               |
+| `data-gs-icon="lucide:house"`             | `<i>` / `<span>`            | Replaced with the icon (`set:name`)                                                                          |
+| `data-gs-icon-label="Home"`               | with `data-gs-icon`         | Makes the icon meaningful (`role="img"`), otherwise decorative                                               |
+| `data-gs-icons="/icons/"`                 | `<html>`                    | Where icon sprites are served (default `/icons/`)                                                            |
+| `data-gs-dialog-open="id"`                | button                      | Opens `<dialog id="id">` as a modal                                                                          |
+| `data-gs-dialog-close["=value"]`          | button in dialog            | Closes it (optional return value)                                                                            |
+| `data-gs-dialog-static`                   | `<dialog>`                  | Backdrop clicks don't close it                                                                               |
+| `data-gs-nav-toggle`                      | button with `aria-controls` | Opens/closes the mobile menu                                                                                 |
+| `data-gs-loading`                         | `<form>`                    | Puts the submit button into loading state; blocks double submits                                             |
+| `data-gs-no-auto-init`                    | `<html>`                    | Stops `facade.js` auto-initialising (call `initFacade()` yourself)                                           |
 
 Icon sets: `lucide`, `ph` (regular), `ph-thin`, `ph-light`, `ph-bold`, `ph-fill`, `ph-duotone`.
 
@@ -156,16 +157,18 @@ import { setTheme, toast, createIcon } from '@gracesoft-dev/facade/facade.js';
 
 ### Theme
 
-| Function / constant                               | Description                                                           |
-| ------------------------------------------------- | --------------------------------------------------------------------- |
-| `getThemeChoice(): 'light' \| 'dark' \| 'system'` | The user's saved choice (default `system`)                            |
-| `resolveTheme(choice?): 'light' \| 'dark'`        | The theme actually in effect (system resolved against the OS)         |
-| `setTheme(choice): Theme`                         | Save and apply a choice; announces it to screen readers               |
-| `cycleTheme(): ThemeChoice`                       | Light → Dark → System → Light                                         |
-| `applyTheme(choice?): Theme`                      | Apply without saving                                                  |
-| `initTheme()`                                     | Wires toggles, live OS changes and cross-tab sync                     |
-| `THEME_STORAGE_KEY`                               | `'gs-theme'`                                                          |
-| `THEME_EVENT`                                     | `'gs:themechange'` (event on `document`, `detail: { choice, theme }`) |
+| Function / constant                               | Description                                                                                |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `getThemeChoice(): 'light' \| 'dark' \| 'system'` | The user's saved choice (default `system`)                                                 |
+| `resolveTheme(choice?): 'light' \| 'dark'`        | The theme actually in effect (system resolved against the OS)                              |
+| `setTheme(choice): Theme`                         | Save and apply a choice; announces it to screen readers                                    |
+| `cycleTheme(): ThemeChoice`                       | Light → Dark → System → Light                                                              |
+| `applyTheme(choice?): Theme`                      | Apply without saving                                                                       |
+| `initTheme()`                                     | Wires toggles, live OS changes and cross-tab sync                                          |
+| `THEME_STORAGE_KEY`                               | `'gs-theme'`                                                                               |
+| `THEME_EVENT`                                     | `'gs:themechange'` (event on `document`, `detail: { choice, theme }`)                      |
+| `THEME_CHANGE_EVENT`                              | `'facade:theme-change'`: 2.x name, fires alongside `gs:themechange` with the same `detail` |
+| `LEGACY_THEME_STORAGE_KEY`                        | `'facade:theme'` (the static site's key): read once, moved to `gs-theme`                   |
 
 ### Icons
 
@@ -398,13 +401,13 @@ Config (`config/facade.php`): `stage` (`GRACESOFT_STAGE`), `feedback_url` (`GRAC
 
 ## Storage, events and CSP
 
-| Item                  | Value                                                                                                                                 |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `localStorage`        | `gs-theme` (`light` / `dark`; absent = system)                                                                                        |
-| `sessionStorage`      | `gs-dismissed:<key>` for dismissed banners                                                                                            |
-| `localStorage` (2.x)  | `facade:dismissed` (JSON list) for `dismissible` with `data-remember`                                                                 |
-| Cookies               | None                                                                                                                                  |
-| Events                | `gs:themechange` on `document` (`detail: { choice, theme }`); 2.x `facade:*` from components; `facade:ready` on `document` after init |
-| Network               | Same-origin only (fonts, icon sprites); no third-party requests                                                                       |
-| CSP                   | Works with `default-src 'self'`; allow `theme-init.js` by nonce or by the hash in `theme-init.json`                                   |
-| Environment variables | `GRACESOFT_STAGE`, `GRACESOFT_FEEDBACK_URL`                                                                                           |
+| Item                  | Value                                                                                                                                                           |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `localStorage`        | `gs-theme` (`light` / `dark`; absent = system)                                                                                                                  |
+| `sessionStorage`      | `gs-dismissed:<key>` for dismissed banners                                                                                                                      |
+| `localStorage` (2.x)  | `facade:dismissed` (JSON list) for `dismissible` with `data-remember`                                                                                           |
+| Cookies               | None                                                                                                                                                            |
+| Events                | `gs:themechange` and `facade:theme-change` on `document` (`detail: { choice, theme }`); 2.x `facade:*` from components; `facade:ready` on `document` after init |
+| Network               | Same-origin only (fonts, icon sprites); no third-party requests                                                                                                 |
+| CSP                   | Works with `default-src 'self'`; allow `theme-init.js` by nonce or by the hash in `theme-init.json`                                                             |
+| Environment variables | `GRACESOFT_STAGE`, `GRACESOFT_FEEDBACK_URL`                                                                                                                     |

@@ -291,15 +291,15 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 **Exit criteria:** every row ☑; each passes the component matrix in the test checklist; every v1 class in the migration map either renders through its alias or is documented as removed.
 
-## V2-M8 — Brand, theme & stages ☐
+## V2-M8 — Brand, theme & stages ◐ _(theme done; stage/brand restyle gated on paper: static M1)_
 
-- [ ] `theme-init.ts` reads `gs-theme` (fallback `facade:theme`), sets `data-theme` before paint; regenerate `theme-init.json` (`script`, `sha256`, `csp`).
-- [ ] Theme switcher (static fieldset UI) emits `facade:theme-change`; cross-tab sync and live OS updates kept from v1.
-- [ ] `theme-color` meta for both schemes (server helper + docs).
+- [x] `theme-init.ts` reads `gs-theme` (fallback `facade:theme`), sets `data-theme` before paint; regenerate `theme-init.json` (`script`, `sha256`, `csp`).
+- [x] Theme switcher (static fieldset UI) emits `facade:theme-change`; cross-tab sync and live OS updates kept from v1. _(switcher emits `facade:themechange`; `theme.ts` fires `facade:theme-change` + `gs:themechange`)_
+- [x] `theme-color` meta for both schemes (server helper + docs). _(`headTags` + `<x-gs::head>`; follows an explicit choice)_
 - [ ] Brand assets: v1 `brand/` convention kept (V2-D11); `data-theme-logo` / `.dark` swap works with `light-dark()` and per-region themes.
-- [ ] `facade brand` unchanged; restyle the playground brand page.
+- [x] `facade brand` unchanged; restyle the playground brand page.
 - [ ] Stage badge, banner and feedback link restyled in paper; `stable` still renders nothing.
-- [ ] Decide on `facade seo` (open question); if yes, port `tools/seo.mjs` as a CLI command that reads the product's own config.
+- [x] Decide on `facade seo` (open question); if yes, port `tools/seo.mjs` as a CLI command that reads the product's own config. _(not in 2.0: product-specific; revisit after the pilot)_
 
 **Exit criteria:** no theme flash in all three states under nonce and hash CSPs; brand and stage behaviour identical to v1 apart from the look.
 
