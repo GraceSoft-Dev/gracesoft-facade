@@ -108,7 +108,7 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 | V2-M6 JS runtime | static components JS (done) | ✅ |
 | V2-M7 Components | static M6 + M7 (per component) | ◐ header/menu/footer/breadcrumb only |
 | V2-M8 Brand, theme, stages | static M7 theme switcher | ◐ |
-| V2-M9 Playground & templates | static M8 | ☐ |
+| V2-M9 Playground & templates | static M8 | ◐ |
 | V2-M10 Adapters & tooling | V2-M7 | ◐ `facade check`/`migrate` scaffolding |
 | V2-M11 Docs & AI rules | V2-M7 | ◐ skeleton |
 | V2-M12 Release & pilot | everything | ☐ |
@@ -232,7 +232,7 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 **Exit criteria:** no unlayered rules in `dist/`; a Tailwind v4 page with the bridge shows no reset fight and utilities override components; a policy page reads and prints cleanly.
 
-## V2-M6 — JS runtime ◐ _(runtime done; "identical in the V2 playground" closes with M9)_
+## V2-M6 — JS runtime ✅ _(V2 playground parity: static's pages run on Facade's runtime, M9)_
 
 **Goal:** one TypeScript runtime with static's behaviour and v1's guarantees.
 
@@ -303,16 +303,16 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 **Exit criteria:** no theme flash in all three states under nonce and hash CSPs; brand and stage behaviour identical to v1 apart from the look.
 
-## V2-M9 — Playground, templates & tests ☐ _(templates gated: static M8)_
+## V2-M9 — Playground, templates & tests ◐ _(static page set + suites done; templates gated: static M8)_
 
-- [ ] Replace the playground page set with static's: `elements/*` (9 pages), `components/*`, `layout/menu`, `layout/footer`, plus v1 pages for brand, icons, theme, tokens-only.
+- [x] Replace the playground page set with static's: `elements/*` (9 pages), `components/*`, `layout/menu`, `layout/footer`, plus v1 pages for brand, icons, theme, tokens-only.
 - [ ] Controls: theme, **register**, **density**, **direction (LTR/RTL)**, stage, accent picker.
 - [ ] Showcase templates: marketing landing (expressive), policy page (editorial), admin dashboard (quiet, compact), auth pages, 404/500.
 - [ ] Port `tools/audit.js` into the playground (dev-only).
 - [ ] Playwright: regenerate visual baselines (win32 + linux) for theme × register on every page; density snapshots on components and tables.
 - [ ] **Parity diff:** screenshot each static page (from the tag) and its V2 page; flag pixel diff above threshold.
 - [ ] axe on every page × theme × register; forced-colours and print-media snapshots for key pages.
-- [ ] `pages.ts` updated so every new page is in the a11y, security and visual suites automatically.
+- [x] `pages.ts` updated so every new page is in the a11y, security and visual suites automatically. _(via `pages.json`)_
 - [ ] Deploy the playground (carried over from v1 M6; `pnpm build:site` + `pages.yml`).
 
 **Exit criteria:** CI fails on visual regressions, a11y violations, CSP violations or third-party requests on any page in any mode.

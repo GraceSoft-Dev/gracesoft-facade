@@ -13,6 +13,7 @@ export default tseslint.config(
       'examples/**/dist/**',
       'adapters/**/vendor/**',
       'vendor/**',
+      'playground/v2/**',
     ],
   },
   js.configs.recommended,

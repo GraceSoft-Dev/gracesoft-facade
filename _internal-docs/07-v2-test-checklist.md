@@ -281,11 +281,11 @@ Element-specific:
 
 ## 14. Security & privacy
 
-- [ ] 🤖 No third-party requests of any kind on any page (icons included)
-- [ ] 🤖 Playground under `default-src 'self'` (plus documented `img-src data:` if grain uses a data-URI): zero CSP violations
-- [ ] 🤖 No cookies; storage limited to `gs-theme` (localStorage) and banner dismissal (sessionStorage)
+- [x] 🤖 No third-party requests of any kind on any page (icons included) _(security.spec.ts on all 56 pages, the 33 V2 pages included)_
+- [x] 🤖 Playground under `default-src 'self'` (plus documented `img-src data:` if grain uses a data-URI): zero CSP violations _(scripts/serve.mjs CSP; V2 demos moved out of inline scripts)_
+- [x] 🤖 No cookies; storage limited to `gs-theme` (localStorage) and banner dismissal (sessionStorage) _(security.spec.ts)_
 - [ ] 🤖 `pnpm audit`: no high/critical in runtime dependencies
-- [ ] No inline scripts beyond the hashed/nonced `theme-init.js`
+- [x] No inline scripts beyond the hashed/nonced `theme-init.js` _(port-playground.mjs extracts static's inline demos; any left would be a CSP violation)_
 
 ## 15. Backward compatibility & migration
 

@@ -15,7 +15,7 @@ Running log of the V2 revamp against [`_internal-docs/06-v2-milestones.md`](../_
 | V2-M6 JS runtime                           | ✅ Done (V2 playground parity checked in M9)                             |
 | V2-M7 Components                           | ◐ Header, menu, footer, breadcrumb ported; the rest gated (static M6–M7) |
 | V2-M8 Brand, theme & stages                | ◐ Theme done; stage/brand look gated (static M1)                         |
-| V2-M9 Playground, templates & tests        | ☐                                                                        |
+| V2-M9 Playground, templates & tests        | ◐ Static page set on Facade + suites done; controls/templates pending    |
 | V2-M10 Adapters & tooling                  | ◐ `facade migrate` done                                                  |
 | V2-M11 Docs & AI rules                     | ☐                                                                        |
 | V2-M12 Prerelease, pilot & 2.0.0           | ☐                                                                        |
@@ -25,7 +25,7 @@ Running log of the V2 revamp against [`_internal-docs/06-v2-milestones.md`](../_
 1. **Confirm the defaults taken for open decisions** (see "Decisions taken" below): V2-D3 token prefix kept, `error` replaces `danger`, all `gs-*` classes aliased.
 2. **Protect the `v1` branch** on GitHub (Settings → Branches). It was pushed from `1.0.0` (`5aae85d`).
 3. **Static backlog (V2-D1):** add badge, empty state, pricing table, stage badge/banner and page shell to gracesoft-facade-static so they are designed there before Facade restyles them (M7).
-4. **Feed back to static:** `--text-button-*` is read but never defined; links inside text need an underline (WCAG 1.4.1); `--border*` / `--focus-ring` names collide with Facade 1.x tokens.
+4. **Feed back to static:** `--text-button-*` is read but never defined; links inside text need an underline (WCAG 1.4.1); `--border*` / `--focus-ring` names collide with Facade 1.x tokens; the reflow and target-size gaps in the V2-M9 table below.
 
 ---
 
@@ -129,6 +129,36 @@ Layers, reset, element styles and the bridge are done. Prose, legal kit, print a
 
 - Static's toast/stepper/form/footer demo copy uses an em dash ("Demo — nothing was sent"); Facade's ports use a colon.
 - 2.x components are behaviour only until M7 styles them (static ships styles for the header, menu, theme switcher, footer and breadcrumb only).
+
+## V2-M9 (part) — 2.x playground (2026-12-05)
+
+**Built**
+
+- `scripts/port-playground.mjs` builds `/playground/v2/` from static's 33 pages (`index`, `elements/*`, `components/*`, `layout/*`), run by `playground-assets.mjs` (output gitignored). Each page runs on Facade's `dist/` (`facade.css`, `utilities.css`, `facade.js`, nonce'd theme-init) under the playground's strict CSP:
+  - static's SEO block, favicon and entry points are replaced; `<style>` and `style=""` dropped;
+  - inline demo modules move to `<page>.demo-N.js`, their imports pointed at Facade's component chunks (`toast` → `showToast`); inline handlers (`oninput=`) move to `<page>.handlers.js`;
+  - `<object>` shows its fallback, `<embed>` says CSP blocks it, the import-map demo is dropped;
+  - binaries the text snapshot lacks (audio, video, AVIF/WebP, the deliberately broken image) are not requested (`data-v2-missing-src`); `og.png` / `logo-s.png` come from Facade's brand set;
+  - bare demo tables get static's own scroll region (`role="region" tabindex="0" data-table-scroll`).
+- `playground/v2.js` registers static's `navigation.js` menus (hrefs rebased) with `registerMenu()`, then starts Facade: static's header, menu, footer and theme switcher run on Facade's runtime (M6 parity).
+- All 33 pages are in `pages.json`, so the a11y (axe, both themes), security (CSP, third-party, cookies, storage), responsive (320/1440px) and visual suites cover them automatically. Visual baselines for the V2 pages are above the fold (static owns their content; full-page was 21 MB and timed out on Linux).
+- Tests: `tests/unit/port-playground.test.ts` (head swap, CSP-clean output, demo/handler extraction, URL rebasing, missing assets, table regions).
+
+**Gaps in static closed in Facade** (feed back; each rule is Facade-only and named for its WCAG criterion)
+
+| Where                 | Gap                                                                                        | Facade rule                                               |
+| --------------------- | ------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| `src/base/facade.css` | Links in text underlined only on hover (1.4.1)                                             | Unclassed links keep their underline outside nav/chrome   |
+| `src/base/facade.css` | File inputs, `<textarea cols>`, `<iframe width>`, `<pre>` widen the page at 320px (1.4.10) | `max-inline-size: 100%` on controls/embeds; `pre` scrolls |
+| `static-gaps.css`     | Split-menu toggle 15px wide (2.5.8)                                                        | `min-inline-size: var(--gs-target-min)`                   |
+| `static-gaps.css`     | Footer newsletter overflows its column at 1024px (static itself: 80px) (1.4.10)            | `minmax(0, 1fr)` tracks                                   |
+| `static-gaps.css`     | `[data-table-scroll]` used in markup but has no CSS (1.4.10)                               | `overflow-x: auto; position: relative`                    |
+
+**Still to do in M9**
+
+- Controls (register, density, direction, stage, accent) and showcase templates: gated on static M3/M8.
+- Parity diff (static page vs V2 page): needs static's binary assets and fonts, which the text snapshot doesn't carry.
+- Port `tools/audit.js`; forced-colours and print snapshots; deploy the playground.
 
 ## V2-M10 (part) — `facade migrate` (2026-12-05)
 

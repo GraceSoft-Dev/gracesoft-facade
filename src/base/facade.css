@@ -5,15 +5,29 @@
  */
 
 /*
- * WCAG 1.4.1 (axe link-in-text-block): static underlines links only on hover. A link inside
- * running text must not rely on colour alone, so prose links keep their underline. Navigation,
- * site chrome and classed links (buttons, cards) keep static's look.
+ * WCAG 1.4.1 (axe link-in-text-block): static underlines links only on hover. A link must not
+ * rely on colour alone, so unclassed links keep their underline wherever they sit (paragraphs,
+ * lists, headings, <address>, tables, …). Navigation and site chrome, where position already says
+ * "this is a link", and classed links (buttons, cards) keep static's look.
  */
-:where(p, li, dd, td, th, blockquote, figcaption, small, label, [role='alert'], [role='status'])
-  :where(a:not([class])) {
+:where(a:not([class])) {
   text-decoration: underline;
 }
 
-:where(nav, [data-site-header], [data-site-footer], [data-breadcrumb]) :where(a) {
+:where(nav, [data-site-header], [data-site-footer], [data-breadcrumb], [data-menu-panel])
+  :where(a) {
   text-decoration: none;
+}
+
+/*
+ * WCAG 1.4.10 reflow (320px): controls and embeds with an intrinsic or attribute width (file
+ * inputs, <textarea cols>, <iframe width="600">) never outgrow their container, and preformatted
+ * text scrolls inside itself instead of widening the page.
+ */
+:where(input, select, textarea, iframe, video) {
+  max-inline-size: 100%;
+}
+
+:where(pre) {
+  overflow-x: auto;
 }

@@ -17,6 +17,7 @@
 @import './theme-switcher.css';
 @import './site-footer.css';
 @import './breadcrumb.css';
+@import './static-gaps.css';
 
 /* 1.x gs-* aliases (deprecated) */
 @import './utilities.css';

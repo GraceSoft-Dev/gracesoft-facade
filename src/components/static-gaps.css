@@ -1,0 +1,32 @@
+/*
+ * GraceSoft Facade: Facade-only fixes on top of the components ported from
+ * gracesoft-facade-static (site header, menu, theme switcher, footer, breadcrumb). Each closes an
+ * accessibility gap in static; feed back and drop when static fixes it.
+ */
+
+/* WCAG 2.5.8 target size: the split-menu toggle beside a link is an icon only (15px wide). */
+:where([data-menu-split] > [data-menu-trigger]) {
+  min-inline-size: var(--gs-target-min);
+  justify-content: center;
+}
+
+/*
+ * WCAG 1.4.10 reflow: the footer newsletter's grids use an auto track, which sizes to the email
+ * input's intrinsic width (~250px + button) and overflows its 1fr column at 1024px. A shrinkable
+ * track lets the input's own min-inline-size: 0 take effect.
+ */
+:where(footer[data-site-footer] :is([data-footer-newsletter], form[data-newsletter])) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/*
+ * WCAG 1.4.10 reflow: static's markup wraps wide tables in
+ * <div role="region" tabindex="0" aria-labelledby="…" data-table-scroll> but ships no rule for
+ * it. The region scrolls sideways; tabindex lets keyboard users scroll it. position: relative
+ * keeps absolutely positioned content (visually-hidden sort hints) inside the clip.
+ */
+:where([data-table-scroll]) {
+  position: relative;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}

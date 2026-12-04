@@ -7,6 +7,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { themeToggleHTML } from '../dist/server.js';
 import { generateBrand } from './brand.mjs';
+import { port as portV2 } from './port-playground.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const pg = (...p) => join(root, 'playground', ...p);
@@ -179,5 +180,7 @@ export const PLAYGROUND_PAGES = [
   '/playground/guide/',
   '/playground/reports/lighthouse-mobile.html',
   '/playground/reports/lighthouse-desktop.html',
+  // 2.x playground: gracesoft-facade-static's page set on Facade (V2-M9).
+  ...portV2(),
 ];
 writeFileSync(pg('pages.json'), JSON.stringify(PLAYGROUND_PAGES, null, 2) + '\n');
