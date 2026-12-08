@@ -864,6 +864,10 @@
 .color-info-border { color: var(--color-info-border); }
 .color-info-fill { color: var(--color-info-fill); }
 .color-on-info { color: var(--color-on-info); }
+.color-card-yellow { color: var(--color-card-yellow); }
+.color-card-pink { color: var(--color-card-pink); }
+.color-card-blue { color: var(--color-card-blue); }
+.color-card-green { color: var(--color-card-green); }
 .bg { background-color: var(--color-bg); }
 .bg-alt { background-color: var(--color-bg-alt); }
 .bg-surface { background-color: var(--color-surface); }
@@ -908,6 +912,10 @@
 .bg-info-border { background-color: var(--color-info-border); }
 .bg-info-fill { background-color: var(--color-info-fill); }
 .bg-on-info { background-color: var(--color-on-info); }
+.bg-card-yellow { background-color: var(--color-card-yellow); }
+.bg-card-pink { background-color: var(--color-card-pink); }
+.bg-card-blue { background-color: var(--color-card-blue); }
+.bg-card-green { background-color: var(--color-card-green); }
 .border-bg { border: var(--border-width-thin) solid var(--color-bg); }
 .border-bg-alt { border: var(--border-width-thin) solid var(--color-bg-alt); }
 .border-surface { border: var(--border-width-thin) solid var(--color-surface); }
@@ -952,4 +960,8 @@
 .border-info-border { border: var(--border-width-thin) solid var(--color-info-border); }
 .border-info-fill { border: var(--border-width-thin) solid var(--color-info-fill); }
 .border-on-info { border: var(--border-width-thin) solid var(--color-on-info); }
+.border-card-yellow { border: var(--border-width-thin) solid var(--color-card-yellow); }
+.border-card-pink { border: var(--border-width-thin) solid var(--color-card-pink); }
+.border-card-blue { border: var(--border-width-thin) solid var(--color-card-blue); }
+.border-card-green { border: var(--border-width-thin) solid var(--color-card-green); }
 .border-thick { border-width: var(--border-width-thick); }

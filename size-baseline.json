@@ -1,35 +1,35 @@
 {
   "tokens.css": {
-    "raw": 23736,
-    "gzip": 4557
+    "raw": 24101,
+    "gzip": 4607
   },
   "fonts.css": {
     "raw": 5145,
     "gzip": 670
   },
   "components.css": {
-    "raw": 71067,
-    "gzip": 9931
+    "raw": 84750,
+    "gzip": 11406
   },
   "facade.css": {
-    "raw": 99675,
-    "gzip": 14720
+    "raw": 113723,
+    "gzip": 16251
   },
   "tailwind-theme.css": {
-    "raw": 11692,
-    "gzip": 2494
+    "raw": 11921,
+    "gzip": 2545
   },
   "facade.js": {
-    "raw": 16157,
-    "gzip": 5813
+    "raw": 16201,
+    "gzip": 5822
   },
   "theme-init.js": {
     "raw": 479,
     "gzip": 257
   },
   "server.js": {
-    "raw": 3985,
-    "gzip": 1720
+    "raw": 4148,
+    "gzip": 1799
   },
   "components/accordion.js": {
     "raw": 2732,
@@ -62,6 +62,10 @@
   "components/form-validation.js": {
     "raw": 4704,
     "gzip": 1809
+  },
+  "components/kanban.js": {
+    "raw": 11419,
+    "gzip": 3649
   },
   "components/menu.js": {
     "raw": 11831,

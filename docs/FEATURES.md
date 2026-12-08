@@ -230,29 +230,30 @@ import { setTheme, toast, createIcon } from '@gracesoft-dev/facade/facade.js';
 Ported from the static design. Each loads its own chunk (`dist/components/<name>.js`) when a
 page first uses it; content added later is initialised, and removed content is torn down.
 
-| Component         | Markup hook                                                                          | Events (`facade:*`, bubbling, cancelable)             |
-| ----------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------- |
-| `accordion`       | `[data-accordion-trigger]`, `[data-accordion-panel]`                                 | `accordion-toggle`                                    |
-| `carousel`        | `[data-carousel-track]`, `-slide`, `-prev`, `-next`, `-dots`, `-play`                | `slide-change`                                        |
-| `combobox`        | `[data-combobox-input]`, `-listbox`, `-toggle`, `-value`, `-status`                  | `combobox-change`                                     |
-| `disclosure`      | button with `aria-controls`                                                          | `disclosure-toggle`                                   |
-| `dismissible`     | `[data-dismiss]`; `data-remember`                                                    | `dismiss`                                             |
-| `dropdown`        | `[data-dropdown-trigger]`, `[data-dropdown-menu]`                                    | `dropdown-open`, `dropdown-close`, `dropdown-select`  |
-| `footer`          | `[data-footer-group]`, `-year`, `-locale`, `[data-newsletter]`, `[data-back-to-top]` | `footer-subscribe`, `locale-change`                   |
-| `form-validation` | `[data-field]`, `[data-error]`, `[data-error-summary]`, `data-msg-*`, `data-match`   | `form-invalid`, `form-valid`                          |
-| `menu`            | `[data-menu-list]`, `-item`, `-trigger`, `-panel`, `-toggle`; `data-config`          | `menu-open`, `menu-close`, `menu-mode`, `menu-mobile` |
-| `modal`           | `<dialog>`; `[data-modal-open]`, `[data-modal-close]`                                | `modal-open`, `modal-close`                           |
-| `sortable-table`  | `<table>`; `data-sort-type`, `data-sort-value`, `data-sort="false"`                  | `table-sort`                                          |
-| `stepper`         | `<form>`; `[data-stepper-step]`, `-goto`, `-prev`, `-next`, `-submit`                | `step-change`, `stepper-submit`                       |
-| `tabs`            | `[role=tablist]`, `[role=tab]`, `[role=tabpanel]`                                    | `tab-change`                                          |
-| `theme-switcher`  | radios `system` / `light` / `dark`                                                   | `themechange` (plus `gs:themechange`)                 |
-| `toaster`         | region; `[data-toast]` triggers                                                      | `toast-show`, `toast-dismiss`                         |
-| `tooltip`         | `data-tooltip` or `aria-describedby`                                                 | none                                                  |
-| `tree-view`       | `[role=tree]`, `[role=treeitem]`, `[role=group]`                                     | `tree-select`, `tree-toggle`                          |
+| Component         | Markup hook                                                                                                      | Events (`facade:*`, bubbling, cancelable)                                                      |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `accordion`       | `[data-accordion-trigger]`, `[data-accordion-panel]`                                                             | `accordion-toggle`                                                                             |
+| `carousel`        | `[data-carousel-track]`, `-slide`, `-prev`, `-next`, `-dots`, `-play`                                            | `slide-change`                                                                                 |
+| `combobox`        | `[data-combobox-input]`, `-listbox`, `-toggle`, `-value`, `-status`                                              | `combobox-change`                                                                              |
+| `disclosure`      | button with `aria-controls`                                                                                      | `disclosure-toggle`                                                                            |
+| `dismissible`     | `[data-dismiss]`; `data-remember`                                                                                | `dismiss`                                                                                      |
+| `dropdown`        | `[data-dropdown-trigger]`, `[data-dropdown-menu]`                                                                | `dropdown-open`, `dropdown-close`, `dropdown-select`                                           |
+| `footer`          | `[data-footer-group]`, `-year`, `-locale`, `[data-newsletter]`, `[data-back-to-top]`                             | `footer-subscribe`, `locale-change`                                                            |
+| `form-validation` | `[data-field]`, `[data-error]`, `[data-error-summary]`, `data-msg-*`, `data-match`                               | `form-invalid`, `form-valid`                                                                   |
+| `kanban`          | `[data-kanban-columns]`, `-column`, `-cards`, `-card`, `-title`, `-grip`, `-add`, `-add-column`; `data-readonly` | `kanban-move`, `kanban-add`, `kanban-column-add`, `kanban-column-move`, `kanban-column-remove` |
+| `menu`            | `[data-menu-list]`, `-item`, `-trigger`, `-panel`, `-toggle`; `data-config`                                      | `menu-open`, `menu-close`, `menu-mode`, `menu-mobile`                                          |
+| `modal`           | `<dialog>`; `[data-modal-open]`, `[data-modal-close]`                                                            | `modal-open`, `modal-close`                                                                    |
+| `sortable-table`  | `<table>`; `data-sort-type`, `data-sort-value`, `data-sort="false"`                                              | `table-sort`                                                                                   |
+| `stepper`         | `<form>`; `[data-stepper-step]`, `-goto`, `-prev`, `-next`, `-submit`                                            | `step-change`, `stepper-submit`                                                                |
+| `tabs`            | `[role=tablist]`, `[role=tab]`, `[role=tabpanel]`                                                                | `tab-change`                                                                                   |
+| `theme-switcher`  | radios `system` / `light` / `dark`                                                                               | `themechange` (plus `gs:themechange`)                                                          |
+| `toaster`         | region; `[data-toast]` triggers                                                                                  | `toast-show`, `toast-dismiss`                                                                  |
+| `tooltip`         | `data-tooltip` or `aria-describedby`                                                                             | none                                                                                           |
+| `tree-view`       | `[role=tree]`, `[role=treeitem]`, `[role=group]`                                                                 | `tree-select`, `tree-toggle`                                                                   |
 
 | Function / constant                                             | Description                                                                  |
 | --------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `COMPONENTS`                                                    | Names of the 17 shipped components                                           |
+| `COMPONENTS`                                                    | Names of the 18 shipped components                                           |
 | `initComponents(root?): Promise<void>`                          | Initialise every `[data-component]` under `root` (idempotent)                |
 | `watchComponents(root?): () => void`                            | Initialise now and as content is added; tear down removed content            |
 | `destroyComponents(root?)`                                      | Tear down instances whose element left the document (`destroy()` if present) |

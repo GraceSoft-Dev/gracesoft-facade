@@ -286,6 +286,12 @@
   --gs-color-info-fill: light-dark(var(--gs-color-blue-700), var(--gs-color-blue-400));
   --gs-color-on-info: light-dark(var(--gs-color-white), var(--gs-color-black-950)); /* 6.7 | 8.3 */
 
+  /* Card colours (kanban cards): pair with --gs-color-text. */
+  --gs-color-card-yellow: light-dark(var(--gs-color-amber-200), var(--gs-color-amber-900));
+  --gs-color-card-pink: light-dark(var(--gs-color-red-200), var(--gs-color-red-900));
+  --gs-color-card-blue: light-dark(var(--gs-color-blue-200), var(--gs-color-blue-900));
+  --gs-color-card-green: light-dark(var(--gs-color-green-200), var(--gs-color-green-900));
+
   /*
    * Known gap (from static, pending static M1 / D6): the Purple 600 button fill is 2.1:1
    * against the dark background (Black 950). Its label passes, but WCAG 1.4.11 asks for 3:1

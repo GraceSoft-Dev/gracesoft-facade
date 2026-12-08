@@ -24,6 +24,7 @@ const modules: Record<string, ComponentLoader> = {
   dropdown: () => import('../components/dropdown'),
   footer: () => import('../components/footer'),
   'form-validation': () => import('../components/form-validation'),
+  kanban: () => import('../components/kanban'),
   menu: () => import('../components/menu'),
   modal: () => import('../components/modal'),
   'sortable-table': () => import('../components/sortable-table'),

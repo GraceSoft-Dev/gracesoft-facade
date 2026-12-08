@@ -2,23 +2,23 @@
 
 Running log of the V2 revamp against [`_internal-docs/06-v2-milestones.md`](../_internal-docs/06-v2-milestones.md) (plan) and [`07-v2-test-checklist.md`](../_internal-docs/07-v2-test-checklist.md) (release gate). The 1.x log stays in [`PROGRESS.md`](PROGRESS.md).
 
-**Design source:** `gracesoft-facade-static` at commit `93b0d8e` (2026-12-05, "Imported specs docs."). Every port below is from that commit; a later static change is ported from its own recorded commit.
+**Design source:** `gracesoft-facade-static` at commit `93b0d8e` (2026-12-05, "Imported specs docs."). Every port below is from that commit; a later static change is ported from its own recorded commit (kanban: `01f09ce`).
 
-| Milestone                                  | Status                                                                   |
-| ------------------------------------------ | ------------------------------------------------------------------------ |
-| V2-M0 Prep & API inventory                 | ✅ Done                                                                  |
-| V2-M1 Token architecture                   | ✅ Done                                                                  |
-| V2-M2 Paper colour                         | ⏸ Gated: static M1 not started                                           |
-| V2-M3 Surfaces, elevation, texture         | ⏸ Gated: static M2 not started                                           |
-| V2-M4 Registers & density                  | ⏸ Gated: static M3 not started                                           |
-| V2-M5 Base, prose, layers, Tailwind bridge | ◐ Layers + bridge done; prose gated (static M4)                          |
-| V2-M6 JS runtime                           | ✅ Done (V2 playground parity checked in M9)                             |
-| V2-M7 Components                           | ◐ Header, menu, footer, breadcrumb ported; the rest gated (static M6–M7) |
-| V2-M8 Brand, theme & stages                | ◐ Theme done; stage/brand look gated (static M1)                         |
-| V2-M9 Playground, templates & tests        | ◐ Static page set on Facade + suites done; controls/templates pending    |
-| V2-M10 Adapters & tooling                  | ◐ migrate, check rules, drift test done; Blade components gated (M7)     |
-| V2-M11 Docs & AI rules                     | ◐ AI rules, migration guide, setup docs done; BRAND.md gated (static M1) |
-| V2-M12 Prerelease, pilot & 2.0.0           | ☐                                                                        |
+| Milestone                                  | Status                                                                           |
+| ------------------------------------------ | -------------------------------------------------------------------------------- |
+| V2-M0 Prep & API inventory                 | ✅ Done                                                                          |
+| V2-M1 Token architecture                   | ✅ Done                                                                          |
+| V2-M2 Paper colour                         | ⏸ Gated: static M1 not started                                                   |
+| V2-M3 Surfaces, elevation, texture         | ⏸ Gated: static M2 not started                                                   |
+| V2-M4 Registers & density                  | ⏸ Gated: static M3 not started                                                   |
+| V2-M5 Base, prose, layers, Tailwind bridge | ◐ Layers + bridge done; prose gated (static M4)                                  |
+| V2-M6 JS runtime                           | ✅ Done (V2 playground parity checked in M9)                                     |
+| V2-M7 Components                           | ◐ Header, menu, footer, breadcrumb, kanban ported; the rest gated (static M6–M7) |
+| V2-M8 Brand, theme & stages                | ◐ Theme done; stage/brand look gated (static M1)                                 |
+| V2-M9 Playground, templates & tests        | ◐ Static page set on Facade + suites done; controls/templates pending            |
+| V2-M10 Adapters & tooling                  | ◐ migrate, check rules, drift test done; Blade components gated (M7)             |
+| V2-M11 Docs & AI rules                     | ◐ AI rules, migration guide, setup docs done; BRAND.md gated (static M1)         |
+| V2-M12 Prerelease, pilot & 2.0.0           | ☐                                                                                |
 
 ### What still needs a person
 
@@ -214,3 +214,16 @@ Static has styled only the site header, menu, theme switcher, footer and breadcr
 
 - `facade seo`: not in 2.0. Static's `tools/seo.mjs` reads static's own page list; products have their own routing. Revisit after the pilot.
 - Stage badge/banner and the brand page keep their 1.x look until static designs paper (static M1); behaviour is unchanged.
+
+## V2-M7 (part) — Kanban board (2026-12-08)
+
+**Built**
+
+- Skylight's board, as a product-neutral component. Built in static first (`components/kanban.html`, commit `01f09ce`), then ported: `src/components/kanban.css` (by `port-static.mjs`) and `src/js/components/kanban.ts` (the 18th `data-component`, 3.6 KiB gzip).
+- Carried over: columns with counts, move left/right and delete-when-empty; cards with labels, due date, comment/attachment counts, assignees, colour and done state; quick-add card and column forms; toolbar, presence and the slide-over card panel.
+- Left in Skylight: its feature panels (portal, automations, AI, scorecard, guests) and Livewire wiring.
+- Colour roles `--gs-color-card-{yellow,pink,blue,green}` replace Skylight's raw card fills (contrast-tested in both themes).
+- Added over Skylight: moving without dragging (keyboard, and grip-then-click, WCAG 2.5.7), spoken status. Every change is a cancelable `facade:kanban-*` event.
+- Tests: `runtime.test.ts` (7), `tests/e2e/kanban.spec.ts` (drag, cancel, auto-scroll, keyboard, two clicks, panel, touch); the page joins the a11y, security, responsive and visual suites.
+
+**Still to do:** a Blade component, and moving Skylight onto this one.

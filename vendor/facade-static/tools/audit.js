@@ -45,6 +45,7 @@ export const pages = [
     "components/combobox.html",
     "components/stepper.html",
     "components/sortable-table.html",
+    "components/kanban.html",
     "components/tree-view.html",
     "components/breadcrumb.html",
     "components/pagination.html",

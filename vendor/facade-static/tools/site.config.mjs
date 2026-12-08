@@ -103,6 +103,8 @@ export const pages = [
         description: "Multi-step form wizard with per-step validation, progress navigation and focus management." },
     { path: "components/sortable-table.html", name: "Sortable table",
         description: "Data table with sortable text, number and date columns, aria-sort and announced sort state." },
+    { path: "components/kanban.html", name: "Kanban board",
+        description: "Kanban board with drag and drop, keyboard and click-to-place card moves, quick add, column controls and a card panel." },
     { path: "components/tree-view.html", name: "Tree view",
         description: "Hierarchical tree view with full keyboard support for file explorers and navigation trees." },
     { path: "components/breadcrumb.html", name: "Breadcrumb",

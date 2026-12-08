@@ -82,6 +82,12 @@
   --color-info-fill: var(--gs-color-info-fill);
   --color-on-info: var(--gs-color-on-info);
 
+  /* Card colours (kanban) */
+  --color-card-yellow: var(--gs-color-card-yellow);
+  --color-card-pink: var(--gs-color-card-pink);
+  --color-card-blue: var(--gs-color-card-blue);
+  --color-card-green: var(--gs-color-card-green);
+
   /* 1.x status names (deprecated): {s} was the fill, {s}-text the text colour */
   --color-danger: var(--gs-color-error-fill);
   --color-danger-contrast: var(--gs-color-on-error);

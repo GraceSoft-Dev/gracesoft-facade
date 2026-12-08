@@ -89,6 +89,7 @@ export const menus = {
                             c("Carousel", "carousel", "Rotating slides"),
                             c("Combobox", "combobox", "Searchable select"),
                             c("Stepper", "stepper", "Multi-step form"),
+                            c("Kanban board", "kanban", "Drag cards between columns"),
                             c("Sortable table", "sortable-table", "Click-to-sort columns"),
                         ],
                     },

@@ -40,6 +40,7 @@ const SECTIONS = {
   'Theme switcher': 'src/components/theme-switcher.css',
   'Site footer': 'src/components/site-footer.css',
   Breadcrumb: 'src/components/breadcrumb.css',
+  Kanban: 'src/components/kanban.css',
 };
 
 const ABOUT = {
@@ -54,6 +55,8 @@ const ABOUT = {
   'src/components/site-footer.css':
     'Site footer: <footer data-site-footer> with brand, link groups, newsletter, bottom bar.',
   'src/components/breadcrumb.css': 'Breadcrumb: <nav data-breadcrumb aria-label="Breadcrumb">.',
+  'src/components/kanban.css':
+    'Kanban: <section data-component="kanban">: columns, cards, add forms and the card panel.',
 };
 
 /** Split facade.css on its `/* ─── Title ─── *\/` banners. */

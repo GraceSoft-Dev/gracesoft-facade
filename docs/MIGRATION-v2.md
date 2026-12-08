@@ -25,7 +25,7 @@ the steps.
 ### New, opt-in
 
 - **2.x tokens** with static's names behind the `gs` prefix: `--gs-color-text`, `--gs-space-s`, `--gs-step-0`, `--gs-text-h1-size`, `--gs-radius-m`. See [TOKENS.md](TOKENS.md).
-- **`data-component` runtime**: accordion, carousel, combobox, disclosure, dismissible, dropdown, footer, form-validation, menu, modal, sortable-table, stepper, tabs, theme-switcher, toaster, tooltip, tree-view. Each loads only when a page uses it.
+- **`data-component` runtime**: accordion, carousel, combobox, disclosure, dismissible, dropdown, footer, form-validation, kanban, menu, modal, sortable-table, stepper, tabs, theme-switcher, toaster, tooltip, tree-view. Each loads only when a page uses it.
 - **`data-icon` hosts**: `<span data-icon="mail"></span>` renders from the local sprites.
 - **Facade utilities without Tailwind**: `@gracesoft-dev/facade/utilities.css`.
 - **Head**: a theme-color per colour scheme (`themeColorDark` / `facade.theme_color_dark`) and an optional body-font preload (`fontsUrl` / `facade.fonts_url`).

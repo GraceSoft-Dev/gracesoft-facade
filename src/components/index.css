@@ -2,7 +2,8 @@
  * GraceSoft Facade: components (@layer facade.components).
  *
  * 2.x components, ported from gracesoft-facade-static and styled through data attributes and
- * ARIA state: site header, menu, theme switcher, site footer, breadcrumb.
+ * ARIA state: site header, menu, theme switcher, site footer, breadcrumb,
+ * kanban.
  *
  * 1.x gs-* classes follow: deprecated aliases kept for the whole 2.x line (V2-D4), restyled on
  * 2.x tokens. They are removed in 3.0.
@@ -17,6 +18,7 @@
 @import './theme-switcher.css';
 @import './site-footer.css';
 @import './breadcrumb.css';
+@import './kanban.css';
 @import './static-gaps.css';
 
 /* 1.x gs-* aliases (deprecated) */

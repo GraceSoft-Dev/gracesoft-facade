@@ -271,6 +271,7 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 | Disclosure | static | ☐ | ☐ | — | ☐ |
 | Drawer | static | ☐ | ☐ | — | ☐ |
 | Dropdown | static | ☐ | ☐ | — | ☐ |
+| Kanban board (from Skylight) | static | ◐ styled | ☑ CSS + JS | — | ☐ |
 | Pagination | static | ☐ | ☐ | — | ☐ |
 | Popover | static | ☐ | ☐ | — | ☐ |
 | Stepper | static | ☐ | ☐ | — | ☐ |

@@ -55,7 +55,7 @@ beforeEach(() => {
 afterEach(() => destroyComponents());
 
 describe('registry', () => {
-  it('knows the 17 static components', () => {
+  it('knows the 18 static components', () => {
     expect([...COMPONENTS].sort()).toEqual(
       [
         'accordion',
@@ -66,6 +66,7 @@ describe('registry', () => {
         'dropdown',
         'footer',
         'form-validation',
+        'kanban',
         'menu',
         'modal',
         'sortable-table',
@@ -302,6 +303,139 @@ describe('sortable table', () => {
     buttons[1].click();
     expect(names()).toEqual(['Bo', 'Al']);
     expect($('[data-sort-status]').textContent).toContain('descending');
+  });
+});
+
+describe('kanban', () => {
+  const board = (attrs = '') => `<section data-component="kanban" ${attrs} aria-label="B">
+    <ol data-kanban-columns>${['One', 'Two', 'Three']
+      .map(
+        (name, i) => `<li data-kanban-column data-id="${name}"><header>
+          <h3 data-kanban-column-title>${name}</h3><span data-kanban-count></span>
+          <button data-kanban-column-move="prev"></button><button data-kanban-column-move="next"></button>
+          <button data-kanban-column-remove></button></header>
+          <ul data-kanban-cards><li data-kanban-empty>None</li>${(['ab', 'c', ''][i] ?? '')
+            .split('')
+            .map(
+              (c) =>
+                `<li data-kanban-card id="${c}"><button data-kanban-title>${c}</button><button data-kanban-grip></button></li>`,
+            )
+            .join('')}</ul>
+          <form data-kanban-add><input></form></li>`,
+      )
+      .join('')}
+      <li data-kanban-new><form data-kanban-add-column><input></form></li></ol>
+    <template data-kanban-card-template><li data-kanban-card><span data-kanban-title></span><button data-kanban-grip aria-label="Move {title}"></button></li></template>
+    <template data-kanban-column-template><li data-kanban-column><h3 data-kanban-column-title></h3><ul data-kanban-cards></ul></li></template>
+  </section>`;
+  const layout = () =>
+    [...document.querySelectorAll('[data-kanban-column]')].map((col) =>
+      [...col.querySelectorAll('[data-kanban-title]')].map((t) => t.textContent).join(''),
+    );
+  const grip = (id: string) => $<HTMLButtonElement>(`#${id} [data-kanban-grip]`);
+  const submit = (form: string, value: string) => {
+    $<HTMLInputElement>(`${form} input`).value = value;
+    $(form).dispatchEvent(new SubmitEvent('submit', { bubbles: true, cancelable: true }));
+  };
+
+  it('fills counts, empty messages and column buttons', async () => {
+    await mount(board());
+    const all = (s: string) => [...document.querySelectorAll<HTMLButtonElement>(s)];
+    expect(all('[data-kanban-count]').map((c) => c.textContent)).toEqual(['2', '1', '0']);
+    expect(all('[data-kanban-empty]').map((c) => c.hidden)).toEqual([true, true, false]);
+    expect(all('[data-kanban-column-remove]').map((c) => c.hidden)).toEqual([true, true, false]);
+    expect(all('[data-kanban-column-move="prev"]').map((c) => c.disabled)).toEqual([
+      true,
+      false,
+      false,
+    ]);
+  });
+
+  it('moves a card from the keyboard, keeps focus and reports one move', async () => {
+    await mount(board());
+    const moves: Record<string, unknown>[] = [];
+    $('section').addEventListener('facade:kanban-move', (e) =>
+      moves.push((e as CustomEvent).detail),
+    );
+    grip('a').focus();
+    grip('a').click();
+    expect(grip('a').getAttribute('aria-pressed')).toBe('true');
+    key(grip('a'), 'ArrowDown');
+    expect(layout()).toEqual(['ba', 'c', '']);
+    key(grip('a'), 'ArrowRight');
+    expect(layout()).toEqual(['b', 'ca', '']);
+    expect(document.activeElement).toBe(grip('a'));
+    expect($('[role="status"]').textContent).toContain('Two, position 2 of 2');
+    expect(moves).toHaveLength(0);
+    grip('a').click();
+    expect(moves).toHaveLength(1);
+    expect(moves[0]).toMatchObject({ card: $('#a'), to: $('[data-id="Two"]'), position: 1 });
+    expect(grip('a').hasAttribute('aria-pressed')).toBe(false);
+  });
+
+  it('puts the card back on Escape or when the move is cancelled', async () => {
+    await mount(board());
+    grip('a').click();
+    key(grip('a'), 'ArrowRight');
+    key(grip('a'), 'Escape');
+    expect(layout()).toEqual(['ab', 'c', '']);
+
+    $('section').addEventListener('facade:kanban-move', (e) => e.preventDefault());
+    grip('a').click();
+    key(grip('a'), 'ArrowRight');
+    key(grip('a'), 'Tab');
+    expect(layout()).toEqual(['ab', 'c', '']);
+    expect($('[data-kanban-count]').textContent).toBe('2');
+  });
+
+  it('places a picked-up card with a click, without opening what was clicked', async () => {
+    await mount(board());
+    const opened = vi.fn();
+    $('#c [data-kanban-title]').addEventListener('click', opened);
+    grip('b').click();
+    $('#c [data-kanban-title]').click();
+    expect(layout()).toEqual(['a', 'bc', '']);
+    expect(opened).not.toHaveBeenCalled();
+    grip('b').click();
+    $('[data-id="Three"] [data-kanban-cards]').click();
+    expect(layout()).toEqual(['a', 'c', 'b']);
+    grip('b').click();
+    document.body.click();
+    expect($('section').hasAttribute('data-lifted')).toBe(false);
+  });
+
+  it('adds cards and columns from templates, and lets listeners refuse', async () => {
+    await mount(board());
+    submit('[data-id="Two"] form', ' New "one" ');
+    expect(layout()).toEqual(['ab', 'cNew "one"', '']);
+    expect($('[aria-label=\'Move New "one"\']')).not.toBeNull();
+    submit('[data-id="Two"] form', '   ');
+    submit('[data-kanban-new] form', 'Four');
+    expect([...document.querySelectorAll('h3')].map((h) => h.textContent)).toEqual([
+      'One',
+      'Two',
+      'Three',
+      'Four',
+    ]);
+    $('section').addEventListener('facade:kanban-add', (e) => e.preventDefault());
+    submit('[data-id="Two"] form', 'no');
+    expect(layout()).toEqual(['ab', 'cNew "one"', '', '']);
+  });
+
+  it('moves and removes columns', async () => {
+    await mount(board());
+    const names = () => [...document.querySelectorAll('h3')].map((h) => h.textContent);
+    $('[data-id="One"] [data-kanban-column-move="next"]').click();
+    expect(names()).toEqual(['Two', 'One', 'Three']);
+    $('[data-id="One"] [data-kanban-column-remove]').click(); // has cards
+    $('[data-id="Three"] [data-kanban-column-remove]').click();
+    expect(names()).toEqual(['Two', 'One']);
+  });
+
+  it('never picks up cards when read only', async () => {
+    await mount(board('data-readonly'));
+    grip('a').click();
+    expect($('section').hasAttribute('data-lifted')).toBe(false);
   });
 });
 

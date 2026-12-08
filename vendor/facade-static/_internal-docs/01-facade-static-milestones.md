@@ -186,6 +186,7 @@ GraceSoft product consumes it as a package.
 | Tabs | ☐ | paper tabs / folder tabs |
 | Toast | ☐ | |
 | Tooltip | ☐ | |
+| Kanban board | ☐ | from Skylight; re-skin (float elevation for a dragged card) |
 | Tree view | ☐ | |
 | Header / menu / mega menu | ☐ | already styled; re-skin |
 | Footer | ☐ | already styled; re-skin |
@@ -251,4 +252,5 @@ GraceSoft product consumes it as a package.
 
 _Running notes. Newest at the top._
 
+- **2026-12-08** — Kanban board brought over from GraceSoft Skylight (`components/kanban.html`), with `--color-card-*` roles for its card colours.
 - **2026-12-04** — Revamp planned. Decisions D1–D6 agreed, D7–D10 proposed. Facade static already has fluid tokens, `light-dark()` roles, generated utilities, styled header/menu/footer/breadcrumbs, and the `tools/audit.js` a11y/SEO smoke test.

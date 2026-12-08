@@ -2528,6 +2528,18 @@
 .color-on-info {
   color: var(--gs-color-on-info);
 }
+.color-card-yellow {
+  color: var(--gs-color-card-yellow);
+}
+.color-card-pink {
+  color: var(--gs-color-card-pink);
+}
+.color-card-blue {
+  color: var(--gs-color-card-blue);
+}
+.color-card-green {
+  color: var(--gs-color-card-green);
+}
 .bg {
   background-color: var(--gs-color-bg);
 }
@@ -2660,6 +2672,18 @@
 .bg-on-info {
   background-color: var(--gs-color-on-info);
 }
+.bg-card-yellow {
+  background-color: var(--gs-color-card-yellow);
+}
+.bg-card-pink {
+  background-color: var(--gs-color-card-pink);
+}
+.bg-card-blue {
+  background-color: var(--gs-color-card-blue);
+}
+.bg-card-green {
+  background-color: var(--gs-color-card-green);
+}
 .border-bg {
   border: var(--gs-border-width-thin) solid var(--gs-color-bg);
 }
@@ -2791,6 +2815,18 @@
 }
 .border-on-info {
   border: var(--gs-border-width-thin) solid var(--gs-color-on-info);
+}
+.border-card-yellow {
+  border: var(--gs-border-width-thin) solid var(--gs-color-card-yellow);
+}
+.border-card-pink {
+  border: var(--gs-border-width-thin) solid var(--gs-color-card-pink);
+}
+.border-card-blue {
+  border: var(--gs-border-width-thin) solid var(--gs-color-card-blue);
+}
+.border-card-green {
+  border: var(--gs-border-width-thin) solid var(--gs-color-card-green);
 }
 .border-thick {
   border-width: var(--gs-border-width-thick);

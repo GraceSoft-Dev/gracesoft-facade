@@ -131,6 +131,10 @@ Primitives, the accent scale and light/dark roles. Source: `src/tokens/color.css
 | `--gs-color-info-border`       | `light-dark(var(--gs-color-blue-600), var(--gs-color-blue-400))`     |
 | `--gs-color-info-fill`         | `light-dark(var(--gs-color-blue-700), var(--gs-color-blue-400))`     |
 | `--gs-color-on-info`           | `light-dark(var(--gs-color-white), var(--gs-color-black-950))`       |
+| `--gs-color-card-yellow`       | `light-dark(var(--gs-color-amber-200), var(--gs-color-amber-900))`   |
+| `--gs-color-card-pink`         | `light-dark(var(--gs-color-red-200), var(--gs-color-red-900))`       |
+| `--gs-color-card-blue`         | `light-dark(var(--gs-color-blue-200), var(--gs-color-blue-900))`     |
+| `--gs-color-card-green`        | `light-dark(var(--gs-color-green-200), var(--gs-color-green-900))`   |
 
 ## Font
 

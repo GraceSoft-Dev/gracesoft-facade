@@ -40,6 +40,7 @@ export type { Dismissible } from './components/dismissible';
 export type { Dropdown } from './components/dropdown';
 export type { Footer } from './components/footer';
 export type { FormValidation } from './components/form-validation';
+export type { Kanban } from './components/kanban';
 export type { Menu } from './components/menu';
 export type { Modal } from './components/modal';
 export type { SortableTable } from './components/sortable-table';

@@ -8,6 +8,7 @@ import { contrast, readTokens, TokenResolver, type Theme } from '../helpers/toke
 const tokens = readTokens();
 const themes: Theme[] = ['light', 'dark'];
 const STATUS = ['error', 'warning', 'success', 'info'];
+const CARD_COLOURS = ['yellow', 'pink', 'blue', 'green'];
 const SURFACES = ['bg', 'bg-alt', 'surface', 'surface-hover'].map((s) => `--gs-color-${s}`);
 const c = (role: string) => `--gs-color-${role}`;
 
@@ -27,6 +28,10 @@ function pairs(): Pair[] {
     list.push([c(`on-${s}`), c(`${s}-fill`), 4.5]);
     list.push([c(`${s}-fill`), c('bg'), 3]);
     for (const bg of ['bg', 'bg-alt', 'surface']) list.push([c(`${s}-border`), c(bg), 3]);
+  }
+  for (const colour of CARD_COLOURS) {
+    list.push([c('text'), c(`card-${colour}`), 4.5]);
+    list.push([c('focus-ring'), c(`card-${colour}`), 3]);
   }
   list.push([c('on-accent'), c('accent-fill'), 4.5]);
   list.push([c('on-accent'), c('accent-fill-hover'), 4.5]);
