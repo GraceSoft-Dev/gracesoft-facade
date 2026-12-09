@@ -11,6 +11,7 @@ import {
 } from '../../src/js/core/registry';
 import { emit, readOptions } from '../../src/js/core/utils';
 import { iconSpec, renderIcons } from '../../src/js/icons';
+import type { Kanban } from '../../src/js/components/kanban';
 import { registerMenu } from '../../src/js/core/menu-config';
 
 const flush = () => new Promise((r) => setTimeout(r, 0));
@@ -55,7 +56,7 @@ beforeEach(() => {
 afterEach(() => destroyComponents());
 
 describe('registry', () => {
-  it('knows the 18 static components', () => {
+  it('knows the 18 static components, plus popover and scrollspy', () => {
     expect([...COMPONENTS].sort()).toEqual(
       [
         'accordion',
@@ -69,6 +70,8 @@ describe('registry', () => {
         'kanban',
         'menu',
         'modal',
+        'popover',
+        'scrollspy',
         'sortable-table',
         'stepper',
         'tabs',
@@ -349,6 +352,36 @@ describe('kanban', () => {
       false,
       false,
     ]);
+  });
+
+  it('sets, completes and removes a checklist bar', async () => {
+    await mount(board());
+    const kanban = getInstance<Kanban>($('section'), 'kanban')!;
+    const bar = () => document.querySelector<HTMLProgressElement>('#a progress');
+    kanban.setProgress($('#a'), 3, 5);
+    expect([bar()!.value, bar()!.max]).toEqual([3, 5]);
+    expect(bar()!.getAttribute('aria-label')).toBe('Checklist: 3 of 5 done');
+    expect(bar()!.hasAttribute('data-complete')).toBe(false);
+    kanban.setProgress($('#a'), 9, 5);
+    expect(bar()!.value).toBe(5);
+    expect(bar()!.hasAttribute('data-complete')).toBe(true);
+    kanban.setProgress($('#a'), 0, 0);
+    expect(bar()).toBeNull();
+  });
+
+  it('toggles checklist bars from a button outside the board, unless cancelled', async () => {
+    await mount(`<button id="t" data-kanban-progress-toggle aria-controls="brd"></button>
+      <button id="other" data-kanban-progress-toggle aria-controls="else"></button>
+      ${board('id="brd"')}`);
+    expect($('#t').getAttribute('aria-pressed')).toBe('true');
+    $('#other').click();
+    expect($('#brd').dataset.progress).toBeUndefined();
+    $('#t').click();
+    expect($('#brd').dataset.progress).toBe('off');
+    expect($('#t').getAttribute('aria-pressed')).toBe('false');
+    $('#brd').addEventListener('facade:kanban-progress-toggle', (e) => e.preventDefault());
+    $('#t').click();
+    expect($('#brd').dataset.progress).toBe('off');
   });
 
   it('moves a card from the keyboard, keeps focus and reports one move', async () => {

@@ -43,6 +43,8 @@ export type { FormValidation } from './components/form-validation';
 export type { Kanban } from './components/kanban';
 export type { Menu } from './components/menu';
 export type { Modal } from './components/modal';
+export type { Popover } from './components/popover';
+export type { Scrollspy } from './components/scrollspy';
 export type { SortableTable } from './components/sortable-table';
 export type { Stepper } from './components/stepper';
 export type { Tabs } from './components/tabs';

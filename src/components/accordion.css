@@ -1,0 +1,73 @@
+/*
+ * GraceSoft Facade: accordion (behaviour: js/components/accordion.ts).
+ *   <div data-component="accordion"><h3><button data-accordion-trigger>…</button></h3>
+ *   <div data-accordion-panel>…</div></div>
+ * data-variant="flush": no outer border.
+ */
+:where([data-component~='accordion']) {
+  overflow: clip;
+  border: var(--gs-stroke);
+  border-radius: var(--gs-radius-m);
+}
+
+:where([data-component~='accordion'][data-variant='flush']) {
+  border: none;
+  border-radius: 0;
+}
+
+:where([data-component~='accordion'] > :is(h2, h3, h4, h5, h6)) {
+  font: inherit;
+  letter-spacing: normal;
+}
+
+:where([data-component~='accordion'] > :is(h2, h3, h4, h5, h6):not(:first-child)) {
+  border-block-start: var(--gs-stroke);
+}
+
+:where([data-accordion-trigger]) {
+  justify-content: space-between;
+  inline-size: 100%;
+  min-block-size: var(--gs-target-comfortable);
+  padding: var(--gs-space-xs) var(--gs-space-s);
+  color: var(--gs-color-text);
+  font-weight: var(--gs-font-weight-semibold);
+  text-align: start;
+  background-color: var(--gs-color-surface);
+  border: none;
+  border-radius: 0;
+}
+
+:where([data-accordion-trigger]:hover) {
+  background-color: var(--gs-color-surface-hover);
+}
+
+:where([data-accordion-trigger][aria-expanded='true']) {
+  color: var(--gs-color-accent);
+  background-color: var(--gs-color-accent-subtle);
+}
+
+/* The wrapper clips an outer ring. */
+:where([data-accordion-trigger]:focus-visible) {
+  outline-offset: calc(var(--gs-focus-ring-width) * -2);
+}
+
+:where([data-accordion-trigger])::after {
+  flex: none;
+  inline-size: 0.5em;
+  block-size: 0.5em;
+  margin-inline: var(--gs-space-2xs);
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  transition: rotate var(--gs-duration-fast) var(--gs-ease-standard);
+  content: '';
+}
+
+:where([data-accordion-trigger][aria-expanded='true'])::after {
+  rotate: -135deg;
+}
+
+/* Not [hidden]: hidden="until-found" must stay zero-height. */
+:where([data-accordion-panel]:not([hidden])) {
+  padding: var(--gs-space-s);
+}

@@ -103,6 +103,29 @@ Full values and usage: [BRAND.md §3–5](BRAND.md#3-colour).
 | Brand & theme | `gs-logo`, `gs-logo--wordmark`, `gs-logo-swap` (`__light`, `__dark`); `gs-theme-toggle` (+ `__icon--light/dark/system`), `gs-theme-switch`                                                                          |
 | Stage         | `gs-stage-badge` + `--alpha`, `--beta`, `--early-access`, `--preview`; `gs-banner`, `gs-banner--stage`, `__body`, `__link`, `__close`                                                                               |
 
+### Attribute components (2.x, no JavaScript unless noted)
+
+| Component      | Markup                                                                                                                     | Bootstrap name  |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| Accordion      | `data-component="accordion"`; `data-variant="flush"`                                                                       | Accordion       |
+| Button group   | `[data-button-group]` around `gs-btn`s; `data-orientation="vertical"`; toggles use `aria-pressed`; `[data-button-toolbar]` | Button group    |
+| Carousel       | `data-component="carousel"`                                                                                                | Carousel        |
+| Close button   | `<button data-close aria-label="Close">`                                                                                   | Close button    |
+| Drawer         | `<dialog data-component="modal" data-variant="drawer" data-side="right">` (also `left`, `top`, `bottom`)                   | Offcanvas       |
+| Dropdown       | `data-component="dropdown"`; `data-align="end"`; item `data-variant="danger"`                                              | Dropdown        |
+| Floating label | `[data-floating]` > field with `placeholder=" "`, then its `<label>`                                                       | Floating labels |
+| Input group    | `[data-input-group]` > `[data-input-addon]`, field, `gs-btn`                                                               | Input group     |
+| List group     | `[data-list-group]` on `ul` / `ol`; rows `data-variant`; list `data-variant="flush"`, `data-orientation="horizontal"`      | List group      |
+| Pagination     | `<nav data-pagination aria-label="…">`; `data-size="s"`, `"l"`                                                             | Pagination      |
+| Popover        | `[popover]`; `data-component="popover"` + `data-placement` puts it beside its button                                       | Popover         |
+| Progress       | `<progress>`; `data-variant="success"`, `"warning"`, `"error"`, `"info"`; `data-size="s"`, `"l"`                           | Progress        |
+| Range          | `<input type="range">`                                                                                                     | Range           |
+| Scrollspy      | `<nav data-component="scrollspy" data-nav>` with `#section` links; `data-offset`                                           | Scrollspy       |
+| Skeleton       | `[data-skeleton]` (`title`, `circle`, `block`); `data-width="25"`, `"50"`, `"75"`                                          | Placeholders    |
+| Tabs and navs  | `data-component="tabs"`, or `<nav data-nav>` for links; `data-variant="pills"`, `data-orientation="vertical"`              | Navs & tabs     |
+| Toasts         | `data-component="toaster"`; `data-position`                                                                                | Toasts          |
+| Tooltip        | `data-component="tooltip"`; `data-placement`                                                                               | Tooltip         |
+
 Components live in `@layer components`, so Tailwind utilities (e.g. `gs-btn w-full`) always win.
 
 ---
@@ -227,33 +250,52 @@ import { setTheme, toast, createIcon } from '@gracesoft-dev/facade/facade.js';
 
 ### 2.x components (`data-component`)
 
-Ported from the static design. Each loads its own chunk (`dist/components/<name>.js`) when a
+Ported from the static design (`popover` and `scrollspy` are Facade's own). Each loads its own chunk (`dist/components/<name>.js`) when a
 page first uses it; content added later is initialised, and removed content is torn down.
 
-| Component         | Markup hook                                                                                                      | Events (`facade:*`, bubbling, cancelable)                                                      |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `accordion`       | `[data-accordion-trigger]`, `[data-accordion-panel]`                                                             | `accordion-toggle`                                                                             |
-| `carousel`        | `[data-carousel-track]`, `-slide`, `-prev`, `-next`, `-dots`, `-play`                                            | `slide-change`                                                                                 |
-| `combobox`        | `[data-combobox-input]`, `-listbox`, `-toggle`, `-value`, `-status`                                              | `combobox-change`                                                                              |
-| `disclosure`      | button with `aria-controls`                                                                                      | `disclosure-toggle`                                                                            |
-| `dismissible`     | `[data-dismiss]`; `data-remember`                                                                                | `dismiss`                                                                                      |
-| `dropdown`        | `[data-dropdown-trigger]`, `[data-dropdown-menu]`                                                                | `dropdown-open`, `dropdown-close`, `dropdown-select`                                           |
-| `footer`          | `[data-footer-group]`, `-year`, `-locale`, `[data-newsletter]`, `[data-back-to-top]`                             | `footer-subscribe`, `locale-change`                                                            |
-| `form-validation` | `[data-field]`, `[data-error]`, `[data-error-summary]`, `data-msg-*`, `data-match`                               | `form-invalid`, `form-valid`                                                                   |
-| `kanban`          | `[data-kanban-columns]`, `-column`, `-cards`, `-card`, `-title`, `-grip`, `-add`, `-add-column`; `data-readonly` | `kanban-move`, `kanban-add`, `kanban-column-add`, `kanban-column-move`, `kanban-column-remove` |
-| `menu`            | `[data-menu-list]`, `-item`, `-trigger`, `-panel`, `-toggle`; `data-config`                                      | `menu-open`, `menu-close`, `menu-mode`, `menu-mobile`                                          |
-| `modal`           | `<dialog>`; `[data-modal-open]`, `[data-modal-close]`                                                            | `modal-open`, `modal-close`                                                                    |
-| `sortable-table`  | `<table>`; `data-sort-type`, `data-sort-value`, `data-sort="false"`                                              | `table-sort`                                                                                   |
-| `stepper`         | `<form>`; `[data-stepper-step]`, `-goto`, `-prev`, `-next`, `-submit`                                            | `step-change`, `stepper-submit`                                                                |
-| `tabs`            | `[role=tablist]`, `[role=tab]`, `[role=tabpanel]`                                                                | `tab-change`                                                                                   |
-| `theme-switcher`  | radios `system` / `light` / `dark`                                                                               | `themechange` (plus `gs:themechange`)                                                          |
-| `toaster`         | region; `[data-toast]` triggers                                                                                  | `toast-show`, `toast-dismiss`                                                                  |
-| `tooltip`         | `data-tooltip` or `aria-describedby`                                                                             | none                                                                                           |
-| `tree-view`       | `[role=tree]`, `[role=treeitem]`, `[role=group]`                                                                 | `tree-select`, `tree-toggle`                                                                   |
+| Component         | Markup hook                                                                                                                                                              | Events (`facade:*`, bubbling, cancelable)                                                                                |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `accordion`       | `[data-accordion-trigger]`, `[data-accordion-panel]`                                                                                                                     | `accordion-toggle`                                                                                                       |
+| `carousel`        | `[data-carousel-track]`, `-slide`, `-prev`, `-next`, `-dots`, `-play`                                                                                                    | `slide-change`                                                                                                           |
+| `combobox`        | `[data-combobox-input]`, `-listbox`, `-toggle`, `-value`, `-status`                                                                                                      | `combobox-change`                                                                                                        |
+| `disclosure`      | button with `aria-controls`                                                                                                                                              | `disclosure-toggle`                                                                                                      |
+| `dismissible`     | `[data-dismiss]`; `data-remember`                                                                                                                                        | `dismiss`                                                                                                                |
+| `dropdown`        | `[data-dropdown-trigger]`, `[data-dropdown-menu]`                                                                                                                        | `dropdown-open`, `dropdown-close`, `dropdown-select`                                                                     |
+| `footer`          | `[data-footer-group]`, `-year`, `-locale`, `[data-newsletter]`, `[data-back-to-top]`                                                                                     | `footer-subscribe`, `locale-change`                                                                                      |
+| `form-validation` | `[data-field]`, `[data-error]`, `[data-error-summary]`, `data-msg-*`, `data-match`                                                                                       | `form-invalid`, `form-valid`                                                                                             |
+| `kanban`          | `[data-kanban-columns]`, `-column`, `-cards`, `-card`, `-title`, `-grip`, `-add`, `-add-column`, `-progress`, `-progress-toggle`; `data-readonly`, `data-progress="off"` | `kanban-move`, `kanban-add`, `kanban-column-add`, `kanban-column-move`, `kanban-column-remove`, `kanban-progress-toggle` |
+| `menu`            | `[data-menu-list]`, `-item`, `-trigger`, `-panel`, `-toggle`; `data-config`                                                                                              | `menu-open`, `menu-close`, `menu-mode`, `menu-mobile`                                                                    |
+| `modal`           | `<dialog>`; `[data-modal-open]`, `[data-modal-close]`                                                                                                                    | `modal-open`, `modal-close`                                                                                              |
+| `popover`         | `[popover]` + a `popovertarget` button; `data-placement`                                                                                                                 | none                                                                                                                     |
+| `scrollspy`       | `<nav>` of `#section` links; `data-offset`                                                                                                                               | `scrollspy-change`                                                                                                       |
+| `sortable-table`  | `<table>`; `data-sort-type`, `data-sort-value`, `data-sort="false"`                                                                                                      | `table-sort`                                                                                                             |
+| `stepper`         | `<form>`; `[data-stepper-step]`, `-goto`, `-prev`, `-next`, `-submit`                                                                                                    | `step-change`, `stepper-submit`                                                                                          |
+| `tabs`            | `[role=tablist]`, `[role=tab]`, `[role=tabpanel]`                                                                                                                        | `tab-change`                                                                                                             |
+| `theme-switcher`  | radios `system` / `light` / `dark`                                                                                                                                       | `themechange` (plus `gs:themechange`)                                                                                    |
+| `toaster`         | region; `[data-toast]` triggers                                                                                                                                          | `toast-show`, `toast-dismiss`                                                                                            |
+| `tooltip`         | `data-tooltip` or `aria-describedby`                                                                                                                                     | none                                                                                                                     |
+| `tree-view`       | `[role=tree]`, `[role=treeitem]`, `[role=group]`                                                                                                                         | `tree-select`, `tree-toggle`                                                                                             |
+
+**Kanban checklist progress:** a thin bar along the top of a card, e.g. 3 of 5 checklist items done.
+
+```html
+<li data-kanban-card>
+  <progress data-kanban-progress value="3" max="5" aria-label="Checklist: 3 of 5 done"></progress>
+  …
+</li>
+<button type="button" data-kanban-progress-toggle aria-controls="board-id">
+  Checklist progress
+</button>
+```
+
+`getInstance(board, 'kanban').setProgress(card, done, total)` adds, updates or (total 0) removes a
+bar. It turns green when complete. The button (or `toggleProgress(visible?)`) shows and hides every
+bar; save the choice from `facade:kanban-progress-toggle` `{ visible }`, and start hidden with
+`data-progress="off"` on the board. After re-rendering cards, call `update()`.
 
 | Function / constant                                             | Description                                                                  |
 | --------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `COMPONENTS`                                                    | Names of the 18 shipped components                                           |
+| `COMPONENTS`                                                    | Names of the 20 shipped components                                           |
 | `initComponents(root?): Promise<void>`                          | Initialise every `[data-component]` under `root` (idempotent)                |
 | `watchComponents(root?): () => void`                            | Initialise now and as content is added; tear down removed content            |
 | `destroyComponents(root?)`                                      | Tear down instances whose element left the document (`destroy()` if present) |

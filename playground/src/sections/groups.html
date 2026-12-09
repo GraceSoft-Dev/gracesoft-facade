@@ -1,0 +1,93 @@
+<!-- title: Button, list &amp; input groups -->
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Button group</h3>
+  <div data-button-toolbar role="group" aria-label="Document tools">
+    <div data-button-group role="group" aria-label="View">
+      <button type="button" class="gs-btn" aria-pressed="true">Board</button>
+      <button type="button" class="gs-btn" aria-pressed="false">List</button>
+      <button type="button" class="gs-btn" aria-pressed="false">Calendar</button>
+    </div>
+    <div data-button-group role="group" aria-label="History">
+      <button type="button" class="gs-btn gs-btn--icon" aria-label="Undo">
+        <i data-gs-icon="lucide:undo-2"></i>
+      </button>
+      <button type="button" class="gs-btn gs-btn--icon" aria-label="Redo">
+        <i data-gs-icon="lucide:redo-2"></i>
+      </button>
+    </div>
+  </div>
+  <div class="pg-row">
+    <div data-button-group data-orientation="vertical" role="group" aria-label="Order">
+      <button type="button" class="gs-btn">Move up</button>
+      <button type="button" class="gs-btn">Move down</button>
+    </div>
+  </div>
+</div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">List group</h3>
+  <div class="pg-grid">
+    <ul data-list-group role="list">
+      <li>
+        <a href="#groups-inbox" id="groups-inbox" aria-current="true"
+          >Inbox <span class="gs-badge">4</span></a
+        >
+      </li>
+      <li><a href="#groups-inbox">Drafts</a></li>
+      <li><button type="button">Archive</button></li>
+      <li><button type="button" disabled>Locked</button></li>
+    </ul>
+    <ol data-list-group role="list">
+      <li>Write the brief</li>
+      <li>Agree the scope</li>
+      <li>Start building</li>
+    </ol>
+    <ul data-list-group role="list">
+      <li data-variant="success">Backup finished</li>
+      <li data-variant="warning">Trial ends soon</li>
+      <li data-variant="error">Payment failed</li>
+      <li data-variant="info">New version available</li>
+    </ul>
+  </div>
+  <ul data-list-group data-orientation="horizontal" role="list">
+    <li>12 boards</li>
+    <li>48 cards</li>
+    <li>6 people</li>
+  </ul>
+</div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Input group</h3>
+  <div class="pg-form">
+    <div class="gs-field">
+      <label class="gs-label" for="groups-site">Site address</label>
+      <div data-input-group>
+        <span data-input-addon id="groups-site-pre">https://</span>
+        <input
+          class="gs-input"
+          id="groups-site"
+          autocomplete="off"
+          aria-describedby="groups-site-pre"
+        />
+      </div>
+    </div>
+    <div class="gs-field">
+      <label class="gs-label" for="groups-code">Discount code</label>
+      <div data-input-group>
+        <input class="gs-input" id="groups-code" autocomplete="off" />
+        <button type="button" class="gs-btn gs-btn--secondary">Apply</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Floating labels and range</h3>
+  <div class="pg-form">
+    <div data-floating>
+      <input class="gs-input" id="groups-email" type="email" placeholder=" " autocomplete="off" />
+      <label for="groups-email">Email address</label>
+    </div>
+    <div class="gs-field">
+      <label class="gs-label" for="groups-volume">Volume</label>
+      <input id="groups-volume" type="range" value="40" />
+    </div>
+  </div>
+</div>

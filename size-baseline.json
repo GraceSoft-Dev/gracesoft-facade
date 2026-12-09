@@ -8,99 +8,107 @@
     "gzip": 670
   },
   "components.css": {
-    "raw": 84750,
-    "gzip": 11406
+    "raw": 109811,
+    "gzip": 14574
   },
   "facade.css": {
-    "raw": 113723,
-    "gzip": 16251
+    "raw": 138784,
+    "gzip": 19438
   },
   "tailwind-theme.css": {
     "raw": 11921,
     "gzip": 2545
   },
   "facade.js": {
-    "raw": 16201,
-    "gzip": 5822
+    "raw": 16291,
+    "gzip": 5841
   },
   "theme-init.js": {
     "raw": 479,
     "gzip": 257
   },
   "server.js": {
-    "raw": 4148,
-    "gzip": 1799
+    "raw": 4128,
+    "gzip": 1788
   },
   "components/accordion.js": {
-    "raw": 2732,
-    "gzip": 1102
+    "raw": 2712,
+    "gzip": 1089
   },
   "components/carousel.js": {
-    "raw": 5486,
-    "gzip": 1756
+    "raw": 5466,
+    "gzip": 1744
   },
   "components/combobox.js": {
-    "raw": 5442,
-    "gzip": 1738
+    "raw": 5422,
+    "gzip": 1724
   },
   "components/disclosure.js": {
-    "raw": 1818,
-    "gzip": 804
+    "raw": 1798,
+    "gzip": 792
   },
   "components/dismissible.js": {
-    "raw": 1297,
-    "gzip": 685
+    "raw": 1277,
+    "gzip": 675
   },
   "components/dropdown.js": {
-    "raw": 3974,
-    "gzip": 1386
+    "raw": 3954,
+    "gzip": 1374
   },
   "components/footer.js": {
-    "raw": 2930,
-    "gzip": 1222
+    "raw": 2910,
+    "gzip": 1208
   },
   "components/form-validation.js": {
-    "raw": 4704,
-    "gzip": 1809
+    "raw": 4684,
+    "gzip": 1797
   },
   "components/kanban.js": {
-    "raw": 11419,
-    "gzip": 3649
+    "raw": 12849,
+    "gzip": 4044
   },
   "components/menu.js": {
-    "raw": 11831,
-    "gzip": 3671
+    "raw": 11811,
+    "gzip": 3658
   },
   "components/modal.js": {
-    "raw": 2560,
-    "gzip": 1110
+    "raw": 2540,
+    "gzip": 1099
+  },
+  "components/popover.js": {
+    "raw": 1313,
+    "gzip": 657
+  },
+  "components/scrollspy.js": {
+    "raw": 1698,
+    "gzip": 812
   },
   "components/sortable-table.js": {
-    "raw": 2356,
-    "gzip": 1081
+    "raw": 2336,
+    "gzip": 1070
   },
   "components/stepper.js": {
-    "raw": 3570,
-    "gzip": 1395
+    "raw": 3550,
+    "gzip": 1383
   },
   "components/tabs.js": {
-    "raw": 2778,
-    "gzip": 1132
+    "raw": 2758,
+    "gzip": 1119
   },
   "components/theme-switcher.js": {
-    "raw": 1129,
-    "gzip": 557
+    "raw": 1109,
+    "gzip": 540
   },
   "components/toast.js": {
-    "raw": 3650,
-    "gzip": 1386
+    "raw": 3630,
+    "gzip": 1373
   },
   "components/tooltip.js": {
-    "raw": 2036,
-    "gzip": 796
+    "raw": 2212,
+    "gzip": 844
   },
   "components/tree-view.js": {
-    "raw": 3287,
-    "gzip": 1216
+    "raw": 3267,
+    "gzip": 1202
   }
 }

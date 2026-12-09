@@ -38,3 +38,22 @@
 @import './theme-toggle.css';
 @import './logo.css';
 @import './stage.css';
+
+/* 2.x, Facade only. After gs-*, so groups can join gs-btn and gs-input. */
+@import './accordion.css';
+@import './tabs.css';
+@import './dropdown.css';
+@import './popover.css';
+@import './tooltip.css';
+@import './drawer.css';
+@import './carousel.css';
+@import './toaster.css';
+@import './pagination.css';
+@import './list-group.css';
+@import './button-group.css';
+@import './close.css';
+@import './input-group.css';
+@import './floating-label.css';
+@import './progress.css';
+@import './skeleton.css';
+@import './kanban-progress.css';

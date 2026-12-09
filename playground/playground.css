@@ -82,6 +82,13 @@ fieldset.pg-row {
   font-size: var(--gs-text-sm);
 }
 
+/* The component index reads top to bottom. */
+.pg-index {
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: var(--gs-text-base);
+}
+
 .pg-section {
   display: flex;
   flex-direction: column;
@@ -235,4 +242,18 @@ fieldset.pg-row {
 
 .pg-main > .pg-back {
   margin-block-end: var(--gs-space-4);
+}
+
+/* Scrollspy demo: the nav stays in view over sections tall enough to scroll. */
+.pg-spy {
+  position: sticky;
+  inset-block-start: var(--gs-site-header-offset);
+  z-index: var(--gs-z-raised);
+  background-color: var(--gs-color-bg);
+}
+
+.pg-spy-body > section {
+  min-block-size: 12rem;
+  padding-block-start: var(--gs-space-s);
+  border-block-start: var(--gs-stroke);
 }

@@ -21,6 +21,12 @@ export function playgroundPages(): string[] {
       'empty',
       'pricing',
       'navigation',
+      'accordion',
+      'wayfinding',
+      'overlays',
+      'groups',
+      'progress',
+      'kanban',
     ];
     return [
       '/playground/',

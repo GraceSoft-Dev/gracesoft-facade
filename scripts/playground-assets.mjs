@@ -36,6 +36,12 @@ export const SECTION_ORDER = [
   'pricing',
   'icons',
   'navigation',
+  'accordion',
+  'wayfinding',
+  'overlays',
+  'groups',
+  'progress',
+  'kanban',
 ];
 
 const layout = readFileSync(pg('src/layout.html'), 'utf8');
@@ -66,7 +72,12 @@ function page({ title, content, path, back = '' }) {
     .replaceAll('{{themeToggle}}', themeToggleHTML());
 }
 
-const fill = (s) => s.body.replaceAll('{{themeToggle}}', themeToggleHTML());
+const fill = (s) =>
+  s.body
+    .replace(/\{\{> ([\w-]+)\}\}/g, (_m, name) =>
+      readFileSync(pg('src/showcase/blocks', `${name}.html`), 'utf8'),
+    )
+    .replaceAll('{{themeToggle}}', themeToggleHTML());
 
 // Kitchen sink
 const toc = `<nav class="pg-toc" aria-label="Sections"><ul>${sections

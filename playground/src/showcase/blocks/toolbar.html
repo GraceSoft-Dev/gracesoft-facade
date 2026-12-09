@@ -5,7 +5,7 @@
   <button type="button" class="gs-btn gs-btn--secondary" data-modal-open="filters">
     <i data-gs-icon="lucide:settings-2"></i> Filters
   </button>
-  <div class="sc-dropdown" data-component="dropdown">
+  <div data-component="dropdown">
     <button type="button" class="gs-btn gs-btn--secondary" data-dropdown-trigger>
       Actions <i data-gs-icon="lucide:chevron-down"></i>
     </button>
@@ -16,7 +16,7 @@
       <li role="none"><button type="button" role="menuitem">Archive</button></li>
     </ul>
   </div>
-  <span class="sc-tip">
+  <span>
     <button
       type="button"
       class="gs-btn gs-btn--ghost gs-btn--icon"
@@ -28,7 +28,7 @@
     </button>
   </span>
   <button type="button" class="gs-btn gs-btn--ghost" popovertarget="storage-info">Storage</button>
-  <div id="storage-info" popover>
+  <div id="storage-info" popover data-component="popover">
     <p>8.2 GB of 100 GB used. <a href="#main">Manage storage</a></p>
   </div>
   <button
@@ -63,7 +63,6 @@
   </footer>
 </dialog>
 <dialog
-  class="sc-drawer"
   id="filters"
   data-component="modal"
   data-variant="drawer"

@@ -1,4 +1,11 @@
-<section data-component="kanban" aria-label="Website redesign board">
+<div data-kanban-header>
+  <div data-kanban-toolbar role="group" aria-label="Board tools">
+    <button type="button" data-kanban-progress-toggle aria-controls="sc-board" aria-pressed="true">
+      <span data-icon="list-checks"></span>Checklist progress
+    </button>
+  </div>
+</div>
+<section id="sc-board" data-component="kanban" aria-label="Website redesign board">
   <ol data-kanban-columns role="list" aria-label="Columns">
     <li data-kanban-column data-id="backlog">
       <header>
@@ -14,6 +21,12 @@
       <ul data-kanban-cards role="list" aria-label="Cards in Backlog">
         <li data-kanban-empty hidden>No cards yet.</li>
         <li data-kanban-card>
+          <progress
+            data-kanban-progress
+            value="1"
+            max="4"
+            aria-label="Checklist: 1 of 4 done"
+          ></progress>
           <button type="button" data-kanban-title data-modal-open="card-panel">
             Blog index page</button
           ><button type="button" data-kanban-grip aria-label="Move Blog index page">
@@ -25,6 +38,12 @@
           </div>
         </li>
         <li data-kanban-card data-color="blue">
+          <progress
+            data-kanban-progress
+            value="3"
+            max="5"
+            aria-label="Checklist: 3 of 5 done"
+          ></progress>
           <button type="button" data-kanban-title data-modal-open="card-panel">
             Newsletter form</button
           ><button type="button" data-kanban-grip aria-label="Move Newsletter form">
@@ -60,6 +79,12 @@
       <ul data-kanban-cards role="list" aria-label="Cards in In progress">
         <li data-kanban-empty hidden>No cards yet.</li>
         <li data-kanban-card data-color="yellow">
+          <progress
+            data-kanban-progress
+            value="2"
+            max="3"
+            aria-label="Checklist: 2 of 3 done"
+          ></progress>
           <button type="button" data-kanban-title data-modal-open="card-panel">Homepage hero</button
           ><button type="button" data-kanban-grip aria-label="Move Homepage hero">
             <span data-icon="grip-vertical"></span>
@@ -70,6 +95,12 @@
           </div>
         </li>
         <li data-kanban-card data-color="pink">
+          <progress
+            data-kanban-progress
+            value="5"
+            max="5"
+            aria-label="Checklist: 5 of 5 done"
+          ></progress>
           <button type="button" data-kanban-title data-modal-open="card-panel">
             Fix contact form</button
           ><button type="button" data-kanban-grip aria-label="Move Fix contact form">

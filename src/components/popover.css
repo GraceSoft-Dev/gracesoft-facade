@@ -1,0 +1,22 @@
+/*
+ * GraceSoft Facade: popover, the native attribute (placed by js/components/popover.ts).
+ *   <button popovertarget="x">…</button><div id="x" popover data-component="popover">…</div>
+ */
+:where([popover]) {
+  max-inline-size: min(22rem, 100vw - var(--gs-space-s) * 2);
+  padding: var(--gs-space-s);
+  color: var(--gs-color-text);
+  font-size: var(--gs-step--1);
+  background-color: var(--gs-color-surface);
+  border: var(--gs-stroke);
+  border-radius: var(--gs-radius-m);
+  box-shadow: var(--gs-shadow-l);
+}
+
+:where([popover] > :is(h2, h3, h4, h5, h6)) {
+  margin-block-end: var(--gs-space-3xs);
+  font-family: var(--gs-font-sans);
+  font-size: var(--gs-step-0);
+  font-weight: var(--gs-font-weight-semibold);
+  letter-spacing: normal;
+}

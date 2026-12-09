@@ -1,0 +1,36 @@
+<!-- title: Progress &amp; loading -->
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Progress</h3>
+  <progress value="64" max="100" aria-label="Upload"></progress>
+  <progress value="100" max="100" data-variant="success" aria-label="Backup"></progress>
+  <progress value="80" max="100" data-variant="warning" aria-label="Storage used"></progress>
+  <progress
+    value="95"
+    max="100"
+    data-variant="error"
+    data-size="l"
+    aria-label="Quota used"
+  ></progress>
+  <progress value="3" max="5" data-variant="info" data-size="s" aria-label="Checklist"></progress>
+  <progress aria-label="Loading"></progress>
+</div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Spinner</h3>
+  <div class="pg-row" role="status">
+    <span class="gs-spinner" aria-hidden="true"></span> Loading…
+  </div>
+</div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Skeleton</h3>
+  <div class="gs-card" aria-busy="true">
+    <div class="gs-card__body">
+      <p class="gs-sr-only">Loading the project</p>
+      <div aria-hidden="true">
+        <span data-skeleton="circle"></span>
+        <span data-skeleton="title" data-width="50"></span>
+        <span data-skeleton></span>
+        <span data-skeleton data-width="75"></span>
+      </div>
+    </div>
+  </div>
+</div>

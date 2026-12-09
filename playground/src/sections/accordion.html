@@ -1,0 +1,46 @@
+<!-- title: Accordion &amp; carousel -->
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Accordion</h3>
+  <div data-component="accordion">
+    <h4>
+      <button type="button" data-accordion-trigger aria-expanded="true">What is Facade?</button>
+    </h4>
+    <div data-accordion-panel><p>The shared look of every GraceSoft product.</p></div>
+    <h4>
+      <button type="button" data-accordion-trigger aria-expanded="false">
+        Does it need a build?
+      </button>
+    </h4>
+    <div data-accordion-panel hidden="until-found">
+      <p>No. Load one stylesheet and one script.</p>
+    </div>
+  </div>
+</div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Flush</h3>
+  <div data-component="accordion" data-variant="flush">
+    <h4><button type="button" data-accordion-trigger aria-expanded="false">First</button></h4>
+    <div data-accordion-panel hidden="until-found"><p>First panel.</p></div>
+    <h4><button type="button" data-accordion-trigger aria-expanded="false">Second</button></h4>
+    <div data-accordion-panel hidden="until-found"><p>Second panel.</p></div>
+  </div>
+</div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Carousel</h3>
+  <section data-component="carousel" aria-label="Tips">
+    <div data-carousel-track>
+      <div data-carousel-slide><p>Keep a card small enough to finish this week.</p></div>
+      <div data-carousel-slide hidden><p>Limit what is in progress.</p></div>
+      <div data-carousel-slide hidden><p>Archive what is done.</p></div>
+    </div>
+    <div data-carousel-controls>
+      <button type="button" class="gs-btn gs-btn--secondary gs-btn--sm" data-carousel-prev>
+        Previous
+      </button>
+      <button type="button" class="gs-btn gs-btn--secondary gs-btn--sm" data-carousel-next>
+        Next
+      </button>
+      <div data-carousel-dots></div>
+    </div>
+  </section>
+</div>

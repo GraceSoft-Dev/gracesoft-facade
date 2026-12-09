@@ -8,10 +8,11 @@
  *   <button data-component="tooltip" data-tooltip="Settings" data-tooltip-label>…</button>
  *                                                         ← tooltip is the accessible name
  *
- * Options: data-placement="top|right|bottom|left" (CSS hook), data-delay="300".
+ * Options: data-placement="top|right|bottom|left" (flips when there is no room), data-delay="300".
  * WCAG 1.4.13: dismissible (Esc), hoverable, persistent. Never put interactive content in a
  * tooltip.
  */
+import { followAnchor, toPlacement } from '../core/position';
 import { ensureId, readOptions } from '../core/utils';
 
 const DEFAULTS = { placement: 'top', delay: 300 };
@@ -20,6 +21,7 @@ export class Tooltip {
   readonly anchor: HTMLElement;
   readonly options: typeof DEFAULTS;
   readonly tip: HTMLElement;
+  private unfollow: (() => void) | null = null;
   private timer: ReturnType<typeof setTimeout> | undefined;
   private readonly onKey: (e: KeyboardEvent) => void;
 
@@ -73,12 +75,17 @@ export class Tooltip {
   set(visible: boolean): void {
     clearTimeout(this.timer);
     this.tip.hidden = !visible;
+    this.unfollow?.();
+    this.unfollow = visible
+      ? followAnchor(this.tip, this.anchor, toPlacement(this.options.placement, 'top'))
+      : null;
     if (visible) this.anchor.dataset.tooltipOpen = '';
     else delete this.anchor.dataset.tooltipOpen;
   }
 
   destroy(): void {
     clearTimeout(this.timer);
+    this.unfollow?.();
     document.removeEventListener('keydown', this.onKey);
   }
 }

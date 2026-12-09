@@ -1,0 +1,111 @@
+<!-- title: Dropdowns, popovers &amp; drawers -->
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Dropdown</h3>
+  <div class="pg-row">
+    <div data-component="dropdown">
+      <button type="button" class="gs-btn gs-btn--secondary" data-dropdown-trigger>Options</button>
+      <ul role="menu" data-dropdown-menu hidden>
+        <li role="none"><button type="button" role="menuitem">Rename</button></li>
+        <li role="none">
+          <button type="button" role="menuitemcheckbox" aria-checked="true">Pinned</button>
+        </li>
+        <li role="separator"></li>
+        <li role="none">
+          <button type="button" role="menuitem" data-variant="danger">Delete</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Popover</h3>
+  <div class="pg-row">
+    <button type="button" class="gs-btn gs-btn--secondary" popovertarget="overlays-plan">
+      Plan details
+    </button>
+    <button type="button" class="gs-btn gs-btn--secondary" popovertarget="overlays-right">
+      On the right
+    </button>
+  </div>
+  <div id="overlays-plan" popover data-component="popover" role="dialog" aria-label="Plan details">
+    <p>Pro plan, renews on 1 March. <a href="#overlays-plan">Change plan</a></p>
+  </div>
+  <div
+    id="overlays-right"
+    popover
+    data-component="popover"
+    data-placement="right"
+    role="dialog"
+    aria-label="Placement"
+  >
+    <p>Flips when there is no room.</p>
+  </div>
+</div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Tooltip</h3>
+  <div class="pg-row">
+    <button
+      type="button"
+      class="gs-btn gs-btn--secondary"
+      data-component="tooltip"
+      data-tooltip="Above the button"
+    >
+      Top
+    </button>
+    <button
+      type="button"
+      class="gs-btn gs-btn--secondary"
+      data-component="tooltip"
+      data-tooltip="Beside the button"
+      data-placement="right"
+    >
+      Right
+    </button>
+    <button
+      type="button"
+      class="gs-btn gs-btn--secondary"
+      data-component="tooltip"
+      data-tooltip="Below the button"
+      data-placement="bottom"
+    >
+      Bottom
+    </button>
+  </div>
+</div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Drawer</h3>
+  <div class="pg-row">
+    <button type="button" class="gs-btn gs-btn--secondary" data-modal-open="overlays-left">
+      Left
+    </button>
+    <button type="button" class="gs-btn gs-btn--secondary" data-modal-open="overlays-bottom">
+      Bottom
+    </button>
+  </div>
+  <dialog
+    id="overlays-left"
+    data-component="modal"
+    data-variant="drawer"
+    data-side="left"
+    aria-labelledby="overlays-left-title"
+  >
+    <header>
+      <h2 id="overlays-left-title">Browse</h2>
+      <button type="button" data-close data-modal-close aria-label="Close"></button>
+    </header>
+    <p>A panel from the left edge.</p>
+  </dialog>
+  <dialog
+    id="overlays-bottom"
+    data-component="modal"
+    data-variant="drawer"
+    data-side="bottom"
+    aria-labelledby="overlays-bottom-title"
+  >
+    <header>
+      <h2 id="overlays-bottom-title">Share</h2>
+      <button type="button" data-close data-modal-close aria-label="Close"></button>
+    </header>
+    <p>A sheet from the bottom edge.</p>
+  </dialog>
+</div>

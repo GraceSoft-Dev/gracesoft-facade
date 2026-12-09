@@ -1,0 +1,71 @@
+<!-- title: Tabs, pagination &amp; scrollspy -->
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Pills</h3>
+  <div data-component="tabs" data-variant="pills">
+    <div role="tablist" aria-label="Report period">
+      <button type="button" role="tab" aria-selected="true" aria-controls="way-week">Week</button>
+      <button type="button" role="tab" aria-controls="way-month">Month</button>
+      <button type="button" role="tab" aria-controls="way-year" aria-disabled="true">Year</button>
+    </div>
+    <div role="tabpanel" id="way-week"><p>Seven cards finished this week.</p></div>
+    <div role="tabpanel" id="way-month" hidden><p>Thirty cards finished this month.</p></div>
+    <div role="tabpanel" id="way-year" hidden><p>Not enough data yet.</p></div>
+  </div>
+</div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Vertical tabs</h3>
+  <div data-component="tabs" data-orientation="vertical">
+    <div role="tablist" aria-label="Settings">
+      <button type="button" role="tab" aria-selected="true" aria-controls="way-profile">
+        Profile
+      </button>
+      <button type="button" role="tab" aria-controls="way-billing">Billing</button>
+    </div>
+    <div role="tabpanel" id="way-profile"><p>Your name and photo.</p></div>
+    <div role="tabpanel" id="way-billing" hidden><p>Your plan and invoices.</p></div>
+  </div>
+</div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Pagination</h3>
+  <nav data-pagination aria-label="Results">
+    <ul>
+      <li><a role="link" aria-disabled="true">Previous</a></li>
+      <li><a href="#way-week" aria-label="Page 1" aria-current="page">1</a></li>
+      <li><a href="#way-week" aria-label="Page 2">2</a></li>
+      <li><span aria-hidden="true">…</span></li>
+      <li><a href="#way-week" aria-label="Page 9">9</a></li>
+      <li><a href="#way-week" rel="next">Next</a></li>
+    </ul>
+  </nav>
+</div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Scrollspy</h3>
+  <nav
+    data-component="scrollspy"
+    data-nav
+    data-variant="pills"
+    data-offset="260"
+    class="pg-spy"
+    aria-label="On this page"
+  >
+    <ul>
+      <li><a href="#way-plan">Plan</a></li>
+      <li><a href="#way-build">Build</a></li>
+      <li><a href="#way-launch">Launch</a></li>
+    </ul>
+  </nav>
+  <div class="pg-spy-body">
+    <section id="way-plan" aria-label="Plan">
+      <h4>Plan</h4>
+      <p>Scroll the page: the pill for the part you are reading lights up.</p>
+    </section>
+    <section id="way-build" aria-label="Build">
+      <h4>Build</h4>
+      <p>Work through the board, one card at a time.</p>
+    </section>
+    <section id="way-launch" aria-label="Launch">
+      <h4>Launch</h4>
+      <p>Share the link when you are ready.</p>
+    </section>
+  </div>
+</div>

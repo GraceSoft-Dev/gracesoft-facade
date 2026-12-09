@@ -1,6 +1,6 @@
 /*
  * Simulated sites: Theming (theme.html) and Brand (brand.html and brand/). Tokens only.
- * Facade doesn't style some 2.x components yet (tabs, accordion, dropdown, …: they wait for
+ * Facade doesn't style some 2.x components yet (combobox, stepper, tree view: they wait for
  * gracesoft-facade-static, V2-D1). Their look here is a playground-only stand-in.
  */
 
@@ -212,67 +212,11 @@ html.pg-brand .sc-band .gs-btn--primary {
 }
 
 /* ── Stand-in looks for 2.x components Facade doesn't style yet ── */
-.sc-tabs [role='tab'],
-.sc-accordion [data-accordion-trigger],
-.sc-sortable [data-sort-button],
-.sc-dropdown [role='menuitem'] {
+.sc-sortable [data-sort-button] {
   border: 0;
   border-radius: 0;
   background: transparent;
   color: inherit;
-}
-
-.sc-tabs [role='tablist'] {
-  display: flex;
-  gap: var(--gs-space-2xs);
-  border-block-end: var(--gs-stroke);
-}
-
-.sc-tabs [role='tab'] {
-  margin-block-end: -1px;
-  border-block-end: 2px solid transparent;
-}
-
-.sc-tabs [role='tab'][aria-selected='true'] {
-  border-block-end-color: var(--gs-color-accent);
-  color: var(--gs-color-accent);
-}
-
-.sc-tabs [role='tabpanel'] {
-  padding-block: var(--gs-space-s);
-}
-
-.sc-carousel {
-  display: grid;
-  gap: var(--gs-space-s);
-  padding: var(--gs-space-m);
-  border: var(--gs-stroke);
-  border-radius: var(--gs-radius-m);
-  background-color: var(--gs-color-surface);
-}
-
-.sc-accordion h3 {
-  margin: 0;
-  border-block-start: var(--gs-stroke);
-}
-
-.sc-accordion [data-accordion-trigger] {
-  justify-content: space-between;
-  inline-size: 100%;
-  padding-block: var(--gs-space-xs);
-  text-align: start;
-}
-
-.sc-accordion [data-accordion-trigger]::after {
-  content: '+' / '';
-}
-
-.sc-accordion [data-accordion-trigger][aria-expanded='true']::after {
-  content: '−' / '';
-}
-
-.sc-accordion [data-accordion-panel]:not([hidden]) {
-  padding: 0 var(--gs-space-xs) var(--gs-space-s);
 }
 
 .sc-toolbar {
@@ -282,13 +226,10 @@ html.pg-brand .sc-band .gs-btn--primary {
   gap: var(--gs-space-2xs);
 }
 
-.sc-dropdown,
-.sc-tip,
 .sc-combobox {
   position: relative;
 }
 
-.sc-dropdown [role='menu'],
 .sc-combobox [role='listbox'] {
   position: absolute;
   z-index: var(--gs-z-dropdown);
@@ -302,20 +243,10 @@ html.pg-brand .sc-band .gs-btn--primary {
   list-style: none;
 }
 
-.sc-dropdown [role='menuitem'] {
-  justify-content: flex-start;
-  inline-size: 100%;
-}
-
-.sc-dropdown [role='menuitem']:hover,
 .sc-combobox [role='option']:hover,
 .sc-combobox [role='option'][aria-selected='true'],
 .sc-combobox [role='option'][data-active] {
   background-color: var(--gs-color-surface-hover);
-}
-
-.sc-dropdown [role='separator'] {
-  border-block-start: var(--gs-stroke);
 }
 
 .sc-combobox [role='listbox'] {
@@ -342,47 +273,6 @@ html.pg-brand .sc-band .gs-btn--primary {
 
 .sc-field [data-error] {
   color: var(--gs-color-error);
-}
-
-.sc-tip [role='tooltip']:not([hidden]) {
-  position: absolute;
-  inset-block-end: calc(100% + var(--gs-space-3xs));
-  inset-inline-start: 0;
-  z-index: var(--gs-z-tooltip);
-  padding: var(--gs-space-3xs) var(--gs-space-2xs);
-  border-radius: var(--gs-radius-s);
-  background-color: var(--gs-color-text);
-  color: var(--gs-color-bg);
-  font-size: var(--gs-step--1);
-  white-space: nowrap;
-}
-
-.sc-toolbar [popover] {
-  margin: auto;
-  padding: var(--gs-space-s);
-  border: var(--gs-stroke);
-  border-radius: var(--gs-radius-m);
-  background-color: var(--gs-color-surface);
-  color: var(--gs-color-text);
-  box-shadow: var(--gs-shadow-l);
-}
-
-.sc-drawer {
-  box-sizing: border-box;
-  inline-size: min(22rem, 90vw);
-  block-size: 100dvh;
-  max-block-size: none;
-  margin: 0 0 0 auto;
-  padding: var(--gs-space-m);
-  border: 0;
-  background-color: var(--gs-color-surface);
-  color: var(--gs-color-text);
-}
-
-.sc-drawer[open] {
-  display: grid;
-  align-content: start;
-  gap: var(--gs-space-m);
 }
 
 .sc-tree,
@@ -412,13 +302,6 @@ html.pg-brand .sc-band .gs-btn--primary {
 .sc-sortable [data-sort-button] {
   padding: 0;
   font: inherit;
-}
-
-.sc-pagination ul {
-  display: flex;
-  gap: var(--gs-space-3xs);
-  padding: 0;
-  list-style: none;
 }
 
 .sc-stepper {
@@ -453,31 +336,6 @@ html.pg-brand .sc-band .gs-btn--primary {
   border-radius: var(--gs-radius-m);
 }
 
-[data-component='toaster'] {
-  position: fixed;
-  inset: auto var(--gs-space-s) var(--gs-space-s) auto;
-  z-index: var(--gs-z-toast);
-}
-
-[data-toast-list] {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-[data-toast-list] > [data-toast] {
-  display: flex;
-  gap: var(--gs-space-s);
-  align-items: start;
-  margin-block-start: var(--gs-space-2xs);
-  padding: var(--gs-space-s);
-  border: var(--gs-stroke);
-  border-inline-start: 4px solid var(--gs-color-success-fill);
-  border-radius: var(--gs-radius-m);
-  background-color: var(--gs-color-surface);
-  box-shadow: var(--gs-shadow-l);
-}
-
 /* ── Fit and finish ── */
 .sc-brand-header nav[data-component~='menu'] {
   font-size: var(--gs-step--1);
@@ -492,10 +350,6 @@ html.pg-brand .sc-band .gs-btn--primary {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--gs-space-2xs);
-}
-
-.sc-accordion [data-accordion-trigger] {
-  font-size: var(--gs-step-0);
 }
 
 .sc-main nav[data-component~='menu'] [data-menu-list] {

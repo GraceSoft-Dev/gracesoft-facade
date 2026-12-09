@@ -4,21 +4,21 @@ Running log of the V2 revamp against [`_internal-docs/06-v2-milestones.md`](../_
 
 **Design source:** `gracesoft-facade-static` at commit `93b0d8e` (2026-12-05, "Imported specs docs."). Every port below is from that commit; a later static change is ported from its own recorded commit (kanban: `01f09ce`).
 
-| Milestone                                  | Status                                                                           |
-| ------------------------------------------ | -------------------------------------------------------------------------------- |
-| V2-M0 Prep & API inventory                 | ✅ Done                                                                          |
-| V2-M1 Token architecture                   | ✅ Done                                                                          |
-| V2-M2 Paper colour                         | ⏸ Gated: static M1 not started                                                   |
-| V2-M3 Surfaces, elevation, texture         | ⏸ Gated: static M2 not started                                                   |
-| V2-M4 Registers & density                  | ⏸ Gated: static M3 not started                                                   |
-| V2-M5 Base, prose, layers, Tailwind bridge | ◐ Layers + bridge done; prose gated (static M4)                                  |
-| V2-M6 JS runtime                           | ✅ Done (V2 playground parity checked in M9)                                     |
-| V2-M7 Components                           | ◐ Header, menu, footer, breadcrumb, kanban ported; the rest gated (static M6–M7) |
-| V2-M8 Brand, theme & stages                | ◐ Theme done; stage/brand look gated (static M1)                                 |
-| V2-M9 Playground, templates & tests        | ◐ Static page set on Facade + suites done; controls/templates pending            |
-| V2-M10 Adapters & tooling                  | ◐ migrate, check rules, drift test done; Blade components gated (M7)             |
-| V2-M11 Docs & AI rules                     | ◐ AI rules, migration guide, setup docs done; BRAND.md gated (static M1)         |
-| V2-M12 Prerelease, pilot & 2.0.0           | ☐                                                                                |
+| Milestone                                  | Status                                                                                 |
+| ------------------------------------------ | -------------------------------------------------------------------------------------- |
+| V2-M0 Prep & API inventory                 | ✅ Done                                                                                |
+| V2-M1 Token architecture                   | ✅ Done                                                                                |
+| V2-M2 Paper colour                         | ⏸ Gated: static M1 not started                                                         |
+| V2-M3 Surfaces, elevation, texture         | ⏸ Gated: static M2 not started                                                         |
+| V2-M4 Registers & density                  | ⏸ Gated: static M3 not started                                                         |
+| V2-M5 Base, prose, layers, Tailwind bridge | ◐ Layers + bridge done; prose gated (static M4)                                        |
+| V2-M6 JS runtime                           | ✅ Done (V2 playground parity checked in M9)                                           |
+| V2-M7 Components                           | ◐ Header, menu, footer, breadcrumb, kanban ported; Bootstrap set built; the rest gated |
+| V2-M8 Brand, theme & stages                | ◐ Theme done; stage/brand look gated (static M1)                                       |
+| V2-M9 Playground, templates & tests        | ◐ Static page set on Facade + suites done; controls/templates pending                  |
+| V2-M10 Adapters & tooling                  | ◐ migrate, check rules, drift test done; Blade components gated (M7)                   |
+| V2-M11 Docs & AI rules                     | ◐ AI rules, migration guide, setup docs done; BRAND.md gated (static M1)               |
+| V2-M12 Prerelease, pilot & 2.0.0           | ☐                                                                                      |
 
 ### What still needs a person
 
@@ -227,3 +227,33 @@ Static has styled only the site header, menu, theme switcher, footer and breadcr
 - Tests: `runtime.test.ts` (7), `tests/e2e/kanban.spec.ts` (drag, cancel, auto-scroll, keyboard, two clicks, panel, touch); the page joins the a11y, security, responsive and visual suites.
 
 **Still to do:** a Blade component, and moving Skylight onto this one.
+
+## V2-M7 (part) — Bootstrap's component set and kanban progress (2026-12-09)
+
+**Requested list, item by item**
+
+| Item                                          | Status                                            |
+| --------------------------------------------- | ------------------------------------------------- |
+| Bootstrap components missing in Facade        | ✅ Built now (below)                              |
+| Component pages: "Back" link                  | ✅ Already done (`0bcac98`); new pages get it too |
+| Component index: vertical list                | ✅ Built now                                      |
+| Theming: single-page showcase, "Back" link    | ✅ Already done (`0bcac98`); new components added |
+| Brand: multi-page, brand colours, "Back" link | ✅ Already done (`0bcac98`); new components added |
+| Kanban: toggleable thin progress bar on cards | ✅ Built now                                      |
+
+**Built**
+
+- **New:** button group, list group, input group, floating label, range, progress, skeleton, pagination, nav/pills, close button; `popover` and `scrollspy` (the 19th and 20th `data-component`).
+- **Newly styled** (behaviour existed, look didn't): accordion, tabs, carousel, dropdown, modal/drawer, 2.x toaster, tooltip. Their stand-ins are gone from `playground/showcase.css`.
+- `core/position.ts` places tooltips and popovers beside their button and flips them when there is no room (CSS anchor positioning is newer than the browser floor).
+- **Kanban progress:** `<progress data-kanban-progress>`, `setProgress()`, `toggleProgress()`, `data-kanban-progress-toggle`, `facade:kanban-progress-toggle`. See `FEATURES.md`.
+- Playground: six new component pages (accordion, wayfinding, overlays, groups, progress, kanban).
+- Tests: `tests/e2e/bootstrap.spec.ts`, kanban progress in `runtime.test.ts`; `showcase.spec.ts` now also requires the attribute components on both sites.
+
+**Decisions**
+
+- **Exception to V2-D1:** these are Facade-only files, not ported from static, because the request was for Facade. Feed back to static; a later port replaces them.
+- Data attributes, not `gs-*` classes (V2-D4: `gs-*` goes away in 3.0).
+- Not repeated, because Facade has them: alert, badge, breadcrumb, button, card, checks/switches, collapse (`disclosure`), navbar (header/menu), spinner, table, validation.
+
+**Still to do:** refresh the Linux visual baselines (run the Update snapshots workflow); Blade components; Skylight calling `setProgress()`; combobox, stepper and tree view still wait for static.

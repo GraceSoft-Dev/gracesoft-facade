@@ -1,0 +1,80 @@
+/*
+ * GraceSoft Facade: 2.x toasts (behaviour: js/components/toast.ts).
+ * data-position on the region: {top|bottom}-{start|center|end}, default bottom-end.
+ */
+:where([data-component~='toaster']) {
+  position: fixed;
+  inset-block-end: var(--gs-space-s);
+  inset-inline: var(--gs-space-s);
+  z-index: var(--gs-z-toast);
+  display: grid;
+  justify-items: end;
+  pointer-events: none;
+}
+
+:where([data-component~='toaster'][data-position^='top']) {
+  inset-block: var(--gs-space-s) auto;
+}
+
+:where([data-component~='toaster'][data-position$='start']) {
+  justify-items: start;
+}
+
+:where([data-component~='toaster'][data-position$='center']) {
+  justify-items: center;
+}
+
+:where([data-toast-list]) {
+  inline-size: min(24rem, 100%);
+  padding: 0;
+  list-style: none;
+}
+
+:where([data-toast-list] > [data-toast]) {
+  --gs-toast-accent: var(--gs-color-info);
+
+  display: flex;
+  gap: var(--gs-space-xs);
+  align-items: start;
+  padding: var(--gs-space-xs) var(--gs-space-s);
+  margin-block-start: var(--gs-space-2xs);
+  color: var(--gs-color-text);
+  font-size: var(--gs-step--1);
+  pointer-events: auto;
+  background-color: var(--gs-color-surface);
+  border: var(--gs-stroke);
+  border-inline-start: 4px solid var(--gs-toast-accent);
+  border-radius: var(--gs-radius-m);
+  box-shadow: var(--gs-shadow-l);
+}
+
+:where([data-toast-list] > [data-variant='success']) {
+  --gs-toast-accent: var(--gs-color-success);
+}
+
+:where([data-toast-list] > [data-variant='warning']) {
+  --gs-toast-accent: var(--gs-color-warning);
+}
+
+:where([data-toast-list] > [data-variant='error']) {
+  --gs-toast-accent: var(--gs-color-error);
+}
+
+:where([data-toast-body]) {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+:where([data-toast-close]) {
+  flex: none;
+  min-inline-size: var(--gs-target-min);
+  padding: 0;
+  color: var(--gs-color-text-muted);
+  background-color: transparent;
+  border: none;
+}
+
+:where([data-toast-close]:hover) {
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-surface-hover);
+}

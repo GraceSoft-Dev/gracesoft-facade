@@ -36,12 +36,20 @@
  * and [data-kanban-title] / [data-kanban-column-title] gets the text. Without a template the form
  * submits normally (server-rendered boards). data-readonly turns moving off.
  *
+ * Checklist progress (Facade only): a thin bar along the top of a card.
+ *   <progress data-kanban-progress value="3" max="5" aria-label="Checklist: 3 of 5 done"></progress>
+ *   setProgress(card, done, total) adds, updates or (total 0) removes it.
+ *   <button type="button" data-kanban-progress-toggle>Progress</button> shows and hides every bar:
+ *   inside the board, or anywhere with aria-controls="<board id>". data-progress="off" on the
+ *   board starts hidden.
+ *
  * Events, all cancelable (preventDefault() undoes the change):
  *   facade:kanban-move { card, from, to, position }
  *   facade:kanban-add { card, column, title }
  *   facade:kanban-column-add { column, title }
  *   facade:kanban-column-move { column, position }
  *   facade:kanban-column-remove { column }
+ *   facade:kanban-progress-toggle { visible }
  */
 import { emit, uid } from '../core/utils';
 
@@ -70,6 +78,8 @@ const SPEED = 12;
 const CARD = '[data-kanban-card]';
 const COLUMN = '[data-kanban-column]';
 const GRIP = '[data-kanban-grip]';
+const PROGRESS = 'progress[data-kanban-progress]';
+const TOGGLE = '[data-kanban-progress-toggle]';
 
 const find = (root: ParentNode, selector: string) => root.querySelector<HTMLElement>(selector);
 const closest = (event: Event, selector: string) =>
@@ -79,6 +89,7 @@ export class Kanban {
   readonly root: HTMLElement;
   readonly status: HTMLElement;
   private drag: Drag | null = null;
+  private readonly stop = new AbortController();
   private lifted: { card: HTMLElement; from: Place; stop: AbortController } | null = null;
 
   constructor(root: HTMLElement) {
@@ -90,6 +101,8 @@ export class Kanban {
     root.addEventListener('keydown', (e) => this.onKeydown(e));
     root.addEventListener('click', (e) => this.onClick(e));
     root.addEventListener('submit', (e) => this.onSubmit(e));
+    // On the document: a toggle may sit in a toolbar outside the board.
+    document.addEventListener('click', (e) => this.onToggleClick(e), { signal: this.stop.signal });
     this.update();
   }
 
@@ -143,8 +156,43 @@ export class Kanban {
     return true;
   }
 
-  /** Re-read the board: counts, empty messages and which column buttons apply. */
+  /** Are the cards' checklist bars on show? */
+  get progressVisible(): boolean {
+    return this.root.dataset.progress !== 'off';
+  }
+
+  /** Show or hide every card's checklist bar. False when a listener cancelled it. */
+  toggleProgress(visible = !this.progressVisible): boolean {
+    if (visible === this.progressVisible) return true;
+    if (!emit(this.root, 'kanban-progress-toggle', { visible })) return false;
+    this.root.dataset.progress = visible ? 'on' : 'off';
+    this.update();
+    return true;
+  }
+
+  /** Set a card's checklist bar; a total of 0 removes it. */
+  setProgress(card: HTMLElement, done: number, total: number): void {
+    let bar = card.querySelector<HTMLProgressElement>(PROGRESS);
+    if (total <= 0) {
+      bar?.remove();
+      return;
+    }
+    if (!bar) {
+      bar = document.createElement('progress');
+      bar.dataset.kanbanProgress = '';
+      card.prepend(bar);
+    }
+    const count = Math.min(Math.max(done, 0), total);
+    bar.max = total;
+    bar.value = count;
+    bar.setAttribute('aria-label', `Checklist: ${count} of ${total} done`);
+    this.markComplete(bar);
+  }
+
+  /** Re-read the board: counts, empty messages, progress bars and which column buttons apply. */
   update(): void {
+    this.root.querySelectorAll<HTMLProgressElement>(PROGRESS).forEach((b) => this.markComplete(b));
+    this.toggles().forEach((t) => t.setAttribute('aria-pressed', String(this.progressVisible)));
     const columns = this.columns();
     columns.forEach((column, i) => {
       const total = this.cards(column).length;
@@ -162,9 +210,33 @@ export class Kanban {
   }
 
   destroy(): void {
+    this.stop.abort();
     this.endDrag(false);
     this.lifted?.stop.abort();
     this.lifted = null;
+  }
+
+  // ── Checklist progress ────────────────────────────────────────────
+
+  private isToggle(button: HTMLElement): boolean {
+    return (
+      this.root.contains(button) ||
+      (this.root.id !== '' && button.getAttribute('aria-controls') === this.root.id)
+    );
+  }
+
+  private toggles(): HTMLElement[] {
+    return [...document.querySelectorAll<HTMLElement>(TOGGLE)].filter((b) => this.isToggle(b));
+  }
+
+  private onToggleClick(event: MouseEvent): void {
+    const button = closest(event, TOGGLE);
+    if (button && this.isToggle(button)) this.toggleProgress();
+  }
+
+  /** CSS can't compare value with max, so a finished checklist is marked here. */
+  private markComplete(bar: HTMLProgressElement): void {
+    bar.toggleAttribute('data-complete', bar.hasAttribute('value') && bar.value >= bar.max);
   }
 
   // ── Moving ────────────────────────────────────────────────────────

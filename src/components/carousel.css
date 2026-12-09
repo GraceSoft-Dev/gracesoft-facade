@@ -1,0 +1,49 @@
+/*
+ * GraceSoft Facade: carousel (behaviour: js/components/carousel.ts).
+ */
+:where([data-component~='carousel']) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gs-space-s);
+  padding: var(--gs-space-m);
+  background-color: var(--gs-color-surface);
+  border: var(--gs-stroke);
+  border-radius: var(--gs-radius-m);
+}
+
+:where([data-carousel-controls], [data-carousel-dots]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-space-2xs);
+  align-items: center;
+}
+
+:where([data-carousel-slide] img) {
+  inline-size: 100%;
+  border-radius: var(--gs-radius-s);
+}
+
+/* The dot is drawn inside a target big enough to hit (WCAG 2.5.8). */
+:where([data-carousel-dot]) {
+  min-inline-size: var(--gs-target-min);
+  padding: 0;
+  background-color: transparent;
+  border: none;
+}
+
+:where([data-carousel-dot])::before {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  border: var(--gs-border-width-thick) solid var(--gs-color-border-strong);
+  border-radius: var(--gs-radius-round);
+  content: '';
+}
+
+:where([data-carousel-dot]:hover) {
+  background-color: transparent;
+}
+
+:where([data-carousel-dot][aria-current='true'])::before {
+  background-color: var(--gs-color-accent);
+  border-color: var(--gs-color-accent);
+}

@@ -1,0 +1,69 @@
+/*
+ * GraceSoft Facade: modal and drawer (offcanvas) dialogs (behaviour: js/components/modal.ts).
+ *   <dialog data-component="modal">                                              centred
+ *   <dialog data-component="modal" data-variant="drawer" data-side="right">      right (default),
+ *                                                                      left, top or bottom
+ * The kanban card panel brings its own look.
+ */
+:where(dialog[data-component~='modal']:not([data-kanban-panel])) {
+  inline-size: min(34rem, 100vw - var(--gs-space-s) * 2);
+  max-block-size: calc(100dvh - var(--gs-space-s) * 2);
+  padding: var(--gs-space-m);
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-surface);
+  border: var(--gs-stroke);
+  border-radius: var(--gs-radius-l);
+  box-shadow: var(--gs-shadow-l);
+}
+
+:where(dialog[data-component~='modal']:not([data-kanban-panel]))::backdrop {
+  background-color: var(--gs-color-backdrop);
+}
+
+:where(dialog[data-variant='drawer']:not([data-kanban-panel])) {
+  inline-size: min(22rem, 90vw);
+  max-inline-size: none;
+  block-size: 100dvh;
+  max-block-size: none;
+  margin: 0 0 0 auto;
+  overflow-y: auto;
+  border: none;
+  border-radius: 0;
+}
+
+:where(dialog[data-variant='drawer']:not([data-kanban-panel])[open]) {
+  display: grid;
+  gap: var(--gs-space-m);
+  align-content: start;
+}
+
+:where(dialog[data-variant='drawer']:not([data-kanban-panel])[data-side='left']) {
+  margin: 0 auto 0 0;
+}
+
+:where(
+  dialog[data-variant='drawer']:not([data-kanban-panel]):is([data-side='top'], [data-side='bottom'])
+) {
+  inline-size: 100%;
+  block-size: auto;
+  max-block-size: 80dvh;
+}
+
+:where(dialog[data-variant='drawer']:not([data-kanban-panel])[data-side='top']) {
+  margin: 0 0 auto;
+}
+
+:where(dialog[data-variant='drawer']:not([data-kanban-panel])[data-side='bottom']) {
+  margin: auto 0 0;
+}
+
+:where(dialog[data-variant='drawer'] > header) {
+  display: flex;
+  gap: var(--gs-space-s);
+  align-items: center;
+  justify-content: space-between;
+}
+
+:where(dialog[data-component~='modal'] > h2, dialog[data-component~='modal'] > header h2) {
+  font-size: var(--gs-text-h5-size);
+}

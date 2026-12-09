@@ -1,0 +1,88 @@
+/*
+ * GraceSoft Facade: progress bar (classless).
+ *   <progress value="64" max="100" aria-label="Upload"></progress>    no value: indeterminate
+ * data-variant="success | warning | error | info" · data-size="s | l"
+ */
+:where(progress) {
+  --gs-progress-fill: var(--gs-color-accent);
+  --gs-progress-track: var(--gs-color-border);
+
+  display: block;
+  inline-size: 100%;
+  block-size: var(--gs-space-2xs);
+  overflow: hidden;
+  background-color: var(--gs-progress-track);
+  border: none;
+  border-radius: var(--gs-radius-full);
+  appearance: none;
+}
+
+:where(progress)::-webkit-progress-bar {
+  background-color: var(--gs-progress-track);
+}
+
+:where(progress)::-webkit-progress-value {
+  background-color: var(--gs-progress-fill);
+  transition: inline-size var(--gs-duration-base) var(--gs-ease-standard);
+}
+
+:where(progress)::-moz-progress-bar {
+  background-color: var(--gs-progress-fill);
+}
+
+:where(progress[data-size='s']) {
+  block-size: var(--gs-space-3xs);
+}
+
+:where(progress[data-size='l']) {
+  block-size: var(--gs-space-s);
+}
+
+:where(progress[data-variant='success']) {
+  --gs-progress-fill: var(--gs-color-success);
+}
+
+:where(progress[data-variant='warning']) {
+  --gs-progress-fill: var(--gs-color-warning);
+}
+
+:where(progress[data-variant='error']) {
+  --gs-progress-fill: var(--gs-color-error);
+}
+
+:where(progress[data-variant='info']) {
+  --gs-progress-fill: var(--gs-color-info);
+}
+
+/* Busy: a band slides along the track. Under reduced motion it stays still. */
+:where(progress:indeterminate) {
+  background-image: linear-gradient(var(--gs-progress-fill), var(--gs-progress-fill));
+  background-repeat: no-repeat;
+  background-size: 40% 100%;
+  animation: gs-progress 1.4s var(--gs-ease-standard) infinite;
+}
+
+:where(progress:indeterminate)::-webkit-progress-bar {
+  background-color: transparent;
+}
+
+:where(progress:indeterminate)::-moz-progress-bar {
+  background-color: transparent;
+}
+
+@keyframes gs-progress {
+  from {
+    background-position: -70% 0;
+  }
+
+  to {
+    background-position: 170% 0;
+  }
+}
+
+/* High contrast replaces both colours with one: let the browser draw the bar. */
+@media (forced-colors: active) {
+  progress {
+    appearance: auto;
+  }
+}

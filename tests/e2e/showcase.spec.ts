@@ -13,6 +13,8 @@ const COMPONENTS = [
   'kanban',
   'menu',
   'modal',
+  'popover',
+  'scrollspy',
   'sortable-table',
   'stepper',
   'tabs',
@@ -48,12 +50,26 @@ const BLOCKS = [
   'textarea',
   'theme-toggle',
 ].map((b) => `gs-${b}`);
+/** Attribute-only components (no JavaScript, no class). */
+const ATTRIBUTES = [
+  'button-group',
+  'button-toolbar',
+  'close',
+  'floating',
+  'input-group',
+  'kanban-progress',
+  'list-group',
+  'nav',
+  'pagination',
+  'skeleton',
+].map((a) => `data-${a}`);
+const EVERYTHING = [...COMPONENTS, ...BLOCKS, ...ATTRIBUTES, 'progress'];
 const BRAND = [
   '/playground/brand.html',
   ...['product', 'workspace', 'pricing', 'account'].map((s) => `/playground/brand/${s}.html`),
 ];
 
-/** Every initialised component and gs-* class on the page. */
+/** Every initialised component, class, data attribute and <progress> on the page. */
 async function inventory(page: Page, path: string): Promise<string[]> {
   await page.goto(path);
   await expect(page.locator('[data-component]:not([data-initialised])')).toHaveCount(0);
@@ -62,6 +78,10 @@ async function inventory(page: Page, path: string): Promise<string[]> {
     ...[...document.querySelectorAll<HTMLElement>('[data-component]')].flatMap((el) =>
       el.dataset.component!.split(' '),
     ),
+    ...[...document.querySelectorAll('main *')].flatMap((el) => [
+      ...el.getAttributeNames().filter((a) => a.startsWith('data-')),
+    ]),
+    ...(document.querySelector('progress') ? ['progress'] : []),
     ...[...document.querySelectorAll('[class]')].flatMap((el) => [...el.classList]),
   ]);
 }
@@ -70,7 +90,7 @@ test('Theming shows every component on one page', async ({ page, request }) => {
   const registry = await (await request.get('/dist/components.json')).json();
   expect(registry).toEqual(COMPONENTS); // a new component belongs in the showcases
   const found = await inventory(page, '/playground/theme.html');
-  expect([...COMPONENTS, ...BLOCKS].filter((c) => !found.includes(c))).toEqual([]);
+  expect(EVERYTHING.filter((c) => !found.includes(c))).toEqual([]);
 });
 
 test('Theming: the accent select re-themes the page', async ({ page }) => {
@@ -88,7 +108,7 @@ test('Theming: the accent select re-themes the page', async ({ page }) => {
 test('Brand shows every component across its pages', async ({ page }) => {
   const found: string[] = [];
   for (const path of BRAND) found.push(...(await inventory(page, path)));
-  expect([...COMPONENTS, ...BLOCKS].filter((c) => !found.includes(c))).toEqual([]);
+  expect(EVERYTHING.filter((c) => !found.includes(c))).toEqual([]);
 });
 
 test('Brand pages link to each other', async ({ page }) => {
