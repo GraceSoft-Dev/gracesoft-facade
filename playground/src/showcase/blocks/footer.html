@@ -1,0 +1,71 @@
+<footer data-component="footer" data-breakpoint="768" data-site-footer>
+  <div data-footer-top>
+    <section data-footer-brand aria-label="About GraceSoft">
+      <a href="{{home}}" data-site-brand
+        ><img
+          class="gs-logo gs-logo--wordmark"
+          src="/playground/assets/brand/wordmark.svg"
+          alt="GraceSoft Facade"
+          data-gs-logo
+      /></a>
+      <p>Calm, private software for small teams.</p>
+      <a data-gs-feedback-link href="#main">Send feedback</a>
+    </section>
+    <nav aria-label="Footer" data-footer-nav>
+      <details data-footer-group open>
+        <summary>
+          <h2>Product</h2>
+          <span data-icon="chevron-down" data-footer-chevron></span>
+        </summary>
+        <ul>
+          {{siteLinks}}
+        </ul>
+      </details>
+      <details data-footer-group open>
+        <summary>
+          <h2>Playground</h2>
+          <span data-icon="chevron-down" data-footer-chevron></span>
+        </summary>
+        <ul>
+          <li><a href="/playground/">Kitchen sink</a></li>
+          <li><a href="/playground/components/">Components</a></li>
+          <li><a href="/playground/guide/">Brand guideline</a></li>
+        </ul>
+      </details>
+    </nav>
+    <section data-footer-newsletter aria-labelledby="newsletter-title">
+      <h2 id="newsletter-title">Stay in the loop</h2>
+      <p id="newsletter-desc">Monthly updates. Unsubscribe any time.</p>
+      <form action="#" method="post" data-newsletter novalidate aria-describedby="newsletter-desc">
+        <label for="newsletter-email">Email address</label>
+        <div data-newsletter-row>
+          <input
+            type="email"
+            id="newsletter-email"
+            name="email"
+            autocomplete="email"
+            required
+            aria-describedby="newsletter-status"
+          />
+          <button type="submit">Subscribe</button>
+        </div>
+        <p id="newsletter-status" role="status" data-newsletter-status></p>
+      </form>
+    </section>
+  </div>
+  <div data-footer-bottom>
+    <p>
+      <small>© <span data-footer-year>2026</span> GraceSoft</small>
+    </p>
+    <a href="#main" data-back-to-top><span data-icon="arrow-up"></span>Back to top</a>
+  </div>
+</footer>
+<section class="gs-footer" aria-label="Legal">
+  <div class="gs-footer__inner">
+    <nav class="gs-footer__links" aria-label="Legal links">
+      <a href="#main">Terms of Service</a>
+      <a href="#main">Privacy Policy</a>
+    </nav>
+    <p class="gs-footer__meta">Simulated site · Facade playground</p>
+  </div>
+</section>

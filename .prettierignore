@@ -27,3 +27,8 @@ playground/icons.html
 vendor
 
 playground/v2
+
+# Generated simulated sites
+playground/theme.html
+playground/brand.html
+playground/brand/

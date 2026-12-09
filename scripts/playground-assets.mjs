@@ -2,11 +2,13 @@
 //  1. favicons + brand copies, generated with the real `facade brand` command
 //  2. pages from playground/src: a kitchen sink (index.html, every section) and one page per
 //     component (components/<slug>.html), all sharing playground/src/layout.html
+//  3. the simulated sites, Theming and Brand (scripts/playground-showcase.mjs)
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { themeToggleHTML } from '../dist/server.js';
 import { generateBrand } from './brand.mjs';
+import { backLink, buildShowcase } from './playground-showcase.mjs';
 import { port as portV2 } from './port-playground.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -51,7 +53,7 @@ const NAV = [
   ['Brand', '/playground/brand.html'],
 ];
 
-function page({ title, content, path }) {
+function page({ title, content, path, back = '' }) {
   const nav = NAV.map(
     ([label, href]) =>
       `<li><a class="gs-nav__link" href="${href}"${href === path ? ' aria-current="page"' : ''}>${label}</a></li>`,
@@ -59,6 +61,7 @@ function page({ title, content, path }) {
   return layout
     .replaceAll('{{title}}', title)
     .replace('{{nav}}', nav)
+    .replace('{{back}}', back)
     .replace('{{content}}', content)
     .replaceAll('{{themeToggle}}', themeToggleHTML());
 }
@@ -89,6 +92,7 @@ for (const s of sections) {
       title: s.title,
       content: `<div class="pg-page">${fill(s)}</div>`,
       path: `/playground/components/${s.slug}.html`,
+      back: backLink('/playground/components/', 'components'),
     }),
   );
 }
@@ -174,8 +178,7 @@ export const PLAYGROUND_PAGES = [
   '/playground/components/',
   ...sections.map((s) => `/playground/components/${s.slug}.html`),
   '/playground/icons.html',
-  '/playground/theme.html',
-  '/playground/brand.html',
+  ...buildShowcase({ sections, themeToggle: themeToggleHTML() }),
   '/playground/tokens-only.html',
   '/playground/guide/',
   '/playground/reports/lighthouse-mobile.html',

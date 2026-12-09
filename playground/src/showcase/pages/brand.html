@@ -1,0 +1,54 @@
+{{> announcement}}
+<section class="sc-hero sc-band" data-theme="dark">
+  <div class="gs-container sc-stack">
+    <h1 class="gs-display">Software made with grace.</h1>
+    <p>A simulated GraceSoft site, page by page, in the brand colours.</p>
+    <div class="pg-row">
+      <a class="gs-btn gs-btn--primary gs-btn--lg" href="/playground/brand/product.html"
+        >Explore the product</a
+      >
+      <a class="gs-btn gs-btn--secondary gs-btn--lg" href="/playground/brand/pricing.html"
+        >See pricing</a
+      >
+    </div>
+  </div>
+</section>
+<section class="sc-section" aria-labelledby="why-title">
+  <div class="gs-container sc-stack">
+    <h2 id="why-title">Why teams choose us</h2>
+    {{> features}}
+  </div>
+</section>
+<section class="sc-section sc-section--alt" aria-labelledby="stories-title">
+  <div class="gs-container sc-stack">
+    <h2 id="stories-title">In their words</h2>
+    {{> carousel}}
+  </div>
+</section>
+<section class="sc-section" aria-labelledby="identity-title">
+  <div class="gs-container sc-stack">
+    <h2 id="identity-title">Our identity</h2>
+    <div class="pg-row">
+      <img
+        class="gs-logo gs-logo--wordmark"
+        src="/playground/assets/brand/wordmark.svg"
+        alt="GraceSoft Facade"
+        data-gs-logo
+      />
+      <span data-gs-stage-badge></span>
+      <img class="gs-logo" src="/playground/assets/brand/logo.svg" alt="GS" data-gs-logo />
+    </div>
+    <h3>Brand purple</h3>
+    <ul class="sc-swatches" role="list">
+      {{swatches}}
+    </ul>
+    <fieldset class="pg-row">
+      <legend>Stage</legend>
+      <label><input type="radio" name="stage" value="alpha" /> alpha</label>
+      <label><input type="radio" name="stage" value="beta" checked /> beta</label>
+      <label><input type="radio" name="stage" value="early-access" /> early-access</label>
+      <label><input type="radio" name="stage" value="preview" /> preview</label>
+      <label><input type="radio" name="stage" value="stable" /> stable</label>
+    </fieldset>
+  </div>
+</section>

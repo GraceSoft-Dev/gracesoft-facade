@@ -1,0 +1,21 @@
+<div class="gs-container sc-stack sc-page">
+  {{> breadcrumb}}
+  <h1 class="gs-display">Workspace</h1>
+  {{> toolbar}} {{> status}}
+  <h2>Website redesign</h2>
+  {{> kanban}}
+  <div class="sc-split">
+    <div class="sc-stack">
+      <h2>Files</h2>
+      {{> files}}
+    </div>
+    <div class="sc-stack">
+      <h2>Team</h2>
+      {{> team}}
+    </div>
+  </div>
+  <h2>Invoices</h2>
+  {{section:table}}
+  <h2>Empty states</h2>
+  {{section:empty}}
+</div>

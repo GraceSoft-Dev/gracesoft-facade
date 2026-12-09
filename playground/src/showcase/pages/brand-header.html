@@ -1,0 +1,17 @@
+<header data-site-header data-theme="dark" class="sc-brand-header">
+  <a href="/playground/brand.html" data-site-brand
+    ><img
+      class="gs-logo gs-logo--wordmark"
+      src="/playground/assets/brand/wordmark.dark.svg"
+      alt="GraceSoft Facade home"
+  /></a>
+  {{> menu}}
+  <search data-site-search aria-label="Site">
+    <form action="/playground/brand/workspace.html" method="get">
+      <label for="site-search-q" class="visually-hidden">Search the site</label>
+      <input type="search" id="site-search-q" name="q" placeholder="Search…" autocomplete="off" />
+      <button type="submit"><span data-icon="search"></span><span data-label>Search</span></button>
+    </form>
+  </search>
+  {{> theme-switcher}}
+</header>

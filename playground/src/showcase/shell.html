@@ -1,0 +1,51 @@
+<!doctype html>
+<html
+  lang="en"
+  class="{{htmlClass}}"
+  data-gs-stage="{{stage}}"
+  data-gs-feedback-url="mailto:hello@gracesoft.dev"
+  data-gs-icons="/dist/icons/"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}} · Facade playground</title>
+    <!-- prettier-ignore -->
+    <script nonce="__NONCE__">__THEME_INIT__</script>
+    <link rel="icon" href="/playground/assets/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/playground/assets/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/playground/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/playground/assets/site.webmanifest" />
+    <meta property="og:image" content="/playground/assets/brand/og.png" />
+    <link rel="stylesheet" href="/dist/facade.css" />
+    <link rel="stylesheet" href="/playground/playground.css" />
+    <link rel="stylesheet" href="/playground/showcase.css" />
+    <script type="module" src="/dist/facade.js"></script>
+    <script type="module" src="/playground/playground.js"></script>
+    <script type="module" src="/playground/showcase.js"></script>
+    <script type="module" src="/playground/{{script}}"></script>
+  </head>
+  <body class="gs-page">
+    <a class="gs-skip-link" href="#main">Skip to content</a>
+    <div class="sc-bar" role="region" aria-label="Playground">
+      <div class="gs-container sc-bar__inner">
+        {{back}}
+        <span class="gs-meta">{{label}}</span>
+        <div class="gs-theme-switch" role="group" aria-label="Theme">
+          <button type="button" data-gs-theme-set="light">Light</button>
+          <button type="button" data-gs-theme-set="dark">Dark</button>
+          <button type="button" data-gs-theme-set="system">System</button>
+        </div>
+      </div>
+    </div>
+    <div data-gs-stage-banner></div>
+    {{header}}
+    <main id="main" class="sc-main" tabindex="-1">{{content}}</main>
+    {{> footer}}
+    <section
+      data-component="toaster"
+      aria-label="Notifications"
+      data-position="bottom-end"
+    ></section>
+  </body>
+</html>

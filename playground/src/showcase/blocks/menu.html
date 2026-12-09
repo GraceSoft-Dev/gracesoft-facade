@@ -1,0 +1,16 @@
+<nav data-component="menu" aria-label="Product" data-breakpoint="{{menuBreakpoint}}">
+  <button type="button" data-menu-toggle hidden>Menu</button>
+  <ul data-menu-list>
+    {{siteLinks}}
+    <li data-menu-item>
+      <button type="button" data-menu-trigger>Resources</button>
+      <div data-menu-panel data-variant="dropdown" hidden>
+        <ul>
+          <li><a href="/playground/guide/">Brand guideline</a></li>
+          <li><a href="/playground/components/">Components</a></li>
+          <li><a href="/playground/icons.html">Icons</a></li>
+        </ul>
+      </div>
+    </li>
+  </ul>
+</nav>

@@ -1,0 +1,28 @@
+<div class="sc-accordion" data-component="accordion">
+  <h3>
+    <button type="button" data-accordion-trigger aria-expanded="true">Can I try it first?</button>
+  </h3>
+  <div data-accordion-panel><p>Yes. Pro is free for 14 days, with no card.</p></div>
+  <h3>
+    <button type="button" data-accordion-trigger aria-expanded="false">Who sees my data?</button>
+  </h3>
+  <div data-accordion-panel hidden="until-found"><p>Only the people you invite.</p></div>
+  <h3><button type="button" data-accordion-trigger aria-expanded="false">Can I leave?</button></h3>
+  <div data-accordion-panel hidden="until-found">
+    <p>Any time. Export everything in one click.</p>
+  </div>
+</div>
+<p>
+  <button
+    type="button"
+    class="gs-btn gs-btn--ghost"
+    data-component="disclosure"
+    aria-controls="faq-more"
+    aria-expanded="false"
+    data-label-open="Hide refund policy"
+    data-label-closed="Show refund policy"
+  >
+    Show refund policy
+  </button>
+</p>
+<p id="faq-more" hidden>Full refund within 30 days. Email us and we will sort it out.</p>

@@ -1,0 +1,158 @@
+<section data-component="kanban" aria-label="Website redesign board">
+  <ol data-kanban-columns role="list" aria-label="Columns">
+    <li data-kanban-column data-id="backlog">
+      <header>
+        <h3 data-kanban-column-title>Backlog</h3>
+        <span><span data-kanban-count>2</span><span class="visually-hidden"> cards</span></span>
+        <button type="button" data-kanban-column-move="prev" aria-label="Move Backlog left">
+          <span data-icon="chevron-left"></span>
+        </button>
+        <button type="button" data-kanban-column-move="next" aria-label="Move Backlog right">
+          <span data-icon="chevron-right"></span>
+        </button>
+      </header>
+      <ul data-kanban-cards role="list" aria-label="Cards in Backlog">
+        <li data-kanban-empty hidden>No cards yet.</li>
+        <li data-kanban-card>
+          <button type="button" data-kanban-title data-modal-open="card-panel">
+            Blog index page</button
+          ><button type="button" data-kanban-grip aria-label="Move Blog index page">
+            <span data-icon="grip-vertical"></span>
+          </button>
+          <div data-kanban-meta>
+            <span data-kanban-label data-variant="warning">Content</span
+            ><span data-kanban-avatar role="img" aria-label="Assigned to Priya Nair">PN</span>
+          </div>
+        </li>
+        <li data-kanban-card data-color="blue">
+          <button type="button" data-kanban-title data-modal-open="card-panel">
+            Newsletter form</button
+          ><button type="button" data-kanban-grip aria-label="Move Newsletter form">
+            <span data-icon="grip-vertical"></span>
+          </button>
+          <div data-kanban-meta>
+            <span data-kanban-label data-variant="info">Dev</span
+            ><span data-kanban-avatar role="img" aria-label="Assigned to Priya Nair">PN</span>
+          </div>
+        </li>
+      </ul>
+      <form data-kanban-add>
+        <label class="visually-hidden" for="add-backlog">New card in Backlog</label
+        ><input
+          id="add-backlog"
+          type="text"
+          placeholder="+ Add a card (press Enter)"
+          autocomplete="off"
+        />
+      </form>
+    </li>
+    <li data-kanban-column data-id="progress">
+      <header>
+        <h3 data-kanban-column-title>In progress</h3>
+        <span><span data-kanban-count>2</span><span class="visually-hidden"> cards</span></span>
+        <button type="button" data-kanban-column-move="prev" aria-label="Move In progress left">
+          <span data-icon="chevron-left"></span>
+        </button>
+        <button type="button" data-kanban-column-move="next" aria-label="Move In progress right">
+          <span data-icon="chevron-right"></span>
+        </button>
+      </header>
+      <ul data-kanban-cards role="list" aria-label="Cards in In progress">
+        <li data-kanban-empty hidden>No cards yet.</li>
+        <li data-kanban-card data-color="yellow">
+          <button type="button" data-kanban-title data-modal-open="card-panel">Homepage hero</button
+          ><button type="button" data-kanban-grip aria-label="Move Homepage hero">
+            <span data-icon="grip-vertical"></span>
+          </button>
+          <div data-kanban-meta>
+            <span data-kanban-label data-variant="accent">Design</span
+            ><span data-kanban-avatar role="img" aria-label="Assigned to Priya Nair">PN</span>
+          </div>
+        </li>
+        <li data-kanban-card data-color="pink">
+          <button type="button" data-kanban-title data-modal-open="card-panel">
+            Fix contact form</button
+          ><button type="button" data-kanban-grip aria-label="Move Fix contact form">
+            <span data-icon="grip-vertical"></span>
+          </button>
+          <div data-kanban-meta>
+            <span data-kanban-label data-variant="error">Bug</span
+            ><span data-kanban-avatar role="img" aria-label="Assigned to Priya Nair">PN</span>
+          </div>
+        </li>
+      </ul>
+      <form data-kanban-add>
+        <label class="visually-hidden" for="add-progress">New card in In progress</label
+        ><input
+          id="add-progress"
+          type="text"
+          placeholder="+ Add a card (press Enter)"
+          autocomplete="off"
+        />
+      </form>
+    </li>
+    <li data-kanban-column data-id="done">
+      <header>
+        <h3 data-kanban-column-title>Done</h3>
+        <span><span data-kanban-count>1</span><span class="visually-hidden"> cards</span></span>
+        <button type="button" data-kanban-column-move="prev" aria-label="Move Done left">
+          <span data-icon="chevron-left"></span>
+        </button>
+        <button type="button" data-kanban-column-move="next" aria-label="Move Done right">
+          <span data-icon="chevron-right"></span>
+        </button>
+      </header>
+      <ul data-kanban-cards role="list" aria-label="Cards in Done">
+        <li data-kanban-empty hidden>No cards yet.</li>
+        <li data-kanban-card data-color="green">
+          <button type="button" data-kanban-title data-modal-open="card-panel">Kickoff call</button
+          ><button type="button" data-kanban-grip aria-label="Move Kickoff call">
+            <span data-icon="grip-vertical"></span>
+          </button>
+          <div data-kanban-meta>
+            <span data-kanban-label data-variant="success">Client</span
+            ><span data-kanban-avatar role="img" aria-label="Assigned to Priya Nair">PN</span>
+          </div>
+        </li>
+      </ul>
+      <form data-kanban-add>
+        <label class="visually-hidden" for="add-done">New card in Done</label
+        ><input
+          id="add-done"
+          type="text"
+          placeholder="+ Add a card (press Enter)"
+          autocomplete="off"
+        />
+      </form>
+    </li>
+  </ol>
+  <template data-kanban-card-template
+    ><li data-kanban-card>
+      <button type="button" data-kanban-title data-modal-open="card-panel"></button
+      ><button type="button" data-kanban-grip aria-label="Move {title}">
+        <span data-icon="grip-vertical"></span>
+      </button></li
+  ></template>
+</section>
+<dialog
+  id="card-panel"
+  data-component="modal"
+  data-variant="drawer"
+  data-side="right"
+  data-kanban-panel
+  aria-labelledby="card-panel-title"
+>
+  <header>
+    <h2 id="card-panel-title">Card</h2>
+    <button type="button" data-modal-close aria-label="Close card">
+      <span data-icon="x"></span>
+    </button>
+  </header>
+  <form method="dialog">
+    <div data-kanban-field>
+      <label for="card-notes">Notes</label
+      ><textarea id="card-notes" name="notes" rows="4"></textarea>
+    </div>
+    <button type="submit">Save card</button>
+  </form>
+</dialog>

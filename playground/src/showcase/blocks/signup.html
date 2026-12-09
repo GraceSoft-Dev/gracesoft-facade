@@ -1,0 +1,45 @@
+<form
+  class="pg-form"
+  action="#"
+  method="post"
+  novalidate
+  data-component="form-validation"
+  data-sc-demo-form
+  aria-label="Book a demo"
+>
+  <div class="gs-alert gs-alert--danger" data-error-summary role="alert" tabindex="-1" hidden>
+    <div class="gs-alert__content">
+      <p class="gs-alert__title">Check these fields</p>
+      <ul data-error-summary-list></ul>
+    </div>
+  </div>
+  <div data-field class="sc-field">
+    <label for="demo-email">Work email</label>
+    <input
+      type="email"
+      id="demo-email"
+      name="email"
+      required
+      autocomplete="email"
+      data-msg-required="Enter your email address"
+      data-msg-type="Enter an email address like name@example.com"
+    />
+    <p id="demo-email-error" data-error hidden></p>
+  </div>
+  <div class="sc-combobox" data-component="combobox" data-require-match="true">
+    <label for="demo-country">Country</label>
+    <div class="sc-combobox__row">
+      <input type="text" id="demo-country" data-combobox-input />
+      <button type="button" tabindex="-1" aria-label="Show countries" data-combobox-toggle>
+        <i data-gs-icon="lucide:chevron-down"></i>
+      </button>
+    </div>
+    <ul role="listbox" aria-label="Countries" data-combobox-listbox hidden>
+      <li role="option" data-value="JP">Japan</li>
+      <li role="option" data-value="MY">Malaysia</li>
+      <li role="option" data-value="SG">Singapore</li>
+    </ul>
+    <p data-combobox-status role="status" class="visually-hidden"></p>
+  </div>
+  <button type="submit" class="gs-btn gs-btn--primary">Book a demo</button>
+</form>

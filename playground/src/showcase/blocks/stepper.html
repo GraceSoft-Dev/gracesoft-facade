@@ -1,0 +1,38 @@
+<form
+  class="sc-stepper"
+  action="#"
+  data-component="stepper"
+  data-sc-demo-form
+  aria-label="Set up your workspace"
+  novalidate
+>
+  <ol data-stepper-nav aria-label="Setup progress">
+    <li><button type="button" data-stepper-goto="0">Name</button></li>
+    <li><button type="button" data-stepper-goto="1">Team</button></li>
+    <li><button type="button" data-stepper-goto="2">Finish</button></li>
+  </ol>
+  <fieldset data-stepper-step>
+    <legend>Name your workspace</legend>
+    <div class="sc-field">
+      <label for="step-name">Workspace name</label
+      ><input type="text" id="step-name" name="workspace" required />
+    </div>
+  </fieldset>
+  <fieldset data-stepper-step hidden>
+    <legend>Invite your team</legend>
+    <div class="sc-field">
+      <label for="step-invite">Email (optional)</label
+      ><input type="email" id="step-invite" name="invite" />
+    </div>
+  </fieldset>
+  <fieldset data-stepper-step hidden>
+    <legend>Ready</legend>
+    <p>Your workspace is set up.</p>
+  </fieldset>
+  <div class="pg-row" data-stepper-controls>
+    <button type="button" class="gs-btn gs-btn--secondary" data-stepper-prev hidden>Back</button>
+    <button type="button" class="gs-btn gs-btn--primary" data-stepper-next>Continue</button>
+    <button type="submit" class="gs-btn gs-btn--primary" data-stepper-submit hidden>Finish</button>
+  </div>
+  <p data-stepper-status role="status"></p>
+</form>

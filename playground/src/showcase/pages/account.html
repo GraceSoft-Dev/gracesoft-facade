@@ -1,0 +1,18 @@
+<div class="gs-container sc-stack sc-page">
+  {{> breadcrumb}}
+  <h1 class="gs-display">Account</h1>
+  <h2>Notifications</h2>
+  {{section:alerts}}
+  <div class="sc-split">
+    <div class="sc-stack">
+      <h2>Settings</h2>
+      {{section:forms}}
+    </div>
+    <div class="sc-stack">
+      <h2>Set up a workspace</h2>
+      {{> stepper}}
+      <h2>Danger zone</h2>
+      {{section:dialog}}
+    </div>
+  </div>
+</div>

@@ -30,7 +30,7 @@ test.describe('brand assets', () => {
   }) => {
     await page.emulateMedia({ colorScheme: 'light' });
     await page.goto('/playground/brand.html');
-    const wordmark = page.locator('img.gs-logo--wordmark');
+    const wordmark = page.locator('main img.gs-logo--wordmark');
     await expect(wordmark).toHaveAttribute('src', '/playground/assets/brand/wordmark.svg');
 
     await page.locator('[data-gs-theme-set="dark"]').click();

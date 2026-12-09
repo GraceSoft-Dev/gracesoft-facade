@@ -6,3 +6,10 @@ const render = () => {
 };
 document.addEventListener('gs:themechange', render);
 render();
+
+// Accent: showcase.css re-points the accent scale per palette.
+document.querySelector('[data-pg-palette-select]').addEventListener('change', (event) => {
+  const { value } = event.currentTarget;
+  if (value) document.documentElement.dataset.pgPalette = value;
+  else delete document.documentElement.dataset.pgPalette;
+});

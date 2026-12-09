@@ -62,8 +62,9 @@ pnpm build:fonts    # regenerate subset woff2 files from _internal-docs/fonts
 pnpm changeset      # describe a change for the next release
 ```
 
-Playground pages: `/playground/` (kitchen sink), `/playground/components/`, `/playground/theme.html`,
-`/playground/brand.html`, `/playground/tokens-only.html`, `/playground/guide/` (brand webpage).
+Playground pages: `/playground/` (kitchen sink), `/playground/components/`, `/playground/theme.html`
+(Theming: a simulated single-page site), `/playground/brand.html` (Brand: a simulated multi-page site),
+`/playground/tokens-only.html`, `/playground/guide/` (brand webpage).
 
 ## Licence
 

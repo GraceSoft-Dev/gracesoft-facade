@@ -1,0 +1,80 @@
+<div class="sc-toolbar" role="group" aria-label="Project actions">
+  <button type="button" class="gs-btn gs-btn--primary" data-modal-open="new-project">
+    <i data-gs-icon="lucide:plus"></i> New project
+  </button>
+  <button type="button" class="gs-btn gs-btn--secondary" data-modal-open="filters">
+    <i data-gs-icon="lucide:settings-2"></i> Filters
+  </button>
+  <div class="sc-dropdown" data-component="dropdown">
+    <button type="button" class="gs-btn gs-btn--secondary" data-dropdown-trigger>
+      Actions <i data-gs-icon="lucide:chevron-down"></i>
+    </button>
+    <ul role="menu" data-dropdown-menu hidden>
+      <li role="none"><button type="button" role="menuitem">Duplicate</button></li>
+      <li role="none"><button type="button" role="menuitem">Export</button></li>
+      <li role="separator"></li>
+      <li role="none"><button type="button" role="menuitem">Archive</button></li>
+    </ul>
+  </div>
+  <span class="sc-tip">
+    <button
+      type="button"
+      class="gs-btn gs-btn--ghost gs-btn--icon"
+      data-component="tooltip"
+      aria-label="Copy link"
+      data-tooltip="Copies a read-only link"
+    >
+      <i data-gs-icon="lucide:link"></i>
+    </button>
+  </span>
+  <button type="button" class="gs-btn gs-btn--ghost" popovertarget="storage-info">Storage</button>
+  <div id="storage-info" popover>
+    <p>8.2 GB of 100 GB used. <a href="#main">Manage storage</a></p>
+  </div>
+  <button
+    type="button"
+    class="gs-btn gs-btn--ghost"
+    data-toast='{"title":"Saved","message":"Your board is up to date.","variant":"success"}'
+  >
+    Save
+  </button>
+  <button type="button" class="gs-btn gs-btn--ghost" disabled>Publish</button>
+</div>
+<dialog
+  class="gs-dialog"
+  id="new-project"
+  data-component="modal"
+  aria-labelledby="new-project-title"
+>
+  <header class="gs-dialog__header">
+    <h2 class="gs-dialog__title" id="new-project-title">New project</h2>
+    <button type="button" class="gs-dialog__close" data-modal-close aria-label="Close">
+      <i data-gs-icon="lucide:x"></i>
+    </button>
+  </header>
+  <div class="gs-dialog__body">
+    <div class="gs-field">
+      <label class="gs-label">Project name</label><input class="gs-input" autocomplete="off" />
+    </div>
+  </div>
+  <footer class="gs-dialog__footer">
+    <button type="button" class="gs-btn gs-btn--secondary" data-modal-close>Cancel</button>
+    <button type="button" class="gs-btn gs-btn--primary" data-modal-close>Create project</button>
+  </footer>
+</dialog>
+<dialog
+  class="sc-drawer"
+  id="filters"
+  data-component="modal"
+  data-variant="drawer"
+  data-side="right"
+  aria-labelledby="filters-title"
+>
+  <h2 id="filters-title">Filters</h2>
+  <fieldset class="gs-fieldset">
+    <legend class="gs-legend">Status</legend>
+    <label class="gs-check"><input type="checkbox" class="gs-checkbox" checked /> Open</label>
+    <label class="gs-check"><input type="checkbox" class="gs-checkbox" /> Done</label>
+  </fieldset>
+  <button type="button" class="gs-btn gs-btn--primary" data-modal-close>Apply filters</button>
+</dialog>

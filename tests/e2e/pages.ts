@@ -28,6 +28,7 @@ export function playgroundPages(): string[] {
       ...sections.map((s) => `/playground/components/${s}.html`),
       '/playground/theme.html',
       '/playground/brand.html',
+      ...['product', 'workspace', 'pricing', 'account'].map((s) => `/playground/brand/${s}.html`),
       '/playground/tokens-only.html',
       '/playground/guide/',
       '/playground/reports/lighthouse-mobile.html',

@@ -1,0 +1,92 @@
+{{> announcement}}
+<section class="sc-hero sc-band">
+  <div class="gs-container sc-stack">
+    <div><span class="gs-stage-badge gs-stage-badge--beta">Beta</span></div>
+    <h1 class="gs-display">Plan calmly. Ship on time.</h1>
+    <p>A simulated product site: Facade's components on one page, so you can see a theme whole.</p>
+    <div class="pg-row">
+      <a class="gs-btn gs-btn--primary gs-btn--lg" href="#account">Book a demo</a>
+      <a class="gs-btn gs-btn--secondary gs-btn--lg" href="#features">See features</a>
+    </div>
+  </div>
+</section>
+<section class="sc-section sc-section--alt" id="theme" aria-labelledby="theme-title">
+  <div class="gs-container sc-stack">
+    <h2 id="theme-title">Try a theme</h2>
+    <p>Choice: <span class="gs-meta" data-pg-choice></span></p>
+    <div class="pg-row">
+      {{> theme-switcher}}
+      <label class="pg-control"
+        ><span>Accent</span>
+        <select class="gs-select pg-control__select" data-pg-palette-select>
+          <option value="">Purple (default)</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="amber">Amber</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</section>
+<section class="sc-section" id="features" aria-labelledby="features-title">
+  <div class="gs-container sc-stack">
+    <h2 id="features-title">Less noise, more progress</h2>
+    {{> features}} {{> tabs}} {{> carousel}}
+  </div>
+</section>
+<section class="sc-section sc-section--alt" id="workspace" aria-labelledby="workspace-title">
+  <div class="gs-container sc-stack">
+    {{> breadcrumb}} {{> menu}}
+    <h2 id="workspace-title">Your workspace</h2>
+    {{> toolbar}} {{> status}} {{> kanban}}
+    <div class="sc-split">
+      <div class="sc-stack">
+        <h3>Files</h3>
+        {{> files}}
+      </div>
+      <div class="sc-stack">
+        <h3>Team</h3>
+        {{> team}}
+      </div>
+    </div>
+    <h3>Invoices</h3>
+    {{section:table}}
+    <h3>Notifications</h3>
+    {{section:alerts}}
+    <h3>Empty states</h3>
+    {{section:empty}}
+  </div>
+</section>
+<section class="sc-section" id="pricing" aria-labelledby="pricing-title">
+  <div class="gs-container sc-stack">
+    <h2 id="pricing-title">Simple pricing</h2>
+    {{section:pricing}}
+    <h2>Questions</h2>
+    {{> faq}}
+  </div>
+</section>
+<section class="sc-section sc-section--alt" id="account" aria-labelledby="account-title">
+  <div class="gs-container sc-stack">
+    <h2 id="account-title">Get started</h2>
+    <div class="sc-split">
+      <div class="sc-stack">
+        <h3>Book a demo</h3>
+        {{> signup}}
+        <h3>Set up a workspace</h3>
+        {{> stepper}}
+      </div>
+      <div class="sc-stack">
+        <h3>Settings</h3>
+        {{section:forms}}
+        <h3>Danger zone</h3>
+        {{section:dialog}}
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sc-section" id="style" aria-labelledby="style-title">
+  <div class="gs-container sc-stack">
+    <h2 id="style-title">House style</h2>
+    {{section:typography}} {{section:buttons}} {{section:badges}} {{section:icons}}
+  </div>
+</section>

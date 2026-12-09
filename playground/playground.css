@@ -222,3 +222,17 @@ fieldset.pg-row {
   font-size: var(--gs-text-sm);
   overflow-x: auto;
 }
+
+/* Back link: component pages to their index, simulated sites to the playground. */
+.pg-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gs-space-2);
+  min-block-size: var(--gs-target-min);
+  color: var(--gs-accent-text);
+  font-size: var(--gs-text-sm);
+}
+
+.pg-main > .pg-back {
+  margin-block-end: var(--gs-space-4);
+}

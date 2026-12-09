@@ -178,3 +178,8 @@ playground/reports/
 
 playground/icons.html
 
+
+# Generated simulated sites
+playground/theme.html
+playground/brand.html
+playground/brand/
