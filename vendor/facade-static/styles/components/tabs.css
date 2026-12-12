@@ -1,0 +1,288 @@
+/*
+ * Tabs — folder tabs on a sheet of paper.
+ *
+ *   <div data-component="tabs" data-orientation="horizontal|vertical" data-variant="pills">
+ *     <div role="tablist">  <button role="tab" aria-selected="true">…</button> … </div>
+ *     <div role="tabpanel">…</div> …
+ *   </div>
+ *
+ * The selected tab is the same paper as the panel and joins it (its edge on the panel side is
+ * removed), sits forward with an ink rule along its top, and is bold. Unselected tabs sit
+ * behind on the quieter surface. So selection never relies on colour alone.
+ */
+
+:where([data-component="tabs"]) {
+    --tab-paper: var(--color-surface-raised);
+}
+
+:where([data-component="tabs"] > [role="tablist"]) {
+    display: flex;
+    gap: var(--space-3xs);
+    align-items: flex-end;
+    overflow-x: auto;
+    padding-inline: var(--space-2xs);
+    padding-block-start: var(--space-3xs);
+    scrollbar-width: thin;
+}
+
+/* The tab row overlaps the panel's top edge by one hairline, so the selected tab can cover it. */
+:where([data-component="tabs"]:not([data-orientation="vertical"]) > [role="tablist"]) {
+    position: relative;
+    z-index: 1;
+    margin-block-end: calc(var(--border-width-thin) * -1);
+}
+
+:where([role="tab"]) {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    gap: var(--space-3xs);
+    align-items: center;
+    min-block-size: var(--control-min-size);
+    padding: var(--control-padding-block) var(--control-padding-inline);
+    color: var(--color-text-muted);
+    background-color: var(--color-surface);
+    border: var(--border-width-thin) solid var(--color-border);
+    border-block-end-color: var(--color-border-strong);
+    border-radius: var(--radius-s) var(--radius-s) 0 0;
+    box-shadow: none;
+    font-weight: var(--font-weight-medium);
+}
+
+:where([role="tab"]:hover) {
+    color: var(--color-text);
+    background-color: var(--color-surface-hover);
+}
+
+:where([role="tab"][aria-selected="true"]) {
+    color: var(--color-text);
+    background-color: var(--tab-paper);
+    border-color: var(--color-border-strong);
+    border-block-end-color: var(--tab-paper);
+    box-shadow: inset 0 var(--border-width-thick) 0 var(--color-accent);
+    font-weight: var(--font-weight-semibold);
+}
+
+:where([role="tab"][aria-disabled="true"]) {
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+}
+
+:where([role="tab"][aria-disabled="true"]:hover) {
+    background-color: var(--color-surface);
+}
+
+:where([role="tab"] [data-badge]) {
+    font-size: var(--step--2, 0.75em);
+}
+
+:where([data-component="tabs"] > [role="tabpanel"]) {
+    padding: var(--sheet-padding);
+    background-color: var(--tab-paper);
+    border: var(--border-width-thin) solid var(--color-border-strong);
+    border-radius: var(--radius-m);
+    box-shadow: var(--elevation-raised);
+}
+
+/* The first tab sits on the panel's square corner. */
+:where([data-component="tabs"]:not([data-orientation="vertical"]) > [role="tabpanel"]) {
+    border-start-start-radius: 0;
+}
+
+:where([data-component="tabs"]:not([data-orientation="vertical"]) > [role="tablist"]) {
+    padding-inline-start: 0;
+}
+
+:where([role="tabpanel"] > * + *) {
+    margin-block-start: var(--stack-gap);
+}
+
+:where([role="tabpanel"]:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+/* ── Vertical: index tabs down the inline-start edge ── */
+
+:where([data-component="tabs"][data-orientation="vertical"]) {
+    display: grid;
+    grid-template-columns: minmax(8rem, max-content) 1fr;
+    align-items: start;
+}
+
+:where([data-component="tabs"][data-orientation="vertical"] > [role="tablist"]) {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-2xs) 0;
+    overflow: visible;
+}
+
+:where([data-component="tabs"][data-orientation="vertical"] > [role="tabpanel"]) {
+    grid-column: 2;
+    grid-row: 1;
+    min-block-size: 100%;
+}
+
+:where([data-component="tabs"][data-orientation="vertical"] [role="tab"]) {
+    justify-content: flex-start;
+    border-block-end-color: var(--color-border);
+    border-inline-end-color: transparent;
+    border-start-start-radius: var(--radius-s);
+    border-start-end-radius: 0;
+    border-end-start-radius: var(--radius-s);
+}
+
+:where([data-component="tabs"][data-orientation="vertical"] [role="tab"][aria-selected="true"]) {
+    margin-inline-end: calc(var(--border-width-thin) * -1);
+    border-block-end-color: var(--color-border-strong);
+    border-inline-end-color: var(--tab-paper);
+    box-shadow: inset var(--border-width-thick) 0 0 var(--color-accent);
+}
+
+:where([dir="rtl"] [data-component="tabs"][data-orientation="vertical"] [role="tab"][aria-selected="true"]) {
+    box-shadow: inset calc(var(--border-width-thick) * -1) 0 0 var(--color-accent);
+}
+
+@media (width < 40rem) {
+    :where([data-component="tabs"][data-orientation="vertical"]) {
+        grid-template-columns: 1fr;
+    }
+
+    :where([data-component="tabs"][data-orientation="vertical"] > [role="tablist"]) {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    :where([data-component="tabs"][data-orientation="vertical"] > [role="tabpanel"]) {
+        grid-column: 1;
+        grid-row: auto;
+    }
+}
+
+/* ───────────────────────────── Pills and link navs ─────────────────────────────
+   <div data-component="tabs" data-variant="pills">  tabs as rounded pills, no panel paper
+   <nav data-nav aria-label="…"><ul><li><a href="…" aria-current="page">  links to pages or sections
+       data-variant="pills" · data-orientation="vertical" · with data-component="scrollspy" for in-page links
+   The current pill is an ink fill with a bold label; the current underline tab has an ink rule. */
+
+:where(nav[data-nav] > :is(ul, ol)) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    border-block-end: var(--border);
+}
+
+:where(nav[data-nav] li) {
+    margin: 0;
+}
+
+:where(nav[data-nav] a) {
+    display: inline-flex;
+    gap: var(--space-3xs);
+    align-items: center;
+    min-block-size: var(--target-comfortable);
+    padding: var(--space-2xs) var(--space-s);
+    margin-block-end: calc(var(--border-width-thin) * -1);
+    color: var(--color-text-muted);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    border-block-end: var(--border-width-thick) solid transparent;
+}
+
+:where(nav[data-nav] a:hover) {
+    color: var(--color-text);
+    text-decoration: none;
+    background-color: var(--color-surface-hover);
+}
+
+:where(nav[data-nav] a[aria-current]) {
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+    border-block-end-color: var(--color-accent);
+}
+
+:where(nav[data-nav] a:not([href])) {
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+}
+
+:where(nav[data-nav][data-orientation="vertical"] > :is(ul, ol)) {
+    flex-direction: column;
+    border-block-end: none;
+}
+
+:where(nav[data-nav][data-orientation="vertical"]:not([data-variant="pills"]) a) {
+    inline-size: 100%;
+    margin: 0;
+    border-block-end: none;
+    border-inline-start: var(--border-width-thick) solid var(--color-border);
+}
+
+:where(nav[data-nav][data-orientation="vertical"]:not([data-variant="pills"]) a[aria-current]) {
+    border-inline-start-color: var(--color-accent);
+}
+
+/* Pills: tabs or links. */
+:where([data-component="tabs"][data-variant="pills"] > [role="tablist"], nav[data-nav][data-variant="pills"] > :is(ul, ol)) {
+    gap: var(--space-3xs);
+    padding: 0;
+    margin: 0 0 var(--space-xs);
+    border: none;
+}
+
+:where([data-component="tabs"][data-variant="pills"] [role="tab"], nav[data-nav][data-variant="pills"] a) {
+    margin: 0;
+    color: var(--color-text);
+    background-color: transparent;
+    border: var(--border-width-thin) solid transparent;
+    border-radius: var(--radius-full);
+    box-shadow: none;
+}
+
+:where([data-component="tabs"][data-variant="pills"] [role="tab"]:hover, nav[data-nav][data-variant="pills"] a:hover) {
+    background-color: var(--color-surface-hover);
+}
+
+:where([data-component="tabs"][data-variant="pills"] [role="tab"][aria-selected="true"], nav[data-nav][data-variant="pills"] a[aria-current]) {
+    color: var(--color-on-accent);
+    font-weight: var(--font-weight-semibold);
+    background-color: var(--color-accent-fill);
+    border-color: var(--color-accent-fill);
+    box-shadow: none;
+}
+
+:where([data-component="tabs"][data-variant="pills"] [role="tab"][aria-disabled="true"]) {
+    color: var(--color-text-disabled);
+    background-color: transparent;
+}
+
+:where([data-component="tabs"][data-variant="pills"][data-orientation="vertical"] [role="tab"]) {
+    margin: 0;
+}
+
+:where([data-component="tabs"][data-variant="pills"] > [role="tabpanel"]) {
+    border-start-start-radius: var(--radius-m);
+}
+
+:where(nav[data-nav][data-variant="pills"][data-orientation="vertical"] a) {
+    inline-size: 100%;
+}
+
+@media (forced-colors: active) {
+    :where([role="tab"]) {
+        border-color: ButtonText;
+    }
+
+    :where([role="tab"][aria-selected="true"]) {
+        border-color: Highlight;
+        outline: var(--border-width-thick) solid Highlight;
+        outline-offset: calc(var(--border-width-thick) * -1);
+    }
+
+    :where([role="tabpanel"]) {
+        border-color: CanvasText;
+    }
+}

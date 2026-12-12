@@ -10,6 +10,12 @@
 //   - 2.x (V2-M10): unknown data-component names; yellow/amber/highlighter as a text colour
 //   - 2.x warnings (don't fail the run): 1.x tokens `facade migrate` renames, gs-* classes with
 //     a 2.x pattern, colour primitives (--gs-color-purple-600) used outside a token definition
+//   - values of data-register, data-density and data-elevation that Facade doesn't have
+//   - --no-tailwind: Tailwind-only syntax (md:…, hover:…), for products without Tailwind
+//
+// A rule can be switched off for one place, with a reason (a demo that imitates another product):
+//   /* facade-check-ignore raw-colour primitive-token: looks like a code editor */   next { … } block
+//   <!-- facade-check-ignore raw-colour: a colour sample -->                          next line
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -64,7 +70,8 @@ function knownComponents() {
 }
 
 const TOKEN = /--gs-[a-z0-9]+(?:-[a-z0-9]+)*/g;
-const PRIMITIVE = /var\(\s*(--gs-color-(?:purple|amber|blue|green|red|black|yellow)-\d{2,3})\b/g;
+const PRIMITIVE =
+  /var\(\s*(--gs-color-(?:purple|amber|blue|green|red|black|yellow|paper|stabilo)-\d{2,3})\b/g;
 // Text set in the highlighter/amber family is unreadable on paper (static AI rules: no yellow text).
 const YELLOW = 'amber|yellow|highlight';
 const YELLOW_TEXT = new RegExp(
@@ -77,16 +84,60 @@ const YELLOW_TEXT_CLASS = new RegExp(
   'g',
 );
 
+/** Attributes whose value must be one Facade styles. */
+const HOOK_VALUES = {
+  'data-register': ['expressive', 'editorial', 'quiet'],
+  'data-density': ['spacious', 'comfortable', 'compact'],
+  'data-elevation': ['flat', 'raised', 'stacked', 'float', 'inset'],
+};
+/** `md:grid`, `hover:underline`, `dark:md:p-2`: a variant only Tailwind resolves. */
+const TAILWIND_VARIANT = /(?<![\w:-])(?:[a-z][a-z0-9-]*:)+[a-z-][a-z0-9/.-]*/g;
+const IGNORE =
+  /(<!--|\/\*|\{\{--)\s*facade-check-ignore\s+([a-z][a-z -]*?)\s*:\s*\S[\s\S]*?(?:-->|\*\/|--\}\})/g;
+
+/** Where facade-check-ignore comments apply: [from, to, rules]. */
+function ignoredRanges(text) {
+  return [...text.matchAll(IGNORE)].map((m) => {
+    const after = m.index + m[0].length;
+    // A CSS comment covers the next block (nested blocks included); a markup comment, the next line.
+    let end = text.indexOf('\n', text.indexOf('\n', after) + 1);
+    if (m[1] === '/*') {
+      let depth = 0;
+      for (end = text.indexOf('{', after); end > -1 && end < text.length; end++) {
+        if (text[end] === '{') depth++;
+        else if (text[end] === '}' && --depth === 0) break;
+      }
+    }
+    return [m.index, end === -1 ? text.length : end, m[2].split(/\s+/)];
+  });
+}
+
 const DEFAULT_PALETTE =
   /(?<![\w-])(?:[a-z]+:)*(?:bg|text|border|ring|fill|stroke|from|via|to|outline|decoration|divide|placeholder|accent|caret|shadow)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|fuchsia|pink|rose)-\d{2,3}(?![\w-])/g;
 const RAW_COLOUR = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/gi;
 const ARBITRARY = /(?<![\w-])(?:[a-z]+:)*[a-z-]+-\[[^\]]+\]/g;
 
-export function checkSource(text, file = 'input', classes = knownClasses()) {
+/**
+ * Problems in one file. `options.tailwind: false` also reports Tailwind-only syntax.
+ * @param {string} text
+ * @param {string} [file]
+ * @param {Set<string>} [classes]
+ * @param {{ tailwind?: boolean }} [options]
+ */
+export function checkSource(
+  text,
+  file = 'input',
+  classes = knownClasses(),
+  { tailwind = true } = {},
+) {
   const problems = [];
   const lineOf = (index) => text.slice(0, index).split('\n').length;
-  const add = (index, rule, detail, severity = 'error') =>
+  const ignored = ignoredRanges(text);
+  const add = (index, rule, detail, severity = 'error') => {
+    if (ignored.some(([from, to, rules]) => index >= from && index <= to && rules.includes(rule)))
+      return;
     problems.push({ file, line: lineOf(index), rule, detail, severity });
+  };
   const warn = (index, rule, detail) => add(index, rule, detail, 'warning');
 
   // Class attributes: class="…", className="…", class:list, :class
@@ -103,7 +154,15 @@ export function checkSource(text, file = 'input', classes = knownClasses()) {
       const hint = CLASS_HINTS.get(c[1]);
       if (hint) warn(start + c.index, 'deprecated-class', `${c[1]} (2.x: ${hint})`);
     }
+    if (!tailwind)
+      for (const c of value.matchAll(TAILWIND_VARIANT))
+        add(start + c.index, 'tailwind-syntax', c[0]);
   }
+
+  for (const [attr, values] of Object.entries(HOOK_VALUES))
+    for (const m of text.matchAll(new RegExp(`(?<![\\w-])${attr}=(["'])([a-z-]+)\\1`, 'g')))
+      if (!values.includes(m[2]))
+        add(m.index, 'unknown-value', `${attr}="${m[2]}" (${values.join(', ')})`);
 
   // data-component="tabs" / data-component="menu dropdown": names the runtime registers.
   const components = knownComponents();
@@ -171,13 +230,17 @@ export function checkSource(text, file = 'input', classes = knownClasses()) {
 }
 
 export function main(argv = process.argv.slice(2)) {
-  if (!argv.length) {
-    console.log('Usage: facade check <files…>');
+  const tailwind = !argv.includes('--no-tailwind');
+  const files = argv.filter((a) => !a.startsWith('--'));
+  if (!files.length) {
+    console.log('Usage: facade check [--no-tailwind] <files…>');
     process.exitCode = 1;
     return;
   }
   const classes = knownClasses();
-  const problems = argv.flatMap((f) => checkSource(readFileSync(f, 'utf8'), f, classes));
+  const problems = files.flatMap((f) =>
+    checkSource(readFileSync(f, 'utf8'), f, classes, { tailwind }),
+  );
   for (const p of problems)
     console.log(
       `${p.file}:${p.line}  ${p.severity === 'warning' ? 'warning  ' : ''}${p.rule}  ${p.detail}`,
@@ -189,7 +252,7 @@ export function main(argv = process.argv.slice(2)) {
     process.exitCode = 1;
   } else {
     console.log(
-      `facade check: ${argv.length} file(s) OK${warnings ? ` (${warnings} warning(s))` : ''}`,
+      `facade check: ${files.length} file(s) OK${warnings ? ` (${warnings} warning(s))` : ''}`,
     );
   }
 }

@@ -13,7 +13,8 @@ Commands:
                    --base <url path> (/)
   check   Lint templates/CSS against the Facade rules (unknown gs-* classes, raw colours,
           inline styles, arbitrary values, Tailwind default palette, font names).
-          Usage: facade check <files…>
+          --no-tailwind also flags Tailwind-only syntax (md:, hover:).
+          Usage: facade check [--no-tailwind] <files…>
   icons   Lucide + Phosphor icon sprites for <use> / data-gs-icon.
           facade icons --out public/icons                  all sets, all icons
           facade icons --out public/icons --scan resources only icons your files reference

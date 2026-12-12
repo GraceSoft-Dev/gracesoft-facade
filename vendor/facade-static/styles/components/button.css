@@ -1,0 +1,165 @@
+/*
+ * Buttons — every variant, size and state. The base <button> look (primary) is in facade.css.
+ *
+ *   <button data-variant="primary|secondary|tertiary|danger|link">
+ *   <button data-size="sm|md|lg">   <button data-width="full">
+ *   <a href="…" data-variant="primary|secondary">   a link that looks like a button
+ *   aria-pressed="true", aria-busy / data-loading, disabled, aria-disabled="true"
+ *
+ * Dark mode (D6): primary is a light purple fill with dark ink. Every fill and boundary clears
+ * 3:1 against every surface (tools/contrast.mjs). States are never colour-only: pressed adds an
+ * inset edge, disabled lowers opacity and changes the cursor, loading sets aria-busy.
+ */
+
+/* Links styled as buttons share the base button look. */
+:where(a[data-variant="primary"], a[data-variant="secondary"], a[data-variant="tertiary"], a[data-variant="danger"]) {
+    display: inline-flex;
+    gap: var(--control-gap);
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--control-min-size);
+    padding: var(--control-padding-block) var(--control-padding-inline);
+    font-family: var(--text-button-family);
+    font-size: var(--text-button-size);
+    font-weight: var(--text-button-weight);
+    line-height: var(--text-button-leading);
+    text-decoration: none;
+    border: var(--border-width-thin) solid transparent;
+    border-radius: var(--radius-s);
+}
+
+:where(a[data-variant="primary"]) {
+    color: var(--color-on-accent);
+    background-color: var(--color-accent-fill);
+}
+
+:where(a[data-variant="primary"]:hover) {
+    color: var(--color-on-accent);
+    background-color: var(--color-accent-fill-hover);
+    text-decoration: none;
+}
+
+:where(button, a[data-variant]) {
+    transition:
+        background-color var(--duration-fast) var(--ease-standard),
+        border-color var(--duration-fast) var(--ease-standard),
+        box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+/* ── Secondary: a raised paper button with an ink label ── */
+
+:where(:is(button, a)[data-variant="secondary"]) {
+    color: var(--color-accent);
+    background-color: var(--color-surface-raised);
+    border-color: var(--color-border-strong);
+    box-shadow: var(--elevation-raised);
+}
+
+:where(:is(button, a)[data-variant="secondary"]:hover) {
+    color: var(--color-accent-hover);
+    background-color: var(--color-surface-hover);
+    text-decoration: none;
+}
+
+/* ── Tertiary / ghost: ink only until hovered ── */
+
+:where(:is(button, a)[data-variant="tertiary"], button[data-variant="ghost"]) {
+    color: var(--color-accent);
+    background-color: transparent;
+}
+
+:where(:is(button, a)[data-variant="tertiary"]:hover, button[data-variant="ghost"]:hover) {
+    color: var(--color-accent-hover);
+    background-color: var(--color-surface-hover);
+    text-decoration: none;
+}
+
+/* ── Danger ── */
+
+:where(:is(button, a)[data-variant="danger"]) {
+    color: var(--color-on-error);
+    background-color: var(--color-error-fill);
+}
+
+:where(:is(button, a)[data-variant="danger"]:hover) {
+    color: var(--color-on-error);
+    background-color: var(--color-error);
+    text-decoration: none;
+}
+
+/* ── Link-style button: looks like a link, acts like a button ── */
+
+:where(button[data-variant="link"]) {
+    min-block-size: auto;
+    padding: 0;
+    color: var(--color-link);
+    background: none;
+    border: none;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+:where(button[data-variant="link"]:hover) {
+    color: var(--color-link-hover);
+    background: none;
+}
+
+/* ── Sizes ── */
+
+:where(:is(button, a[data-variant])[data-size="sm"]) {
+    padding: var(--space-3xs) var(--space-2xs);
+    font-size: var(--step--1);
+}
+
+:where(:is(button, a[data-variant])[data-size="lg"]) {
+    min-block-size: var(--target-comfortable);
+    padding: var(--space-xs) var(--space-m);
+    font-size: var(--step-1);
+}
+
+:where(:is(button, a[data-variant])[data-width="full"]) {
+    inline-size: 100%;
+}
+
+/* Icon-only: square, at least the comfortable touch target. Name it with .visually-hidden text. */
+:where(button[data-icon-only], button:has(> [data-icon]:only-child)) {
+    min-inline-size: var(--control-min-size);
+    padding: var(--control-padding-block);
+}
+
+/* ── States ── */
+
+:where(button[aria-pressed="true"]) {
+    color: var(--color-text);
+    background-color: var(--color-accent-subtle);
+    border-color: var(--color-accent);
+    box-shadow: var(--elevation-inset-2);
+}
+
+:where(button:disabled, button[aria-disabled="true"], a[data-variant][aria-disabled="true"]) {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+}
+
+:where(button:disabled:hover, button[aria-disabled="true"]:hover) {
+    background-color: var(--color-accent-fill);
+}
+
+:where(:is(button[data-variant="secondary"], button[data-variant="tertiary"]):is(:disabled, [aria-disabled="true"]):hover) {
+    background-color: transparent;
+}
+
+:where(button[aria-busy="true"], button[data-loading]) {
+    cursor: progress;
+}
+
+/* Forced colours: keep every button's edge (backgrounds disappear). */
+@media (forced-colors: active) {
+    :where(button, a[data-variant]) {
+        border-color: ButtonText;
+    }
+
+    :where(button[aria-pressed="true"]) {
+        outline: var(--border-width-thick) solid Highlight;
+    }
+}

@@ -1,0 +1,171 @@
+/*
+ * GraceSoft Facade
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/components/table.css
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/*
+ * Responsive table — a data table that becomes a stack of labelled cards when its container is
+ * narrow. After Adrian Roselli, "A Responsive Accessible Table" (2017).
+ *
+ *   <div data-table-responsive role="region" aria-labelledby="orders-cap" tabindex="0">
+ *     <table data-component="responsive-table">
+ *       <caption id="orders-cap">Orders</caption>
+ *       <thead>…<th scope="col">Total</th>…</thead>
+ *       <tbody><tr><th scope="row">#1042</th><td data-label="Total">$120</td>…</tr></tbody>
+ *     </table>
+ *   </div>
+ *
+ * - The HTML is a plain table: crawlers, reader modes and no-CSS readers get rows and columns.
+ * - The switch is a container query, so a table in a sidebar or dashboard card stacks when *it*
+ *   is narrow, not only when the viewport is.
+ * - Labels come from `data-label` on each cell: written by the server (works without JS) or by
+ *   responsive-table.js from the column headers. They're generated content with empty alt text,
+ *   so screen readers hear the real column header (the script keeps table roles) and not a copy.
+ * - A `th scope="row"` becomes the card's title.
+ * - Wide but not narrow: the container scrolls sideways. When it can scroll, give it
+ *   role="region", a name and tabindex="0" so keyboard users can scroll it too.
+ * - In a sortable table the header row stays visible as a row of sort buttons.
+ */
+
+:where([data-table-responsive]) {
+  container: facade-table / inline-size;
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
+
+:where([data-table-responsive]:focus-visible) {
+  outline: var(--gs-focus-outline);
+  outline-offset: var(--gs-focus-ring-offset);
+}
+
+@container facade-table (width < 40rem) {
+  :where([data-table-responsive] table),
+  :where([data-table-responsive] :is(caption, thead, tbody, tfoot, tr, th, td)) {
+    display: block;
+  }
+
+  :where([data-table-responsive] caption) {
+    padding-block-end: var(--gs-space-xs);
+  }
+
+  /* Column headers: kept for assistive tech, hidden from view (each cell carries its label). */
+  :where([data-table-responsive] thead:not(:has([data-sort-button]))) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Sortable: the header row becomes a wrapping row of sort buttons above the cards. */
+  :where([data-table-responsive] thead:has([data-sort-button]) tr) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gs-space-3xs);
+    margin-block-end: var(--gs-space-xs);
+  }
+
+  :where([data-table-responsive] thead:has([data-sort-button]) th) {
+    border: var(--gs-stroke);
+    border-radius: var(--gs-radius-s);
+    position: static;
+  }
+
+  :where([data-table-responsive] thead th:not(:has([data-sort-button]))) {
+    display: none;
+  }
+
+  :where([data-table-responsive] th[data-sort-type='number'] [data-sort-button]) {
+    flex-direction: row;
+  }
+
+  /* Each row is a card. */
+  :where([data-table-responsive] :is(tbody, tfoot) tr) {
+    padding: var(--gs-space-2xs) var(--gs-space-xs);
+    margin-block-end: var(--gs-space-xs);
+    background-color: var(--gs-color-surface-raised);
+    border: var(--gs-stroke);
+    border-radius: var(--gs-radius-s);
+    box-shadow: var(--gs-elevation-raised);
+  }
+
+  /* The label floats at the start; the cell's own content (text, links, badges, mixed inline
+       content) flows beside it untouched. */
+  :where([data-table-responsive] :is(tbody, tfoot) :is(td, th)) {
+    display: flow-root;
+    padding: var(--gs-space-3xs) 0;
+    text-align: start;
+    border: 0;
+  }
+
+  :where([data-table-responsive] :is(tbody, tfoot) :is(td, th) + :is(td, th)) {
+    border-block-start: var(--gs-border-width-thin) dashed var(--gs-color-border);
+  }
+
+  :where([data-table-responsive] :is(tbody, tfoot) :is(td, th)[data-label])::before {
+    content: attr(data-label);
+    content: attr(data-label) / '';
+    float: inline-start;
+    inline-size: 38%;
+    min-inline-size: 6rem;
+    padding-inline-end: var(--gs-space-2xs);
+    font-weight: var(--gs-font-weight-semibold);
+    color: var(--gs-color-text-muted);
+  }
+
+  /* An empty label (a spacer or an actions cell): no label, the content takes the row. */
+  :where([data-table-responsive] :is(tbody, tfoot) td[data-label=''])::before {
+    content: none;
+  }
+
+  /* Empty cells take no space, but stay in the table so column positions don't shift for
+       screen readers (display: none would remove them). */
+  :where([data-table-responsive] :is(tbody, tfoot) td:empty) {
+    padding: 0;
+    border: 0;
+  }
+
+  /* Row header: the card's title. */
+  :where([data-table-responsive] :is(tbody, tfoot) th[scope='row']) {
+    padding-block: var(--gs-space-3xs) var(--gs-space-2xs);
+    font-size: var(--gs-step-1);
+    font-weight: var(--gs-font-weight-semibold);
+  }
+
+  :where([data-table-responsive] :is(tbody, tfoot) th[scope='row'])::before {
+    content: none;
+  }
+
+  :where([data-table-responsive] :is(tbody, tfoot) th[scope='row'] + td) {
+    border-block-start: var(--gs-stroke);
+  }
+
+  /* Variants from elements.css that don't make sense as cards. */
+  :where([data-table-responsive] table[data-zebra] tbody tr:nth-child(even)) {
+    background-color: var(--gs-color-surface-raised);
+  }
+
+  :where([data-table-responsive] table[data-sticky-header] thead th) {
+    position: static;
+  }
+
+  :where([data-table-responsive] tr:is([data-selected], [aria-selected='true'])) {
+    background-color: var(--gs-color-accent-subtle);
+    border-color: var(--gs-color-accent);
+    box-shadow: inset var(--gs-border-width-thick) 0 0 0 var(--gs-color-accent);
+  }
+}
+
+@media print {
+  /* Paper is wide enough, and cards would waste it. */
+  :where([data-table-responsive]) {
+    container-type: normal;
+    overflow: visible;
+  }
+}

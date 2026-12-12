@@ -116,15 +116,14 @@
     color-mix(in srgb, var(--gs-color-error-fill) 70%, var(--gs-color-black-950)),
     color-mix(in srgb, var(--gs-color-error-fill) 70%, var(--gs-color-white))
   );
-  --gs-accent-active: color-mix(
-    in srgb,
-    var(--gs-color-accent-fill-hover) 85%,
-    var(--gs-color-black-950)
+  --gs-accent-active: light-dark(
+    color-mix(in srgb, var(--gs-color-accent-fill-hover) 85%, var(--gs-color-black-950)),
+    color-mix(in srgb, var(--gs-color-accent-fill-hover) 85%, var(--gs-color-white))
   );
-  --gs-accent-border: light-dark(var(--gs-color-purple-200), var(--gs-color-purple-700));
-  --gs-surface-active: light-dark(var(--gs-color-black-200), var(--gs-color-black-700));
-  --gs-text-inverse: light-dark(var(--gs-color-black-50), var(--gs-color-black-900));
-  --gs-shadow-color-strong: light-dark(rgb(0 0 0 / 16%), rgb(0 0 0 / 80%));
+  --gs-accent-border: light-dark(var(--gs-color-accent-200), var(--gs-color-accent-700));
+  --gs-surface-active: light-dark(var(--gs-color-paper-300), var(--gs-color-paper-700));
+  --gs-text-inverse: light-dark(var(--gs-color-paper-50), var(--gs-color-paper-950));
+  --gs-shadow-color-strong: light-dark(rgb(60 50 30 / 20%), rgb(0 0 0 / 60%));
   --gs-z-banner: calc(var(--gs-z-sticky) + 1);
   --gs-text-xs: var(--gs-step--2);
   --gs-text-sm: var(--gs-step--1);

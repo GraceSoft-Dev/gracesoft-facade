@@ -1,30 +1,63 @@
 /*
- * GraceSoft Facade: colour tokens.
- * Ported from gracesoft-facade-static styles/tokens/color.css (93b0d8e) behind the --gs- prefix.
- *
- * Three layers:
- *   1. Primitives  --gs-color-{purple|black|red|amber|green|blue}-{50…950}, --gs-color-white.
- *                  Raw swatches, never theme-aware. Only token files may use them.
- *   2. Accent      --gs-color-accent-{50…950}: the shades the accent roles read. They default to
- *                  purple; a product re-points them to its own scale (docs/BRAND.md, V2-D9).
- *   3. Roles       --gs-color-bg, --gs-color-text, --gs-color-accent, … What components use.
- *                  Each role is light-dark(<light swatch>, <dark swatch>).
- *
- * Theming
- *   light-dark() picks a value from the `color-scheme` of the element where the token is USED:
- *   - default: follows the OS (color-scheme: light dark on :root)
- *   - force a theme for the page:   <html data-theme="light|dark">
- *   - force a theme for one region: <section data-theme="dark">
- *
- * Contrast (WCAG 2.2): every text role clears AA (4.5:1) on every surface role of its theme,
- * except --gs-color-text-disabled (large text / UI only, ≥ 3:1). Checked in
- * tests/unit/tokens.test.ts for both themes; ratios noted as light | dark.
+ * GraceSoft Facade
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/tokens/color.css
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
  */
 
-/* ── 1. Primitives ─────────────────────────────────────────────────────── */
+/*
+ * Colour tokens
+ *
+ * Two layers:
+ *   1. Primitives  --gs-color-{paper|purple|stabilo|black|red|amber|green|blue}-{…}, --gs-color-white: raw
+ *                  swatches, never theme-aware. Only this file may use them (ground rule 1).
+ *   2. Roles       --gs-color-bg, --gs-color-text, --gs-color-accent, … — what components use.
+ *                  Each role is light-dark(<light swatch>, <dark swatch>).
+ *
+ * Paper look (D1–D6): warm cream paper in light mode, warm charcoal in dark mode (never pure
+ * black, never pure white text). Purple is the only accent ("the ink"). Stabilo yellow is a
+ * background only (--gs-color-highlight), never text.
+ *
+ * Theming
+ *   light-dark() picks a value from the `color-scheme` of the element where the token is USED, so:
+ *   - default: follows the OS setting (color-scheme: light dark on :root)
+ *   - force a theme for the page:  <html data-theme="light|dark">
+ *   - force a theme for one region: <section data-theme="dark"> … (tokens inside it resolve dark)
+ *   scripts/theme-init.js + the theme-switcher component manage <html data-theme> for users.
+ *
+ * Contrast (WCAG 2.2 AA) is checked by tools/contrast.mjs, which reads this file and runs on every
+ * `node tools/tokens.mjs`; the build fails on any failure. Ratio comments below are the audit's
+ * minimum across the surfaces each role is checked on, as "light | dark". Full report:
+ * docs/contrast-report.md.
+ */
+
+/* ───────────────────────────── 1. Primitives ───────────────────────────── */
 
 :root {
-  --gs-color-white: #fff;
+  --gs-color-white: #ffffff;
+
+  /* Paper: cream (light) → warm charcoal (dark). Parchment #F6F0E1 / #E8DCC0 and
+       charcoal #221D18 / #2A241E / #332D26 / #3B342B anchor the scale. */
+  --gs-color-paper-25: #fffdf9;
+  --gs-color-paper-50: #fdfbf6;
+  --gs-color-paper-100: #f6f0e1;
+  --gs-color-paper-150: #ede6d8;
+  --gs-color-paper-200: #e8dcc0;
+  --gs-color-paper-300: #d6c39c;
+  --gs-color-paper-400: #b59f78;
+  --gs-color-paper-500: #8a785a;
+  --gs-color-paper-600: #6b5d48;
+  --gs-color-paper-700: #4e4436;
+  --gs-color-paper-750: #413930;
+  --gs-color-paper-800: #3b342b;
+  --gs-color-paper-850: #332d26;
+  --gs-color-paper-900: #2a241e;
+  --gs-color-paper-950: #221d18;
+  --gs-color-paper-975: #1a1612;
+
+  /* Stabilo highlighter (D3): backgrounds only, never text. */
+  --gs-color-stabilo-300: #ffe45e;
+  --gs-color-stabilo-400: #f9f44d;
 
   --gs-color-purple-50: #f2f1fb;
   --gs-color-purple-100: #e4e2f7;
@@ -38,17 +71,18 @@
   --gs-color-purple-900: #1c155e;
   --gs-color-purple-950: #120e3f;
 
+  /* Neutral greys: only where a role must be truly neutral (the quiet register's desk). */
   --gs-color-black-50: #f5f5f5;
   --gs-color-black-100: #e5e5e5;
-  --gs-color-black-200: #ccc;
+  --gs-color-black-200: #cccccc;
   --gs-color-black-300: #b3b3b3;
-  --gs-color-black-400: #999;
+  --gs-color-black-400: #999999;
   --gs-color-black-500: #808080;
-  --gs-color-black-600: #666;
+  --gs-color-black-600: #666666;
   --gs-color-black-700: #4d4d4d;
-  --gs-color-black-800: #333;
+  --gs-color-black-800: #333333;
   --gs-color-black-900: #1a1a1a;
-  --gs-color-black-950: #000;
+  --gs-color-black-950: #000000;
 
   /* Status hues: only used through the status roles below. */
   --gs-color-red-50: #fef2f2;
@@ -100,7 +134,7 @@
   --gs-color-blue-950: #172554;
 }
 
-/* ── Theme switching ───────────────────────────────────────────────────── */
+/* ───────────────────────────── Theme switching ───────────────────────────── */
 
 :root {
   color-scheme: light dark; /* follow the OS until the user picks */
@@ -114,10 +148,11 @@
   color-scheme: dark;
 }
 
-/* ── 2. Accent scale (per-product override point) ─────────────────────────
-   A product swaps these for its own hues. Keep the same contrast as purple: the 600 shade is
-   text on light surfaces (≥ 4.5:1 on Black 100), the 300 shade is text on dark ones (≥ 4.5:1 on
-   Black 800), and Black 50 text must clear 4.5:1 on 600 and 700. */
+/* ───────────────────────────── Accent scale (per-product override point) ─────────────────────────────
+   Facade only (V2-D9). A product swaps these for its own hues. Keep the same contrast as purple:
+   the 600 shade is text on light surfaces (≥ 4.5:1 on Paper 200) and the light button fill; the
+   300 shade is text on dark ones (≥ 4.5:1 on Paper 750) and the dark button fill, with the 950
+   shade as its label. Checked by tests/unit/tokens.test.ts. */
 
 :root {
   --gs-color-accent-50: var(--gs-color-purple-50);
@@ -130,172 +165,241 @@
   --gs-color-accent-950: var(--gs-color-purple-950);
 }
 
-/* ── 3. Roles ──────────────────────────────────────────────────────────── */
+/* ───────────────────────────── 2. Roles ───────────────────────────── */
 
 :root {
-  /* Surfaces */
-  --gs-color-bg: light-dark(var(--gs-color-white), var(--gs-color-black-950));
-  --gs-color-bg-alt: light-dark(var(--gs-color-black-50), var(--gs-color-black-900));
-  --gs-color-surface: light-dark(
+  /* Surfaces, bottom to top. In dark mode each step is lighter than the one below, so
+       elevation still reads without shadows (D5).
+                                                  light               dark               */
+  --gs-color-desk: light-dark(
+    var(--gs-color-paper-200),
+    var(--gs-color-paper-975)
+  ); /* the desk behind sheets (expressive) */
+  --gs-color-bg-quiet: light-dark(
+    var(--gs-color-black-50),
+    var(--gs-color-paper-950)
+  ); /* quiet register page: near-neutral */
+  --gs-color-surface-quiet: light-dark(
     var(--gs-color-white),
-    var(--gs-color-black-900)
-  ); /* elevated / card */
-
+    var(--gs-color-paper-900)
+  ); /* quiet register sheet */
+  --gs-color-bg: light-dark(var(--gs-color-paper-100), var(--gs-color-paper-950)); /* page */
+  --gs-color-bg-alt: light-dark(
+    var(--gs-color-paper-150),
+    var(--gs-color-paper-900)
+  ); /* header, footer, bands */
+  --gs-color-surface: light-dark(
+    var(--gs-color-paper-50),
+    var(--gs-color-paper-900)
+  ); /* flat / raised sheet, card */
+  --gs-color-surface-raised: light-dark(
+    var(--gs-color-paper-50),
+    var(--gs-color-paper-850)
+  ); /* raised, stacked */
+  --gs-color-surface-float: light-dark(
+    var(--gs-color-paper-25),
+    var(--gs-color-paper-800)
+  ); /* menus, popovers, dialogs */
+  --gs-color-surface-inset: light-dark(
+    var(--gs-color-paper-100),
+    var(--gs-color-paper-975)
+  ); /* fields, wells: pressed in */
   --gs-color-surface-hover: light-dark(
-    var(--gs-color-black-100),
-    var(--gs-color-black-800)
+    var(--gs-color-paper-200),
+    var(--gs-color-paper-750)
   ); /* hover / secondary surface */
+  --gs-color-edge-highlight: light-dark(
+    transparent,
+    rgb(255 248 230 / 0.06)
+  ); /* dark: faint top edge on sheets */
 
+  /* Borders */
   --gs-color-border: light-dark(
-    var(--gs-color-black-200),
-    var(--gs-color-black-700)
+    var(--gs-color-paper-200),
+    var(--gs-color-paper-750)
   ); /* decorative dividers only */
-
   --gs-color-border-strong: light-dark(
-    var(--gs-color-black-500),
-    var(--gs-color-black-500)
-  ); /* UI boundaries, ≥ 3:1: 3.1–4.0 | 3.2–5.3 */
-
+    var(--gs-color-paper-600),
+    var(--gs-color-paper-300)
+  ); /* UI boundaries, ≥ 3:1 · audit 4.7 | 7.1 */
   --gs-color-border-field: light-dark(
-    var(--gs-color-black-300),
-    var(--gs-color-black-600)
-  ); /* soft form-field / control edge; hover uses -strong */
+    var(--gs-color-paper-500),
+    var(--gs-color-paper-400)
+  ); /* form-field / control edge, ≥ 3:1 · audit 3.1 | 4.8 */
 
-  /* Text */
+  /* Text: warm near-black on cream; warm off-white on charcoal */
   --gs-color-text: light-dark(
-    var(--gs-color-black-900),
-    var(--gs-color-black-50)
-  ); /* 13.8–17.4 | 11.6–19.3 */
-
+    var(--gs-color-paper-950),
+    var(--gs-color-paper-150)
+  ); /* audit 11.5 | 7.3 */
   --gs-color-text-muted: light-dark(
-    var(--gs-color-black-700),
-    var(--gs-color-black-300)
-  ); /* 6.7–8.5 | 6.0–10.0 */
-
+    var(--gs-color-paper-700),
+    var(--gs-color-paper-300)
+  ); /* audit 6.6 | 5.2 */
   --gs-color-text-disabled: light-dark(
-    var(--gs-color-black-500),
-    var(--gs-color-black-500)
-  ); /* 3.1–4.0 | 3.2–5.3, large text / UI only */
+    var(--gs-color-paper-500),
+    var(--gs-color-paper-400)
+  ); /* large text / UI only, ≥ 3:1 · audit 3.1 | 4.4 */
+  --gs-color-placeholder: var(--gs-color-text-muted); /* audit 8.4 | 8.9 */
 
-  --gs-color-placeholder: var(--gs-color-text-disabled);
-
-  /* Accent
-     Dark: avoid Purple 400 and darker as text/icon colour (≈1.3–4.3:1).
-     Light: avoid Purple 400 and lighter as text colour for the same reason. */
+  /* Accent: purple ink.
+       Dark: Purple 400 and darker fail as text (≈1.3–4.3:1); Light: Purple 400 and lighter fail. */
   --gs-color-accent: light-dark(
     var(--gs-color-accent-600),
     var(--gs-color-accent-300)
-  ); /* text, links, icons: 8.0–10.1 | 5.2–8.7 */
-
+  ); /* text, links, icons · audit 7.4 | 4.7 */
   --gs-color-accent-hover: light-dark(
     var(--gs-color-accent-700),
     var(--gs-color-accent-200)
-  ); /* hover / active text: 9.4–11.9 | 7.6–12.7 */
-
-  --gs-color-accent-fill: var(--gs-color-accent-600); /* primary button fill (both themes) */
-  --gs-color-accent-fill-hover: var(--gs-color-accent-700);
-  --gs-color-on-accent: var(--gs-color-black-50); /* text on accent fill: 9.2 (600) / 10.9 (700) */
+  ); /* hover / active text · audit 8.7 | 6.9 */
+  --gs-color-accent-fill: light-dark(
+    var(--gs-color-accent-600),
+    var(--gs-color-accent-300)
+  ); /* primary button: light fill in dark (D6) · audit 7.4 | 5.1 */
+  --gs-color-accent-fill-hover: light-dark(var(--gs-color-accent-700), var(--gs-color-accent-200));
+  --gs-color-on-accent: light-dark(
+    var(--gs-color-paper-50),
+    var(--gs-color-accent-950)
+  ); /* text on the fill · audit 9.7 | 7.5 */
   --gs-color-accent-subtle: light-dark(
     var(--gs-color-accent-50),
     var(--gs-color-accent-950)
   ); /* tinted background, pair with --gs-color-text */
 
+  /* Highlighter (D3): <mark> and decorative accents. Dark ink on it in both themes. */
+  --gs-color-highlight: light-dark(var(--gs-color-stabilo-400), var(--gs-color-stabilo-300));
+  --gs-color-on-highlight: var(--gs-color-paper-950); /* audit 14.4 | 13.1 */
+
+  /* Code: syntax highlighting, one palette per theme (checked on the code-block surfaces).
+       Mapped to Prism and highlight.js classes in styles/elements.css. */
+  --gs-color-code-keyword: light-dark(
+    var(--gs-color-purple-700),
+    var(--gs-color-purple-200)
+  ); /* audit 8.7 | 6.9 */
+  --gs-color-code-string: light-dark(
+    var(--gs-color-green-800),
+    var(--gs-color-green-300)
+  ); /* audit 5.2 | 8.1 */
+  --gs-color-code-number: light-dark(
+    var(--gs-color-amber-800),
+    var(--gs-color-amber-300)
+  ); /* audit 5.2 | 7.9 */
+  --gs-color-code-function: light-dark(
+    var(--gs-color-blue-700),
+    var(--gs-color-blue-300)
+  ); /* audit 4.9 | 6.3 */
+  --gs-color-code-tag: light-dark(
+    var(--gs-color-red-700),
+    var(--gs-color-red-300)
+  ); /* audit 4.8 | 6.0 */
+  --gs-color-code-comment: light-dark(
+    var(--gs-color-paper-600),
+    var(--gs-color-paper-300)
+  ); /* audit 4.7 | 6.6 */
+  --gs-color-code-punctuation: var(--gs-color-text-muted); /* audit 7.0 | 6.6 */
+
+  /* Opt-in light sheet behind transparent diagrams and charts (never behind photos). */
+  --gs-color-diagram-bg: light-dark(transparent, var(--gs-color-paper-50));
+
   /* Links */
-  --gs-color-link: var(--gs-color-accent);
+  --gs-color-link: var(--gs-color-accent); /* audit 7.4 | 4.7 */
   --gs-color-link-hover: var(--gs-color-accent-hover);
 
   /* Focus & selection */
-  --gs-color-focus-ring: light-dark(var(--gs-color-accent-600), var(--gs-color-accent-300));
-  --gs-color-selection-bg: light-dark(
-    var(--gs-color-accent-100),
-    var(--gs-color-accent-800)
-  ); /* with --gs-color-selection-text: 13.7 | 12.7 */
+  --gs-color-focus-ring: light-dark(
+    var(--gs-color-accent-600),
+    var(--gs-color-accent-300)
+  ); /* audit 7.4 | 4.7 */
+  --gs-color-selection-bg: light-dark(var(--gs-color-accent-100), var(--gs-color-accent-800));
+  --gs-color-selection-text: var(--gs-color-text); /* audit 13.1 | 11.2 */
 
-  --gs-color-selection-text: var(--gs-color-text);
-
-  /* Overlays */
-  --gs-color-backdrop: light-dark(rgb(0 0 0 / 40%), rgb(0 0 0 / 70%));
-  --gs-color-shadow: light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 60%));
+  /* Overlays: warm-tinted shadow in light, deep shadow in dark */
+  --gs-color-backdrop: light-dark(rgb(34 29 24 / 0.45), rgb(10 8 6 / 0.7));
+  --gs-color-shadow: light-dark(rgb(60 50 30 / 0.12), rgb(0 0 0 / 0.45));
+  --gs-color-shadow-soft: light-dark(rgb(60 50 30 / 0.08), rgb(0 0 0 / 0.3));
 
   /* Status
-     Per status:  --gs-color-{s}          text / icon          (≥ 4.5:1 on every surface and its -subtle)
-                  --gs-color-{s}-subtle   tinted background    (pair with --gs-color-text or -{s})
-                  --gs-color-{s}-border   UI boundary          (≥ 3:1 on bg, bg-alt, surface)
-                  --gs-color-{s}-fill     solid badge / banner (≥ 3:1 on bg)
-                  --gs-color-on-{s}       text on the fill     (≥ 4.5:1)
-     Never let colour be the only cue (WCAG 1.4.1): pair it with an icon or a word. */
+       Per status:  --gs-color-{s}          text / icon            (≥ 4.5:1 on every surface and on its -subtle)
+                    --gs-color-{s}-subtle   tinted background      (pair with --gs-color-text or --gs-color-{s})
+                    --gs-color-{s}-border   UI boundary            (≥ 3:1 on bg, bg-alt, surface)
+                    --gs-color-{s}-fill     solid badge / banner   (≥ 3:1 on bg)
+                    --gs-color-on-{s}       text on the fill       (≥ 4.5:1); warm ink, not #000, in dark
+       Never let colour be the only cue (WCAG 1.4.1): pair it with an icon or a word. */
   --gs-color-error: light-dark(
     var(--gs-color-red-700),
     var(--gs-color-red-300)
-  ); /* 5.1–6.5 | 6.7–11.1 */
-
+  ); /* audit 4.8 | 6.0 */
   --gs-color-error-subtle: light-dark(var(--gs-color-red-50), var(--gs-color-red-950));
   --gs-color-error-border: light-dark(
     var(--gs-color-red-600),
     var(--gs-color-red-400)
-  ); /* 3.8–4.8 | 4.6–7.6 */
-
-  --gs-color-error-fill: light-dark(var(--gs-color-red-700), var(--gs-color-red-400));
-  --gs-color-on-error: light-dark(var(--gs-color-white), var(--gs-color-black-950)); /* 6.5 | 7.6 */
+  ); /* audit 3.9 | 4.9 */
+  --gs-color-error-fill: light-dark(
+    var(--gs-color-red-700),
+    var(--gs-color-red-400)
+  ); /* audit 5.2 | 5.5 */
+  --gs-color-on-error: light-dark(
+    var(--gs-color-white),
+    var(--gs-color-paper-975)
+  ); /* audit 6.5 | 6.5 */
 
   --gs-color-warning: light-dark(
     var(--gs-color-amber-800),
     var(--gs-color-amber-300)
-  ); /* 5.6–7.1 | 8.8–14.6 */
-
+  ); /* audit 5.2 | 7.9 */
   --gs-color-warning-subtle: light-dark(var(--gs-color-amber-50), var(--gs-color-amber-950));
   --gs-color-warning-border: light-dark(
     var(--gs-color-amber-700),
     var(--gs-color-amber-400)
-  ); /* 4.0–5.0 | 7.6–12.6 */
-
-  --gs-color-warning-fill: light-dark(var(--gs-color-amber-700), var(--gs-color-amber-400));
+  ); /* audit 4.0 | 8.1 */
+  --gs-color-warning-fill: light-dark(
+    var(--gs-color-amber-700),
+    var(--gs-color-amber-400)
+  ); /* audit 4.0 | 9.2 */
   --gs-color-on-warning: light-dark(
     var(--gs-color-white),
-    var(--gs-color-black-950)
-  ); /* 5.0 | 12.6 */
+    var(--gs-color-paper-975)
+  ); /* audit 5.0 | 10.8 */
 
   --gs-color-success: light-dark(
     var(--gs-color-green-800),
     var(--gs-color-green-300)
-  ); /* 5.7–7.1 | 9.0–15.0 */
-
+  ); /* audit 5.2 | 8.1 */
   --gs-color-success-subtle: light-dark(var(--gs-color-green-50), var(--gs-color-green-950));
   --gs-color-success-border: light-dark(
     var(--gs-color-green-700),
     var(--gs-color-green-400)
-  ); /* 4.0–5.0 | 7.3–12.1 */
-
-  --gs-color-success-fill: light-dark(var(--gs-color-green-700), var(--gs-color-green-400));
+  ); /* audit 4.0 | 7.8 */
+  --gs-color-success-fill: light-dark(
+    var(--gs-color-green-700),
+    var(--gs-color-green-400)
+  ); /* audit 4.0 | 8.8 */
   --gs-color-on-success: light-dark(
     var(--gs-color-white),
-    var(--gs-color-black-950)
-  ); /* 5.0 | 12.1 */
+    var(--gs-color-paper-975)
+  ); /* audit 5.0 | 10.3 */
 
   --gs-color-info: light-dark(
     var(--gs-color-blue-700),
     var(--gs-color-blue-300)
-  ); /* 5.3–6.7 | 7.0–11.7 */
-
+  ); /* audit 4.9 | 6.3 */
   --gs-color-info-subtle: light-dark(var(--gs-color-blue-50), var(--gs-color-blue-950));
   --gs-color-info-border: light-dark(
     var(--gs-color-blue-600),
     var(--gs-color-blue-400)
-  ); /* 4.1–5.2 | 5.0–8.3 */
+  ); /* audit 4.2 | 5.3 */
+  --gs-color-info-fill: light-dark(
+    var(--gs-color-blue-700),
+    var(--gs-color-blue-400)
+  ); /* audit 5.4 | 6.0 */
+  --gs-color-on-info: light-dark(
+    var(--gs-color-white),
+    var(--gs-color-paper-975)
+  ); /* audit 6.7 | 7.1 */
 
-  --gs-color-info-fill: light-dark(var(--gs-color-blue-700), var(--gs-color-blue-400));
-  --gs-color-on-info: light-dark(var(--gs-color-white), var(--gs-color-black-950)); /* 6.7 | 8.3 */
-
-  /* Card colours (kanban cards): pair with --gs-color-text. */
+  /* Card colours (kanban cards): paired with --gs-color-text and --gs-color-text-muted (tools/contrast.mjs). */
   --gs-color-card-yellow: light-dark(var(--gs-color-amber-200), var(--gs-color-amber-900));
   --gs-color-card-pink: light-dark(var(--gs-color-red-200), var(--gs-color-red-900));
   --gs-color-card-blue: light-dark(var(--gs-color-blue-200), var(--gs-color-blue-900));
   --gs-color-card-green: light-dark(var(--gs-color-green-200), var(--gs-color-green-900));
-
-  /*
-   * Known gap (from static, pending static M1 / D6): the Purple 600 button fill is 2.1:1
-   * against the dark background (Black 950). Its label passes, but WCAG 1.4.11 asks for 3:1
-   * between a component's boundary and its surroundings, so dark-mode buttons get a
-   * --gs-color-accent border (see src/base/elements.css).
-   */
 }

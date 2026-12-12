@@ -1,6 +1,6 @@
 /**
  * Fluid token generator (Utopia method, https://utopia.fyi).
- * Ported from gracesoft-facade-static `tools/tokens.mjs` (93b0d8e), with every token behind the
+ * Ported from gracesoft-facade-static `tools/tokens.mjs` (static-m9), with every token behind the
  * `--gs-` prefix (V2-D3). Utility class names stay unprefixed, as in static (opt-in entry).
  *
  *   node scripts/tokens/generate.mjs           write the files
@@ -108,7 +108,9 @@ function typeCss() {
   const semantic = Object.entries(elements).map(([name, el]) =>
     [
       `  /* ${name}: ${el.sizes.join(' / ')}px @ ${anchors.join(' / ')} */`,
-      `  ${P(`text-${name}-size`)}: ${piecewise(anchors, el.sizes)};`,
+      // -base keeps the generated size, so a nested register can undo another's change to -size.
+      `  ${P(`text-${name}-size-base`)}: ${piecewise(anchors, el.sizes)};`,
+      `  ${P(`text-${name}-size`)}: ${v(`text-${name}-size-base`)};`,
       ...ROLE_PROPS.map((prop) => `  ${P(`text-${name}-${prop}`)}: ${v(el[prop])};`),
     ].join('\n'),
   );
@@ -496,7 +498,14 @@ const REFERENCE = [
   ['grid.css', 'Grid', 'Page grid: max width, gutter, margin, columns (4 / 8 / 12).'],
   ['container.css', 'Container', 'Container-query widths and the fluid gutter.'],
   ['clamp.css', 'Clamp', 'Generic fluid pairs and named sizes (radius, icons, controls).'],
-  ['system.css', 'System', 'Borders, focus, elevation, layers, motion, opacity, ratios, targets.'],
+  ['system.css', 'System', 'Borders, focus, layers, motion, opacity, ratios, targets.'],
+  ['elevation.css', 'Elevation', 'Shadows, the surface each level sits on, sheet edges and grain.'],
+  [
+    'register.css',
+    'Registers',
+    'Defaults; `data-register="expressive | editorial | quiet"` redeclares them.',
+  ],
+  ['density.css', 'Density', 'Defaults; `data-density="spacious | comfortable | compact"`.'],
   ['compat-v1.css', '1.x aliases (deprecated)', 'Removed in 3.0. `facade migrate` rewrites them.'],
 ];
 
@@ -504,7 +513,9 @@ const REFERENCE = [
 function declarations(css) {
   const body = css.replace(/\/\*[\s\S]*?\*\//g, '');
   const out = new Map();
-  for (const m of body.matchAll(/(?:^|\n)(?::root)\s*\{([\s\S]*?)\n\}/g)) {
+  for (const m of body.matchAll(
+    /(?:^|\n)(?::root)(?:,\s*\[data-density=['"]comfortable['"]\])?\s*\{([\s\S]*?)\n\}/g,
+  )) {
     for (const d of m[1].matchAll(/(--gs-[\w-]+)\s*:\s*([\s\S]*?);/g))
       out.set(d[1], d[2].replace(/\s+/g, ' ').replace(/\(\s/g, '(').replace(/\s\)/g, ')'));
   }

@@ -1,0 +1,44 @@
+/*
+ * Facade without its utility classes: reset → tokens → base → components (+ print).
+ * Use this entry in a product that uses Tailwind utilities instead (D8): one utility system
+ * per product, never both. styles/main.css = this + Facade's utilities.
+ *
+ * Everything is in cascade layers, so any unlayered CSS a product writes wins, and a product's
+ * own layers can be ordered around Facade's:
+ *   @layer facade.reset, facade.tokens, facade.base, facade.components, facade.utilities, facade.print;
+ */
+@layer facade.reset, facade.tokens, facade.base, facade.components, facade.utilities, facade.print;
+
+@import url("./reset.css") layer(facade.reset);
+
+/* Tokens: hand-written color/font/system/elevation/register/density; generated
+   type/space/grid/container/clamp (run `node tools/tokens.mjs` after editing tools/tokens.config.mjs).
+   tokens.css imports each file into facade.tokens, and is also shipped alone (css/tokens). */
+@import url("./tokens.css");
+
+/* Native elements, then base page chrome (header, menu, footer) and layout helpers. */
+@import url("./elements.css") layer(facade.base);
+@import url("./facade.css") layer(facade.base);
+
+/* Components, one file each. */
+@import url("./components/sheet.css") layer(facade.components);
+@import url("./components/button.css") layer(facade.components);
+@import url("./components/prose.css") layer(facade.components);
+@import url("./components/legal.css") layer(facade.components);
+@import url("./components/accordion.css") layer(facade.components);
+@import url("./components/alert.css") layer(facade.components);
+@import url("./components/card.css") layer(facade.components);
+@import url("./components/navigation.css") layer(facade.components);
+@import url("./components/tabs.css") layer(facade.components);
+@import url("./components/floating.css") layer(facade.components);
+@import url("./components/overlay.css") layer(facade.components);
+@import url("./components/sequence.css") layer(facade.components);
+@import url("./components/data.css") layer(facade.components);
+@import url("./components/table.css") layer(facade.components);
+@import url("./components/toast.css") layer(facade.components);
+@import url("./components/kanban.css") layer(facade.components);
+@import url("./components/groups.css") layer(facade.components);
+@import url("./components/layouts.css") layer(facade.components);
+
+/* Paper and ink only: light theme, no chrome, URLs after external links. */
+@import url("./print.css") layer(facade.print) print;

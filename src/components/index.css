@@ -1,9 +1,9 @@
 /*
  * GraceSoft Facade: components (@layer facade.components).
  *
- * 2.x components, ported from gracesoft-facade-static and styled through data attributes and
- * ARIA state: site header, menu, theme switcher, site footer, breadcrumb,
- * kanban.
+ * 2.x components, ported from gracesoft-facade-static by scripts/port-static.mjs and styled
+ * through data attributes and ARIA state. static/ holds its component files one to one; the site
+ * header, menu, theme switcher and footer come from its facade.css.
  *
  * 1.x gs-* classes follow: deprecated aliases kept for the whole 2.x line (V2-D4), restyled on
  * 2.x tokens. They are removed in 3.0.
@@ -17,9 +17,23 @@
 @import './menu.css';
 @import './theme-switcher.css';
 @import './site-footer.css';
-@import './breadcrumb.css';
-@import './kanban.css';
-@import './static-gaps.css';
+@import './static/sheet.css';
+@import './static/button.css';
+@import './static/prose.css';
+@import './static/legal.css';
+@import './static/accordion.css';
+@import './static/alert.css';
+@import './static/card.css';
+@import './static/navigation.css';
+@import './static/tabs.css';
+@import './static/floating.css';
+@import './static/overlay.css';
+@import './static/sequence.css';
+@import './static/data.css';
+@import './static/table.css';
+@import './static/toast.css';
+@import './static/kanban.css';
+@import './static/layouts.css';
 
 /* 1.x gs-* aliases (deprecated) */
 @import './utilities.css';
@@ -39,21 +53,10 @@
 @import './logo.css';
 @import './stage.css';
 
-/* 2.x, Facade only. After gs-*, so groups can join gs-btn and gs-input. */
-@import './accordion.css';
-@import './tabs.css';
+/* After gs-*, so groups can join gs-btn and gs-input. */
+@import './static/groups.css';
+
+/* 2.x, Facade only */
 @import './dropdown.css';
-@import './popover.css';
-@import './tooltip.css';
-@import './drawer.css';
-@import './carousel.css';
-@import './toaster.css';
-@import './pagination.css';
-@import './list-group.css';
-@import './button-group.css';
-@import './close.css';
-@import './input-group.css';
-@import './floating-label.css';
-@import './progress.css';
-@import './skeleton.css';
-@import './kanban-progress.css';
+@import './grain.css';
+@import './static-gaps.css';

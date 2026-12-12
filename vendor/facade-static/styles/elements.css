@@ -1,0 +1,715 @@
+/*
+ * Native elements in the paper style (layer facade.base, before facade.css).
+ *
+ * Default looks for every HTML element on the elements/ pages, built on role tokens only and
+ * wrapped in :where() so any class beats them. Hooks the pages use: [data-field], [data-hint],
+ * [data-error], [data-error-summary], [data-input-group], [data-variant] on p / ul / dl,
+ * tr[data-selected], table[data-zebra], table[data-sticky-header], [data-diagram].
+ */
+
+/* ───────────────────────────── Text ───────────────────────────── */
+
+:where(p[data-variant="lead"]) {
+    font-size: var(--step-1);
+    line-height: var(--leading-snug);
+    max-inline-size: var(--prose-measure);
+}
+
+:where(blockquote) {
+    padding-inline-start: var(--space-s);
+    border-inline-start: var(--border-width-thick) solid var(--color-accent);
+}
+
+:where(blockquote > * + *) {
+    margin-block-start: var(--space-2xs);
+}
+
+:where(blockquote cite, figcaption) {
+    font-size: var(--text-small-size);
+    color: var(--color-text-muted);
+    font-style: normal;
+}
+
+:where(figcaption) {
+    margin-block-start: var(--space-2xs);
+}
+
+:where(hr) {
+    border: none;
+    border-block-start: var(--border);
+}
+
+:where(address) {
+    font-style: normal;
+}
+
+:where(hgroup > p) {
+    color: var(--color-text-muted);
+}
+
+/* Lists outside navigation keep their markers; variants switch them off. */
+:where(main :is(ul, ol):not([role="list"], [data-variant])) {
+    padding-inline-start: 1.5em;
+}
+
+:where(main li + li) {
+    margin-block-start: var(--space-3xs);
+}
+
+:where(li::marker) {
+    color: var(--color-text-muted);
+}
+
+:where(ul[data-variant="unstyled"], ul[data-variant="checklist"]) {
+    list-style: none;
+    padding: 0;
+}
+
+:where(ul[data-variant="inline"]) {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs) var(--space-s);
+}
+
+:where(ul[data-variant="inline"] > li + li) {
+    margin: 0;
+}
+
+:where(menu) {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs);
+}
+
+:where(dt) {
+    font-weight: var(--font-weight-semibold);
+}
+
+:where(dd) {
+    margin-inline-start: var(--space-s);
+}
+
+:where(dd + dt) {
+    margin-block-start: var(--space-2xs);
+}
+
+:where(dl[data-variant="metadata"]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: var(--space-s);
+}
+
+:where(dl[data-variant="metadata"] dt) {
+    font-size: var(--text-small-size);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-text-muted);
+}
+
+:where(dl[data-variant="metadata"] dd) {
+    margin: 0;
+    font-weight: var(--font-weight-semibold);
+}
+
+/* ───────────────────────────── Inline ───────────────────────────── */
+
+:where(abbr[title]) {
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+    cursor: help;
+}
+
+:where(dfn) {
+    font-style: italic;
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Edits keep their line, so they're never colour-only (1.4.1). */
+:where(ins) {
+    text-decoration: underline;
+    text-decoration-color: var(--color-success-border);
+    text-decoration-thickness: var(--border-width-thick);
+    background-color: var(--color-success-subtle);
+}
+
+:where(del, s) {
+    text-decoration: line-through;
+    text-decoration-color: var(--color-error-border);
+    text-decoration-thickness: var(--border-width-thick);
+}
+
+:where(del) {
+    background-color: var(--color-error-subtle);
+}
+
+:where(u) {
+    text-decoration: underline wavy var(--color-error-border);
+    text-underline-offset: 0.2em;
+}
+
+:where(sub, sup) {
+    line-height: 0;
+}
+
+:where(:not(pre) > :is(code, samp)) {
+    font-size: var(--text-code-size);
+    padding: 0.1em 0.3em;
+    background-color: var(--color-surface-hover);
+    border-radius: var(--radius-s);
+    overflow-wrap: anywhere;
+}
+
+/* Keys look pressable: a raised paper key with a bottom edge. */
+:where(kbd) {
+    font-family: var(--font-mono);
+    font-size: var(--text-code-size);
+    padding: 0.05em 0.4em;
+    background-color: var(--color-surface-raised);
+    border: var(--border-width-thin) solid var(--color-border-strong);
+    border-block-end-width: var(--border-width-thick);
+    border-radius: var(--radius-s);
+    white-space: nowrap;
+}
+
+:where(kbd kbd) {
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+:where(var) {
+    font-style: italic;
+}
+
+:where(rt) {
+    font-size: 0.6em;
+    color: var(--color-text-muted);
+}
+
+/* ───────────────────────────── Code blocks ─────────────────────────────
+   Inset paper. Long lines scroll inside the block instead of overflowing the page. */
+
+:where(pre) {
+    overflow-x: auto;
+    padding: var(--space-s);
+    font-size: var(--text-code-size);
+    line-height: var(--leading-normal);
+    color: var(--color-text);
+    background-color: var(--color-surface-inset);
+    border: var(--border);
+    border-radius: var(--radius-s);
+    box-shadow: var(--elevation-inset-1);
+    tab-size: 4;
+}
+
+:where(pre:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+/* Syntax palette (--color-code-*), mapped to Prism and highlight.js class names. */
+:where(.token.keyword, .token.boolean, .token.important, .hljs-keyword, .hljs-literal, .hljs-built_in) { color: var(--color-code-keyword); }
+:where(.token.string, .token.char, .token.attr-value, .token.regex, .hljs-string, .hljs-regexp) { color: var(--color-code-string); }
+:where(.token.number, .token.constant, .token.attr-name, .hljs-number, .hljs-attr, .hljs-attribute) { color: var(--color-code-number); }
+:where(.token.function, .token.class-name, .hljs-title, .hljs-function) { color: var(--color-code-function); }
+:where(.token.tag, .token.selector, .token.property, .hljs-tag, .hljs-name, .hljs-selector-tag) { color: var(--color-code-tag); }
+:where(.token.comment, .token.prolog, .token.doctype, .hljs-comment, .hljs-meta) { color: var(--color-code-comment); font-style: italic; }
+:where(.token.punctuation, .token.operator, .hljs-punctuation, .hljs-operator) { color: var(--color-code-punctuation); }
+
+/* ───────────────────────────── Media ───────────────────────────── */
+
+:where(video, iframe, embed, object) {
+    max-inline-size: 100%;
+    border-radius: var(--radius-s);
+}
+
+:where(iframe) {
+    border: var(--border);
+}
+
+:where(audio) {
+    inline-size: min(100%, 32rem);
+}
+
+/* Opt-in light sheet behind transparent diagrams and charts, so dark lines stay readable in
+   dark mode. Never on photos, and photos are never inverted. */
+:where([data-diagram]) {
+    background-color: var(--color-diagram-bg);
+    padding: var(--space-2xs);
+    border-radius: var(--radius-s);
+}
+
+:where(math) {
+    font-size: 1.1em;
+}
+
+/* ───────────────────────────── Tables ─────────────────────────────
+   Base cells are in facade.css; these are the variants. */
+
+:where(table[data-zebra] tbody tr:nth-child(even)) {
+    background-color: var(--color-bg-alt);
+}
+
+/* Selected row: tint plus an ink bar on the inline start, not colour alone. */
+:where(tr[data-selected], tr[aria-selected="true"]) {
+    background-color: var(--color-accent-subtle);
+    box-shadow: inset var(--border-width-thick) 0 0 0 var(--color-accent);
+}
+
+:where(table[data-sticky-header] thead th) {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--z-raised);
+    background-color: var(--color-surface-raised);
+}
+
+:where(tfoot :is(th, td)) {
+    border-block-start: var(--border-strong);
+    border-block-end: none;
+    font-weight: var(--font-weight-semibold);
+}
+
+:where([data-table-scroll]) {
+    overflow-x: auto;
+    max-inline-size: 100%;
+}
+
+/* ───────────────────────────── Forms ───────────────────────────── */
+
+:where(main form:not(.flow, [role="search"], [method="get"])) {
+    display: grid;
+    gap: var(--stack-gap);
+    justify-items: start;
+}
+
+:where(main form:not(.flow) > :is(h2, h3, h4, h5, h6)) {
+    margin: 0;
+}
+
+:where([data-field]) {
+    display: grid;
+    gap: var(--space-3xs);
+    justify-items: start;
+    inline-size: 100%;
+}
+
+:where([data-field]:has(> input:is([type="checkbox"], [type="radio"]))) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    align-items: center;
+    min-block-size: var(--target-min);
+}
+
+:where([data-field]:has(> input:is([type="checkbox"], [type="radio"])) > label) {
+    font-weight: var(--font-weight-regular);
+}
+
+:where([data-field] > :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]), select, textarea)) {
+    inline-size: min(100%, var(--field-width, 28rem));
+}
+
+:where(label) {
+    font-weight: var(--font-weight-medium);
+}
+
+:where(label:has(> input:is([type="checkbox"], [type="radio"]))) {
+    display: inline-flex;
+    gap: var(--space-2xs);
+    align-items: center;
+    min-block-size: var(--target-min);
+    font-weight: var(--font-weight-regular);
+    cursor: pointer;
+}
+
+:where([data-hint]) {
+    font-size: var(--text-small-size);
+    color: var(--color-text-muted);
+}
+
+/* Error text: colour plus the message itself (and the field's aria-invalid border). */
+:where([data-error]) {
+    font-size: var(--text-small-size);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-error);
+}
+
+:where([data-error-summary]) {
+    padding: var(--space-s);
+    color: var(--color-text);
+    background-color: var(--color-error-subtle);
+    border: var(--border-width-thin) solid var(--color-error-border);
+    border-inline-start-width: var(--space-3xs);
+    border-radius: var(--radius-s);
+}
+
+:where([data-error-summary] a) {
+    color: var(--color-error);
+    text-decoration: underline;
+}
+
+:where(input, select, textarea)[aria-invalid="true"] {
+    border-width: var(--border-width-thick);
+}
+
+:where(input, select, textarea)[data-state="valid"] {
+    border-color: var(--color-success-border);
+}
+
+:where(fieldset) {
+    display: grid;
+    gap: var(--space-2xs);
+    justify-items: start;
+    min-inline-size: 0;
+    padding: var(--space-xs) var(--space-s) var(--space-s);
+    border: var(--border);
+    border-radius: var(--radius-m);
+}
+
+:where(legend) {
+    padding-inline: var(--space-3xs);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Native controls follow the ink and the theme. */
+:where(input[type="checkbox"], input[type="radio"], input[type="range"], progress) {
+    accent-color: var(--color-accent-fill);
+}
+
+:where(input[type="checkbox"], input[type="radio"]) {
+    inline-size: 1.125em;
+    block-size: 1.125em;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+/* The browser's disabled grey vanishes on cream paper: keep the box visible with a dashed
+   edge (disabled is shown by the dash and the cursor, not by fading alone). */
+:where(input:is([type="checkbox"], [type="radio"]):not([role="switch"]):disabled) {
+    opacity: 1;
+    outline: var(--border-width-thin) dashed var(--color-text-disabled);
+    outline-offset: 1px;
+}
+
+:where(label:has(> input:disabled), input:disabled + label) {
+    color: var(--color-text-disabled);
+    cursor: not-allowed;
+}
+
+:where(input[type="range"]) {
+    inline-size: min(100%, var(--field-width, 28rem));
+    min-block-size: var(--target-min);
+}
+
+:where(input[type="color"]) {
+    inline-size: var(--control-height);
+    block-size: var(--control-height);
+    padding: var(--space-3xs);
+    background-color: var(--color-surface-inset);
+    border: var(--border-field);
+    border-radius: var(--radius-s);
+    cursor: pointer;
+}
+
+/* WCAG 1.4.10 reflow: controls with an intrinsic or attribute width (size, cols) never outgrow their container. */
+:where(input, select, textarea) {
+    max-inline-size: 100%;
+}
+
+:where(input[type="file"]) {
+    max-inline-size: 100%;
+    font-size: var(--step--1);
+}
+
+:where(input[type="file"])::file-selector-button {
+    margin-inline-end: var(--space-xs);
+    padding: var(--control-padding-block) var(--control-padding-inline);
+    font: inherit;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-accent);
+    background-color: var(--color-surface-raised);
+    border: var(--border-width-thin) solid var(--color-border-strong);
+    border-radius: var(--radius-s);
+    cursor: pointer;
+}
+
+:where(input[type="file"])::file-selector-button:hover {
+    background-color: var(--color-surface-hover);
+}
+
+:where(select) {
+    cursor: pointer;
+}
+
+:where(textarea) {
+    resize: vertical;
+}
+
+:where([data-input-group]) {
+    display: inline-flex;
+    align-items: stretch;
+    inline-size: min(100%, var(--field-width, 28rem));
+}
+
+:where([data-input-group] > span) {
+    display: inline-flex;
+    align-items: center;
+    padding-inline: var(--space-xs);
+    color: var(--color-text-muted);
+    background-color: var(--color-surface-hover);
+    border: var(--border-field);
+}
+
+:where([data-input-group] > span:first-child) {
+    border-inline-end: none;
+    border-start-start-radius: var(--radius-s);
+    border-end-start-radius: var(--radius-s);
+}
+
+:where([data-input-group] > span:last-child) {
+    border-inline-start: none;
+    border-start-end-radius: var(--radius-s);
+    border-end-end-radius: var(--radius-s);
+}
+
+:where([data-input-group] > input) {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    border-radius: 0;
+}
+
+:where(output) {
+    font-weight: var(--font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Progress and meter: an inset track with a visible edge and an ink fill (≥ 3:1 both ways). */
+:where(progress, meter) {
+    appearance: none;
+    inline-size: min(100%, 20rem);
+    block-size: 0.75rem;
+    background-color: var(--color-surface-inset);
+    border: var(--border-width-thin) solid var(--color-border-field);
+    border-radius: var(--radius-full);
+    overflow: clip;
+    vertical-align: middle;
+}
+
+:where(progress)::-webkit-progress-bar {
+    background-color: var(--color-surface-inset);
+}
+
+:where(progress)::-webkit-progress-value {
+    background-color: var(--progress-fill, var(--color-accent-fill));
+    transition: inline-size var(--duration-base) var(--ease-standard);
+}
+
+:where(progress)::-moz-progress-bar {
+    background-color: var(--progress-fill, var(--color-accent-fill));
+}
+
+/* <progress data-variant="success|warning|error|info" data-size="sm|lg">. Say the state in the label too. */
+:where(progress[data-variant="success"]) { --progress-fill: var(--color-success-fill); }
+:where(progress[data-variant="warning"]) { --progress-fill: var(--color-warning-fill); }
+:where(progress[data-variant="error"]) { --progress-fill: var(--color-error-fill); }
+:where(progress[data-variant="info"]) { --progress-fill: var(--color-info-fill); }
+
+:where(progress[data-size="sm"]) {
+    block-size: 0.375rem;
+}
+
+:where(progress[data-size="lg"]) {
+    block-size: 1.25rem;
+}
+
+/* No value: busy. A band of ink slides along the track; under reduced motion it stays still. */
+:where(progress:indeterminate) {
+    background-image: linear-gradient(var(--progress-fill, var(--color-accent-fill)), var(--progress-fill, var(--color-accent-fill)));
+    background-repeat: no-repeat;
+    background-size: 40% 100%;
+    animation: facade-progress 1.4s var(--ease-standard) infinite;
+}
+
+:where(progress:indeterminate)::-webkit-progress-bar {
+    background-color: transparent;
+}
+
+:where(progress:indeterminate)::-moz-progress-bar {
+    background-color: transparent;
+}
+
+@keyframes facade-progress {
+    from { background-position: -70% 0; }
+    to { background-position: 170% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(progress:indeterminate) {
+        animation: none;
+        background-position: 50% 0;
+    }
+}
+
+:where(meter)::-webkit-meter-bar {
+    background: var(--color-surface-inset);
+    border: none;
+    block-size: 100%;
+}
+
+:where(meter)::-webkit-meter-optimum-value {
+    background: var(--color-success-fill);
+}
+
+:where(meter)::-webkit-meter-suboptimum-value {
+    background: var(--color-warning-fill);
+}
+
+:where(meter)::-webkit-meter-even-less-good-value {
+    background: var(--color-error-fill);
+}
+
+:where(meter):-moz-meter-optimum::-moz-meter-bar {
+    background: var(--color-success-fill);
+}
+
+:where(meter):-moz-meter-sub-optimum::-moz-meter-bar {
+    background: var(--color-warning-fill);
+}
+
+:where(meter):-moz-meter-sub-sub-optimum::-moz-meter-bar {
+    background: var(--color-error-fill);
+}
+
+/* Switch: a checkbox with role="switch" drawn as a track and thumb. On/off is shown by the
+   thumb's position and fill, not colour alone; forced colours keep the edge and thumb. */
+:where(input[type="checkbox"][role="switch"]) {
+    appearance: none;
+    position: relative;
+    inline-size: 2.25em;
+    block-size: 1.25em;
+    background-color: var(--color-surface-inset);
+    border: var(--border-width-thin) solid var(--color-border-field);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+:where(input[type="checkbox"][role="switch"])::before {
+    content: "";
+    position: absolute;
+    inset-block: 0.125em;
+    inset-inline-start: 0.125em;
+    aspect-ratio: 1;
+    background-color: var(--color-text-muted);
+    border-radius: var(--radius-round);
+    transition: translate var(--duration-fast) var(--ease-standard);
+}
+
+:where(input[type="checkbox"][role="switch"]:checked) {
+    background-color: var(--color-accent-fill);
+    border-color: var(--color-accent-fill);
+}
+
+:where(input[type="checkbox"][role="switch"]:checked)::before {
+    background-color: var(--color-on-accent);
+    translate: 1em 0;
+}
+
+:where([dir="rtl"] input[type="checkbox"][role="switch"]:checked)::before {
+    translate: -1em 0;
+}
+
+@media (forced-colors: active) {
+    :where(input[type="checkbox"][role="switch"]) {
+        border-color: CanvasText;
+    }
+
+    :where(input[type="checkbox"][role="switch"])::before {
+        background-color: CanvasText;
+    }
+
+    :where(input[type="checkbox"][role="switch"]:checked)::before {
+        background-color: Highlight;
+    }
+}
+
+/* Autofill keeps the paper look instead of the browser's pale yellow/blue. */
+:where(input:autofill) {
+    -webkit-text-fill-color: var(--color-text);
+    box-shadow: inset 0 0 0 100vmax var(--color-accent-subtle);
+}
+
+/* ───────────────────────────── Interactive ───────────────────────────── */
+
+:where(details:not([data-footer-group])) {
+    border: var(--border);
+    border-radius: var(--radius-s);
+    background-color: var(--color-surface);
+}
+
+:where(details:not([data-footer-group]) > summary) {
+    display: list-item;
+    padding: var(--control-padding-block) var(--space-s);
+    min-block-size: var(--target-min);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+}
+
+:where(details:not([data-footer-group]) > summary)::marker {
+    color: var(--color-accent);
+}
+
+:where(details:not([data-footer-group]) > summary:hover) {
+    background-color: var(--color-surface-hover);
+}
+
+:where(details:not([data-footer-group]) > :not(summary)) {
+    margin: 0;
+    padding-inline: var(--space-s);
+}
+
+:where(details:not([data-footer-group]) > :not(summary):last-child) {
+    padding-block-end: var(--space-s);
+}
+
+:where(details:not([data-footer-group])[open] > summary) {
+    border-block-end: var(--border);
+    margin-block-end: var(--space-xs);
+}
+
+/* Dialogs and popovers float above the page (top layer): float elevation and surface. */
+:where(dialog, [popover]) {
+    color: var(--color-text);
+    background-color: var(--color-surface-float);
+    border: var(--border-width-thin) solid var(--color-border);
+    border-radius: var(--radius-m);
+    box-shadow: var(--elevation-float), var(--elevation-edge);
+    padding: var(--sheet-padding);
+}
+
+:where(dialog) {
+    inline-size: min(100% - 2 * var(--space-s), 36rem);
+    max-block-size: min(100dvh - 2 * var(--space-s), 48rem);
+}
+
+:where(dialog)::backdrop {
+    background-color: var(--color-backdrop);
+}
+
+:where([popover]) {
+    max-inline-size: min(100% - 2 * var(--space-s), 24rem);
+}
+
+@media (forced-colors: active) {
+    :where(dialog, [popover], details, fieldset, pre, kbd) {
+        border-color: CanvasText;
+    }
+
+    :where(tr[data-selected], tr[aria-selected="true"]) {
+        outline: var(--border-width-thick) solid Highlight;
+        outline-offset: calc(var(--border-width-thick) * -1);
+    }
+}

@@ -21,3 +21,31 @@ for (const theme of ['light', 'dark'] as const) {
     }
   });
 }
+
+// What colour schemes don't cover: Windows high contrast, and paper. Key pages only.
+const KEY_PAGES = [
+  '/playground/components/buttons.html',
+  '/playground/components/forms.html',
+  '/playground/components/paper.html',
+  '/playground/components/reading.html',
+  '/playground/v2/templates/landing.html',
+  '/playground/v2/templates/policy.html',
+  '/playground/v2/templates/dashboard.html',
+];
+for (const [name, media] of [
+  ['forced-colors', { forcedColors: 'active' }],
+  ['print', { media: 'print' }],
+] as const) {
+  test.describe(`@visual ${name}`, () => {
+    for (const path of KEY_PAGES) {
+      test(`${slug(path)} (${name})`, async ({ page }) => {
+        await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce', ...media });
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready);
+        await expect(page).toHaveScreenshot(`${slug(path)}-${name}.png`, {
+          fullPage: !path.startsWith('/playground/v2/'),
+        });
+      });
+    }
+  });
+}

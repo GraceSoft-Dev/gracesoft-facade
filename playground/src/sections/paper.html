@@ -1,0 +1,50 @@
+<!-- title: Paper -->
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Sheets: how high the paper sits</h3>
+  <div class="auto-grid">
+    <div class="sheet" data-elevation="flat">
+      <p><strong>Flat</strong></p>
+      <p>Printed on the page.</p>
+    </div>
+    <div class="sheet" data-elevation="raised">
+      <p><strong>Raised</strong></p>
+      <p>The default.</p>
+    </div>
+    <div class="sheet" data-elevation="stacked">
+      <p><strong>Stacked</strong></p>
+      <p>More sheets below.</p>
+    </div>
+    <div class="sheet" data-elevation="float">
+      <p><strong>Float</strong></p>
+      <p>Above everything else.</p>
+    </div>
+  </div>
+</div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Register and density: one set of components, set per page or panel</h3>
+  <div class="pg-row">
+    <fieldset data-component="attr-switch" data-target="#paper-panel" data-attr="data-register">
+      <legend>Register</legend>
+      <label><input type="radio" name="paper-register" value="" checked /> Default</label>
+      <label><input type="radio" name="paper-register" value="expressive" /> Expressive</label>
+      <label><input type="radio" name="paper-register" value="editorial" /> Editorial</label>
+      <label><input type="radio" name="paper-register" value="quiet" /> Quiet</label>
+    </fieldset>
+    <fieldset data-component="attr-switch" data-target="#paper-panel" data-attr="data-density">
+      <legend>Density</legend>
+      <label><input type="radio" name="paper-density" value="spacious" /> Spacious</label>
+      <label><input type="radio" name="paper-density" value="" checked /> Comfortable</label>
+      <label><input type="radio" name="paper-density" value="compact" /> Compact</label>
+    </fieldset>
+  </div>
+  <div id="paper-panel" data-desk class="pg-desk">
+    <article class="sheet flow" data-tilt>
+      <h3>Autumn release</h3>
+      <p>Boards now open in half the time, and every card can carry a checklist.</p>
+      <div data-actions>
+        <button type="button">Read the notes</button>
+        <button type="button" data-variant="secondary">Remind me later</button>
+      </div>
+    </article>
+  </div>
+</div>

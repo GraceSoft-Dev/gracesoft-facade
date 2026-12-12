@@ -105,7 +105,7 @@
 
 .gs-nav__link {
   display: block;
-  padding: var(--gs-space-2) var(--gs-space-3);
+  padding: calc(var(--gs-space-2) * var(--gs-density)) calc(var(--gs-space-3) * var(--gs-density));
   border-radius: var(--gs-radius-md);
   color: var(--gs-text-muted);
   font-size: var(--gs-text-sm);

@@ -1,0 +1,311 @@
+/*
+ * GraceSoft Facade
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/components/tabs.css
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/*
+ * Tabs — folder tabs on a sheet of paper.
+ *
+ *   <div data-component="tabs" data-orientation="horizontal|vertical" data-variant="pills">
+ *     <div role="tablist">  <button role="tab" aria-selected="true">…</button> … </div>
+ *     <div role="tabpanel">…</div> …
+ *   </div>
+ *
+ * The selected tab is the same paper as the panel and joins it (its edge on the panel side is
+ * removed), sits forward with an ink rule along its top, and is bold. Unselected tabs sit
+ * behind on the quieter surface. So selection never relies on colour alone.
+ */
+
+:where([data-component~='tabs']) {
+  --gs-tab-paper: var(--gs-color-surface-raised);
+}
+
+:where([data-component~='tabs'] > [role='tablist']) {
+  display: flex;
+  gap: var(--gs-space-3xs);
+  align-items: flex-end;
+  overflow-x: auto;
+  padding-inline: var(--gs-space-2xs);
+  padding-block-start: var(--gs-space-3xs);
+  scrollbar-width: thin;
+}
+
+/* The tab row overlaps the panel's top edge by one hairline, so the selected tab can cover it. */
+:where([data-component~='tabs']:not([data-orientation='vertical']) > [role='tablist']) {
+  position: relative;
+  z-index: 1;
+  margin-block-end: calc(var(--gs-border-width-thin) * -1);
+}
+
+:where([role='tab']) {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  gap: var(--gs-space-3xs);
+  align-items: center;
+  min-block-size: var(--gs-control-min-size);
+  padding: var(--gs-control-padding-block) var(--gs-control-padding-inline);
+  color: var(--gs-color-text-muted);
+  background-color: var(--gs-color-surface);
+  border: var(--gs-border-width-thin) solid var(--gs-color-border);
+  border-block-end-color: var(--gs-color-border-strong);
+  border-radius: var(--gs-radius-s) var(--gs-radius-s) 0 0;
+  box-shadow: none;
+  font-weight: var(--gs-font-weight-medium);
+}
+
+:where([role='tab']:hover) {
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-surface-hover);
+}
+
+:where([role='tab'][aria-selected='true']) {
+  color: var(--gs-color-text);
+  background-color: var(--gs-tab-paper);
+  border-color: var(--gs-color-border-strong);
+  border-block-end-color: var(--gs-tab-paper);
+  box-shadow: inset 0 var(--gs-border-width-thick) 0 var(--gs-color-accent);
+  font-weight: var(--gs-font-weight-semibold);
+}
+
+:where([role='tab'][aria-disabled='true']) {
+  color: var(--gs-color-text-disabled);
+  cursor: not-allowed;
+}
+
+:where([role='tab'][aria-disabled='true']:hover) {
+  background-color: var(--gs-color-surface);
+}
+
+:where([role='tab'] [data-badge]) {
+  font-size: var(--gs-step--2, 0.75em);
+}
+
+:where([data-component~='tabs'] > [role='tabpanel']) {
+  padding: var(--gs-sheet-padding);
+  background-color: var(--gs-tab-paper);
+  border: var(--gs-border-width-thin) solid var(--gs-color-border-strong);
+  border-radius: var(--gs-radius-m);
+  box-shadow: var(--gs-elevation-raised);
+}
+
+/* The first tab sits on the panel's square corner. */
+:where([data-component~='tabs']:not([data-orientation='vertical']) > [role='tabpanel']) {
+  border-start-start-radius: 0;
+}
+
+:where([data-component~='tabs']:not([data-orientation='vertical']) > [role='tablist']) {
+  padding-inline-start: 0;
+}
+
+:where([role='tabpanel'] > * + *) {
+  margin-block-start: var(--gs-stack-gap);
+}
+
+:where([role='tabpanel']:focus-visible) {
+  outline: var(--gs-focus-outline);
+  outline-offset: var(--gs-focus-ring-offset);
+}
+
+/* ── Vertical: index tabs down the inline-start edge ── */
+
+:where([data-component~='tabs'][data-orientation='vertical']) {
+  display: grid;
+  grid-template-columns: minmax(8rem, max-content) 1fr;
+  align-items: start;
+}
+
+:where([data-component~='tabs'][data-orientation='vertical'] > [role='tablist']) {
+  flex-direction: column;
+  align-items: stretch;
+  padding: var(--gs-space-2xs) 0;
+  overflow: visible;
+}
+
+:where([data-component~='tabs'][data-orientation='vertical'] > [role='tabpanel']) {
+  grid-column: 2;
+  grid-row: 1;
+  min-block-size: 100%;
+}
+
+:where([data-component~='tabs'][data-orientation='vertical'] [role='tab']) {
+  justify-content: flex-start;
+  border-block-end-color: var(--gs-color-border);
+  border-inline-end-color: transparent;
+  border-start-start-radius: var(--gs-radius-s);
+  border-start-end-radius: 0;
+  border-end-start-radius: var(--gs-radius-s);
+}
+
+:where([data-component~='tabs'][data-orientation='vertical'] [role='tab'][aria-selected='true']) {
+  margin-inline-end: calc(var(--gs-border-width-thin) * -1);
+  border-block-end-color: var(--gs-color-border-strong);
+  border-inline-end-color: var(--gs-tab-paper);
+  box-shadow: inset var(--gs-border-width-thick) 0 0 var(--gs-color-accent);
+}
+
+:where(
+  [dir='rtl']
+    [data-component~='tabs'][data-orientation='vertical']
+    [role='tab'][aria-selected='true']
+) {
+  box-shadow: inset calc(var(--gs-border-width-thick) * -1) 0 0 var(--gs-color-accent);
+}
+
+@media (width < 40rem) {
+  :where([data-component~='tabs'][data-orientation='vertical']) {
+    grid-template-columns: 1fr;
+  }
+
+  :where([data-component~='tabs'][data-orientation='vertical'] > [role='tablist']) {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  :where([data-component~='tabs'][data-orientation='vertical'] > [role='tabpanel']) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+/* ───────────────────────────── Pills and link navs ─────────────────────────────
+   <div data-component="tabs" data-variant="pills">  tabs as rounded pills, no panel paper
+   <nav data-nav aria-label="…"><ul><li><a href="…" aria-current="page">  links to pages or sections
+       data-variant="pills" · data-orientation="vertical" · with data-component="scrollspy" for in-page links
+   The current pill is an ink fill with a bold label; the current underline tab has an ink rule. */
+
+:where(nav[data-nav] > :is(ul, ol)) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-space-3xs);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-block-end: var(--gs-stroke);
+}
+
+:where(nav[data-nav] li) {
+  margin: 0;
+}
+
+:where(nav[data-nav] a) {
+  display: inline-flex;
+  gap: var(--gs-space-3xs);
+  align-items: center;
+  min-block-size: var(--gs-target-comfortable);
+  padding: var(--gs-space-2xs) var(--gs-space-s);
+  margin-block-end: calc(var(--gs-border-width-thin) * -1);
+  color: var(--gs-color-text-muted);
+  font-weight: var(--gs-font-weight-medium);
+  text-decoration: none;
+  border-block-end: var(--gs-border-width-thick) solid transparent;
+}
+
+:where(nav[data-nav] a:hover) {
+  color: var(--gs-color-text);
+  text-decoration: none;
+  background-color: var(--gs-color-surface-hover);
+}
+
+:where(nav[data-nav] a[aria-current]) {
+  color: var(--gs-color-text);
+  font-weight: var(--gs-font-weight-semibold);
+  border-block-end-color: var(--gs-color-accent);
+}
+
+:where(nav[data-nav] a:not([href])) {
+  color: var(--gs-color-text-disabled);
+  cursor: not-allowed;
+}
+
+:where(nav[data-nav][data-orientation='vertical'] > :is(ul, ol)) {
+  flex-direction: column;
+  border-block-end: none;
+}
+
+:where(nav[data-nav][data-orientation='vertical']:not([data-variant='pills']) a) {
+  inline-size: 100%;
+  margin: 0;
+  border-block-end: none;
+  border-inline-start: var(--gs-border-width-thick) solid var(--gs-color-border);
+}
+
+:where(nav[data-nav][data-orientation='vertical']:not([data-variant='pills']) a[aria-current]) {
+  border-inline-start-color: var(--gs-color-accent);
+}
+
+/* Pills: tabs or links. */
+:where(
+  [data-component~='tabs'][data-variant='pills'] > [role='tablist'],
+  nav[data-nav][data-variant='pills'] > :is(ul, ol)
+) {
+  gap: var(--gs-space-3xs);
+  padding: 0;
+  margin: 0 0 var(--gs-space-xs);
+  border: none;
+}
+
+:where(
+  [data-component~='tabs'][data-variant='pills'] [role='tab'],
+  nav[data-nav][data-variant='pills'] a
+) {
+  margin: 0;
+  color: var(--gs-color-text);
+  background-color: transparent;
+  border: var(--gs-border-width-thin) solid transparent;
+  border-radius: var(--gs-radius-full);
+  box-shadow: none;
+}
+
+:where(
+  [data-component~='tabs'][data-variant='pills'] [role='tab']:hover,
+  nav[data-nav][data-variant='pills'] a:hover
+) {
+  background-color: var(--gs-color-surface-hover);
+}
+
+:where(
+  [data-component~='tabs'][data-variant='pills'] [role='tab'][aria-selected='true'],
+  nav[data-nav][data-variant='pills'] a[aria-current]
+) {
+  color: var(--gs-color-on-accent);
+  font-weight: var(--gs-font-weight-semibold);
+  background-color: var(--gs-color-accent-fill);
+  border-color: var(--gs-color-accent-fill);
+  box-shadow: none;
+}
+
+:where([data-component~='tabs'][data-variant='pills'] [role='tab'][aria-disabled='true']) {
+  color: var(--gs-color-text-disabled);
+  background-color: transparent;
+}
+
+:where([data-component~='tabs'][data-variant='pills'][data-orientation='vertical'] [role='tab']) {
+  margin: 0;
+}
+
+:where([data-component~='tabs'][data-variant='pills'] > [role='tabpanel']) {
+  border-start-start-radius: var(--gs-radius-m);
+}
+
+:where(nav[data-nav][data-variant='pills'][data-orientation='vertical'] a) {
+  inline-size: 100%;
+}
+
+@media (forced-colors: active) {
+  :where([role='tab']) {
+    border-color: ButtonText;
+  }
+
+  :where([role='tab'][aria-selected='true']) {
+    border-color: Highlight;
+    outline: var(--gs-border-width-thick) solid Highlight;
+    outline-offset: calc(var(--gs-border-width-thick) * -1);
+  }
+
+  :where([role='tabpanel']) {
+    border-color: CanvasText;
+  }
+}

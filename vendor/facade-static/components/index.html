@@ -9,8 +9,8 @@
     <meta name="description" content="Accessible UI components in plain HTML and JavaScript, plus a backlog of industry-standard components still to build.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://facade.example.com/components/">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f0e1">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#221d18">
     <link rel="manifest" href="../site.webmanifest">
     <link rel="apple-touch-icon" href="../assets/logo-s.png">
     <meta property="og:type" content="website">
@@ -195,7 +195,11 @@
                     <tr><th scope="row"><a href="combobox.html">Combobox</a></th><td><code>combobox</code></td><td>APG combobox</td></tr>
                     <tr><th scope="row"><a href="stepper.html">Stepper</a></th><td><code>stepper</code></td><td>Constraint validation</td></tr>
                     <tr><th scope="row"><a href="sortable-table.html">Sortable table</a></th><td><code>sortable-table</code></td><td>APG sortable table</td></tr>
+                    <tr><th scope="row"><a href="responsive-table.html">Responsive table</a></th><td><code>responsive-table</code></td><td>Roselli responsive table</td></tr>
                     <tr><th scope="row"><a href="kanban.html">Kanban board</a></th><td><code>kanban</code></td><td>GraceSoft Skylight, WCAG 2.5.7</td></tr>
+                    <tr><th scope="row"><a href="navs.html">Navs &amp; scrollspy</a></th><td><code>scrollspy</code></td><td>Links + <code>aria-current</code></td></tr>
+                    <tr><th scope="row"><a href="groups.html">Button, list &amp; input groups</a></th><td>—</td><td><code>role="group"</code></td></tr>
+                    <tr><th scope="row"><a href="progress.html">Progress &amp; loading</a></th><td>—</td><td>Native <code>progress</code>, <code>aria-busy</code></td></tr>
                     <tr><th scope="row"><a href="tree-view.html">Tree view</a></th><td><code>tree-view</code></td><td>APG treeview</td></tr>
                     <tr><th scope="row"><a href="breadcrumb.html">Breadcrumb</a></th><td>—</td><td>APG breadcrumb</td></tr>
                     <tr><th scope="row"><a href="pagination.html">Pagination</a></th><td>—</td><td>Links + <code>aria-current</code></td></tr>
@@ -209,7 +213,7 @@
 
         <section class="flow" aria-labelledby="backlog-title">
             <h2 id="backlog-title">Backlog — other industry-standard components</h2>
-            <p>Not scaffolded yet. Grouped by purpose; each would get its own file in <code>components/</code>.</p>
+            <p>Not scaffolded yet. Grouped by purpose; each would get its own file in <code>components/</code>. None of these blocks the paper revamp's handover (decided 2026-12-04, see <code>docs/decisions.md</code>); products request them as they need them.</p>
 
             <h3>Navigation</h3>
             <ul>
@@ -217,9 +221,9 @@
                 <li>Context menu (right-click)</li>
                 <li>Command palette (⌘K)</li>
                 <li>Sidebar / collapsible side navigation</li>
-                <li>Table of contents with scroll-spy</li>
+                <li>Table of contents with scroll-spy — <strong>built</strong>: <code>toc</code> script, see the <a href="../templates/policy.html">policy template</a></li>
                 <li>Skip links (in the header partial already)</li>
-                <li>Segmented control</li>
+                <li>Segmented control (a <a href="groups.html">button group</a> of <code>aria-pressed</code> toggles covers the simple case)</li>
                 <li>Toolbar (APG toolbar)</li>
             </ul>
 
@@ -230,7 +234,7 @@
                 <li>Multi-select / tag input (chips)</li>
                 <li>Listbox (APG listbox, single &amp; multi)</li>
                 <li>Custom radio group / card selector</li>
-                <li>Switch (APG switch)</li>
+                <li>Switch (APG switch) — <strong>styled</strong>: <code>input type="checkbox" role="switch"</code>, see <a href="../elements/inputs.html">Inputs</a></li>
                 <li>Slider and range slider with two thumbs (APG slider)</li>
                 <li>Spin button / number stepper (APG spinbutton)</li>
                 <li>Rating</li>
@@ -248,8 +252,8 @@
                 <li>Hover card</li>
                 <li>Cookie consent banner</li>
                 <li>Notification centre</li>
-                <li>Progress / loading overlay, spinner</li>
-                <li>Skeleton loaders (structure in <a href="card.html">Card</a>)</li>
+                <li>Loading overlay, spinner (progress bars <strong>styled</strong>: see <a href="progress.html">Progress &amp; loading</a>)</li>
+                <li>Skeleton loaders — <strong>styled</strong>: <code>[data-skeleton]</code>, see <a href="progress.html">Progress &amp; loading</a></li>
                 <li>Guided tour / coachmarks</li>
             </ul>
 

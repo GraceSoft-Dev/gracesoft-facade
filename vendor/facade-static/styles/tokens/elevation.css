@@ -1,0 +1,79 @@
+/*
+ * Elevation, sheet and texture tokens (the paper look). Custom properties only.
+ *
+ * The desk metaphor, bottom to top:
+ *   desk → flat → raised → stacked → float → drawer        and inset-1/2 for fields and wells
+ *
+ * Light mode: depth comes from warm shadows (--color-shadow is sepia-tinted).
+ * Dark mode:  depth comes mostly from the surface colour, which gets lighter as a sheet rises
+ *             (--elevation-surface-*), plus a faint top-edge highlight; shadows only support it.
+ */
+
+:root {
+    /* Shadows. Each level pairs a tight contact shadow with a wide, soft one. */
+    --elevation-flat: 0 0 0 0 transparent; /* "no shadow" that still composes in a shadow list */
+    --elevation-raised-base:
+        0 1px 2px 0 var(--color-shadow-soft),
+        0 4px 8px -2px var(--color-shadow);
+    --elevation-stacked-base:
+        0 2px 4px -1px var(--color-shadow-soft),
+        0 8px 16px -4px var(--color-shadow),
+        0 16px 32px -8px var(--color-shadow-soft);
+    /* The resting levels; the quiet register sets them to none, other registers restore the base. */
+    --elevation-raised: var(--elevation-raised-base);
+    --elevation-stacked: var(--elevation-stacked-base);
+    --elevation-float:
+        0 4px 8px -2px var(--color-shadow-soft),
+        0 16px 32px -8px var(--color-shadow),
+        0 32px 64px -16px var(--color-shadow);
+    --elevation-drawer:
+        0 24px 48px -12px var(--color-shadow),
+        0 48px 96px -24px var(--color-shadow);
+    --elevation-inset-1: inset 0 1px 3px 0 var(--color-shadow-soft);
+    --elevation-inset-2: inset 0 2px 6px 0 var(--color-shadow);
+
+    /* The surface each level sits on: lighter as it rises in dark mode. */
+    --elevation-surface-flat: var(--color-surface);
+    --elevation-surface-raised: var(--color-surface-raised);
+    --elevation-surface-stacked: var(--color-surface-raised);
+    --elevation-surface-float: var(--color-surface-float);
+    --elevation-surface-drawer: var(--color-surface-float);
+    --elevation-surface-inset: var(--color-surface-inset);
+
+    /* Faint top edge (dark mode only; transparent in light). */
+    --elevation-edge: inset 0 1px 0 0 var(--color-edge-highlight);
+
+    /* Deprecated aliases (ground rule 7): remove in the next major. */
+    --shadow-s: var(--elevation-raised);
+    --shadow-m: var(--elevation-stacked);
+    --shadow-l: var(--elevation-float);
+
+    /* Stacked-sheets edge: how far each sheet behind peeks out. */
+    --sheet-stack-offset-base: 0.3rem;
+    --sheet-stack-offset: var(--sheet-stack-offset-base);
+
+    /* Grain. Opacity (--sheet-grain) is 0 by default and set by registers (register.css) or
+       [data-grain]. One tiny SVG noise tile, shared by every sheet, so scrolling stays cheap. */
+    --grain-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.2 0 0 0 0 0.12 0 0 0 0.7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --grain-blend: multiply;
+    --grain-strength: 1;
+}
+
+/* Grain blends differently on charcoal: soft-light, and weaker so it never muddies text.
+   Same theme logic as color.css: OS preference unless data-theme forces one. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --grain-blend: soft-light;
+        --grain-strength: 0.6;
+    }
+}
+
+[data-theme="dark"] {
+    --grain-blend: soft-light;
+    --grain-strength: 0.6;
+}
+
+[data-theme="light"] {
+    --grain-blend: multiply;
+    --grain-strength: 1;
+}

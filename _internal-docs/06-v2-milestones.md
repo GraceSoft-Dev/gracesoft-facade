@@ -92,6 +92,8 @@ Static decisions D1–D6 are accepted and apply to V2 as written. V2 adds its ow
 
 ## 5. Dependency on the static repo
 
+_Update 2026-12-12: static finished M1–M9 and Facade is synced to its tag `static-m9` (`074ab47`). The paragraph below is history._
+
 As of 2026-12-05 the static repo has its architecture done (tokens, utilities, components JS, menu, header, footer, breadcrumb styling) but **every paper-revamp milestone (M0–M10) is ☐**. So V2 runs in two tracks:
 
 - **Track A — architecture (can start now):** V2-M0, M1, M5 (layers part), M6, M10 (tooling), M11 (docs skeleton).
@@ -101,12 +103,12 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 |---|---|---|
 | V2-M0 Prep | — | ☑ done |
 | V2-M1 Token architecture | static architecture (done) | ☑ done |
-| V2-M2 Paper colour | static M1 | ☐ |
-| V2-M3 Surfaces & elevation | static M2 | ☐ |
-| V2-M4 Registers & density | static M3 | ☐ |
-| V2-M5 Base, prose, layers, Tailwind bridge | static M4 (prose), M5 (layers) | ◐ layers + reset only |
+| V2-M2 Paper colour | static M1 | ☑ |
+| V2-M3 Surfaces & elevation | static M2 | ☑ |
+| V2-M4 Registers & density | static M3 | ☑ (defaults need sign-off) |
+| V2-M5 Base, prose, layers, Tailwind bridge | static M4 (prose), M5 (layers) | ☑ |
 | V2-M6 JS runtime | static components JS (done) | ✅ |
-| V2-M7 Components | static M6 + M7 (per component) | ◐ header/menu/footer/breadcrumb only |
+| V2-M7 Components | static M6 + M7 (per component) | ◐ all styles ported; 1.x-only components wait for static |
 | V2-M8 Brand, theme, stages | static M7 theme switcher | ◐ |
 | V2-M9 Playground & templates | static M8 | ◐ |
 | V2-M10 Adapters & tooling | V2-M7 | ◐ `facade check`/`migrate` scaffolding |
@@ -168,7 +170,7 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 **Exit criteria:** `tokens.css` alone renders a no-build page in light, dark and OS mode; audit passes with zero failures; every v1 token still resolves through the compat file.
 
-## V2-M2 — Paper colour ☐ _(gated: static M1)_
+## V2-M2 — Paper colour ☑ _(ported 2026-12-12)_
 
 **Goal:** the static colour foundation, ported exactly.
 
@@ -183,7 +185,7 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 **Exit criteria:** parity test green; audit green in both themes; static M1 checklist section passes against the V2 playground.
 
-## V2-M3 — Surfaces, elevation, texture ☐ _(gated: static M2)_
+## V2-M3 — Surfaces, elevation, texture ☑ _(ported 2026-12-12)_
 
 - [ ] Elevation scale `flat / raised / stacked / float / drawer / inset-1 / inset-2`; `--gs-shadow-sm/md/lg` and static's `s/m/l` kept as aliases.
 - [ ] Dark elevation: surfaces lighten as they rise, faint top-edge highlight.
@@ -196,7 +198,7 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 **Exit criteria:** elevation demo reads as stacked paper in light, dark and forced colours; static M2 checks pass in V2.
 
-## V2-M4 — Registers & density ☐ _(gated: static M3)_
+## V2-M4 — Registers & density ☑ _(ported 2026-12-12; defaults need sign-off)_
 
 - [ ] `data-register="expressive|editorial|quiet"` (token values only: desk bg, sheet shadow, grain, tilt, heading family, decorative highlight).
 - [ ] `data-density="spacious|comfortable|compact"` (padding, control height, table cells, list rows).
@@ -207,7 +209,7 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 **Exit criteria:** harness shows three clearly different registers with no component-specific CSS; compact controls still meet 24px (44px for primary touch actions).
 
-## V2-M5 — Base, prose, cascade layers, Tailwind bridge ◐ _(layers, reset, base, bridge done; prose & legal gated: static M4)_
+## V2-M5 — Base, prose, cascade layers, Tailwind bridge ◐ _(prose, legal and print ported 2026-12-12; open: printing a real policy)_
 
 **Layers & base**
 
@@ -248,7 +250,7 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 **Exit criteria:** every static component behaves identically in the V2 playground (keyboard + ARIA tests pass); unit tests for registry, events and each component; runs under `script-src 'self'` with only the hashed `theme-init.js` inline.
 
-## V2-M7 — Components ◐ _(header, menu, footer, breadcrumb ported; the rest gated: static M6–M7)_
+## V2-M7 — Components ◐ _(all of static's components ported 2026-12-12; stage, logo and page shell wait for static)_
 
 **Goal:** every component in paper style, both themes, all registers and densities, with a v1 alias where one existed.
 
@@ -304,7 +306,7 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 **Exit criteria:** no theme flash in all three states under nonce and hash CSPs; brand and stage behaviour identical to v1 apart from the look.
 
-## V2-M9 — Playground, templates & tests ◐ _(static page set + suites done; templates gated: static M8)_
+## V2-M9 — Playground, templates & tests ◐ _(templates ported 2026-12-12; Linux baselines to refresh)_
 
 - [x] Replace the playground page set with static's: `elements/*` (9 pages), `components/*`, `layout/menu`, `layout/footer`, plus v1 pages for brand, icons, theme, tokens-only.
 - [ ] Controls: theme, **register**, **density**, **direction (LTR/RTL)**, stage, accent picker.
@@ -329,7 +331,7 @@ As of 2026-12-05 the static repo has its architecture done (tokens, utilities, c
 
 **Exit criteria:** migrating the v1 playground with `facade migrate` produces pages that pass `facade check` with zero errors; Blade PHPUnit + drift tests green on PHP 8.3 and 8.4.
 
-## V2-M11 — Docs & AI rules ◐ _(BRAND.md rewrite gated: static M1–M4)_
+## V2-M11 — Docs & AI rules ◐ _(BRAND.md rewritten 2026-12-12; AI smoke test open)_
 
 - [ ] `BRAND.md` rewrite: paper principles, purple ink, highlighter rules (D3), registers, density, elevation, dark mode (D5, D6), every token and component.
 - [x] `AI-RULES.md` + Claude skill _(register choice waits for registers, static M3)_: data-attribute API, role tokens only, register choice per page type, no yellow text, Facade-or-Tailwind utilities.

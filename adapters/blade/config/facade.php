@@ -12,6 +12,28 @@ return [
     'feedback_url' => env('GRACESOFT_FEEDBACK_URL'),
 
     /*
+     | Markup the button, field, check, card, badge, alert, dialog and empty components print:
+     | "1.x" (gs-* classes) or "2.x" (data-* hooks and bare elements). 3.0 drops "1.x".
+     | Moving over: CSS or tests of yours that name gs-* classes stop matching.
+     */
+    'markup' => '1.x',
+
+    /*
+     | The voice and density of every page, set on <html> by @facadeHtmlAttributes. Null: Facade's
+     | default. A page can differ: @facadeHtmlAttributes(['register' => 'editorial']).
+     | register: expressive (marketing), editorial (legal, docs) or quiet (admin).
+     | density: spacious, comfortable or compact.
+     */
+    'register' => null,
+    'density' => null,
+
+    /*
+     | localStorage keys an older theme switch used. A saved light or dark choice moves to
+     | "gs-theme" the first time someone comes back, before the page paints.
+     */
+    'theme_legacy_keys' => [],
+
+    /*
      | Where the brand/ folder is on disk (to detect .dark variants) and the URL it is served from.
      | `facade brand --out public` copies brand files to public/brand/.
      */
@@ -33,7 +55,7 @@ return [
      | <meta name="theme-color">, one per colour scheme.
      */
     'theme_color' => '#372aac',
-    'theme_color_dark' => '#000000',
+    'theme_color_dark' => '#221d18',
 
     /*
      | URL path where @gracesoft-dev/facade's dist/fonts/ is served. When set, <x-gs::head>

@@ -50,12 +50,13 @@
 .gs-select {
   box-sizing: border-box;
   inline-size: 100%;
-  min-block-size: 2.5rem;
+  min-block-size: calc(2.5rem * var(--gs-density));
   margin: 0;
-  padding: var(--gs-space-2) var(--gs-space-3);
+  padding: calc(var(--gs-space-2) * var(--gs-density)) calc(var(--gs-space-3) * var(--gs-density));
   border: var(--gs-border-width) solid var(--gs-border-strong);
   border-radius: var(--gs-radius-md);
-  background-color: var(--gs-surface);
+  background-color: var(--gs-color-surface-inset);
+  box-shadow: var(--gs-elevation-inset-1);
   color: var(--gs-text);
   font: inherit;
 

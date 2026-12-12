@@ -57,4 +57,22 @@ describe('fonts.css', () => {
       }
     },
   );
+
+  it.each([
+    ['montserrat', 100, 900],
+    ['playfair-display', 400, 900],
+    ['source-code-pro', 200, 900],
+  ])('%s has every weight from %i to %i, upright and italic', (slug, min, max) => {
+    for (const set of ['latin', 'latin-ext'])
+      for (const style of ['normal', 'italic']) {
+        const file = `${slug}-${set}-${style}.woff2`;
+        const { wght } = fontkit.openSync(resolve(fontsDir, 'files', file)).variationAxes;
+        expect([wght.min, wght.max], file).toEqual([min, max]);
+        // The declared range must match, or the browser fakes the missing weights. With an italic
+        // file over the whole range, bold italic is drawn, never synthesised.
+        const face = webFaces.find((f) => f.includes(file))!;
+        expect(face).toContain(`font-style: ${style}`);
+        expect(face).toContain(`font-weight: ${min} ${max}`);
+      }
+  });
 });

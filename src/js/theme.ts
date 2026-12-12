@@ -19,13 +19,22 @@ let initialised = false;
 
 const isChoice = (v: unknown): v is ThemeChoice => v === 'light' || v === 'dark' || v === 'system';
 
+/** Keys to move a saved choice from: static's, then <html data-gs-theme-keys="my-old-theme">. */
+const legacyKeys = (): string[] =>
+  `${LEGACY_THEME_STORAGE_KEY} ${document.documentElement.dataset.gsThemeKeys ?? ''}`
+    .trim()
+    .split(/\s+/);
+
 function readStored(): ThemeChoice {
   try {
     let v = localStorage.getItem(THEME_STORAGE_KEY);
     if (v === null) {
-      v = localStorage.getItem(LEGACY_THEME_STORAGE_KEY);
-      if (v === 'light' || v === 'dark') localStorage.setItem(THEME_STORAGE_KEY, v);
-      localStorage.removeItem(LEGACY_THEME_STORAGE_KEY);
+      for (const key of legacyKeys()) {
+        const old = localStorage.getItem(key);
+        if (v === null && (old === 'light' || old === 'dark')) v = old;
+        localStorage.removeItem(key);
+      }
+      if (v !== null) localStorage.setItem(THEME_STORAGE_KEY, v);
     }
     return v === 'light' || v === 'dark' ? v : 'system';
   } catch {

@@ -55,10 +55,14 @@ const slugify = (text) =>
     .trim()
     .replace(/\s+/g, '-');
 
+// Each table's scroll region is named after the heading it sits under.
+let section = 'Table';
+const tableNames = new Map();
 const marked = new Marked({
   renderer: {
     heading({ tokens, depth }) {
       const text = this.parser.parseInline(tokens);
+      section = text.replace(/<[^>]+>/g, '').replace(/"/g, '&quot;');
       return `<h${depth} id="${slugify(text)}">${text}</h${depth}>\n`;
     },
     table(token) {
@@ -71,7 +75,15 @@ const marked = new Marked({
             `<tr>${row.map((c) => `<td>${this.parser.parseInline(c.tokens)}</td>`).join('')}</tr>`,
         )
         .join('\n');
-      return `<div class="gs-table-wrap" role="region" aria-label="Table" tabindex="0"><table class="gs-table gs-table--compact"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>\n`;
+      const count = (tableNames.get(section) ?? 0) + 1;
+      tableNames.set(section, count);
+      const name = `${section}, table${count > 1 ? ` ${count}` : ''}`;
+      return `<div class="gs-table-wrap" role="region" aria-label="${name}" tabindex="0"><table class="gs-table gs-table--compact" aria-label="${name}"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>\n`;
+    },
+    // Long lines scroll, so the block must be reachable by keyboard.
+    code({ text }) {
+      const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return `<pre tabindex="0"><code>${escaped}</code></pre>\n`;
     },
     codespan({ text }) {
       // marked hands code spans over unescaped: escape so examples like `<html …>` stay text.
@@ -161,7 +173,9 @@ const guideCss = `/* Brand webpage layout (generated). Tokens only. */
 .bp-main blockquote { margin: 0; padding-inline-start: var(--gs-space-4); border-inline-start: 3px solid var(--gs-accent-text); color: var(--gs-text-muted); }
 .bp-main hr { border: 0; border-block-start: var(--gs-border-width) solid var(--gs-border); margin-block: var(--gs-space-10); }
 .bp-main pre { padding: var(--gs-space-4); border-radius: var(--gs-radius-md); background: var(--gs-bg-alt); overflow-x: auto; }
+.bp-main > :is(p, ul, ol) + :is(p, ul, ol) { margin-block-start: var(--gs-space-4); }
 .bp-main code { font-size: 0.9em; }
+.bp-main :is(th, td) code { overflow-wrap: normal; }
 .bp-main .gs-table-wrap { margin-block: var(--gs-space-4); }
 .bp-swatch { display: inline-block; width: 0.9em; height: 0.9em; margin-inline-end: var(--gs-space-1-5); border: var(--gs-border-width) solid var(--gs-border-strong); border-radius: var(--gs-radius-sm); vertical-align: -0.1em; }
 ${swatches}

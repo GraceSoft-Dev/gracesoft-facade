@@ -281,3 +281,106 @@ Read the package's `CHANGELOG.md` for what changed, rebuild, and re-run `npx fac
 | `npm ERR! code E404` only on the server     | Server has no token                                         | Section 7                                                        |
 | Icons don't show                            | Sprites not generated or not served from `/icons/`          | Run `npm run build`; or set `<html data-gs-icons="/your/path/">` |
 | Page flashes light then dark                | Theme script not first in `<head>`                          | Move it above `@vite` and other `<link>`s                        |
+
+## 9. Layout without Tailwind
+
+**The rule: layout lives in components, layout hooks and scoped CSS.** Facade's own utilities cover
+spacing, colour, type, containers and grid columns. On purpose they have no flex, alignment,
+position or `hover:` classes; a page that needs those writes a few lines of CSS next to its markup.
+(Adding layout primitives later is possible; they would be designed in the static site first.)
+
+Work down this list and stop at the first that fits:
+
+1. **A component or layout hook.** Most pages need nothing else:
+
+   | You want                        | Use                                                                    |
+   | ------------------------------- | ---------------------------------------------------------------------- |
+   | A marketing page top            | `data-hero`, with `data-hero-art` for the picture                      |
+   | A full-width tinted section     | `data-band`                                                            |
+   | A centred heading over a grid   | `data-section-intro`                                                   |
+   | A row of buttons that wraps     | `data-actions`                                                         |
+   | Client logos                    | `data-logo-row`                                                        |
+   | A quote                         | `data-testimonial`                                                     |
+   | Cards in equal columns          | `data-card-grid`, or `auto-grid` with `data-min="s"` for anything else |
+   | A title with controls beside it | `data-toolbar`, `data-filters`                                         |
+   | A sidebar app                   | `data-app-shell`, `data-app-nav`, `data-app-main`                      |
+   | Sign-in, 404 and 500 pages      | `data-auth`, `data-error-page`                                         |
+   | A policy                        | `data-legal-layout`                                                    |
+   | Even gaps between blocks        | `flow`                                                                 |
+
+2. **A Facade utility**, for one-off spacing or a container: `container-fixed-l`, `p-m`, `gap-s-m`.
+3. **Scoped CSS**, using Facade's tokens for every size and colour.
+
+Astro and Svelte scope a `<style>` block to the component:
+
+```astro
+<div class="split">
+  <slot />
+</div>
+
+<style>
+  .split {
+    display: grid;
+    gap: var(--gs-space-m-l);
+    align-items: center;
+  }
+
+  @media (width >= 64rem) {
+    .split {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+</style>
+```
+
+Blade has no scoping, so name the class after the view and push the styles to the head:
+
+```blade
+@push('styles')
+<style nonce="{{ Vite::cspNonce() }}">
+    .pricing-split { display: grid; gap: var(--gs-space-m-l); }
+    @media (width >= 64rem) { .pricing-split { grid-template-columns: 2fr 1fr; } }
+</style>
+@endpush
+
+<div class="pricing-split">…</div>
+```
+
+(with `@stack('styles')` in the layout's `<head>`). Used on more than one page? Move it to
+`resources/css`.
+
+Your CSS needs no `!important`: it is outside Facade's layers, so it wins. Breakpoints are `40rem`
+(tablet), `64rem` (desktop) and `90rem` (large); custom properties can't be used inside `@media`, so
+write the number. Hide text visually with `visually-hidden`.
+
+`npx facade check --no-tailwind src` also reports leftover Tailwind syntax (`md:`, `hover:`,
+`w-[12px]`), which does nothing in these products.
+
+## 10. Which theme control?
+
+| Control                                                                   | Use it                                                                                                     |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| **`data-component="theme-switcher"`** (three radios: System, Light, Dark) | **The default for new pages.** Every choice is visible and one tap away, and screen readers hear "1 of 3". |
+| `gs-theme-toggle` (one button that cycles)                                | Only where there is room for a single icon, such as a narrow 1.x header. It stays supported until 3.0.     |
+| `gs-theme-switch` (1.x segmented buttons)                                 | Existing pages. For new ones use `theme-switcher`.                                                         |
+
+Use one per page. They all save to `gs-theme` and stay in step, so old and new pages can be mixed
+while you migrate.
+
+```html
+<fieldset data-component="theme-switcher">
+  <legend class="visually-hidden">Theme</legend>
+  <label
+    ><input type="radio" name="theme" value="system" checked /><span data-icon="monitor"></span
+    ><span data-label>System</span></label
+  >
+  <label
+    ><input type="radio" name="theme" value="light" /><span data-icon="sun"></span
+    ><span data-label>Light</span></label
+  >
+  <label
+    ><input type="radio" name="theme" value="dark" /><span data-icon="moon"></span
+    ><span data-label>Dark</span></label
+  >
+</fieldset>
+```

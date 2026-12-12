@@ -1,0 +1,323 @@
+/*
+ * Card — a raised sheet that summarises one thing and usually links to it.
+ *
+ *   <ul role="list" data-card-grid> <li><article data-card>…</article></li> … </ul>
+ *   <article data-card>  <img>  <h3><a href="…" data-card-link>Title</a></h3>  <p>…</p>  </article>
+ *   data-variant="pricing|media|stat|empty"     data-loading + [data-skeleton="image|text|title|block|circle"] data-width="25|50|75"
+ *   <p data-card-eyebrow>   <ul data-tags><li data-badge>…</li></ul>   <img data-avatar>
+ *
+ * The card is the same paper as .sheet (raised elevation, register-aware). The whole card is
+ * clickable by stretching [data-card-link] over it; other links inside sit above the stretch.
+ * Media bleeds to the card edge with its own rounded top corners instead of overflow: hidden.
+ */
+
+:where([data-card]) {
+    --card-padding: var(--sheet-padding);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding: var(--card-padding);
+    color: var(--color-text);
+    background-color: var(--sheet-bg, var(--color-surface-raised));
+    border: var(--border-width-thin) solid var(--sheet-border, var(--color-border));
+    border-radius: var(--radius-m);
+    box-shadow: var(--sheet-shadow, var(--elevation-raised)), var(--elevation-edge);
+}
+
+:where([data-card] > *) {
+    margin: 0;
+}
+
+:where([data-card] :is(h2, h3, h4)) {
+    font-size: var(--step-1);
+    line-height: var(--leading-snug);
+}
+
+:where([data-card] > :last-child:is(a, button, p:has(> a:only-child))) {
+    margin-block-start: auto;
+}
+
+/* Media that bleeds to the edges, rounded to match the card. */
+:where([data-card]:not([data-variant="empty"]) > img:first-child:not([data-avatar]), [data-card] > [data-skeleton="image"]:first-child) {
+    inline-size: calc(100% + 2 * var(--card-padding));
+    max-inline-size: none;
+    margin: calc(var(--card-padding) * -1) calc(var(--card-padding) * -1) var(--space-2xs);
+    aspect-ratio: var(--ratio-social);
+    object-fit: cover;
+    border-start-start-radius: calc(var(--radius-m) - var(--border-width-thin));
+    border-start-end-radius: calc(var(--radius-m) - var(--border-width-thin));
+    border-block-end: var(--border);
+}
+
+/* Stretched link: the heading link covers the whole card. */
+:where([data-card-link]) {
+    color: inherit;
+    text-decoration: none;
+}
+
+:where([data-card-link])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+:where([data-card]:has([data-card-link])) {
+    transition:
+        box-shadow var(--duration-fast) var(--ease-standard),
+        translate var(--duration-fast) var(--ease-standard);
+}
+
+:where([data-card]:has([data-card-link]):hover) {
+    box-shadow: var(--elevation-stacked), var(--elevation-edge);
+    translate: 0 calc(var(--border-width-thin) * -1);
+}
+
+:where([data-card]:has([data-card-link]):hover [data-card-link]) {
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+}
+
+/* Focus ring on the whole card, not just the heading text. */
+:where([data-card]:has([data-card-link]:focus-visible)) {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+:where([data-card-link]:focus-visible) {
+    outline: none;
+}
+
+/* Other links and buttons stay clickable above the stretched link. */
+:where([data-card] :is(a:not([data-card-link]), button, input, select, textarea, [tabindex])) {
+    position: relative;
+    z-index: 1;
+}
+
+:where([data-card-eyebrow]) {
+    font-size: var(--text-small-size);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+/* ── Badges and tags ── */
+
+:where([data-tags]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs);
+    padding: 0;
+    list-style: none;
+}
+
+:where([data-badge]) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3xs);
+    padding: 0.1em 0.55em;
+    font-size: var(--step--1);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-snug);
+    color: var(--color-text);
+    background-color: var(--color-accent-subtle);
+    border: var(--border-width-thin) solid var(--color-border);
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+}
+
+:where([data-badge]:is([data-variant="success"], [data-variant="warning"], [data-variant="error"], [data-variant="info"])) {
+    color: var(--color-on-info);
+    background-color: var(--color-info-fill);
+    border-color: transparent;
+}
+
+:where([data-badge][data-variant="success"]) {
+    color: var(--color-on-success);
+    background-color: var(--color-success-fill);
+}
+
+:where([data-badge][data-variant="warning"]) {
+    color: var(--color-on-warning);
+    background-color: var(--color-warning-fill);
+}
+
+:where([data-badge][data-variant="error"]) {
+    color: var(--color-on-error);
+    background-color: var(--color-error-fill);
+}
+
+/* ── Grid of cards ── */
+
+:where([data-card-grid]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-m);
+    padding: 0;
+    list-style: none;
+}
+
+:where([data-card-grid] > li) {
+    display: grid;
+    margin: 0;
+}
+
+/* ── Variants ── */
+
+/* Pricing: the figure is the headline. */
+:where([data-card][data-variant="pricing"]) {
+    gap: var(--space-xs);
+}
+
+:where([data-card][data-variant="pricing"] data) {
+    font-family: var(--font-heading);
+    font-size: var(--step-4);
+    line-height: 1;
+    font-variant-numeric: tabular-nums lining-nums;
+}
+
+:where([data-card][data-variant="pricing"] data + span) {
+    color: var(--color-text-muted);
+}
+
+:where([data-card][data-variant="pricing"] ul) {
+    padding-inline-start: 1.25em;
+}
+
+:where([data-card][data-variant="pricing"] ul li + li) {
+    margin-block-start: var(--space-3xs);
+}
+
+/* Media object: avatar beside the text. */
+:where([data-card][data-variant="media"]) {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-s);
+}
+
+:where([data-avatar]) {
+    flex: none;
+    inline-size: 4rem;
+    block-size: 4rem;
+    object-fit: cover;
+    border-radius: var(--radius-full);
+    border: var(--border);
+    background-color: var(--color-surface);
+}
+
+:where([data-card][data-variant="media"] > div > * + *) {
+    margin-block-start: var(--space-3xs);
+}
+
+/* Stat / KPI */
+:where([data-card][data-variant="stat"] > :is(h2, h3, h4)) {
+    font-family: var(--font-sans);
+    font-size: var(--text-small-size);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-muted);
+}
+
+:where([data-card][data-variant="stat"] data) {
+    font-family: var(--font-heading);
+    font-size: var(--step-3);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums lining-nums;
+}
+
+:where([data-card][data-variant="stat"] > p:last-child) {
+    font-size: var(--text-small-size);
+    color: var(--color-text-muted);
+}
+
+/* Empty state: centred, on a quieter, flat sheet with a dashed edge. */
+:where([data-card][data-variant="empty"]) {
+    align-items: center;
+    text-align: center;
+    padding-block: var(--space-l);
+    background-color: var(--color-surface);
+    border-style: dashed;
+    border-color: var(--color-border-strong);
+    box-shadow: none;
+}
+
+:where([data-card][data-variant="empty"] img) {
+    inline-size: 4rem;
+    block-size: auto;
+    opacity: var(--opacity-muted);
+}
+
+/* ── Loading skeleton ── */
+
+:where([data-skeleton]) {
+    block-size: 1em;
+    border-radius: var(--radius-s);
+    background-color: var(--color-surface-hover);
+    background-image: linear-gradient(90deg, transparent, var(--color-surface-inset), transparent);
+    background-size: 200% 100%;
+    animation: facade-skeleton 1.4s var(--ease-standard) infinite;
+}
+
+:where([data-skeleton="image"]) {
+    block-size: auto;
+    aspect-ratio: var(--ratio-social);
+}
+
+:where([data-skeleton="text"]:last-child) {
+    inline-size: 60%;
+}
+
+/* Shapes and widths for any loading placeholder, in a card or not. Hide the shapes from
+   assistive tech (aria-hidden) and set aria-busy="true" on the region that is loading. */
+:where(span[data-skeleton]) {
+    display: block;
+}
+
+:where([data-skeleton] + [data-skeleton]) {
+    margin-block-start: var(--space-3xs);
+}
+
+:where([data-skeleton="title"]) {
+    block-size: 1.75em;
+}
+
+:where([data-skeleton="block"]) {
+    block-size: 8em;
+}
+
+:where([data-skeleton="circle"]) {
+    inline-size: 3em;
+    block-size: 3em;
+    border-radius: var(--radius-round);
+}
+
+:where([data-skeleton][data-width="25"]) { inline-size: 25%; }
+:where([data-skeleton][data-width="50"]) { inline-size: 50%; }
+:where([data-skeleton][data-width="75"]) { inline-size: 75%; }
+
+@keyframes facade-skeleton {
+    from { background-position: 100% 0; }
+    to { background-position: -100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where([data-skeleton]) {
+        animation: none;
+    }
+
+    :where([data-card]:has([data-card-link]):hover) {
+        translate: none;
+    }
+}
+
+@media (forced-colors: active) {
+    :where([data-card]) {
+        border-color: CanvasText;
+    }
+
+    :where([data-badge]) {
+        border-color: CanvasText;
+    }
+}

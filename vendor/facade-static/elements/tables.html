@@ -9,8 +9,8 @@
     <meta name="description" content="Accessible data tables: captions, row and column headers, spanning cells, complex headers, grouped rows and responsive wrappers.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://facade.example.com/elements/tables.html">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f0e1">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#221d18">
     <link rel="manifest" href="../site.webmanifest">
     <link rel="apple-touch-icon" href="../assets/logo-s.png">
     <meta property="og:type" content="website">
@@ -215,7 +215,8 @@
         <!-- ================= Full ================= -->
         <section class="flow" id="full" aria-labelledby="full-title">
             <h2 id="full-title">Full anatomy (colgroup, tfoot, numeric data)</h2>
-            <table>
+            <p>Variants: <code>data-zebra</code> stripes body rows; numbers use tabular figures so columns line up.</p>
+            <table data-zebra>
                 <caption>
                     Quarterly revenue (SGD)
                     <small>Figures unaudited.</small>
@@ -406,6 +407,7 @@
         <!-- ================= Selectable ================= -->
         <section class="flow" id="selectable" aria-labelledby="selectable-title">
             <h2 id="selectable-title">Selectable rows with actions</h2>
+            <p>The selected row (<code>tr[data-selected]</code>) gets a tint and an ink bar, not colour alone.</p>
             <table>
                 <caption>Invoices</caption>
                 <thead>

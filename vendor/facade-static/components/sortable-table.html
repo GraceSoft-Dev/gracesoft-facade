@@ -9,8 +9,8 @@
     <meta name="description" content="Data table with sortable text, number and date columns, aria-sort and announced sort state.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://facade.example.com/components/sortable-table.html">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f0e1">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#221d18">
     <link rel="manifest" href="../site.webmanifest">
     <link rel="apple-touch-icon" href="../assets/logo-s.png">
     <meta property="og:type" content="website">
@@ -226,21 +226,23 @@
         </div>
 
         <h2>Variant: currency with formatted values</h2>
-        <table data-component="sortable-table">
-            <caption>Orders <span data-sort-status class="visually-hidden"></span></caption>
-            <thead>
-                <tr>
-                    <th scope="col">Order</th>
-                    <th scope="col" data-sort-type="number">Total</th>
-                    <th scope="col">Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr><td>#1001</td><td data-sort-value="1250.5">$1,250.50</td><td>Shipped</td></tr>
-                <tr><td>#1002</td><td data-sort-value="89">$89.00</td><td>Pending</td></tr>
-                <tr><td>#1003</td><td data-sort-value="430">$430.00</td><td>Delivered</td></tr>
-            </tbody>
-        </table>
+        <div role="region" aria-labelledby="orders-caption" tabindex="0" data-table-scroll>
+            <table data-component="sortable-table">
+                <caption id="orders-caption">Orders <span data-sort-status class="visually-hidden"></span></caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Order</th>
+                        <th scope="col" data-sort-type="number">Total</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>#1001</td><td data-sort-value="1250.5">$1,250.50</td><td>Shipped</td></tr>
+                    <tr><td>#1002</td><td data-sort-value="89">$89.00</td><td>Pending</td></tr>
+                    <tr><td>#1003</td><td data-sort-value="430">$430.00</td><td>Delivered</td></tr>
+                </tbody>
+            </table>
+        </div>
     </main>
 
     <!-- include:partials/footer.html — inlined by tools/seo.mjs; edit the partial, not this copy -->

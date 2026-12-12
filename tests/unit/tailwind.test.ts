@@ -35,6 +35,11 @@ const classes = [
   'text-h1',
   'bg-error-subtle',
   'rounded-s',
+  'bg-highlight',
+  'text-on-highlight',
+  'bg-surface-raised',
+  'shadow-raised',
+  'text-display',
 ];
 
 beforeAll(() => {
@@ -76,6 +81,11 @@ describe('tailwind.css (bridge)', () => {
     expect(css).toMatch(rule('.gap-m-l', 'gap: var(--gs-space-m-l)'));
     expect(css).toMatch(rule('.rounded-s', 'border-radius: var(--gs-radius-s)'));
     expect(css).toMatch(rule('.text-h1', 'font-size: var(--gs-text-h1-size)'));
+    expect(css).toMatch(rule('.bg-highlight', 'background-color: var(--gs-color-highlight)'));
+    expect(css).toMatch(
+      rule('.bg-surface-raised', 'background-color: var(--gs-color-surface-raised)'),
+    );
+    expect(css).toMatch(/\.shadow-raised\s*{[^}]*var\(--gs-elevation-raised\)/);
   });
 
   it('binds dark: to data-theme="dark", and to the OS when no theme is set', () => {
@@ -94,7 +104,7 @@ describe('tailwind.css (bridge)', () => {
   });
 
   it("replaces Preflight with Facade's reset", () => {
-    expect(css).not.toContain('::file-selector-button');
+    expect(css).not.toContain('::-webkit-datetime-edit-fields-wrapper'); // only in Preflight
     expect(css).toMatch(/@layer facade\.reset\s*{/);
   });
 

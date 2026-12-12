@@ -81,6 +81,7 @@ export const menus = {
                         items: [
                             c("Alert", "alert", "Inline status messages"),
                             c("Toast", "toast", "Transient notifications"),
+                            c("Progress & loading", "progress", "Bars and skeletons"),
                         ],
                     },
                     {
@@ -90,7 +91,9 @@ export const menus = {
                             c("Combobox", "combobox", "Searchable select"),
                             c("Stepper", "stepper", "Multi-step form"),
                             c("Kanban board", "kanban", "Drag cards between columns"),
+                            c("Groups", "groups", "Button, list & input groups"),
                             c("Sortable table", "sortable-table", "Click-to-sort columns"),
+                            c("Responsive table", "responsive-table", "Rows become cards when narrow"),
                         ],
                     },
                     {
@@ -98,6 +101,7 @@ export const menus = {
                         items: [
                             c("Breadcrumb", "breadcrumb"),
                             c("Pagination", "pagination"),
+                            c("Navs & scrollspy", "navs"),
                             c("Card", "card"),
                         ],
                     },

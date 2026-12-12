@@ -27,6 +27,8 @@ export function playgroundPages(): string[] {
       'groups',
       'progress',
       'kanban',
+      'paper',
+      'reading',
     ];
     return [
       '/playground/',

@@ -349,27 +349,27 @@
     },
     "--gs-accent-active": {
       "to": null,
-      "value": "color-mix(in srgb, var(--gs-color-accent-fill-hover) 85%, var(--gs-color-black-950))",
+      "value": "light-dark(color-mix(in srgb, var(--gs-color-accent-fill-hover) 85%, var(--gs-color-black-950)), color-mix(in srgb, var(--gs-color-accent-fill-hover) 85%, var(--gs-color-white)))",
       "note": "no static equivalent"
     },
     "--gs-accent-border": {
       "to": null,
-      "value": "light-dark(var(--gs-color-purple-200), var(--gs-color-purple-700))",
+      "value": "light-dark(var(--gs-color-accent-200), var(--gs-color-accent-700))",
       "note": "no static equivalent"
     },
     "--gs-surface-active": {
       "to": null,
-      "value": "light-dark(var(--gs-color-black-200), var(--gs-color-black-700))",
+      "value": "light-dark(var(--gs-color-paper-300), var(--gs-color-paper-700))",
       "note": "no static equivalent"
     },
     "--gs-text-inverse": {
       "to": null,
-      "value": "light-dark(var(--gs-color-black-50), var(--gs-color-black-900))",
+      "value": "light-dark(var(--gs-color-paper-50), var(--gs-color-paper-950))",
       "note": "no static equivalent"
     },
     "--gs-shadow-color-strong": {
       "to": null,
-      "value": "light-dark(rgb(0 0 0 / 16%), rgb(0 0 0 / 80%))",
+      "value": "light-dark(rgb(60 50 30 / 20%), rgb(0 0 0 / 60%))",
       "note": "no static equivalent"
     },
     "--gs-z-banner": {

@@ -1,0 +1,182 @@
+/*
+ * GraceSoft Facade
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/components/accordion.css
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/*
+ * Accordion and disclosure — sheets of paper that fold open.
+ *
+ *   <div data-component="accordion">  <h3><button data-accordion-trigger>…</button></h3>  <div data-accordion-panel>…</div> …
+ *   <details name="group">…</details> <details name="group">…</details>   native exclusive accordion
+ *   <button data-component="disclosure" aria-controls="…" aria-expanded="false">Show more</button>
+ *
+ * State is never colour-only: the chevron turns and the open trigger gets a rule under it.
+ * Chevrons are drawn with borders (physical sides on purpose: a down chevron is symmetric, so it
+ * needs no mirroring in RTL).
+ */
+
+/* ── Accordion ── */
+
+:where([data-component~='accordion']) {
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-surface);
+  border: var(--gs-stroke);
+  border-radius: var(--gs-radius-m);
+  box-shadow: var(--gs-elevation-raised);
+}
+
+/* Nested inside a panel: the same paper, no second shadow. */
+:where([data-accordion-panel] [data-component~='accordion']) {
+  box-shadow: none;
+}
+
+:where([data-component~='accordion'] > :is(h2, h3, h4, h5, h6)) {
+  margin: 0;
+  font-family: var(--gs-font-sans);
+  font-size: var(--gs-text-body-size);
+  line-height: var(--gs-leading-snug);
+}
+
+:where([data-component~='accordion'] > :is(h2, h3, h4, h5, h6):not(:first-child)) {
+  border-block-start: var(--gs-stroke);
+}
+
+:where([data-accordion-trigger], button[data-component~='disclosure']) {
+  display: flex;
+  gap: var(--gs-space-s);
+  align-items: center;
+  justify-content: space-between;
+  text-align: start;
+  color: var(--gs-color-text);
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+  font-family: var(--gs-font-sans);
+  font-weight: var(--gs-font-weight-semibold);
+}
+
+:where([data-accordion-trigger]) {
+  inline-size: 100%;
+  min-block-size: var(--gs-target-comfortable);
+  padding: var(--gs-control-padding-block) var(--gs-space-s);
+  border-radius: 0;
+  font-size: inherit;
+}
+
+:where([data-component~='accordion'] > :first-child [data-accordion-trigger]) {
+  border-start-start-radius: calc(var(--gs-radius-m) - var(--gs-border-width-thin));
+  border-start-end-radius: calc(var(--gs-radius-m) - var(--gs-border-width-thin));
+}
+
+:where([data-accordion-trigger]:hover, button[data-component~='disclosure']:hover) {
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-surface-hover);
+}
+
+:where([data-accordion-trigger][aria-expanded='true']) {
+  box-shadow: inset 0 calc(var(--gs-border-width-thin) * -1) 0 var(--gs-color-border);
+}
+
+/* The chevron */
+:where(
+  [data-accordion-trigger],
+  button[data-component~='disclosure']:not([data-close-on-outside])
+)::after {
+  content: '';
+  flex: none;
+  inline-size: 0.5em;
+  block-size: 0.5em;
+  margin-block-start: -0.25em;
+  border-right: var(--gs-border-width-thick) solid var(--gs-color-accent);
+  border-bottom: var(--gs-border-width-thick) solid var(--gs-color-accent);
+  rotate: 45deg;
+  transition: rotate var(--gs-duration-fast) var(--gs-ease-standard);
+}
+
+:where(
+  [data-accordion-trigger][aria-expanded='true'],
+  button[data-component~='disclosure'][aria-expanded='true']
+)::after {
+  margin-block: 0.25em 0;
+  rotate: -135deg;
+}
+
+:where([data-accordion-panel]) {
+  padding: var(--gs-space-xs) var(--gs-space-s) var(--gs-space-s);
+}
+
+/* hidden="until-found" keeps the panel in layout (content-visibility: hidden), so drop its padding. */
+:where([data-accordion-panel][hidden]) {
+  padding: 0;
+}
+
+:where([data-accordion-panel] > * + *) {
+  margin-block-start: var(--gs-stack-gap);
+}
+
+/* Native exclusive accordion: adjacent details in the same group join into one sheet. */
+:where(details[name] + details[name]) {
+  margin-block-start: 0;
+  border-block-start: 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+:where(details[name]:has(+ details[name])) {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* ── Disclosure: a quiet ink button with a chevron ── */
+
+:where(button[data-component~='disclosure']) {
+  padding: var(--gs-control-padding-block) var(--gs-control-padding-inline);
+  color: var(--gs-color-accent);
+  border-radius: var(--gs-radius-s);
+}
+
+:where(button[data-component~='disclosure']:hover) {
+  color: var(--gs-color-accent-hover);
+}
+
+/* Toggletip: an icon button and a small paper note beside it. */
+:where(button[data-component~='disclosure'][data-close-on-outside]) {
+  display: inline-flex;
+  min-inline-size: var(--gs-target-min);
+  min-block-size: var(--gs-target-min);
+  padding: 0;
+  justify-content: center;
+}
+
+:where(button[data-component~='disclosure'][data-close-on-outside] + [id]:not([hidden])) {
+  display: inline-block;
+  margin-inline-start: var(--gs-space-2xs);
+  padding: var(--gs-space-3xs) var(--gs-space-2xs);
+  font-size: var(--gs-text-small-size);
+  background-color: var(--gs-color-surface-float);
+  border: var(--gs-stroke);
+  border-radius: var(--gs-radius-s);
+  box-shadow: var(--gs-elevation-raised);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-accordion-trigger], button[data-component~='disclosure'])::after {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :where([data-component~='accordion']) {
+    border-color: CanvasText;
+  }
+
+  :where([data-accordion-trigger], button[data-component~='disclosure']) {
+    border: 0;
+  }
+
+  :where([data-accordion-trigger], button[data-component~='disclosure'])::after {
+    border-color: ButtonText;
+  }
+}

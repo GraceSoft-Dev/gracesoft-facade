@@ -19,15 +19,8 @@
   text-decoration: none;
 }
 
-/*
- * WCAG 1.4.10 reflow (320px): controls and embeds with an intrinsic or attribute width (file
- * inputs, <textarea cols>, <iframe width="600">) never outgrow their container, and preformatted
- * text scrolls inside itself instead of widening the page.
- */
-:where(input, select, textarea, iframe, video) {
-  max-inline-size: 100%;
-}
-
-:where(pre) {
-  overflow-x: auto;
+/* Code inside a button reads as part of its label: static's chip colours fail contrast on a fill. */
+:where(button, a[data-variant], .gs-btn) :where(code) {
+  color: inherit;
+  background-color: transparent;
 }

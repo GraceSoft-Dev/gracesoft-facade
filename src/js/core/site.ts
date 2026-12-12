@@ -4,6 +4,7 @@
 
 /**
  * Does a URL point at the page currently loaded (ignoring index.html / trailing slash)?
+ * The query string counts: ?page=2 is a different page from ?page=3 (pagination).
  * Fragment links (#section) are never "current page".
  */
 export function isCurrentUrl(href: string): boolean {
@@ -11,6 +12,7 @@ export function isCurrentUrl(href: string): boolean {
   return (
     url.origin === location.origin &&
     !url.hash &&
+    url.search === location.search &&
     normalise(url.pathname) === normalise(location.pathname)
   );
 }

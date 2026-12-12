@@ -56,10 +56,11 @@ beforeEach(() => {
 afterEach(() => destroyComponents());
 
 describe('registry', () => {
-  it('knows the 18 static components, plus popover and scrollspy', () => {
+  it("knows static's 23 components, plus popover", () => {
     expect([...COMPONENTS].sort()).toEqual(
       [
         'accordion',
+        'attr-switch',
         'carousel',
         'combobox',
         'disclosure',
@@ -67,16 +68,19 @@ describe('registry', () => {
         'dropdown',
         'footer',
         'form-validation',
+        'heading-anchors',
         'kanban',
         'menu',
         'modal',
         'popover',
+        'responsive-table',
         'scrollspy',
         'sortable-table',
         'stepper',
         'tabs',
         'theme-switcher',
         'toaster',
+        'toc',
         'tooltip',
         'tree-view',
       ].sort(),
@@ -735,5 +739,80 @@ describe('2.x data-icon hosts', () => {
     expect(a.hasAttribute('data-icon-loaded')).toBe(true);
     expect(b.getAttribute('role')).toBe('img');
     expect(b.getAttribute('aria-label')).toBe('Email');
+  });
+});
+
+describe('attribute switch', () => {
+  it('applies the checked radio on load, and removes the attribute for an empty value', async () => {
+    await mount(`<div id="panel"></div>
+      <fieldset data-component="attr-switch" data-target="#panel" data-attr="data-density">
+      <input type="radio" name="d" value="compact" checked><input type="radio" name="d" value="">
+      </fieldset>`);
+    const panel = $('#panel');
+    expect(panel.dataset.density).toBe('compact');
+    const seen = vi.fn();
+    document.addEventListener('facade:attr-switch', seen, { once: true });
+    const none = $<HTMLInputElement>('[value=""]');
+    none.checked = true;
+    none.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(panel.hasAttribute('data-density')).toBe(false);
+    expect((seen.mock.calls[0][0] as CustomEvent).detail).toEqual({
+      target: panel,
+      attr: 'data-density',
+      value: '',
+    });
+  });
+});
+
+describe('heading anchors and table of contents', () => {
+  it('gives headings ids and named links, skipping data-no-anchor', async () => {
+    await mount(`<article data-component="heading-anchors"><h2>What we collect?</h2>
+      <h2>What we collect</h2><h3 data-no-anchor>Quiet</h3></article>`);
+    const [first, second] = document.querySelectorAll('h2');
+    expect([first.id, second.id]).toEqual(['what-we-collect', 'what-we-collect-2']);
+    expect(first.querySelector('a')!.getAttribute('href')).toBe('#what-we-collect');
+    expect(first.querySelector('.visually-hidden')!.textContent).toBe(
+      'Link to section: What we collect?',
+    );
+    expect($('h3').querySelector('a')).toBeNull();
+  });
+
+  it('builds a nested list from plain heading text and marks the link used', async () => {
+    await mount(`<article data-component="heading-anchors"><h2>One</h2><h3>Deep</h3><h2>Two</h2>
+      </article><nav data-component="toc" data-source="article" data-levels="2,3"></nav>`);
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('nav a')];
+    expect(links.map((a) => a.textContent)).toEqual(['One', 'Deep', 'Two']);
+    expect($('nav > ol > li > ol > li > a').textContent).toBe('Deep');
+    expect(links[0].getAttribute('aria-current')).toBe('location');
+    links[2].click();
+    expect(links[0].hasAttribute('aria-current')).toBe(false);
+    expect(links[2].getAttribute('aria-current')).toBe('location');
+  });
+
+  it('keeps a list written in HTML', async () => {
+    await mount(`<main><h2 id="a">A</h2><h2 id="b">B</h2></main>
+      <nav data-component="toc"><ol><li><a href="#a">Alpha</a></li></ol></nav>`);
+    expect(document.querySelectorAll('nav a')).toHaveLength(1);
+  });
+});
+
+describe('responsive table', () => {
+  it('restores table roles and labels cells, including rows added later', async () => {
+    await mount(`<table data-component="sortable-table responsive-table"><thead><tr>
+      <th scope="col">Order</th><th scope="col" data-sort="number">Total</th></tr></thead>
+      <tbody><tr><th scope="row">#1</th><td>$2</td></tr></tbody></table>`);
+    const cell = $('td');
+    expect($('table').getAttribute('role')).toBe('table');
+    expect($('tbody th').getAttribute('role')).toBe('rowheader');
+    expect(cell.getAttribute('role')).toBe('cell');
+    expect(cell.dataset.label).toBe('Total');
+    $('tbody').insertAdjacentHTML(
+      'beforeend',
+      '<tr><th scope="row">#2</th><td data-label="Sum">$3</td></tr>',
+    );
+    await flush();
+    const added = document.querySelectorAll<HTMLElement>('td')[1];
+    expect(added.getAttribute('role')).toBe('cell');
+    expect(added.dataset.label).toBe('Sum');
   });
 });

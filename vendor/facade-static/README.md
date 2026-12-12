@@ -2,7 +2,8 @@
 
 A static version of GraceSoft Facade where I build my UI framework for the actual GraceSoft Facade to reference.
 
-Semantic HTML and vanilla JavaScript (ES modules). The only CSS is a reset plus design tokens — no styling yet.
+Semantic HTML and vanilla JavaScript (ES modules), styled in the **paper** look: purple ink on warm cream
+paper, warm charcoal in dark mode. Design decisions are in `docs/decisions.md` and `docs/design-principles.md`.
 
 ## Run it
 
@@ -11,6 +12,18 @@ ES modules and the header/footer partials need `http://`, not `file://`:
 ```sh
 node tools/serve.mjs        # http://localhost:5173
 ```
+
+## Build and package
+
+The reference site needs no build. The npm package `@gracesoft/facade` does (`npm install` first):
+
+```sh
+npm run build      # tokens + contrast audit (fails on any AA failure) → Lightning CSS → Vite library build → dist/
+npm test           # static smoke tests: a11y + SEO checks, local links, no inline styles, package exports
+npx changeset      # describe a change for the changelog (patch / minor / major)
+```
+
+How products install and use it: `docs/install.md`. Moving from the old Facade: `docs/migration.md`. Handover and PaperStack retirement: `docs/handover.md`. CI: `.github/workflows/ci.yml`.
 
 ## Structure
 
@@ -32,19 +45,29 @@ layout/
 components/                Complex components, one file each (+ index.html with a backlog)
 partials/                  header.html, footer.html (included via data-include)
 scripts/
-  main.js                  Entry: includes partials, initialises components
+  main.js                  Site entry: includes partials, initialises components
+  index.js                 Package entry (dist/js/facade.js): start(), init(), register(), toast()
   core/                    site (paths), include (partials), registry (lazy init), icons, utils
   components/              One module per component
   config/navigation.js     Menu config (single source of truth for the primary nav)
   config/icons.js          Icon packs (Lucide default, Phosphor) and pinned versions
 styles/
   reset.css                The only stylesheet with element rules
-  main.css                 Imports the reset and every token file
+  main.css                 Everything: core.css + utilities (the package's css export)
+  tokens.css               Tokens only (css/tokens)
   tokens/                  Design tokens (custom properties only); see "Design tokens"
-  facade.css               Framework styles (empty for now)
+  core.css                 Everything except utilities, in facade.* cascade layers (for Tailwind products)
+  facade.css               Base element, page chrome and layout styles (layer facade.base)
+  components/              One stylesheet per component (layer facade.components)
+  print.css                Print rules (layer facade.print)
+  tailwind.css             Optional Tailwind v4 bridge; see docs/tailwind.md
   utilities.css            Generated utility classes, one per token × property
+templates/                 Showcase pages: landing, policy, dashboard, sign in / up, error
+docs/                      Decisions, design principles, contrast report, Tailwind, install guide
 tools/
   serve.mjs                Zero-dependency dev server
+  build-css.mjs            Lightning CSS bundle → dist/css, dist/fonts
+  smoke.mjs                CI smoke tests (npm test)
   tokens.config.mjs        Source for the fluid scales
   tokens.mjs               Generates styles/tokens/{type,space,grid,container,clamp}.css and styles/utilities.css
 ```
@@ -61,13 +84,13 @@ tools/
 
 ## Design tokens
 
-Everything is a CSS custom property on `:root`; nothing is applied to elements yet.
+Everything is a CSS custom property on `:root`.
 Fluid values use the [Utopia](https://utopia.fyi) method: `clamp(min, rem + vw, max)` over a 320px → 1440px
 viewport, so they scale smoothly and still respect user zoom.
 
 | File | Made by | Tokens |
 |---|---|---|
-| `tokens/color.css` | hand | `--color-{purple,black,red,amber,green,blue}-*` primitives; `--color-bg`, `--color-text`, `--color-accent`, `--color-{error,warning,success,info}[-subtle/-border/-fill]`, … roles |
+| `tokens/color.css` | hand | `--color-{paper,purple,stabilo,black,red,amber,green,blue}-*` primitives; `--color-{desk,bg,bg-alt,surface[-raised/-float/-inset/-hover]}`, `--color-text[-muted]`, `--color-accent[-fill]`, `--color-highlight`, `--color-{error,warning,success,info}[-subtle/-border/-fill]`, … roles |
 | `tokens/font.css` | hand | `--font-sans/serif/mono`, `--font-weight-*`, `--leading-*`, `--tracking-*`, `--measure*`; `@font-face` webfonts |
 | `tokens/type.css` | generated | `--step--2…5` modular scale; `--text-{h1…h6,body,small,code}-{size,family,weight,leading,tracking}` |
 | `tokens/space.css` | generated | `--space-{3xs…3xl}`, one-up pairs (`--space-s-m`) and custom pairs (`--space-s-l`) |
@@ -83,6 +106,11 @@ To change a scale, edit `tools/tokens.config.mjs` and run:
 ```sh
 node tools/tokens.mjs
 ```
+
+That also runs the **contrast audit** (`tools/contrast.mjs`): every colour role is checked against every
+surface it can sit on, in light and dark, and the build fails on any WCAG AA failure. It rewrites the
+`audit <light> | <dark>` ratio comments in `color.css` and `docs/contrast-report.md`. Run it alone with
+`node tools/contrast.mjs`.
 
 ### Utility classes
 

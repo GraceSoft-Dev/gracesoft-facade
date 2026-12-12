@@ -26,14 +26,12 @@
     />
     <p id="demo-email-error" data-error hidden></p>
   </div>
-  <div class="sc-combobox" data-component="combobox" data-require-match="true">
+  <div data-component="combobox" data-require-match="true">
     <label for="demo-country">Country</label>
-    <div class="sc-combobox__row">
-      <input type="text" id="demo-country" data-combobox-input />
-      <button type="button" tabindex="-1" aria-label="Show countries" data-combobox-toggle>
-        <i data-gs-icon="lucide:chevron-down"></i>
-      </button>
-    </div>
+    <input type="text" id="demo-country" data-combobox-input />
+    <button type="button" tabindex="-1" aria-label="Show countries" data-combobox-toggle>
+      <i data-gs-icon="lucide:chevron-down"></i>
+    </button>
     <ul role="listbox" aria-label="Countries" data-combobox-listbox hidden>
       <li role="option" data-value="JP">Japan</li>
       <li role="option" data-value="MY">Malaysia</li>

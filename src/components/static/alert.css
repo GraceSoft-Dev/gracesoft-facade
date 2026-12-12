@@ -1,0 +1,164 @@
+/*
+ * GraceSoft Facade
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/components/alert.css
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/*
+ * Alerts, callouts and banners — a note clipped to the page.
+ *
+ *   <div data-alert data-variant="info|success|warning|error">…</div>
+ *   <aside data-callout data-variant="note|tip">…</aside>
+ *   <div role="region" aria-label="Announcement" data-banner>…</div>
+ *   <button type="button" data-dismiss aria-label="Dismiss …">×</button>   (dismissible.js)
+ *
+ * Tone is never colour alone: the message starts with a word ("Warning:") or a title, and a
+ * thick status rule runs down the inline-start edge. Text stays --gs-color-text on the subtle
+ * tint, which the contrast audit checks in both themes.
+ */
+
+:where([data-alert], [data-callout]) {
+  --gs-alert-tone: var(--gs-color-info);
+  --gs-alert-tint: var(--gs-color-info-subtle);
+  --gs-alert-edge: var(--gs-color-info-border);
+
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-space-2xs) var(--gs-space-s);
+  align-items: flex-start;
+  padding: var(--gs-space-xs) var(--gs-space-s);
+  padding-inline-start: calc(var(--gs-space-s) + var(--gs-border-width-thick));
+  color: var(--gs-color-text);
+  background-color: var(--gs-alert-tint);
+  border: var(--gs-border-width-thin) solid var(--gs-alert-edge);
+  border-inline-start: calc(var(--gs-border-width-thick) * 2) solid var(--gs-alert-tone);
+  border-radius: var(--gs-radius-s);
+}
+
+:where([data-alert], [data-callout]) > :where(:not([data-dismiss])) {
+  flex: 1 1 20rem;
+  margin: 0;
+}
+
+/* Titled alerts stack their parts instead of flowing in a row. */
+:where([data-alert]:has(> :is(h2, h3, h4))) {
+  display: block;
+}
+
+:where([data-alert] > :is(h2, h3, h4)) {
+  font-family: var(--gs-font-sans);
+  font-size: var(--gs-text-body-size);
+  font-weight: var(--gs-font-weight-semibold);
+}
+
+:where([data-alert] > :is(h2, h3, h4) + *) {
+  margin-block-start: var(--gs-space-3xs);
+}
+
+:where([data-alert] > * + *) {
+  margin-block-start: var(--gs-space-2xs);
+}
+
+:where([data-alert] a, [data-callout] a, [data-banner] a) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--gs-alert-tone, currentColor);
+  text-decoration-thickness: var(--gs-border-width-thick);
+}
+
+:where([data-alert] a + a) {
+  margin-inline-start: var(--gs-space-s);
+}
+
+:where([data-variant='success']):where([data-alert], [data-callout]) {
+  --gs-alert-tone: var(--gs-color-success);
+  --gs-alert-tint: var(--gs-color-success-subtle);
+  --gs-alert-edge: var(--gs-color-success-border);
+}
+
+:where([data-variant='warning']):where([data-alert], [data-callout]) {
+  --gs-alert-tone: var(--gs-color-warning);
+  --gs-alert-tint: var(--gs-color-warning-subtle);
+  --gs-alert-edge: var(--gs-color-warning-border);
+}
+
+:where([data-variant='error']):where([data-alert], [data-callout]) {
+  --gs-alert-tone: var(--gs-color-error);
+  --gs-alert-tint: var(--gs-color-error-subtle);
+  --gs-alert-edge: var(--gs-color-error-border);
+}
+
+/* Callouts are asides, not status: plain paper, ink or highlighter rule. */
+:where([data-callout]) {
+  --gs-alert-tone: var(--gs-color-accent);
+  --gs-alert-tint: var(--gs-color-surface);
+  --gs-alert-edge: var(--gs-color-border);
+}
+
+:where([data-callout][data-variant='tip']) {
+  --gs-alert-tone: var(--gs-color-highlight);
+  --gs-alert-tint: var(--gs-color-surface);
+}
+
+/* ── Site-wide banner: a full-width strip of the quiet surface ── */
+
+:where([data-banner]) {
+  display: flex;
+  gap: var(--gs-space-s);
+  align-items: center;
+  justify-content: center;
+  padding: var(--gs-space-2xs) var(--gs-space-s);
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-accent-subtle);
+  border-block: var(--gs-border-width-thin) solid var(--gs-color-border);
+  text-align: center;
+}
+
+:where([data-banner] > p) {
+  margin: 0;
+}
+
+/* ── Dismiss button: a quiet square in the corner ── */
+
+:where([data-dismiss]) {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--gs-target-min);
+  min-block-size: var(--gs-target-min);
+  margin: calc(var(--gs-space-3xs) * -1);
+  margin-inline-start: auto;
+  padding: 0;
+  font-size: var(--gs-step-1);
+  line-height: 1;
+  color: var(--gs-color-text-muted);
+  background-color: transparent;
+  border: var(--gs-border-width-thin) solid transparent;
+  border-radius: var(--gs-radius-s);
+  box-shadow: none;
+}
+
+:where([data-dismiss]:hover) {
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-surface-hover);
+  border-color: var(--gs-color-border);
+}
+
+:where([data-alert]:has(> :is(h2, h3, h4)) > [data-dismiss]) {
+  position: absolute;
+  inset-block-start: var(--gs-space-2xs);
+  inset-inline-end: var(--gs-space-2xs);
+  margin: 0;
+}
+
+@media (forced-colors: active) {
+  :where([data-alert], [data-callout], [data-banner]) {
+    border-color: CanvasText;
+  }
+
+  :where([data-dismiss]) {
+    border-color: ButtonText;
+  }
+}

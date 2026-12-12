@@ -28,18 +28,47 @@ export function feedbackUrlFromEnv(env: Env = process.env): string | null {
   return safeFeedbackUrl(env.GRACESOFT_FEEDBACK_URL);
 }
 
-/** Attributes for <html>: ` data-gs-stage="beta" data-gs-feedback-url="…"`. Empty when stable. */
-export function htmlAttributes(
-  options: { stage?: Stage | string; feedbackUrl?: string | null; env?: Env } = {},
-): string {
+export const REGISTERS = ['expressive', 'editorial', 'quiet'] as const;
+export const DENSITIES = ['spacious', 'comfortable', 'compact'] as const;
+
+export interface HtmlAttributeOptions {
+  stage?: Stage | string;
+  feedbackUrl?: string | null;
+  env?: Env;
+  /** The page's voice: expressive (marketing), editorial (legal, docs) or quiet (admin). */
+  register?: (typeof REGISTERS)[number];
+  /** How much room controls, tables and sheets get. */
+  density?: (typeof DENSITIES)[number];
+  /** localStorage keys an older theme switch used; a saved choice moves to "gs-theme" once. */
+  legacyThemeKeys?: string[];
+}
+
+function oneOf(name: string, value: string | undefined, allowed: readonly string[]): string {
+  if (!value) return '';
+  if (!allowed.includes(value))
+    throw new TypeError(`Unknown ${name} "${value}": use ${allowed.join(', ')}`);
+  return ` data-${name}="${value}"`;
+}
+
+/**
+ * Attributes for <html>: ` data-gs-stage="beta" data-register="quiet"`. Stage attributes are left
+ * out when stable; with nothing to say it is an empty string.
+ */
+export function htmlAttributes(options: HtmlAttributeOptions = {}): string {
   const stage =
     options.stage !== undefined ? normaliseStage(options.stage) : stageFromEnv(options.env);
   const feedback =
     options.feedbackUrl !== undefined
       ? safeFeedbackUrl(options.feedbackUrl)
       : feedbackUrlFromEnv(options.env);
-  if (stage === 'stable') return '';
-  return ` data-gs-stage="${stage}"${feedback ? ` data-gs-feedback-url="${escape(feedback)}"` : ''}`;
+  const keys = (options.legacyThemeKeys ?? []).join(' ');
+  return [
+    stage === 'stable' ? '' : ` data-gs-stage="${stage}"`,
+    stage !== 'stable' && feedback ? ` data-gs-feedback-url="${escape(feedback)}"` : '',
+    oneOf('register', options.register, REGISTERS),
+    oneOf('density', options.density, DENSITIES),
+    keys ? ` data-gs-theme-keys="${escape(keys)}"` : '',
+  ].join('');
 }
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -61,7 +90,7 @@ export interface HeadOptions {
   siteName?: string;
   /** Browser UI colour in light mode (default #372aac, brand purple). */
   themeColor?: string;
-  /** Browser UI colour in dark mode (default #000000, the 2.x dark background). */
+  /** Browser UI colour in dark mode (default #221d18, the dark desk). */
   themeColorDark?: string;
   /**
    * URL path where `dist/fonts/` is served. When set, the body face (Montserrat, Latin) is
@@ -90,7 +119,7 @@ export function headTags(options: HeadOptions = {}): string {
     `<link rel="manifest" href="${base}site.webmanifest">`,
     // One per scheme. theme.ts re-points their media when the user picks light or dark.
     `<meta name="theme-color" media="(prefers-color-scheme: light)" content="${escape(options.themeColor ?? '#372aac')}" data-gs-scheme="light">`,
-    `<meta name="theme-color" media="(prefers-color-scheme: dark)" content="${escape(options.themeColorDark ?? '#000000')}" data-gs-scheme="dark">`,
+    `<meta name="theme-color" media="(prefers-color-scheme: dark)" content="${escape(options.themeColorDark ?? '#221d18')}" data-gs-scheme="dark">`,
   ];
   if (options.title) tags.push(`<meta property="og:title" content="${escape(options.title)}">`);
   if (options.description) {

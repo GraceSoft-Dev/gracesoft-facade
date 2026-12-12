@@ -2,9 +2,14 @@
  * Colour tokens
  *
  * Two layers:
- *   1. Primitives  --color-{purple|black|red|amber|green|blue}-{50…950}, --color-white: raw swatches, never theme-aware.
+ *   1. Primitives  --color-{paper|purple|stabilo|black|red|amber|green|blue}-{…}, --color-white: raw
+ *                  swatches, never theme-aware. Only this file may use them (ground rule 1).
  *   2. Roles       --color-bg, --color-text, --color-accent, … — what components use.
  *                  Each role is light-dark(<light swatch>, <dark swatch>).
+ *
+ * Paper look (D1–D6): warm cream paper in light mode, warm charcoal in dark mode (never pure
+ * black, never pure white text). Purple is the only accent ("the ink"). Stabilo yellow is a
+ * background only (--color-highlight), never text.
  *
  * Theming
  *   light-dark() picks a value from the `color-scheme` of the element where the token is USED, so:
@@ -13,15 +18,39 @@
  *   - force a theme for one region: <section data-theme="dark"> … (tokens inside it resolve dark)
  *   scripts/theme-init.js + the theme-switcher component manage <html data-theme> for users.
  *
- * Contrast (WCAG 2.2): every text role clears AA (4.5:1) on every surface role of its theme,
- * except --color-text-disabled (large text / UI only, ≥ 3:1). Ratios noted per role as
- * light | dark across bg, bg-alt and surface-hover.
+ * Contrast (WCAG 2.2 AA) is checked by tools/contrast.mjs, which reads this file and runs on every
+ * `node tools/tokens.mjs`; the build fails on any failure. Ratio comments below are the audit's
+ * minimum across the surfaces each role is checked on, as "light | dark". Full report:
+ * docs/contrast-report.md.
  */
 
 /* ───────────────────────────── 1. Primitives ───────────────────────────── */
 
 :root {
     --color-white: #ffffff;
+
+    /* Paper: cream (light) → warm charcoal (dark). Parchment #F6F0E1 / #E8DCC0 and
+       charcoal #221D18 / #2A241E / #332D26 / #3B342B anchor the scale. */
+    --color-paper-25: #fffdf9;
+    --color-paper-50: #fdfbf6;
+    --color-paper-100: #f6f0e1;
+    --color-paper-150: #ede6d8;
+    --color-paper-200: #e8dcc0;
+    --color-paper-300: #d6c39c;
+    --color-paper-400: #b59f78;
+    --color-paper-500: #8a785a;
+    --color-paper-600: #6b5d48;
+    --color-paper-700: #4e4436;
+    --color-paper-750: #413930;
+    --color-paper-800: #3b342b;
+    --color-paper-850: #332d26;
+    --color-paper-900: #2a241e;
+    --color-paper-950: #221d18;
+    --color-paper-975: #1a1612;
+
+    /* Stabilo highlighter (D3): backgrounds only, never text. */
+    --color-stabilo-300: #ffe45e;
+    --color-stabilo-400: #f9f44d;
 
     --color-purple-50: #f2f1fb;
     --color-purple-100: #e4e2f7;
@@ -35,6 +64,7 @@
     --color-purple-900: #1c155e;
     --color-purple-950: #120e3f;
 
+    /* Neutral greys: only where a role must be truly neutral (the quiet register's desk). */
     --color-black-50: #f5f5f5;
     --color-black-100: #e5e5e5;
     --color-black-200: #cccccc;
@@ -114,85 +144,106 @@
 /* ───────────────────────────── 2. Roles ───────────────────────────── */
 
 :root {
-    /* Surfaces                                   light               dark               */
-    --color-bg: light-dark(var(--color-white), var(--color-black-950));
-    --color-bg-alt: light-dark(var(--color-black-50), var(--color-black-900));
-    --color-surface: light-dark(var(--color-white), var(--color-black-900));        /* elevated / card */
-    --color-surface-hover: light-dark(var(--color-black-100), var(--color-black-800)); /* hover / secondary surface */
-    --color-border: light-dark(var(--color-black-200), var(--color-black-700));     /* decorative dividers only */
-    --color-border-strong: light-dark(var(--color-black-500), var(--color-black-500)); /* UI boundaries, ≥ 3:1: 3.1–4.0 | 3.2–5.3 */
-    --color-border-field: light-dark(var(--color-black-300), var(--color-black-600)); /* soft form-field / control edge; hover uses -strong */
+    /* Surfaces, bottom to top. In dark mode each step is lighter than the one below, so
+       elevation still reads without shadows (D5).
+                                                  light               dark               */
+    --color-desk: light-dark(var(--color-paper-200), var(--color-paper-975));          /* the desk behind sheets (expressive) */
+    --color-bg-quiet: light-dark(var(--color-black-50), var(--color-paper-950));       /* quiet register page: near-neutral */
+    --color-surface-quiet: light-dark(var(--color-white), var(--color-paper-900));     /* quiet register sheet */
+    --color-bg: light-dark(var(--color-paper-100), var(--color-paper-950));            /* page */
+    --color-bg-alt: light-dark(var(--color-paper-150), var(--color-paper-900));        /* header, footer, bands */
+    --color-surface: light-dark(var(--color-paper-50), var(--color-paper-900));        /* flat / raised sheet, card */
+    --color-surface-raised: light-dark(var(--color-paper-50), var(--color-paper-850)); /* raised, stacked */
+    --color-surface-float: light-dark(var(--color-paper-25), var(--color-paper-800));  /* menus, popovers, dialogs */
+    --color-surface-inset: light-dark(var(--color-paper-100), var(--color-paper-975)); /* fields, wells: pressed in */
+    --color-surface-hover: light-dark(var(--color-paper-200), var(--color-paper-750)); /* hover / secondary surface */
+    --color-edge-highlight: light-dark(transparent, rgb(255 248 230 / 0.06));          /* dark: faint top edge on sheets */
 
-    /* Text */
-    --color-text: light-dark(var(--color-black-900), var(--color-black-50));          /* 13.8–17.4 | 11.6–19.3 */
-    --color-text-muted: light-dark(var(--color-black-700), var(--color-black-300));   /* 6.7–8.5 | 6.0–10.0 */
-    --color-text-disabled: light-dark(var(--color-black-500), var(--color-black-500)); /* 3.1–4.0 | 3.2–5.3 — large text / UI only */
-    --color-placeholder: var(--color-text-disabled);
+    /* Borders */
+    --color-border: light-dark(var(--color-paper-200), var(--color-paper-750));        /* decorative dividers only */
+    --color-border-strong: light-dark(var(--color-paper-600), var(--color-paper-300)); /* UI boundaries, ≥ 3:1 · audit 4.7 | 7.1 */
+    --color-border-field: light-dark(var(--color-paper-500), var(--color-paper-400)); /* form-field / control edge, ≥ 3:1 · audit 3.1 | 4.8 */
 
-    /* Accent (purple)
-       Dark: avoid Purple 400 and darker as text/icon colour (≈1.3–4.3:1).
-       Light: avoid Purple 400 and lighter as text colour for the same reason. */
-    --color-accent: light-dark(var(--color-purple-600), var(--color-purple-300));        /* text, links, icons: 8.0–10.1 | 5.2–8.7 */
-    --color-accent-hover: light-dark(var(--color-purple-700), var(--color-purple-200));  /* hover / active text: 9.4–11.9 | 7.6–12.7 */
-    --color-accent-fill: var(--color-purple-600);                                        /* primary button fill (both themes) */
-    --color-accent-fill-hover: var(--color-purple-700);
-    --color-on-accent: var(--color-black-50);                                            /* text on accent fill: 9.2 (600) / 10.9 (700) */
+    /* Text: warm near-black on cream; warm off-white on charcoal */
+    --color-text: light-dark(var(--color-paper-950), var(--color-paper-150)); /* audit 11.5 | 7.3 */
+    --color-text-muted: light-dark(var(--color-paper-700), var(--color-paper-300)); /* audit 6.6 | 5.2 */
+    --color-text-disabled: light-dark(var(--color-paper-500), var(--color-paper-400)); /* large text / UI only, ≥ 3:1 · audit 3.1 | 4.4 */
+    --color-placeholder: var(--color-text-muted); /* audit 8.4 | 8.9 */
+
+    /* Accent: purple ink.
+       Dark: Purple 400 and darker fail as text (≈1.3–4.3:1); Light: Purple 400 and lighter fail. */
+    --color-accent: light-dark(var(--color-purple-600), var(--color-purple-300)); /* text, links, icons · audit 7.4 | 4.7 */
+    --color-accent-hover: light-dark(var(--color-purple-700), var(--color-purple-200)); /* hover / active text · audit 8.7 | 6.9 */
+    --color-accent-fill: light-dark(var(--color-purple-600), var(--color-purple-300)); /* primary button: light fill in dark (D6) · audit 7.4 | 5.1 */
+    --color-accent-fill-hover: light-dark(var(--color-purple-700), var(--color-purple-200));
+    --color-on-accent: light-dark(var(--color-paper-50), var(--color-purple-950)); /* text on the fill · audit 9.7 | 7.5 */
     --color-accent-subtle: light-dark(var(--color-purple-50), var(--color-purple-950));  /* tinted background, pair with --color-text */
 
+    /* Highlighter (D3): <mark> and decorative accents. Dark ink on it in both themes. */
+    --color-highlight: light-dark(var(--color-stabilo-400), var(--color-stabilo-300));
+    --color-on-highlight: var(--color-paper-950); /* audit 14.4 | 13.1 */
+
+    /* Code: syntax highlighting, one palette per theme (checked on the code-block surfaces).
+       Mapped to Prism and highlight.js classes in styles/elements.css. */
+    --color-code-keyword: light-dark(var(--color-purple-700), var(--color-purple-200)); /* audit 8.7 | 6.9 */
+    --color-code-string: light-dark(var(--color-green-800), var(--color-green-300)); /* audit 5.2 | 8.1 */
+    --color-code-number: light-dark(var(--color-amber-800), var(--color-amber-300)); /* audit 5.2 | 7.9 */
+    --color-code-function: light-dark(var(--color-blue-700), var(--color-blue-300)); /* audit 4.9 | 6.3 */
+    --color-code-tag: light-dark(var(--color-red-700), var(--color-red-300)); /* audit 4.8 | 6.0 */
+    --color-code-comment: light-dark(var(--color-paper-600), var(--color-paper-300)); /* audit 4.7 | 6.6 */
+    --color-code-punctuation: var(--color-text-muted); /* audit 7.0 | 6.6 */
+
+    /* Opt-in light sheet behind transparent diagrams and charts (never behind photos). */
+    --color-diagram-bg: light-dark(transparent, var(--color-paper-50));
+
     /* Links */
-    --color-link: var(--color-accent);
+    --color-link: var(--color-accent); /* audit 7.4 | 4.7 */
     --color-link-hover: var(--color-accent-hover);
 
     /* Focus & selection */
-    --color-focus-ring: light-dark(var(--color-purple-600), var(--color-purple-300));
-    --color-selection-bg: light-dark(var(--color-purple-100), var(--color-purple-800)); /* with --color-selection-text: 13.7 | 12.7 */
-    --color-selection-text: var(--color-text);
+    --color-focus-ring: light-dark(var(--color-purple-600), var(--color-purple-300)); /* audit 7.4 | 4.7 */
+    --color-selection-bg: light-dark(var(--color-purple-100), var(--color-purple-800));
+    --color-selection-text: var(--color-text); /* audit 13.1 | 11.2 */
 
-    /* Overlays */
-    --color-backdrop: light-dark(rgb(0 0 0 / 0.4), rgb(0 0 0 / 0.7));
-    --color-shadow: light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.6));
+    /* Overlays: warm-tinted shadow in light, deep shadow in dark */
+    --color-backdrop: light-dark(rgb(34 29 24 / 0.45), rgb(10 8 6 / 0.7));
+    --color-shadow: light-dark(rgb(60 50 30 / 0.12), rgb(0 0 0 / 0.45));
+    --color-shadow-soft: light-dark(rgb(60 50 30 / 0.08), rgb(0 0 0 / 0.3));
 
     /* Status
        Per status:  --color-{s}          text / icon            (≥ 4.5:1 on every surface and on its -subtle)
                     --color-{s}-subtle   tinted background      (pair with --color-text or --color-{s})
                     --color-{s}-border   UI boundary            (≥ 3:1 on bg, bg-alt, surface)
                     --color-{s}-fill     solid badge / banner   (≥ 3:1 on bg)
-                    --color-on-{s}       text on the fill       (≥ 4.5:1)
+                    --color-on-{s}       text on the fill       (≥ 4.5:1); warm ink, not #000, in dark
        Never let colour be the only cue (WCAG 1.4.1): pair it with an icon or a word. */
-    --color-error: light-dark(var(--color-red-700), var(--color-red-300));           /* 5.1–6.5 | 6.7–11.1 */
+    --color-error: light-dark(var(--color-red-700), var(--color-red-300)); /* audit 4.8 | 6.0 */
     --color-error-subtle: light-dark(var(--color-red-50), var(--color-red-950));
-    --color-error-border: light-dark(var(--color-red-600), var(--color-red-400));    /* 3.8–4.8 | 4.6–7.6 */
-    --color-error-fill: light-dark(var(--color-red-700), var(--color-red-400));
-    --color-on-error: light-dark(var(--color-white), var(--color-black-950));         /* 6.5 | 7.6 */
+    --color-error-border: light-dark(var(--color-red-600), var(--color-red-400)); /* audit 3.9 | 4.9 */
+    --color-error-fill: light-dark(var(--color-red-700), var(--color-red-400)); /* audit 5.2 | 5.5 */
+    --color-on-error: light-dark(var(--color-white), var(--color-paper-975)); /* audit 6.5 | 6.5 */
 
-    --color-warning: light-dark(var(--color-amber-800), var(--color-amber-300));       /* 5.6–7.1 | 8.8–14.6 */
+    --color-warning: light-dark(var(--color-amber-800), var(--color-amber-300)); /* audit 5.2 | 7.9 */
     --color-warning-subtle: light-dark(var(--color-amber-50), var(--color-amber-950));
-    --color-warning-border: light-dark(var(--color-amber-700), var(--color-amber-400)); /* 4.0–5.0 | 7.6–12.6 */
-    --color-warning-fill: light-dark(var(--color-amber-700), var(--color-amber-400));
-    --color-on-warning: light-dark(var(--color-white), var(--color-black-950));         /* 5.0 | 12.6 */
+    --color-warning-border: light-dark(var(--color-amber-700), var(--color-amber-400)); /* audit 4.0 | 8.1 */
+    --color-warning-fill: light-dark(var(--color-amber-700), var(--color-amber-400)); /* audit 4.0 | 9.2 */
+    --color-on-warning: light-dark(var(--color-white), var(--color-paper-975)); /* audit 5.0 | 10.8 */
 
-    --color-success: light-dark(var(--color-green-800), var(--color-green-300));       /* 5.7–7.1 | 9.0–15.0 */
+    --color-success: light-dark(var(--color-green-800), var(--color-green-300)); /* audit 5.2 | 8.1 */
     --color-success-subtle: light-dark(var(--color-green-50), var(--color-green-950));
-    --color-success-border: light-dark(var(--color-green-700), var(--color-green-400)); /* 4.0–5.0 | 7.3–12.1 */
-    --color-success-fill: light-dark(var(--color-green-700), var(--color-green-400));
-    --color-on-success: light-dark(var(--color-white), var(--color-black-950));         /* 5.0 | 12.1 */
+    --color-success-border: light-dark(var(--color-green-700), var(--color-green-400)); /* audit 4.0 | 7.8 */
+    --color-success-fill: light-dark(var(--color-green-700), var(--color-green-400)); /* audit 4.0 | 8.8 */
+    --color-on-success: light-dark(var(--color-white), var(--color-paper-975)); /* audit 5.0 | 10.3 */
 
-    --color-info: light-dark(var(--color-blue-700), var(--color-blue-300));            /* 5.3–6.7 | 7.0–11.7 */
+    --color-info: light-dark(var(--color-blue-700), var(--color-blue-300)); /* audit 4.9 | 6.3 */
     --color-info-subtle: light-dark(var(--color-blue-50), var(--color-blue-950));
-    --color-info-border: light-dark(var(--color-blue-600), var(--color-blue-400));     /* 4.1–5.2 | 5.0–8.3 */
-    --color-info-fill: light-dark(var(--color-blue-700), var(--color-blue-400));
-    --color-on-info: light-dark(var(--color-white), var(--color-black-950));            /* 6.7 | 8.3 */
+    --color-info-border: light-dark(var(--color-blue-600), var(--color-blue-400)); /* audit 4.2 | 5.3 */
+    --color-info-fill: light-dark(var(--color-blue-700), var(--color-blue-400)); /* audit 5.4 | 6.0 */
+    --color-on-info: light-dark(var(--color-white), var(--color-paper-975)); /* audit 6.7 | 7.1 */
 
-    /* Card colours (kanban cards): pair with --color-text. */
+    /* Card colours (kanban cards): paired with --color-text and --color-text-muted (tools/contrast.mjs). */
     --color-card-yellow: light-dark(var(--color-amber-200), var(--color-amber-900));
     --color-card-pink: light-dark(var(--color-red-200), var(--color-red-900));
     --color-card-blue: light-dark(var(--color-blue-200), var(--color-blue-900));
     --color-card-green: light-dark(var(--color-green-200), var(--color-green-900));
-
-    /*
-     * Known gap (from the spec): the Purple 600 button fill is 2.1:1 against the dark
-     * background (Black 950) and 1.7:1 against Black 900. Its label passes, but WCAG 1.4.11
-     * asks for 3:1 between a component's boundary and its surroundings. When styling,
-     * give dark-mode buttons a --color-accent border, or use a lighter fill.
-     */
 }

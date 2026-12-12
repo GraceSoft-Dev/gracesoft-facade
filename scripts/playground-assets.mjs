@@ -42,6 +42,8 @@ export const SECTION_ORDER = [
   'groups',
   'progress',
   'kanban',
+  'paper',
+  'reading',
 ];
 
 const layout = readFileSync(pg('src/layout.html'), 'utf8');
@@ -101,7 +103,7 @@ for (const s of sections) {
     pg('components', `${s.slug}.html`),
     page({
       title: s.title,
-      content: `<div class="pg-page">${fill(s)}</div>`,
+      content: `<h2 class="gs-sr-only">Examples</h2><div class="pg-page">${fill(s)}</div>`,
       path: `/playground/components/${s.slug}.html`,
       back: backLink('/playground/components/', 'components'),
     }),

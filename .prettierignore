@@ -32,3 +32,8 @@ playground/v2
 playground/theme.html
 playground/brand.html
 playground/brand/
+
+parity
+
+# Generated and compared byte for byte (scripts/drift-fixtures.mjs)
+adapters/blade/tests/fixtures/drift.json

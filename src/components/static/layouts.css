@@ -1,0 +1,335 @@
+/*
+ * GraceSoft Facade
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/components/layouts.css
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/*
+ * Page layouts used by the templates — composition only; every surface is still a .sheet or a
+ * component. Register-agnostic: the same markup reads as marketing, editorial or admin.
+ *
+ *   <section data-hero>  <div>copy + actions</div>  <div data-hero-art>stacked sheets</div>  </section>
+ *   <div data-actions>   a row of buttons / button-links that wraps
+ *   <section data-band>  a panel of the desk, content centred inside
+ *   <div data-app-shell> <nav data-app-nav>…</nav> <div data-app-main>…</div> </div>   sidebar + content
+ *   <div data-toolbar>   heading and controls on one row, wrapping
+ *   <div data-auth>      one narrow sheet centred on the desk
+ *   <section data-error-page>  a large code, the message and ways out
+ */
+
+/* ── Hero ── */
+
+:where([data-hero]) {
+  display: grid;
+  gap: var(--gs-space-l-xl);
+  align-items: center;
+  padding-block: var(--gs-space-l-xl);
+}
+
+@media (width >= 64rem) {
+  :where([data-hero]) {
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+
+:where([data-hero] > :first-child > * + *) {
+  margin-block-start: var(--gs-space-s);
+}
+
+:where([data-hero] h1) {
+  font-family: var(--gs-text-display-family);
+  font-size: var(--gs-text-display-size);
+  font-weight: var(--gs-text-display-weight);
+  line-height: var(--gs-text-display-leading);
+  letter-spacing: var(--gs-text-display-tracking);
+  text-wrap: balance;
+}
+
+:where([data-hero] h1 + p) {
+  font-size: var(--gs-step-1);
+  color: var(--gs-color-text-muted);
+  max-inline-size: 38ch;
+}
+
+/* A stack of sheets as the hero picture: decoration, so the whole block is aria-hidden in markup. */
+:where([data-hero-art]) {
+  position: relative;
+  display: grid;
+  min-block-size: 18rem;
+  padding: var(--gs-space-m);
+}
+
+:where([data-hero-art] > .sheet) {
+  grid-area: 1 / 1;
+}
+
+:where([data-hero-art] > .sheet:nth-child(2)) {
+  translate: var(--gs-space-m) var(--gs-space-m);
+}
+
+:where([data-hero-art] > .sheet:nth-child(3)) {
+  translate: calc(var(--gs-space-m) * 2) calc(var(--gs-space-m) * 2);
+}
+
+/* ── Actions ── */
+
+:where([data-actions]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-space-xs);
+  align-items: center;
+}
+
+/* ── Band: a panel of the desk behind a section ── */
+
+:where([data-band]) {
+  padding: var(--gs-space-xl) var(--gs-space-s-l);
+  background-color: var(--gs-desk-bg);
+  border: var(--gs-border-width-thin) solid var(--gs-color-border);
+  border-radius: var(--gs-radius-l);
+}
+
+:where([data-band] > *) {
+  max-inline-size: var(--gs-container-l);
+  margin-inline: auto;
+}
+
+:where([data-band] > * + *) {
+  margin-block-start: var(--gs-space-m);
+}
+
+/* Logo row / trust strip */
+:where([data-logo-row]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-space-m) var(--gs-space-l);
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  list-style: none;
+  color: var(--gs-color-text-muted);
+  font-weight: var(--gs-font-weight-semibold);
+  letter-spacing: var(--gs-tracking-wide);
+  text-transform: uppercase;
+  font-size: var(--gs-text-small-size);
+}
+
+/* Section intros: a short heading block centred over a grid. */
+:where([data-section-intro]) {
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+:where([data-section-intro] > * + *) {
+  margin-block-start: var(--gs-space-2xs);
+}
+
+/* Actions under a centred intro are centred too. */
+:where([data-section-intro] + [data-actions]) {
+  justify-content: center;
+}
+
+/* Quote / testimonial */
+:where(figure[data-testimonial]) {
+  margin: 0;
+}
+
+:where(figure[data-testimonial] blockquote) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--gs-font-heading);
+  font-size: var(--gs-step-2);
+  line-height: var(--gs-leading-snug);
+  color: var(--gs-color-text);
+}
+
+:where(figure[data-testimonial] figcaption) {
+  margin-block-start: var(--gs-space-s);
+  color: var(--gs-color-text-muted);
+}
+
+/* ── App shell: sidebar + content ── */
+
+:where([data-app-shell]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gs-space-m);
+  align-items: start;
+}
+
+@media (width >= 64rem) {
+  :where([data-app-shell]) {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+
+  :where([data-app-nav]) {
+    position: sticky;
+    inset-block-start: calc(var(--gs-site-header-offset, 0px) + var(--gs-space-s));
+  }
+}
+
+:where([data-app-nav]) {
+  padding: var(--gs-space-2xs);
+  background-color: var(--gs-color-surface);
+  border: var(--gs-stroke);
+  border-radius: var(--gs-radius-m);
+}
+
+:where([data-app-nav] h2) {
+  margin: var(--gs-space-xs) var(--gs-space-xs) var(--gs-space-3xs);
+  font-family: var(--gs-font-sans);
+  font-size: var(--gs-text-small-size);
+  font-weight: var(--gs-font-weight-semibold);
+  letter-spacing: var(--gs-tracking-wide);
+  text-transform: uppercase;
+  color: var(--gs-color-text-muted);
+}
+
+:where([data-app-nav] ul) {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where([data-app-nav] a) {
+  display: flex;
+  gap: var(--gs-space-2xs);
+  align-items: center;
+  min-block-size: var(--gs-control-min-size);
+  padding-inline: var(--gs-space-xs);
+  color: var(--gs-color-text);
+  text-decoration: none;
+  border-radius: var(--gs-radius-s);
+}
+
+:where([data-app-nav] a:hover) {
+  background-color: var(--gs-color-surface-hover);
+}
+
+:where([data-app-nav] a[aria-current='page']) {
+  font-weight: var(--gs-font-weight-semibold);
+  background-color: var(--gs-color-accent-subtle);
+  box-shadow: inset var(--gs-border-width-thick) 0 0 var(--gs-color-accent);
+}
+
+:where([dir='rtl'] [data-app-nav] a[aria-current='page']) {
+  box-shadow: inset calc(var(--gs-border-width-thick) * -1) 0 0 var(--gs-color-accent);
+}
+
+:where([data-app-nav] [data-badge]) {
+  margin-inline-start: auto;
+}
+
+:where([data-app-main]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gs-space-m);
+  min-inline-size: 0;
+}
+
+/* ── Toolbar: title and controls on one row ── */
+
+:where([data-toolbar]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-space-xs) var(--gs-space-s);
+  align-items: center;
+  justify-content: space-between;
+}
+
+:where([data-toolbar] > :is(h1, h2, h3)) {
+  margin: 0;
+}
+
+/* Filter forms in a toolbar sit in a row, not the default stacked form grid. */
+:where([data-toolbar] form, form[data-filters]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-space-2xs);
+  align-items: end;
+}
+
+:where(form[data-filters] > div) {
+  display: grid;
+  gap: var(--gs-space-3xs);
+}
+
+/* ── Auth: one narrow sheet, centred ── */
+
+:where([data-auth]) {
+  display: grid;
+  place-items: center;
+  min-block-size: calc(100dvh - var(--gs-site-header-offset, 4rem) - var(--gs-space-3xl));
+  padding-block: var(--gs-space-l);
+}
+
+:where([data-auth] > .sheet) {
+  inline-size: min(100%, 26rem);
+}
+
+:where([data-auth] h1) {
+  font-size: var(--gs-step-3);
+}
+
+:where([data-auth] form) {
+  display: grid;
+  gap: var(--gs-space-2xs);
+}
+
+:where([data-auth] form :is(input:not([type='checkbox'], [type='radio']), select, textarea)) {
+  inline-size: 100%;
+}
+
+:where([data-auth] form > button[type='submit']) {
+  margin-block-start: var(--gs-space-xs);
+  inline-size: 100%;
+}
+
+/* "or" divider between password and SSO */
+:where([data-divider]) {
+  display: flex;
+  gap: var(--gs-space-s);
+  align-items: center;
+  color: var(--gs-color-text-muted);
+  font-size: var(--gs-text-small-size);
+}
+
+:where([data-divider])::before,
+:where([data-divider])::after {
+  content: '';
+  flex: 1;
+  border-block-start: var(--gs-stroke);
+}
+
+/* ── Error page ── */
+
+:where([data-error-page]) {
+  display: grid;
+  gap: var(--gs-space-s);
+  justify-items: start;
+  max-inline-size: 40rem;
+  padding-block: var(--gs-space-xl);
+}
+
+:where([data-error-code]) {
+  font-family: var(--gs-text-display-family);
+  font-size: var(--gs-text-display-size);
+  line-height: 1;
+  color: var(--gs-color-text-muted);
+  font-variant-numeric: lining-nums;
+}
+
+:where([data-error-page] search, [data-error-page] form[role='search']) {
+  inline-size: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-hero-art] > .sheet) {
+    transition: none;
+  }
+}

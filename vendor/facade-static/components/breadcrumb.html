@@ -9,8 +9,8 @@
     <meta name="description" content="Breadcrumb navigation variants with aria-current, hidden separators, collapsed paths and structured data.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://facade.example.com/components/breadcrumb.html">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f0e1">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#221d18">
     <link rel="manifest" href="../site.webmanifest">
     <link rel="apple-touch-icon" href="../assets/logo-s.png">
     <meta property="og:type" content="website">
@@ -177,7 +177,7 @@
             <a href="https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/">APG breadcrumb</a>.</p>
 
         <h2>Variant: basic</h2>
-        <nav aria-label="Breadcrumb (basic demo)">
+        <nav aria-label="Breadcrumb (basic demo)" data-breadcrumb>
             <ol>
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="index.html">Components</a></li>
@@ -186,7 +186,7 @@
         </nav>
 
         <h2>Variant: current page as plain text</h2>
-        <nav aria-label="Breadcrumb (text current)">
+        <nav aria-label="Breadcrumb (text current)" data-breadcrumb>
             <ol>
                 <li><a href="../index.html">Home</a></li>
                 <li><a href="index.html">Components</a></li>
@@ -195,7 +195,7 @@
         </nav>
 
         <h2>Variant: decorative separators (hidden from AT)</h2>
-        <nav aria-label="Breadcrumb (separators)">
+        <nav aria-label="Breadcrumb (separators)" data-breadcrumb>
             <ol>
                 <li><a href="../index.html">Home</a><span aria-hidden="true"> / </span></li>
                 <li><a href="index.html">Components</a><span aria-hidden="true"> / </span></li>
@@ -204,7 +204,7 @@
         </nav>
 
         <h2>Variant: home icon</h2>
-        <nav aria-label="Breadcrumb (icon)">
+        <nav aria-label="Breadcrumb (icon)" data-breadcrumb>
             <ol>
                 <li><a href="../index.html"><svg aria-hidden="true" focusable="false" width="16" height="16"
                             viewBox="0 0 24 24">
@@ -216,7 +216,7 @@
         </nav>
 
         <h2>Variant: collapsed middle (long paths)</h2>
-        <nav aria-label="Breadcrumb (collapsed)">
+        <nav aria-label="Breadcrumb (collapsed)" data-breadcrumb>
             <ol>
                 <li><a href="../index.html">Home</a></li>
                 <li>
@@ -235,7 +235,7 @@
         </nav>
 
         <h2>Variant: mobile “back to parent”</h2>
-        <nav aria-label="Breadcrumb (mobile)">
+        <nav aria-label="Breadcrumb (mobile)" data-breadcrumb>
             <a href="index.html"><span aria-hidden="true">←</span> Back to Components</a>
         </nav>
 

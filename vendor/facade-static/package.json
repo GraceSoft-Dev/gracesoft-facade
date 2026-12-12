@@ -1,0 +1,59 @@
+{
+    "name": "@gracesoft/facade",
+    "version": "0.0.0",
+    "private": true,
+    "description": "GraceSoft Facade: semantic HTML styles, paper design tokens and accessible components in plain CSS and JavaScript.",
+    "license": "MIT",
+    "type": "module",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/gsDavina/gracesoft-facade-static.git"
+    },
+    "engines": {
+        "node": ">=20"
+    },
+    "files": [
+        "dist",
+        "LICENSE",
+        "README.md",
+        "CHANGELOG.md"
+    ],
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "main": "./dist/js/facade.js",
+    "module": "./dist/js/facade.js",
+    "style": "./dist/css/facade.css",
+    "exports": {
+        ".": "./dist/js/facade.js",
+        "./js": "./dist/js/facade.js",
+        "./js/components/*": "./dist/js/components/*.js",
+        "./css": "./dist/css/facade.css",
+        "./css/core": "./dist/css/core.css",
+        "./css/tokens": "./dist/css/tokens.css",
+        "./css/components/*": "./dist/css/components/*.css",
+        "./fonts/*": "./dist/fonts/*",
+        "./tailwind": "./dist/tailwind.css",
+        "./package.json": "./package.json"
+    },
+    "scripts": {
+        "serve": "node tools/serve.mjs 5173",
+        "tokens": "node tools/tokens.mjs",
+        "contrast": "node tools/contrast.mjs",
+        "seo": "node tools/seo.mjs",
+        "build:css": "node tools/build-css.mjs",
+        "build:js": "vite build",
+        "build": "npm run tokens && npm run build:css && npm run build:js",
+        "test": "node tools/smoke.mjs",
+        "changeset": "changeset",
+        "version-packages": "changeset version",
+        "release": "npm run build && npm test && changeset publish",
+        "prepublishOnly": "npm run build && npm test"
+    },
+    "devDependencies": {
+        "@changesets/cli": "^3.1.0",
+        "lightningcss": "^1.33.0",
+        "linkedom": "^0.18.15",
+        "vite": "^8.4.1"
+    }
+}

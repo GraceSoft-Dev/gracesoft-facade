@@ -1,0 +1,133 @@
+/*
+ * GraceSoft Facade
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/print.css
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/*
+ * Print — loaded by main.css with `print` media only.
+ *
+ * Always the light theme, no shadows, grain, tilt or desk; site chrome hidden; external link
+ * URLs printed after the link; headings kept with what follows; table rows kept whole.
+ */
+
+@page {
+  margin: 18mm 16mm;
+}
+
+/* Light theme regardless of the OS or data-theme: every light-dark() resolves light. */
+:root,
+[data-theme] {
+  color-scheme: light !important;
+}
+
+html,
+body {
+  background: Canvas !important;
+}
+
+[data-desk],
+[data-register]:not(html),
+.sheet {
+  background: none !important;
+}
+
+body {
+  font-size: 11pt;
+  line-height: 1.5;
+}
+
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.sheet {
+  rotate: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* Site chrome and interactive-only bits. */
+header[data-site-header],
+footer[data-site-footer],
+nav[data-breadcrumb],
+a[data-skip-link],
+nav[data-component~='toc'],
+[data-heading-anchor],
+fieldset[data-site-theme],
+[data-print='hide'],
+button,
+dialog:not([open]) {
+  display: none !important;
+}
+
+main#main {
+  padding: 0 !important;
+}
+
+/* The ToC is hidden, so the legal layout becomes one column. */
+[data-legal-layout] {
+  display: block !important;
+}
+
+[data-legal] {
+  max-inline-size: none !important;
+}
+
+/* External links: show where they go. Internal and in-page links don't need it. */
+a[href^='http']::after {
+  content: ' (' attr(href) ')';
+  font-size: 0.85em;
+  color: var(--gs-color-text-muted);
+  word-break: break-all;
+}
+
+a[href^='http']:has(img)::after,
+a[href^='http'][data-print-url='false']::after {
+  content: none;
+}
+
+/* Page breaks */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  break-after: avoid-page;
+  break-inside: avoid;
+}
+
+p,
+li,
+blockquote {
+  orphans: 3;
+  widows: 3;
+}
+
+tr,
+img,
+figure,
+pre,
+blockquote {
+  break-inside: avoid;
+}
+
+thead {
+  display: table-header-group;
+}
+
+/* Keep the highlighter: <mark> is content, not decoration. */
+mark {
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+[data-highlight] {
+  background: none !important;
+}

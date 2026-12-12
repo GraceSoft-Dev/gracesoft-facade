@@ -1,8 +1,15 @@
 /*
- * GraceSoft Facade: reset (@layer facade.reset).
- * Ported from gracesoft-facade-static styles/reset.css (93b0d8e). A modern, minimal reset:
- * normalises box model, margins and media without stripping semantics. No visual design here.
- * In the Tailwind bridge it replaces Preflight.
+ * GraceSoft Facade
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/reset.css
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/*
+ * GraceSoft Facade — Reset
+ * A modern, minimal reset. Normalises box model, margins and media
+ * behaviour without stripping semantics (lists, headings keep meaning).
+ * No visual design lives here.
  */
 
 /* 1. Predictable box sizing */
@@ -19,6 +26,8 @@
 
 /* 3. Prevent font size inflation on mobile rotation */
 html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
   text-size-adjust: none;
 }
 
@@ -35,7 +44,7 @@ body {
   min-height: 100dvh;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizespeed;
+  text-rendering: optimizeSpeed;
 }
 
 /* 6. Tighter line height for headings and controls */
@@ -117,7 +126,7 @@ input[type='button'] {
   cursor: not-allowed;
 }
 
-/* 12. Links without a class keep a clean underline */
+/* 12. Links without a class inherit colour sensibly and keep underline */
 a:not([class]) {
   text-decoration-skip-ink: auto;
 }
@@ -166,8 +175,8 @@ table {
   display: none !important;
 }
 
-/* 19. Visually hidden utility: accessibility, not decoration */
-.visually-hidden:not(:focus, :active) {
+/* 19. Visually hidden utility — accessibility, not decoration */
+.visually-hidden:not(:focus):not(:active) {
   clip-path: inset(50%);
   height: 1px;
   overflow: hidden;

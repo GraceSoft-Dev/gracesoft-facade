@@ -19,70 +19,97 @@
   --gs-step-5: clamp(2.4883rem, 1.8465rem + 3.2093vw, 4.7348rem); /* 39.8131px → 75.7571px */
 
   /* Text roles */
+  /* display: 40 / 56 / 72 / 88px @ 320 / 640 / 1024 / 1440 */
+  --gs-text-display-size-base: clamp(
+    2.5rem,
+    min(1.5rem + 5vw, 1.8333rem + 4.1667vw, 2.0385rem + 3.8462vw),
+    5.5rem
+  );
+  --gs-text-display-size: var(--gs-text-display-size-base);
+  --gs-text-display-family: var(--gs-font-heading);
+  --gs-text-display-weight: var(--gs-font-weight-bold);
+  --gs-text-display-leading: var(--gs-leading-none);
+  --gs-text-display-tracking: var(--gs-tracking-tight);
+
   /* h1: 34 / 44 / 56 / 64px @ 320 / 640 / 1024 / 1440 */
-  --gs-text-h1-size: clamp(2.125rem, min(1.5rem + 3.125vw, 2.2692rem + 1.9231vw), 4rem);
-  --gs-text-h1-family: var(--gs-font-serif);
+  --gs-text-h1-size-base: clamp(2.125rem, min(1.5rem + 3.125vw, 2.2692rem + 1.9231vw), 4rem);
+  --gs-text-h1-size: var(--gs-text-h1-size-base);
+  --gs-text-h1-family: var(--gs-font-heading);
   --gs-text-h1-weight: var(--gs-font-weight-bold);
   --gs-text-h1-leading: var(--gs-leading-tight);
   --gs-text-h1-tracking: var(--gs-tracking-tight);
 
   /* h2: 28 / 36 / 44 / 48px @ 320 / 640 / 1024 / 1440 */
-  --gs-text-h2-size: clamp(
+  --gs-text-h2-size-base: clamp(
     1.75rem,
     min(1.25rem + 2.5vw, 1.4167rem + 2.0833vw, 2.1346rem + 0.9615vw),
     3rem
   );
-  --gs-text-h2-family: var(--gs-font-serif);
+  --gs-text-h2-size: var(--gs-text-h2-size-base);
+  --gs-text-h2-family: var(--gs-font-heading);
   --gs-text-h2-weight: var(--gs-font-weight-bold);
   --gs-text-h2-leading: var(--gs-leading-tight);
   --gs-text-h2-tracking: var(--gs-tracking-tight);
 
   /* h3: 24 / 30 / 36 / 40px @ 320 / 640 / 1024 / 1440 */
-  --gs-text-h3-size: clamp(
+  --gs-text-h3-size-base: clamp(
     1.5rem,
     min(1.125rem + 1.875vw, 1.25rem + 1.5625vw, 1.6346rem + 0.9615vw),
     2.5rem
   );
-  --gs-text-h3-family: var(--gs-font-serif);
+  --gs-text-h3-size: var(--gs-text-h3-size-base);
+  --gs-text-h3-family: var(--gs-font-heading);
   --gs-text-h3-weight: var(--gs-font-weight-bold);
   --gs-text-h3-leading: var(--gs-leading-snug);
   --gs-text-h3-tracking: var(--gs-tracking-normal);
 
   /* h4: 20 / 24 / 28 / 30px @ 320 / 640 / 1024 / 1440 */
-  --gs-text-h4-size: clamp(
+  --gs-text-h4-size-base: clamp(
     1.25rem,
     min(1rem + 1.25vw, 1.0833rem + 1.0417vw, 1.4423rem + 0.4808vw),
     1.875rem
   );
+  --gs-text-h4-size: var(--gs-text-h4-size-base);
   --gs-text-h4-family: var(--gs-font-sans);
   --gs-text-h4-weight: var(--gs-font-weight-semibold);
   --gs-text-h4-leading: var(--gs-leading-snug);
   --gs-text-h4-tracking: var(--gs-tracking-normal);
 
   /* h5: 18 / 20 / 22 / 24px @ 320 / 640 / 1024 / 1440 */
-  --gs-text-h5-size: clamp(
+  --gs-text-h5-size-base: clamp(
     1.125rem,
     min(1rem + 0.625vw, 1.0417rem + 0.5208vw, 1.0673rem + 0.4808vw),
     1.5rem
   );
+  --gs-text-h5-size: var(--gs-text-h5-size-base);
   --gs-text-h5-family: var(--gs-font-sans);
   --gs-text-h5-weight: var(--gs-font-weight-semibold);
   --gs-text-h5-leading: var(--gs-leading-snug);
   --gs-text-h5-tracking: var(--gs-tracking-normal);
 
   /* h6: 16 / 16 / 18 / 18px @ 320 / 640 / 1024 / 1440 */
-  --gs-text-h6-size: clamp(1rem, 0.7917rem + 0.5208vw, 1.125rem);
+  --gs-text-h6-size-base: clamp(1rem, 0.7917rem + 0.5208vw, 1.125rem);
+  --gs-text-h6-size: var(--gs-text-h6-size-base);
   --gs-text-h6-family: var(--gs-font-sans);
   --gs-text-h6-weight: var(--gs-font-weight-semibold);
   --gs-text-h6-leading: var(--gs-leading-normal);
   --gs-text-h6-tracking: var(--gs-tracking-normal);
 
   /* body: 16 / 16 / 18 / 18px @ 320 / 640 / 1024 / 1440 */
-  --gs-text-body-size: clamp(1rem, 0.7917rem + 0.5208vw, 1.125rem);
+  --gs-text-body-size-base: clamp(1rem, 0.7917rem + 0.5208vw, 1.125rem);
+  --gs-text-body-size: var(--gs-text-body-size-base);
   --gs-text-body-family: var(--gs-font-sans);
   --gs-text-body-weight: var(--gs-font-weight-regular);
   --gs-text-body-leading: var(--gs-leading-relaxed);
   --gs-text-body-tracking: var(--gs-tracking-normal);
+
+  /* button: 15 / 15 / 16 / 16px @ 320 / 640 / 1024 / 1440 */
+  --gs-text-button-size-base: clamp(0.9375rem, 0.8333rem + 0.2604vw, 1rem);
+  --gs-text-button-size: var(--gs-text-button-size-base);
+  --gs-text-button-family: var(--gs-font-sans);
+  --gs-text-button-weight: var(--gs-font-weight-medium);
+  --gs-text-button-leading: var(--gs-leading-snug);
+  --gs-text-button-tracking: var(--gs-tracking-normal);
 
   /* code: 0.9em of its parent at every size */
   --gs-text-code-size: 0.9em;
@@ -92,11 +119,4 @@
 
   /* small: 85% of its parent, kept within 12–20px */
   --gs-text-small-size: clamp(0.75rem, 85%, 1.25rem);
-
-  /* button: 1em of its parent at every size */
-  --gs-text-button-size: 1em;
-  --gs-text-button-family: var(--gs-font-sans);
-  --gs-text-button-weight: var(--gs-font-weight-regular);
-  --gs-text-button-leading: var(--gs-leading-relaxed);
-  --gs-text-button-tracking: var(--gs-tracking-normal);
 }

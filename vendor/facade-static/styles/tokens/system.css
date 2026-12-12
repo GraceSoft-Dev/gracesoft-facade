@@ -33,10 +33,7 @@
     --focus-ring-color: var(--color-focus-ring);
     --focus-ring: var(--focus-ring-width) solid var(--focus-ring-color);
 
-    /* Elevation */
-    --shadow-s: 0 1px 2px var(--color-shadow);
-    --shadow-m: 0 4px 12px var(--color-shadow);
-    --shadow-l: 0 12px 32px var(--color-shadow);
+    /* Elevation: see tokens/elevation.css (--elevation-*; --shadow-s/m/l are deprecated aliases there). */
 
     /* Layering. Native <dialog> and [popover] use the top layer and ignore z-index. */
     --z-below: -1;

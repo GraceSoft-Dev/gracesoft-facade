@@ -1,32 +1,47 @@
 /*
  * GraceSoft Facade: Facade-only fixes on top of the components ported from
- * gracesoft-facade-static (site header, menu, theme switcher, footer, breadcrumb). Each closes an
- * accessibility gap in static; feed back and drop when static fixes it.
+ * gracesoft-facade-static. Each closes a gap that axe or the 320px reflow test found in static at
+ * 074ab47 (static-m9). Feed each back, and delete it here once static has it (V2-D1).
  */
 
-/* WCAG 2.5.8 target size: the split-menu toggle beside a link is an icon only (15px wide). */
-:where([data-menu-split] > [data-menu-trigger]) {
-  min-inline-size: var(--gs-target-min);
-  justify-content: center;
-}
-
-/*
- * WCAG 1.4.10 reflow: the footer newsletter's grids use an auto track, which sizes to the email
- * input's intrinsic width (~250px + button) and overflows its 1fr column at 1024px. A shrinkable
- * track lets the input's own min-inline-size: 0 take effect.
- */
-:where(footer[data-site-footer] :is([data-footer-newsletter], form[data-newsletter])) {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-/*
- * WCAG 1.4.10 reflow: static's markup wraps wide tables in
- * <div role="region" tabindex="0" aria-labelledby="…" data-table-scroll> but ships no rule for
- * it. The region scrolls sideways; tabindex lets keyboard users scroll it. position: relative
- * keeps absolutely positioned content (visually-hidden sort hints) inside the clip.
- */
+/* Keeps absolutely positioned content (visually-hidden sort hints) inside the scroll region's clip. */
 :where([data-table-scroll]) {
   position: relative;
-  max-inline-size: 100%;
-  overflow-x: auto;
+}
+
+/* The visually-hidden step state is absolutely positioned: without a positioned ancestor it
+   escapes the strip's clip and widens the page (WCAG 1.4.10). */
+:where([data-stepper-nav]) {
+  position: relative;
+}
+
+/* Inactive slides are inert, so scrolling to one by hand strands people there (and axe asks for a
+   keyboard-focusable scroller). The controls, dots and swipe still move the track. */
+:where([data-component~='carousel'][data-hide-mode='inert'] [data-carousel-track]) {
+  overflow-x: hidden;
+}
+
+/* Stacked tables keep their header row for assistive tech, but static hides the cells in it, which
+   leaves an empty row. Hide single cells only when the header shows as a row of sort buttons. */
+@container facade-table (width < 40rem) {
+  :where([data-table-responsive] thead:not(:has([data-sort-button])) th) {
+    display: block;
+  }
+}
+
+/* WCAG 1.4.10: as a grid item (in a [data-field]) the group won't shrink below its content. */
+:where([data-input-group]) {
+  min-inline-size: 0;
+}
+
+/* Lists laid out as a grid or a row: the space between stacked list items would push every item
+   after the first out of line. The same goes for a term beside its definition. */
+:where(.auto-grid, [data-logo-row], [data-hero-art]) > :where(li) {
+  margin-block-start: 0;
+}
+
+@media (width >= 40rem) {
+  :where(dl[data-definitions] dt) {
+    margin-block-start: 0;
+  }
 }

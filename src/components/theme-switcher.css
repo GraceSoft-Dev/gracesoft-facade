@@ -1,8 +1,8 @@
 /*
  * GraceSoft Facade: Theme switcher: <fieldset data-site-theme data-component="theme-switcher">.
  * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/facade.css
- * (01f09ce), custom properties prefixed with --gs-. Do not edit: change static
- * and re-run (V2-D1). Facade-only rules go in another file.
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
  */
 
 /* ───────────────────────────── Theme switcher ─────────────────────────────
@@ -16,9 +16,11 @@
   margin: 0;
   padding: var(--gs-space-3xs);
   min-inline-size: 0;
-  background-color: var(--gs-color-surface);
+  /* A recessed tray: the chosen option is the raised key in it. */
+  background-color: var(--gs-color-surface-inset);
   border: var(--gs-stroke-field);
   border-radius: var(--gs-radius-s);
+  box-shadow: var(--gs-elevation-inset-1);
 }
 
 :where(fieldset[data-site-theme] label) {

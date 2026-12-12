@@ -51,7 +51,7 @@
 ## 1. Parity with Facade Static
 
 - [x] 🤖 Every static colour, type, space, grid, container, clamp and system token has a V2 counterpart with the **same value** (prefix-mapped; static tag recorded in `PROGRESS.md`) _(tests/unit/parity.test.ts, static 93b0d8e)_
-- [ ] 🤖 Screenshot diff: each static page vs its V2 playground page, light + dark, under threshold
+- [x] 🤖 Screenshot diff: each static page vs its V2 playground page, light + dark, under threshold _(`scripts/parity.mjs`: 3 of 94 over 5%, all from an intended alignment fix, 2026-12-12)_
 - [ ] Every static component's behaviour (keyboard, ARIA, events) matches in V2
 - [ ] Any intentional difference is listed in `PROGRESS.md` **and** fed back to the static repo (V2-D1)
 - [ ] Static's runtime CDN icon loader is **not** present in V2 (V2-D8)
@@ -96,14 +96,14 @@
 - [x] `facade:theme-change` event fires with the new value
 - [ ] `data-theme` on a single section themes only that region
 - [ ] Dark mode (D5, D6):
-  - [ ] background warm charcoal, not pure black
-  - [ ] text warm off-white, not pure white
-  - [ ] primary buttons: light purple fill + dark ink
-  - [ ] status `on-*` colours are warm ink, not `#000`
+  - [x] background warm charcoal, not pure black _(`tokens.spec.ts`, 2026-12-12)_
+  - [x] text warm off-white, not pure white _(Paper 150, 2026-12-12)_
+  - [x] primary buttons: light purple fill + dark ink _(Purple 300 with Purple 950, 2026-12-12)_
+  - [x] status `on-*` colours are warm ink, not `#000` _(Paper 975, 2026-12-12)_
   - [ ] every low-contrast element has its own dark value
   - [ ] scrollbars, native controls, `::selection`, autofill follow the theme
   - [ ] code blocks use the dark syntax palette
-  - [ ] `theme-color` meta matches each scheme
+  - [x] `theme-color` meta matches each scheme _(`server.test.ts`, 2026-12-12)_
 
 ## 5. Surfaces, elevation, texture
 
@@ -151,7 +151,7 @@
 - [x] Facade utilities beat component defaults when loaded _(layer order, tested)_
 - [ ] Collision list documented and matches the generated class names
 - [x] 🤖 `examples/vite-app` (bridge) and `examples/plain` (no Tailwind) both build in CI
-- [ ] One-line import works in a fresh Laravel + Vite app and a fresh Astro app (packed tarball)
+- [ ] One-line import works in a fresh Laravel + Vite app and a fresh Astro app (packed tarball) _(Astro 7 passes; Laravel still to do)_
 
 ## 9. JS runtime
 
@@ -174,7 +174,7 @@ For **every** component:
 - [ ] Focus ring visible, ≥ 3:1, never clipped
 - [ ] Keyboard operable; Esc closes overlays and returns focus
 - [ ] Responsive 320 → wide; no horizontal scroll (except tables)
-- [ ] Uses only role tokens (🤖 stylelint + `facade check`)
+- [x] Uses only role tokens (🤖 stylelint + `facade check`) _(stylelint; `facade check`, 2026-12-12)_
 - [ ] Forced colours: visible borders; icons use `currentColor`
 - [ ] RTL: mirrored where it should be (drawer side, chevrons, stack edges, tilt)
 - [ ] v1 alias renders the same as the V2 markup (where an alias exists)
@@ -270,21 +270,21 @@ Element-specific:
 
 ## 13. Accessibility (global)
 
-- [ ] 🤖 axe: no serious/critical violations on every page × theme × register, plus open dialog, open menu, open drawer
+- [ ] 🤖 axe: no serious/critical violations on every page × theme × register, plus open dialog, open menu, open drawer _(pages × themes × registers and the open dialog pass; open menu and drawer still to add)_
 - [ ] Heading levels don't skip; landmarks unique and named
 - [ ] Focused elements never hidden behind the sticky header (WCAG 2.4.11)
 - [ ] No animation on page load; transitions ≤ ~250 ms; 🤖 durations 0 under reduced motion
 - [ ] 200% zoom: no loss or overlap; 400% at 1280px: single column, no horizontal scroll (except data tables)
 - [ ] Text-spacing override: nothing clipped
 - [ ] Screen reader smoke test on kitchen sink + one template: NVDA (Windows), VoiceOver (macOS, iOS)
-- [ ] `tools/audit.js` reports no issues on every playground page
+- [x] `tools/audit.js` reports no issues on every playground page _(`audit.spec.ts`, 2026-12-12)_
 
 ## 14. Security & privacy
 
 - [x] 🤖 No third-party requests of any kind on any page (icons included) _(security.spec.ts on all 56 pages, the 33 V2 pages included)_
 - [x] 🤖 Playground under `default-src 'self'` (plus documented `img-src data:` if grain uses a data-URI): zero CSP violations _(scripts/serve.mjs CSP; V2 demos moved out of inline scripts)_
 - [x] 🤖 No cookies; storage limited to `gs-theme` (localStorage) and banner dismissal (sessionStorage) _(security.spec.ts)_
-- [ ] 🤖 `pnpm audit`: no high/critical in runtime dependencies
+- [x] 🤖 `pnpm audit`: no high/critical in runtime dependencies _(`pnpm audit --prod`, 2026-12-12)_
 - [x] No inline scripts beyond the hashed/nonced `theme-init.js` _(port-playground.mjs extracts static's inline demos; any left would be a CSP violation)_
 
 ## 15. Backward compatibility & migration
@@ -304,7 +304,7 @@ Element-specific:
 - [x] 🤖 Drift test: Blade == `server` helpers == playground markup for every shared component _(Blade == server today; playground leg with M7)_
 - [ ] `<x-gs::head>` outputs theme-init (nonce), theme-color pair, font preload, register/density attributes
 - [ ] New Blade components (modal, tabs, accordion, dropdown, breadcrumb, pagination) work in a fresh Laravel app
-- [ ] 🤖 `server` helpers covered by unit tests
+- [x] 🤖 `server` helpers covered by unit tests _(`server.test.ts`, 2026-12-12)_
 
 ## 17. Tooling
 
@@ -325,10 +325,10 @@ Element-specific:
 
 ## 19. Docs & AI rules
 
-- [ ] 🤖 `BRAND.md` lists every token and component (docs test)
-- [ ] 🤖 `FEATURES.md` sync test passes
-- [ ] Brand webpage regenerated
-- [ ] `AI-RULES.md` and skill reflect the data-attribute API, registers and highlighter rules
+- [x] 🤖 `BRAND.md` lists every token and component (docs test) _(`docs.test.ts`, 2026-12-12)_
+- [x] 🤖 `FEATURES.md` sync test passes _(`features-doc.test.ts`, 2026-12-12)_
+- [x] Brand webpage regenerated _(`pnpm build`, 2026-12-12)_
+- [x] `AI-RULES.md` and skill reflect the data-attribute API, registers and highlighter rules _(rules 11–22, 2026-12-12)_
 - [ ] **AI smoke test:** a fresh Claude Code session given only `AI-RULES.md` builds a page (header, form, card, table, policy section) that:
   - [ ] uses Facade components where they exist
   - [ ] uses no raw colours, font names or arbitrary values

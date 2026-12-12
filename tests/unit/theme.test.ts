@@ -202,6 +202,25 @@ describe('2.x theme (V2-M8)', () => {
     expect(localStorage.getItem('facade:theme')).toBeNull();
   });
 
+  it('moves a choice from the keys listed on <html>, in both scripts', async () => {
+    root.dataset.gsThemeKeys = 'mode gracesoft-theme';
+    try {
+      for (const run of [
+        async () => new Function(source)(),
+        async () => void (await loadTheme()).getThemeChoice(),
+      ]) {
+        localStorage.clear();
+        localStorage.setItem('mode', 'sepia');
+        localStorage.setItem('gracesoft-theme', 'dark');
+        await run();
+        expect(localStorage.getItem('gs-theme')).toBe('dark');
+        expect(localStorage.length).toBe(1);
+      }
+    } finally {
+      delete root.dataset.gsThemeKeys;
+    }
+  });
+
   it('gs-theme wins over a leftover facade:theme', async () => {
     localStorage.setItem('gs-theme', 'light');
     localStorage.setItem('facade:theme', 'dark');

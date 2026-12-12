@@ -1,73 +1,7 @@
 /*
- * GraceSoft Facade: dropdown (behaviour: js/components/dropdown.ts).
- * data-align="end" on the root lines the menu up with the trigger's far edge. Item
- * data-variant="danger".
+ * GraceSoft Facade: dropdown, Facade-only options on top of static/floating.css.
+ * data-align="end" on the root lines the menu up with the trigger's far edge.
  */
-:where([data-component~='dropdown']) {
-  position: relative;
-  display: inline-block;
-}
-
-:where([data-dropdown-menu]) {
-  position: absolute;
-  inset-block-start: calc(100% + var(--gs-space-3xs));
-  inset-inline-start: 0;
-  z-index: var(--gs-z-dropdown);
-  inline-size: max-content;
-  min-inline-size: 11rem;
-  max-inline-size: min(20rem, 90vw);
-  padding: var(--gs-space-3xs);
-  color: var(--gs-color-text);
-  list-style: none;
-  background-color: var(--gs-color-surface);
-  border: var(--gs-stroke);
-  border-radius: var(--gs-radius-m);
-  box-shadow: var(--gs-shadow-m);
-}
-
 :where([data-component~='dropdown'][data-align='end'] [data-dropdown-menu]) {
   inset-inline: auto 0;
-}
-
-:where([data-dropdown-menu] [role^='menuitem']) {
-  display: flex;
-  gap: var(--gs-space-2xs);
-  align-items: center;
-  justify-content: flex-start;
-  inline-size: 100%;
-  padding: var(--gs-space-2xs) var(--gs-space-xs);
-  color: inherit;
-  font-size: var(--gs-step--1);
-  text-align: start;
-  text-decoration: none;
-  background-color: transparent;
-  border: none;
-  border-radius: var(--gs-radius-s);
-}
-
-:where([data-dropdown-menu] [role^='menuitem']:is(:hover, :focus-visible)) {
-  background-color: var(--gs-color-surface-hover);
-}
-
-:where([data-dropdown-menu] [role^='menuitem'][data-variant='danger']) {
-  color: var(--gs-color-error);
-}
-
-:where([data-dropdown-menu] [role^='menuitem']:is(:disabled, [aria-disabled='true'])) {
-  color: var(--gs-color-text-muted);
-  background-color: transparent;
-}
-
-:where([data-dropdown-menu] :is([role='menuitemcheckbox'], [role='menuitemradio']))::before {
-  inline-size: 1em;
-  content: '';
-}
-
-:where([data-dropdown-menu] [role^='menuitem'][aria-checked='true'])::before {
-  content: '✓' / '';
-}
-
-:where([data-dropdown-menu] [role='separator']) {
-  margin-block: var(--gs-space-3xs);
-  border-block-start: var(--gs-stroke);
 }

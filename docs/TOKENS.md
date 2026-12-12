@@ -10,131 +10,167 @@ them: [BRAND.md](BRAND.md). Light/dark values are `light-dark(<light>, <dark>)`.
 
 Primitives, the accent scale and light/dark roles. Source: `src/tokens/color.css`.
 
-| Token                          | Value                                                                |
-| ------------------------------ | -------------------------------------------------------------------- |
-| `--gs-color-white`             | `#fff`                                                               |
-| `--gs-color-purple-50`         | `#f2f1fb`                                                            |
-| `--gs-color-purple-100`        | `#e4e2f7`                                                            |
-| `--gs-color-purple-200`        | `#c9c5ef`                                                            |
-| `--gs-color-purple-300`        | `#a79fe4`                                                            |
-| `--gs-color-purple-400`        | `#7c71d6`                                                            |
-| `--gs-color-purple-500`        | `#5a4cc7`                                                            |
-| `--gs-color-purple-600`        | `#372aac`                                                            |
-| `--gs-color-purple-700`        | `#2e2392`                                                            |
-| `--gs-color-purple-800`        | `#251c78`                                                            |
-| `--gs-color-purple-900`        | `#1c155e`                                                            |
-| `--gs-color-purple-950`        | `#120e3f`                                                            |
-| `--gs-color-black-50`          | `#f5f5f5`                                                            |
-| `--gs-color-black-100`         | `#e5e5e5`                                                            |
-| `--gs-color-black-200`         | `#ccc`                                                               |
-| `--gs-color-black-300`         | `#b3b3b3`                                                            |
-| `--gs-color-black-400`         | `#999`                                                               |
-| `--gs-color-black-500`         | `#808080`                                                            |
-| `--gs-color-black-600`         | `#666`                                                               |
-| `--gs-color-black-700`         | `#4d4d4d`                                                            |
-| `--gs-color-black-800`         | `#333`                                                               |
-| `--gs-color-black-900`         | `#1a1a1a`                                                            |
-| `--gs-color-black-950`         | `#000`                                                               |
-| `--gs-color-red-50`            | `#fef2f2`                                                            |
-| `--gs-color-red-100`           | `#fee2e2`                                                            |
-| `--gs-color-red-200`           | `#fecaca`                                                            |
-| `--gs-color-red-300`           | `#fca5a5`                                                            |
-| `--gs-color-red-400`           | `#f87171`                                                            |
-| `--gs-color-red-500`           | `#ef4444`                                                            |
-| `--gs-color-red-600`           | `#dc2626`                                                            |
-| `--gs-color-red-700`           | `#b91c1c`                                                            |
-| `--gs-color-red-800`           | `#991b1b`                                                            |
-| `--gs-color-red-900`           | `#7f1d1d`                                                            |
-| `--gs-color-red-950`           | `#450a0a`                                                            |
-| `--gs-color-amber-50`          | `#fffbeb`                                                            |
-| `--gs-color-amber-100`         | `#fef3c7`                                                            |
-| `--gs-color-amber-200`         | `#fde68a`                                                            |
-| `--gs-color-amber-300`         | `#fcd34d`                                                            |
-| `--gs-color-amber-400`         | `#fbbf24`                                                            |
-| `--gs-color-amber-500`         | `#f59e0b`                                                            |
-| `--gs-color-amber-600`         | `#d97706`                                                            |
-| `--gs-color-amber-700`         | `#b45309`                                                            |
-| `--gs-color-amber-800`         | `#92400e`                                                            |
-| `--gs-color-amber-900`         | `#78350f`                                                            |
-| `--gs-color-amber-950`         | `#451a03`                                                            |
-| `--gs-color-green-50`          | `#f0fdf4`                                                            |
-| `--gs-color-green-100`         | `#dcfce7`                                                            |
-| `--gs-color-green-200`         | `#bbf7d0`                                                            |
-| `--gs-color-green-300`         | `#86efac`                                                            |
-| `--gs-color-green-400`         | `#4ade80`                                                            |
-| `--gs-color-green-500`         | `#22c55e`                                                            |
-| `--gs-color-green-600`         | `#16a34a`                                                            |
-| `--gs-color-green-700`         | `#15803d`                                                            |
-| `--gs-color-green-800`         | `#166534`                                                            |
-| `--gs-color-green-900`         | `#14532d`                                                            |
-| `--gs-color-green-950`         | `#052e16`                                                            |
-| `--gs-color-blue-50`           | `#eff6ff`                                                            |
-| `--gs-color-blue-100`          | `#dbeafe`                                                            |
-| `--gs-color-blue-200`          | `#bfdbfe`                                                            |
-| `--gs-color-blue-300`          | `#93c5fd`                                                            |
-| `--gs-color-blue-400`          | `#60a5fa`                                                            |
-| `--gs-color-blue-500`          | `#3b82f6`                                                            |
-| `--gs-color-blue-600`          | `#2563eb`                                                            |
-| `--gs-color-blue-700`          | `#1d4ed8`                                                            |
-| `--gs-color-blue-800`          | `#1e40af`                                                            |
-| `--gs-color-blue-900`          | `#1e3a8a`                                                            |
-| `--gs-color-blue-950`          | `#172554`                                                            |
-| `--gs-color-accent-50`         | `var(--gs-color-purple-50)`                                          |
-| `--gs-color-accent-100`        | `var(--gs-color-purple-100)`                                         |
-| `--gs-color-accent-200`        | `var(--gs-color-purple-200)`                                         |
-| `--gs-color-accent-300`        | `var(--gs-color-purple-300)`                                         |
-| `--gs-color-accent-600`        | `var(--gs-color-purple-600)`                                         |
-| `--gs-color-accent-700`        | `var(--gs-color-purple-700)`                                         |
-| `--gs-color-accent-800`        | `var(--gs-color-purple-800)`                                         |
-| `--gs-color-accent-950`        | `var(--gs-color-purple-950)`                                         |
-| `--gs-color-bg`                | `light-dark(var(--gs-color-white), var(--gs-color-black-950))`       |
-| `--gs-color-bg-alt`            | `light-dark(var(--gs-color-black-50), var(--gs-color-black-900))`    |
-| `--gs-color-surface`           | `light-dark(var(--gs-color-white), var(--gs-color-black-900))`       |
-| `--gs-color-surface-hover`     | `light-dark(var(--gs-color-black-100), var(--gs-color-black-800))`   |
-| `--gs-color-border`            | `light-dark(var(--gs-color-black-200), var(--gs-color-black-700))`   |
-| `--gs-color-border-strong`     | `light-dark(var(--gs-color-black-500), var(--gs-color-black-500))`   |
-| `--gs-color-border-field`      | `light-dark(var(--gs-color-black-300), var(--gs-color-black-600))`   |
-| `--gs-color-text`              | `light-dark(var(--gs-color-black-900), var(--gs-color-black-50))`    |
-| `--gs-color-text-muted`        | `light-dark(var(--gs-color-black-700), var(--gs-color-black-300))`   |
-| `--gs-color-text-disabled`     | `light-dark(var(--gs-color-black-500), var(--gs-color-black-500))`   |
-| `--gs-color-placeholder`       | `var(--gs-color-text-disabled)`                                      |
-| `--gs-color-accent`            | `light-dark(var(--gs-color-accent-600), var(--gs-color-accent-300))` |
-| `--gs-color-accent-hover`      | `light-dark(var(--gs-color-accent-700), var(--gs-color-accent-200))` |
-| `--gs-color-accent-fill`       | `var(--gs-color-accent-600)`                                         |
-| `--gs-color-accent-fill-hover` | `var(--gs-color-accent-700)`                                         |
-| `--gs-color-on-accent`         | `var(--gs-color-black-50)`                                           |
-| `--gs-color-accent-subtle`     | `light-dark(var(--gs-color-accent-50), var(--gs-color-accent-950))`  |
-| `--gs-color-link`              | `var(--gs-color-accent)`                                             |
-| `--gs-color-link-hover`        | `var(--gs-color-accent-hover)`                                       |
-| `--gs-color-focus-ring`        | `light-dark(var(--gs-color-accent-600), var(--gs-color-accent-300))` |
-| `--gs-color-selection-bg`      | `light-dark(var(--gs-color-accent-100), var(--gs-color-accent-800))` |
-| `--gs-color-selection-text`    | `var(--gs-color-text)`                                               |
-| `--gs-color-backdrop`          | `light-dark(rgb(0 0 0 / 40%), rgb(0 0 0 / 70%))`                     |
-| `--gs-color-shadow`            | `light-dark(rgb(0 0 0 / 12%), rgb(0 0 0 / 60%))`                     |
-| `--gs-color-error`             | `light-dark(var(--gs-color-red-700), var(--gs-color-red-300))`       |
-| `--gs-color-error-subtle`      | `light-dark(var(--gs-color-red-50), var(--gs-color-red-950))`        |
-| `--gs-color-error-border`      | `light-dark(var(--gs-color-red-600), var(--gs-color-red-400))`       |
-| `--gs-color-error-fill`        | `light-dark(var(--gs-color-red-700), var(--gs-color-red-400))`       |
-| `--gs-color-on-error`          | `light-dark(var(--gs-color-white), var(--gs-color-black-950))`       |
-| `--gs-color-warning`           | `light-dark(var(--gs-color-amber-800), var(--gs-color-amber-300))`   |
-| `--gs-color-warning-subtle`    | `light-dark(var(--gs-color-amber-50), var(--gs-color-amber-950))`    |
-| `--gs-color-warning-border`    | `light-dark(var(--gs-color-amber-700), var(--gs-color-amber-400))`   |
-| `--gs-color-warning-fill`      | `light-dark(var(--gs-color-amber-700), var(--gs-color-amber-400))`   |
-| `--gs-color-on-warning`        | `light-dark(var(--gs-color-white), var(--gs-color-black-950))`       |
-| `--gs-color-success`           | `light-dark(var(--gs-color-green-800), var(--gs-color-green-300))`   |
-| `--gs-color-success-subtle`    | `light-dark(var(--gs-color-green-50), var(--gs-color-green-950))`    |
-| `--gs-color-success-border`    | `light-dark(var(--gs-color-green-700), var(--gs-color-green-400))`   |
-| `--gs-color-success-fill`      | `light-dark(var(--gs-color-green-700), var(--gs-color-green-400))`   |
-| `--gs-color-on-success`        | `light-dark(var(--gs-color-white), var(--gs-color-black-950))`       |
-| `--gs-color-info`              | `light-dark(var(--gs-color-blue-700), var(--gs-color-blue-300))`     |
-| `--gs-color-info-subtle`       | `light-dark(var(--gs-color-blue-50), var(--gs-color-blue-950))`      |
-| `--gs-color-info-border`       | `light-dark(var(--gs-color-blue-600), var(--gs-color-blue-400))`     |
-| `--gs-color-info-fill`         | `light-dark(var(--gs-color-blue-700), var(--gs-color-blue-400))`     |
-| `--gs-color-on-info`           | `light-dark(var(--gs-color-white), var(--gs-color-black-950))`       |
-| `--gs-color-card-yellow`       | `light-dark(var(--gs-color-amber-200), var(--gs-color-amber-900))`   |
-| `--gs-color-card-pink`         | `light-dark(var(--gs-color-red-200), var(--gs-color-red-900))`       |
-| `--gs-color-card-blue`         | `light-dark(var(--gs-color-blue-200), var(--gs-color-blue-900))`     |
-| `--gs-color-card-green`        | `light-dark(var(--gs-color-green-200), var(--gs-color-green-900))`   |
+| Token                          | Value                                                                  |
+| ------------------------------ | ---------------------------------------------------------------------- |
+| `--gs-color-white`             | `#ffffff`                                                              |
+| `--gs-color-paper-25`          | `#fffdf9`                                                              |
+| `--gs-color-paper-50`          | `#fdfbf6`                                                              |
+| `--gs-color-paper-100`         | `#f6f0e1`                                                              |
+| `--gs-color-paper-150`         | `#ede6d8`                                                              |
+| `--gs-color-paper-200`         | `#e8dcc0`                                                              |
+| `--gs-color-paper-300`         | `#d6c39c`                                                              |
+| `--gs-color-paper-400`         | `#b59f78`                                                              |
+| `--gs-color-paper-500`         | `#8a785a`                                                              |
+| `--gs-color-paper-600`         | `#6b5d48`                                                              |
+| `--gs-color-paper-700`         | `#4e4436`                                                              |
+| `--gs-color-paper-750`         | `#413930`                                                              |
+| `--gs-color-paper-800`         | `#3b342b`                                                              |
+| `--gs-color-paper-850`         | `#332d26`                                                              |
+| `--gs-color-paper-900`         | `#2a241e`                                                              |
+| `--gs-color-paper-950`         | `#221d18`                                                              |
+| `--gs-color-paper-975`         | `#1a1612`                                                              |
+| `--gs-color-stabilo-300`       | `#ffe45e`                                                              |
+| `--gs-color-stabilo-400`       | `#f9f44d`                                                              |
+| `--gs-color-purple-50`         | `#f2f1fb`                                                              |
+| `--gs-color-purple-100`        | `#e4e2f7`                                                              |
+| `--gs-color-purple-200`        | `#c9c5ef`                                                              |
+| `--gs-color-purple-300`        | `#a79fe4`                                                              |
+| `--gs-color-purple-400`        | `#7c71d6`                                                              |
+| `--gs-color-purple-500`        | `#5a4cc7`                                                              |
+| `--gs-color-purple-600`        | `#372aac`                                                              |
+| `--gs-color-purple-700`        | `#2e2392`                                                              |
+| `--gs-color-purple-800`        | `#251c78`                                                              |
+| `--gs-color-purple-900`        | `#1c155e`                                                              |
+| `--gs-color-purple-950`        | `#120e3f`                                                              |
+| `--gs-color-black-50`          | `#f5f5f5`                                                              |
+| `--gs-color-black-100`         | `#e5e5e5`                                                              |
+| `--gs-color-black-200`         | `#cccccc`                                                              |
+| `--gs-color-black-300`         | `#b3b3b3`                                                              |
+| `--gs-color-black-400`         | `#999999`                                                              |
+| `--gs-color-black-500`         | `#808080`                                                              |
+| `--gs-color-black-600`         | `#666666`                                                              |
+| `--gs-color-black-700`         | `#4d4d4d`                                                              |
+| `--gs-color-black-800`         | `#333333`                                                              |
+| `--gs-color-black-900`         | `#1a1a1a`                                                              |
+| `--gs-color-black-950`         | `#000000`                                                              |
+| `--gs-color-red-50`            | `#fef2f2`                                                              |
+| `--gs-color-red-100`           | `#fee2e2`                                                              |
+| `--gs-color-red-200`           | `#fecaca`                                                              |
+| `--gs-color-red-300`           | `#fca5a5`                                                              |
+| `--gs-color-red-400`           | `#f87171`                                                              |
+| `--gs-color-red-500`           | `#ef4444`                                                              |
+| `--gs-color-red-600`           | `#dc2626`                                                              |
+| `--gs-color-red-700`           | `#b91c1c`                                                              |
+| `--gs-color-red-800`           | `#991b1b`                                                              |
+| `--gs-color-red-900`           | `#7f1d1d`                                                              |
+| `--gs-color-red-950`           | `#450a0a`                                                              |
+| `--gs-color-amber-50`          | `#fffbeb`                                                              |
+| `--gs-color-amber-100`         | `#fef3c7`                                                              |
+| `--gs-color-amber-200`         | `#fde68a`                                                              |
+| `--gs-color-amber-300`         | `#fcd34d`                                                              |
+| `--gs-color-amber-400`         | `#fbbf24`                                                              |
+| `--gs-color-amber-500`         | `#f59e0b`                                                              |
+| `--gs-color-amber-600`         | `#d97706`                                                              |
+| `--gs-color-amber-700`         | `#b45309`                                                              |
+| `--gs-color-amber-800`         | `#92400e`                                                              |
+| `--gs-color-amber-900`         | `#78350f`                                                              |
+| `--gs-color-amber-950`         | `#451a03`                                                              |
+| `--gs-color-green-50`          | `#f0fdf4`                                                              |
+| `--gs-color-green-100`         | `#dcfce7`                                                              |
+| `--gs-color-green-200`         | `#bbf7d0`                                                              |
+| `--gs-color-green-300`         | `#86efac`                                                              |
+| `--gs-color-green-400`         | `#4ade80`                                                              |
+| `--gs-color-green-500`         | `#22c55e`                                                              |
+| `--gs-color-green-600`         | `#16a34a`                                                              |
+| `--gs-color-green-700`         | `#15803d`                                                              |
+| `--gs-color-green-800`         | `#166534`                                                              |
+| `--gs-color-green-900`         | `#14532d`                                                              |
+| `--gs-color-green-950`         | `#052e16`                                                              |
+| `--gs-color-blue-50`           | `#eff6ff`                                                              |
+| `--gs-color-blue-100`          | `#dbeafe`                                                              |
+| `--gs-color-blue-200`          | `#bfdbfe`                                                              |
+| `--gs-color-blue-300`          | `#93c5fd`                                                              |
+| `--gs-color-blue-400`          | `#60a5fa`                                                              |
+| `--gs-color-blue-500`          | `#3b82f6`                                                              |
+| `--gs-color-blue-600`          | `#2563eb`                                                              |
+| `--gs-color-blue-700`          | `#1d4ed8`                                                              |
+| `--gs-color-blue-800`          | `#1e40af`                                                              |
+| `--gs-color-blue-900`          | `#1e3a8a`                                                              |
+| `--gs-color-blue-950`          | `#172554`                                                              |
+| `--gs-color-accent-50`         | `var(--gs-color-purple-50)`                                            |
+| `--gs-color-accent-100`        | `var(--gs-color-purple-100)`                                           |
+| `--gs-color-accent-200`        | `var(--gs-color-purple-200)`                                           |
+| `--gs-color-accent-300`        | `var(--gs-color-purple-300)`                                           |
+| `--gs-color-accent-600`        | `var(--gs-color-purple-600)`                                           |
+| `--gs-color-accent-700`        | `var(--gs-color-purple-700)`                                           |
+| `--gs-color-accent-800`        | `var(--gs-color-purple-800)`                                           |
+| `--gs-color-accent-950`        | `var(--gs-color-purple-950)`                                           |
+| `--gs-color-desk`              | `light-dark(var(--gs-color-paper-200), var(--gs-color-paper-975))`     |
+| `--gs-color-bg-quiet`          | `light-dark(var(--gs-color-black-50), var(--gs-color-paper-950))`      |
+| `--gs-color-surface-quiet`     | `light-dark(var(--gs-color-white), var(--gs-color-paper-900))`         |
+| `--gs-color-bg`                | `light-dark(var(--gs-color-paper-100), var(--gs-color-paper-950))`     |
+| `--gs-color-bg-alt`            | `light-dark(var(--gs-color-paper-150), var(--gs-color-paper-900))`     |
+| `--gs-color-surface`           | `light-dark(var(--gs-color-paper-50), var(--gs-color-paper-900))`      |
+| `--gs-color-surface-raised`    | `light-dark(var(--gs-color-paper-50), var(--gs-color-paper-850))`      |
+| `--gs-color-surface-float`     | `light-dark(var(--gs-color-paper-25), var(--gs-color-paper-800))`      |
+| `--gs-color-surface-inset`     | `light-dark(var(--gs-color-paper-100), var(--gs-color-paper-975))`     |
+| `--gs-color-surface-hover`     | `light-dark(var(--gs-color-paper-200), var(--gs-color-paper-750))`     |
+| `--gs-color-edge-highlight`    | `light-dark(transparent, rgb(255 248 230 / 0.06))`                     |
+| `--gs-color-border`            | `light-dark(var(--gs-color-paper-200), var(--gs-color-paper-750))`     |
+| `--gs-color-border-strong`     | `light-dark(var(--gs-color-paper-600), var(--gs-color-paper-300))`     |
+| `--gs-color-border-field`      | `light-dark(var(--gs-color-paper-500), var(--gs-color-paper-400))`     |
+| `--gs-color-text`              | `light-dark(var(--gs-color-paper-950), var(--gs-color-paper-150))`     |
+| `--gs-color-text-muted`        | `light-dark(var(--gs-color-paper-700), var(--gs-color-paper-300))`     |
+| `--gs-color-text-disabled`     | `light-dark(var(--gs-color-paper-500), var(--gs-color-paper-400))`     |
+| `--gs-color-placeholder`       | `var(--gs-color-text-muted)`                                           |
+| `--gs-color-accent`            | `light-dark(var(--gs-color-accent-600), var(--gs-color-accent-300))`   |
+| `--gs-color-accent-hover`      | `light-dark(var(--gs-color-accent-700), var(--gs-color-accent-200))`   |
+| `--gs-color-accent-fill`       | `light-dark(var(--gs-color-accent-600), var(--gs-color-accent-300))`   |
+| `--gs-color-accent-fill-hover` | `light-dark(var(--gs-color-accent-700), var(--gs-color-accent-200))`   |
+| `--gs-color-on-accent`         | `light-dark(var(--gs-color-paper-50), var(--gs-color-accent-950))`     |
+| `--gs-color-accent-subtle`     | `light-dark(var(--gs-color-accent-50), var(--gs-color-accent-950))`    |
+| `--gs-color-highlight`         | `light-dark(var(--gs-color-stabilo-400), var(--gs-color-stabilo-300))` |
+| `--gs-color-on-highlight`      | `var(--gs-color-paper-950)`                                            |
+| `--gs-color-code-keyword`      | `light-dark(var(--gs-color-purple-700), var(--gs-color-purple-200))`   |
+| `--gs-color-code-string`       | `light-dark(var(--gs-color-green-800), var(--gs-color-green-300))`     |
+| `--gs-color-code-number`       | `light-dark(var(--gs-color-amber-800), var(--gs-color-amber-300))`     |
+| `--gs-color-code-function`     | `light-dark(var(--gs-color-blue-700), var(--gs-color-blue-300))`       |
+| `--gs-color-code-tag`          | `light-dark(var(--gs-color-red-700), var(--gs-color-red-300))`         |
+| `--gs-color-code-comment`      | `light-dark(var(--gs-color-paper-600), var(--gs-color-paper-300))`     |
+| `--gs-color-code-punctuation`  | `var(--gs-color-text-muted)`                                           |
+| `--gs-color-diagram-bg`        | `light-dark(transparent, var(--gs-color-paper-50))`                    |
+| `--gs-color-link`              | `var(--gs-color-accent)`                                               |
+| `--gs-color-link-hover`        | `var(--gs-color-accent-hover)`                                         |
+| `--gs-color-focus-ring`        | `light-dark(var(--gs-color-accent-600), var(--gs-color-accent-300))`   |
+| `--gs-color-selection-bg`      | `light-dark(var(--gs-color-accent-100), var(--gs-color-accent-800))`   |
+| `--gs-color-selection-text`    | `var(--gs-color-text)`                                                 |
+| `--gs-color-backdrop`          | `light-dark(rgb(34 29 24 / 0.45), rgb(10 8 6 / 0.7))`                  |
+| `--gs-color-shadow`            | `light-dark(rgb(60 50 30 / 0.12), rgb(0 0 0 / 0.45))`                  |
+| `--gs-color-shadow-soft`       | `light-dark(rgb(60 50 30 / 0.08), rgb(0 0 0 / 0.3))`                   |
+| `--gs-color-error`             | `light-dark(var(--gs-color-red-700), var(--gs-color-red-300))`         |
+| `--gs-color-error-subtle`      | `light-dark(var(--gs-color-red-50), var(--gs-color-red-950))`          |
+| `--gs-color-error-border`      | `light-dark(var(--gs-color-red-600), var(--gs-color-red-400))`         |
+| `--gs-color-error-fill`        | `light-dark(var(--gs-color-red-700), var(--gs-color-red-400))`         |
+| `--gs-color-on-error`          | `light-dark(var(--gs-color-white), var(--gs-color-paper-975))`         |
+| `--gs-color-warning`           | `light-dark(var(--gs-color-amber-800), var(--gs-color-amber-300))`     |
+| `--gs-color-warning-subtle`    | `light-dark(var(--gs-color-amber-50), var(--gs-color-amber-950))`      |
+| `--gs-color-warning-border`    | `light-dark(var(--gs-color-amber-700), var(--gs-color-amber-400))`     |
+| `--gs-color-warning-fill`      | `light-dark(var(--gs-color-amber-700), var(--gs-color-amber-400))`     |
+| `--gs-color-on-warning`        | `light-dark(var(--gs-color-white), var(--gs-color-paper-975))`         |
+| `--gs-color-success`           | `light-dark(var(--gs-color-green-800), var(--gs-color-green-300))`     |
+| `--gs-color-success-subtle`    | `light-dark(var(--gs-color-green-50), var(--gs-color-green-950))`      |
+| `--gs-color-success-border`    | `light-dark(var(--gs-color-green-700), var(--gs-color-green-400))`     |
+| `--gs-color-success-fill`      | `light-dark(var(--gs-color-green-700), var(--gs-color-green-400))`     |
+| `--gs-color-on-success`        | `light-dark(var(--gs-color-white), var(--gs-color-paper-975))`         |
+| `--gs-color-info`              | `light-dark(var(--gs-color-blue-700), var(--gs-color-blue-300))`       |
+| `--gs-color-info-subtle`       | `light-dark(var(--gs-color-blue-50), var(--gs-color-blue-950))`        |
+| `--gs-color-info-border`       | `light-dark(var(--gs-color-blue-600), var(--gs-color-blue-400))`       |
+| `--gs-color-info-fill`         | `light-dark(var(--gs-color-blue-700), var(--gs-color-blue-400))`       |
+| `--gs-color-on-info`           | `light-dark(var(--gs-color-white), var(--gs-color-paper-975))`         |
+| `--gs-color-card-yellow`       | `light-dark(var(--gs-color-amber-200), var(--gs-color-amber-900))`     |
+| `--gs-color-card-pink`         | `light-dark(var(--gs-color-red-200), var(--gs-color-red-900))`         |
+| `--gs-color-card-blue`         | `light-dark(var(--gs-color-blue-200), var(--gs-color-blue-900))`       |
+| `--gs-color-card-green`        | `light-dark(var(--gs-color-green-200), var(--gs-color-green-900))`     |
 
 ## Font
 
@@ -174,61 +210,75 @@ Families, weights, leading, tracking and measure. Source: `src/tokens/font.css`.
 
 Fluid steps and text roles (exact at 320 / 640 / 1024 / 1440). Source: `src/tokens/type.css`.
 
-| Token                       | Value                                                                                      |
-| --------------------------- | ------------------------------------------------------------------------------------------ |
-| `--gs-step--2`              | `clamp(0.6331rem, 0.712rem - 0.0876vw, 0.6944rem)`                                         |
-| `--gs-step--1`              | `clamp(0.8333rem, 0.8303rem + 0.0152vw, 0.844rem)`                                         |
-| `--gs-step-0`               | `clamp(1rem, 0.9643rem + 0.1786vw, 1.125rem)`                                              |
-| `--gs-step-1`               | `clamp(1.2rem, 1.1144rem + 0.428vw, 1.4996rem)`                                            |
-| `--gs-step-2`               | `clamp(1.44rem, 1.2803rem + 0.7986vw, 1.999rem)`                                           |
-| `--gs-step-3`               | `clamp(1.728rem, 1.4604rem + 1.3381vw, 2.6647rem)`                                         |
-| `--gs-step-4`               | `clamp(2.0736rem, 1.6512rem + 2.112vw, 3.552rem)`                                          |
-| `--gs-step-5`               | `clamp(2.4883rem, 1.8465rem + 3.2093vw, 4.7348rem)`                                        |
-| `--gs-text-h1-size`         | `clamp(2.125rem, min(1.5rem + 3.125vw, 2.2692rem + 1.9231vw), 4rem)`                       |
-| `--gs-text-h1-family`       | `var(--gs-font-serif)`                                                                     |
-| `--gs-text-h1-weight`       | `var(--gs-font-weight-bold)`                                                               |
-| `--gs-text-h1-leading`      | `var(--gs-leading-tight)`                                                                  |
-| `--gs-text-h1-tracking`     | `var(--gs-tracking-tight)`                                                                 |
-| `--gs-text-h2-size`         | `clamp(1.75rem, min(1.25rem + 2.5vw, 1.4167rem + 2.0833vw, 2.1346rem + 0.9615vw), 3rem)`   |
-| `--gs-text-h2-family`       | `var(--gs-font-serif)`                                                                     |
-| `--gs-text-h2-weight`       | `var(--gs-font-weight-bold)`                                                               |
-| `--gs-text-h2-leading`      | `var(--gs-leading-tight)`                                                                  |
-| `--gs-text-h2-tracking`     | `var(--gs-tracking-tight)`                                                                 |
-| `--gs-text-h3-size`         | `clamp(1.5rem, min(1.125rem + 1.875vw, 1.25rem + 1.5625vw, 1.6346rem + 0.9615vw), 2.5rem)` |
-| `--gs-text-h3-family`       | `var(--gs-font-serif)`                                                                     |
-| `--gs-text-h3-weight`       | `var(--gs-font-weight-bold)`                                                               |
-| `--gs-text-h3-leading`      | `var(--gs-leading-snug)`                                                                   |
-| `--gs-text-h3-tracking`     | `var(--gs-tracking-normal)`                                                                |
-| `--gs-text-h4-size`         | `clamp(1.25rem, min(1rem + 1.25vw, 1.0833rem + 1.0417vw, 1.4423rem + 0.4808vw), 1.875rem)` |
-| `--gs-text-h4-family`       | `var(--gs-font-sans)`                                                                      |
-| `--gs-text-h4-weight`       | `var(--gs-font-weight-semibold)`                                                           |
-| `--gs-text-h4-leading`      | `var(--gs-leading-snug)`                                                                   |
-| `--gs-text-h4-tracking`     | `var(--gs-tracking-normal)`                                                                |
-| `--gs-text-h5-size`         | `clamp(1.125rem, min(1rem + 0.625vw, 1.0417rem + 0.5208vw, 1.0673rem + 0.4808vw), 1.5rem)` |
-| `--gs-text-h5-family`       | `var(--gs-font-sans)`                                                                      |
-| `--gs-text-h5-weight`       | `var(--gs-font-weight-semibold)`                                                           |
-| `--gs-text-h5-leading`      | `var(--gs-leading-snug)`                                                                   |
-| `--gs-text-h5-tracking`     | `var(--gs-tracking-normal)`                                                                |
-| `--gs-text-h6-size`         | `clamp(1rem, 0.7917rem + 0.5208vw, 1.125rem)`                                              |
-| `--gs-text-h6-family`       | `var(--gs-font-sans)`                                                                      |
-| `--gs-text-h6-weight`       | `var(--gs-font-weight-semibold)`                                                           |
-| `--gs-text-h6-leading`      | `var(--gs-leading-normal)`                                                                 |
-| `--gs-text-h6-tracking`     | `var(--gs-tracking-normal)`                                                                |
-| `--gs-text-body-size`       | `clamp(1rem, 0.7917rem + 0.5208vw, 1.125rem)`                                              |
-| `--gs-text-body-family`     | `var(--gs-font-sans)`                                                                      |
-| `--gs-text-body-weight`     | `var(--gs-font-weight-regular)`                                                            |
-| `--gs-text-body-leading`    | `var(--gs-leading-relaxed)`                                                                |
-| `--gs-text-body-tracking`   | `var(--gs-tracking-normal)`                                                                |
-| `--gs-text-code-size`       | `0.9em`                                                                                    |
-| `--gs-text-code-family`     | `var(--gs-font-mono)`                                                                      |
-| `--gs-text-code-weight`     | `var(--gs-font-weight-regular)`                                                            |
-| `--gs-text-code-leading`    | `var(--gs-leading-normal)`                                                                 |
-| `--gs-text-small-size`      | `clamp(0.75rem, 85%, 1.25rem)`                                                             |
-| `--gs-text-button-size`     | `1em`                                                                                      |
-| `--gs-text-button-family`   | `var(--gs-font-sans)`                                                                      |
-| `--gs-text-button-weight`   | `var(--gs-font-weight-regular)`                                                            |
-| `--gs-text-button-leading`  | `var(--gs-leading-relaxed)`                                                                |
-| `--gs-text-button-tracking` | `var(--gs-tracking-normal)`                                                                |
+| Token                         | Value                                                                                      |
+| ----------------------------- | ------------------------------------------------------------------------------------------ |
+| `--gs-step--2`                | `clamp(0.6331rem, 0.712rem - 0.0876vw, 0.6944rem)`                                         |
+| `--gs-step--1`                | `clamp(0.8333rem, 0.8303rem + 0.0152vw, 0.844rem)`                                         |
+| `--gs-step-0`                 | `clamp(1rem, 0.9643rem + 0.1786vw, 1.125rem)`                                              |
+| `--gs-step-1`                 | `clamp(1.2rem, 1.1144rem + 0.428vw, 1.4996rem)`                                            |
+| `--gs-step-2`                 | `clamp(1.44rem, 1.2803rem + 0.7986vw, 1.999rem)`                                           |
+| `--gs-step-3`                 | `clamp(1.728rem, 1.4604rem + 1.3381vw, 2.6647rem)`                                         |
+| `--gs-step-4`                 | `clamp(2.0736rem, 1.6512rem + 2.112vw, 3.552rem)`                                          |
+| `--gs-step-5`                 | `clamp(2.4883rem, 1.8465rem + 3.2093vw, 4.7348rem)`                                        |
+| `--gs-text-display-size-base` | `clamp(2.5rem, min(1.5rem + 5vw, 1.8333rem + 4.1667vw, 2.0385rem + 3.8462vw), 5.5rem)`     |
+| `--gs-text-display-size`      | `var(--gs-text-display-size-base)`                                                         |
+| `--gs-text-display-family`    | `var(--gs-font-heading)`                                                                   |
+| `--gs-text-display-weight`    | `var(--gs-font-weight-bold)`                                                               |
+| `--gs-text-display-leading`   | `var(--gs-leading-none)`                                                                   |
+| `--gs-text-display-tracking`  | `var(--gs-tracking-tight)`                                                                 |
+| `--gs-text-h1-size-base`      | `clamp(2.125rem, min(1.5rem + 3.125vw, 2.2692rem + 1.9231vw), 4rem)`                       |
+| `--gs-text-h1-size`           | `var(--gs-text-h1-size-base)`                                                              |
+| `--gs-text-h1-family`         | `var(--gs-font-heading)`                                                                   |
+| `--gs-text-h1-weight`         | `var(--gs-font-weight-bold)`                                                               |
+| `--gs-text-h1-leading`        | `var(--gs-leading-tight)`                                                                  |
+| `--gs-text-h1-tracking`       | `var(--gs-tracking-tight)`                                                                 |
+| `--gs-text-h2-size-base`      | `clamp(1.75rem, min(1.25rem + 2.5vw, 1.4167rem + 2.0833vw, 2.1346rem + 0.9615vw), 3rem)`   |
+| `--gs-text-h2-size`           | `var(--gs-text-h2-size-base)`                                                              |
+| `--gs-text-h2-family`         | `var(--gs-font-heading)`                                                                   |
+| `--gs-text-h2-weight`         | `var(--gs-font-weight-bold)`                                                               |
+| `--gs-text-h2-leading`        | `var(--gs-leading-tight)`                                                                  |
+| `--gs-text-h2-tracking`       | `var(--gs-tracking-tight)`                                                                 |
+| `--gs-text-h3-size-base`      | `clamp(1.5rem, min(1.125rem + 1.875vw, 1.25rem + 1.5625vw, 1.6346rem + 0.9615vw), 2.5rem)` |
+| `--gs-text-h3-size`           | `var(--gs-text-h3-size-base)`                                                              |
+| `--gs-text-h3-family`         | `var(--gs-font-heading)`                                                                   |
+| `--gs-text-h3-weight`         | `var(--gs-font-weight-bold)`                                                               |
+| `--gs-text-h3-leading`        | `var(--gs-leading-snug)`                                                                   |
+| `--gs-text-h3-tracking`       | `var(--gs-tracking-normal)`                                                                |
+| `--gs-text-h4-size-base`      | `clamp(1.25rem, min(1rem + 1.25vw, 1.0833rem + 1.0417vw, 1.4423rem + 0.4808vw), 1.875rem)` |
+| `--gs-text-h4-size`           | `var(--gs-text-h4-size-base)`                                                              |
+| `--gs-text-h4-family`         | `var(--gs-font-sans)`                                                                      |
+| `--gs-text-h4-weight`         | `var(--gs-font-weight-semibold)`                                                           |
+| `--gs-text-h4-leading`        | `var(--gs-leading-snug)`                                                                   |
+| `--gs-text-h4-tracking`       | `var(--gs-tracking-normal)`                                                                |
+| `--gs-text-h5-size-base`      | `clamp(1.125rem, min(1rem + 0.625vw, 1.0417rem + 0.5208vw, 1.0673rem + 0.4808vw), 1.5rem)` |
+| `--gs-text-h5-size`           | `var(--gs-text-h5-size-base)`                                                              |
+| `--gs-text-h5-family`         | `var(--gs-font-sans)`                                                                      |
+| `--gs-text-h5-weight`         | `var(--gs-font-weight-semibold)`                                                           |
+| `--gs-text-h5-leading`        | `var(--gs-leading-snug)`                                                                   |
+| `--gs-text-h5-tracking`       | `var(--gs-tracking-normal)`                                                                |
+| `--gs-text-h6-size-base`      | `clamp(1rem, 0.7917rem + 0.5208vw, 1.125rem)`                                              |
+| `--gs-text-h6-size`           | `var(--gs-text-h6-size-base)`                                                              |
+| `--gs-text-h6-family`         | `var(--gs-font-sans)`                                                                      |
+| `--gs-text-h6-weight`         | `var(--gs-font-weight-semibold)`                                                           |
+| `--gs-text-h6-leading`        | `var(--gs-leading-normal)`                                                                 |
+| `--gs-text-h6-tracking`       | `var(--gs-tracking-normal)`                                                                |
+| `--gs-text-body-size-base`    | `clamp(1rem, 0.7917rem + 0.5208vw, 1.125rem)`                                              |
+| `--gs-text-body-size`         | `var(--gs-text-body-size-base)`                                                            |
+| `--gs-text-body-family`       | `var(--gs-font-sans)`                                                                      |
+| `--gs-text-body-weight`       | `var(--gs-font-weight-regular)`                                                            |
+| `--gs-text-body-leading`      | `var(--gs-leading-relaxed)`                                                                |
+| `--gs-text-body-tracking`     | `var(--gs-tracking-normal)`                                                                |
+| `--gs-text-button-size-base`  | `clamp(0.9375rem, 0.8333rem + 0.2604vw, 1rem)`                                             |
+| `--gs-text-button-size`       | `var(--gs-text-button-size-base)`                                                          |
+| `--gs-text-button-family`     | `var(--gs-font-sans)`                                                                      |
+| `--gs-text-button-weight`     | `var(--gs-font-weight-medium)`                                                             |
+| `--gs-text-button-leading`    | `var(--gs-leading-snug)`                                                                   |
+| `--gs-text-button-tracking`   | `var(--gs-tracking-normal)`                                                                |
+| `--gs-text-code-size`         | `0.9em`                                                                                    |
+| `--gs-text-code-family`       | `var(--gs-font-mono)`                                                                      |
+| `--gs-text-code-weight`       | `var(--gs-font-weight-regular)`                                                            |
+| `--gs-text-code-leading`      | `var(--gs-leading-normal)`                                                                 |
+| `--gs-text-small-size`        | `clamp(0.75rem, 85%, 1.25rem)`                                                             |
 
 ## Space
 
@@ -318,7 +368,7 @@ Generic fluid pairs and named sizes (radius, icons, controls). Source: `src/toke
 
 ## System
 
-Borders, focus, elevation, layers, motion, opacity, ratios, targets. Source: `src/tokens/system.css`.
+Borders, focus, layers, motion, opacity, ratios, targets. Source: `src/tokens/system.css`.
 
 | Token                     | Value                                                             |
 | ------------------------- | ----------------------------------------------------------------- |
@@ -337,9 +387,6 @@ Borders, focus, elevation, layers, motion, opacity, ratios, targets. Source: `sr
 | `--gs-focus-ring-offset`  | `2px`                                                             |
 | `--gs-focus-ring-color`   | `var(--gs-color-focus-ring)`                                      |
 | `--gs-focus-outline`      | `var(--gs-focus-ring-width) solid var(--gs-focus-ring-color)`     |
-| `--gs-shadow-s`           | `0 1px 2px var(--gs-color-shadow)`                                |
-| `--gs-shadow-m`           | `0 4px 12px var(--gs-color-shadow)`                               |
-| `--gs-shadow-l`           | `0 12px 32px var(--gs-color-shadow)`                              |
 | `--gs-z-below`            | `-1`                                                              |
 | `--gs-z-base`             | `0`                                                               |
 | `--gs-z-raised`           | `1`                                                               |
@@ -369,147 +416,213 @@ Borders, focus, elevation, layers, motion, opacity, ratios, targets. Source: `sr
 | `--gs-target-min`         | `24px`                                                            |
 | `--gs-target-comfortable` | `44px`                                                            |
 
+## Elevation
+
+Shadows, the surface each level sits on, sheet edges and grain. Source: `src/tokens/elevation.css`.
+
+| Token                            | Value                                                                                                                              |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `--gs-elevation-flat`            | `0 0 0 0 transparent`                                                                                                              |
+| `--gs-elevation-raised-base`     | `0 1px 2px 0 var(--gs-color-shadow-soft), 0 4px 8px -2px var(--gs-color-shadow)`                                                   |
+| `--gs-elevation-stacked-base`    | `0 2px 4px -1px var(--gs-color-shadow-soft), 0 8px 16px -4px var(--gs-color-shadow), 0 16px 32px -8px var(--gs-color-shadow-soft)` |
+| `--gs-elevation-raised`          | `var(--gs-elevation-raised-base)`                                                                                                  |
+| `--gs-elevation-stacked`         | `var(--gs-elevation-stacked-base)`                                                                                                 |
+| `--gs-elevation-float`           | `0 4px 8px -2px var(--gs-color-shadow-soft), 0 16px 32px -8px var(--gs-color-shadow), 0 32px 64px -16px var(--gs-color-shadow)`    |
+| `--gs-elevation-drawer`          | `0 24px 48px -12px var(--gs-color-shadow), 0 48px 96px -24px var(--gs-color-shadow)`                                               |
+| `--gs-elevation-inset-1`         | `inset 0 1px 3px 0 var(--gs-color-shadow-soft)`                                                                                    |
+| `--gs-elevation-inset-2`         | `inset 0 2px 6px 0 var(--gs-color-shadow)`                                                                                         |
+| `--gs-elevation-surface-flat`    | `var(--gs-color-surface)`                                                                                                          |
+| `--gs-elevation-surface-raised`  | `var(--gs-color-surface-raised)`                                                                                                   |
+| `--gs-elevation-surface-stacked` | `var(--gs-color-surface-raised)`                                                                                                   |
+| `--gs-elevation-surface-float`   | `var(--gs-color-surface-float)`                                                                                                    |
+| `--gs-elevation-surface-drawer`  | `var(--gs-color-surface-float)`                                                                                                    |
+| `--gs-elevation-surface-inset`   | `var(--gs-color-surface-inset)`                                                                                                    |
+| `--gs-elevation-edge`            | `inset 0 1px 0 0 var(--gs-color-edge-highlight)`                                                                                   |
+| `--gs-shadow-s`                  | `var(--gs-elevation-raised)`                                                                                                       |
+| `--gs-shadow-m`                  | `var(--gs-elevation-stacked)`                                                                                                      |
+| `--gs-shadow-l`                  | `var(--gs-elevation-float)`                                                                                                        |
+| `--gs-sheet-stack-offset-base`   | `0.3rem`                                                                                                                           |
+| `--gs-sheet-stack-offset`        | `var(--gs-sheet-stack-offset-base)`                                                                                                |
+| `--gs-grain-texture`             | `none `                                                                                                                            |
+| `--gs-grain-blend`               | `multiply`                                                                                                                         |
+| `--gs-grain-strength`            | `1`                                                                                                                                |
+
+## Registers
+
+Defaults; `data-register="expressive | editorial | quiet"` redeclares them. Source: `src/tokens/register.css`.
+
+| Token                  | Value                                                                                                                                                                                                      |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--gs-desk-bg`         | `var(--gs-color-bg)`                                                                                                                                                                                       |
+| `--gs-sheet-shadow`    | `var(--gs-elevation-raised)`                                                                                                                                                                               |
+| `--gs-sheet-bg`        | `var(--gs-elevation-surface-raised)`                                                                                                                                                                       |
+| `--gs-sheet-border`    | `transparent`                                                                                                                                                                                              |
+| `--gs-sheet-grain`     | `0`                                                                                                                                                                                                        |
+| `--gs-sheet-tilt`      | `0deg`                                                                                                                                                                                                     |
+| `--gs-prose-measure`   | `var(--gs-measure)`                                                                                                                                                                                        |
+| `--gs-highlight-decor` | `transparent`                                                                                                                                                                                              |
+| `--gs-mark-stroke`     | `linear-gradient(to bottom, light-dark(transparent, var(--gs-color-highlight)) 40%, var(--gs-color-highlight) 40%, var(--gs-color-highlight) 92%, light-dark(transparent, var(--gs-color-highlight)) 92%)` |
+| `--gs-mark-flat`       | `linear-gradient(var(--gs-color-highlight), var(--gs-color-highlight))`                                                                                                                                    |
+| `--gs-mark-background` | `var(--gs-mark-flat)`                                                                                                                                                                                      |
+
+## Density
+
+Defaults; `data-density="spacious | comfortable | compact"`. Source: `src/tokens/density.css`.
+
+| Token                         | Value                  |
+| ----------------------------- | ---------------------- |
+| `--gs-density`                | `1`                    |
+| `--gs-control-padding-block`  | `var(--gs-space-2xs)`  |
+| `--gs-control-padding-inline` | `var(--gs-space-xs)`   |
+| `--gs-control-gap`            | `var(--gs-space-3xs)`  |
+| `--gs-control-min-size`       | `var(--gs-target-min)` |
+| `--gs-cell-padding-block`     | `var(--gs-space-2xs)`  |
+| `--gs-cell-padding-inline`    | `var(--gs-space-xs)`   |
+| `--gs-row-padding-block`      | `var(--gs-space-3xs)`  |
+| `--gs-sheet-padding`          | `var(--gs-space-m)`    |
+| `--gs-stack-gap`              | `var(--gs-space-s)`    |
+
 ## 1.x aliases (deprecated)
 
 Removed in 3.0. `facade migrate` rewrites them. Source: `src/tokens/compat-v1.css`.
 
-| Token                      | Value                                                                                                                                                                  |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--gs-amber-100`           | `var(--gs-color-amber-100)`                                                                                                                                            |
-| `--gs-amber-300`           | `var(--gs-color-amber-300)`                                                                                                                                            |
-| `--gs-amber-50`            | `var(--gs-color-amber-50)`                                                                                                                                             |
-| `--gs-amber-600`           | `var(--gs-color-amber-600)`                                                                                                                                            |
-| `--gs-amber-700`           | `var(--gs-color-amber-700)`                                                                                                                                            |
-| `--gs-amber-900`           | `var(--gs-color-amber-900)`                                                                                                                                            |
-| `--gs-black-100`           | `var(--gs-color-black-100)`                                                                                                                                            |
-| `--gs-black-200`           | `var(--gs-color-black-200)`                                                                                                                                            |
-| `--gs-black-300`           | `var(--gs-color-black-300)`                                                                                                                                            |
-| `--gs-black-400`           | `var(--gs-color-black-400)`                                                                                                                                            |
-| `--gs-black-50`            | `var(--gs-color-black-50)`                                                                                                                                             |
-| `--gs-black-500`           | `var(--gs-color-black-500)`                                                                                                                                            |
-| `--gs-black-600`           | `var(--gs-color-black-600)`                                                                                                                                            |
-| `--gs-black-700`           | `var(--gs-color-black-700)`                                                                                                                                            |
-| `--gs-black-800`           | `var(--gs-color-black-800)`                                                                                                                                            |
-| `--gs-black-900`           | `var(--gs-color-black-900)`                                                                                                                                            |
-| `--gs-black-950`           | `var(--gs-color-black-950)`                                                                                                                                            |
-| `--gs-blue-100`            | `var(--gs-color-blue-100)`                                                                                                                                             |
-| `--gs-blue-300`            | `var(--gs-color-blue-300)`                                                                                                                                             |
-| `--gs-blue-50`             | `var(--gs-color-blue-50)`                                                                                                                                              |
-| `--gs-blue-600`            | `var(--gs-color-blue-600)`                                                                                                                                             |
-| `--gs-blue-700`            | `var(--gs-color-blue-700)`                                                                                                                                             |
-| `--gs-blue-900`            | `var(--gs-color-blue-900)`                                                                                                                                             |
-| `--gs-green-100`           | `var(--gs-color-green-100)`                                                                                                                                            |
-| `--gs-green-300`           | `var(--gs-color-green-300)`                                                                                                                                            |
-| `--gs-green-50`            | `var(--gs-color-green-50)`                                                                                                                                             |
-| `--gs-green-600`           | `var(--gs-color-green-600)`                                                                                                                                            |
-| `--gs-green-700`           | `var(--gs-color-green-700)`                                                                                                                                            |
-| `--gs-green-900`           | `var(--gs-color-green-900)`                                                                                                                                            |
-| `--gs-purple-100`          | `var(--gs-color-purple-100)`                                                                                                                                           |
-| `--gs-purple-200`          | `var(--gs-color-purple-200)`                                                                                                                                           |
-| `--gs-purple-300`          | `var(--gs-color-purple-300)`                                                                                                                                           |
-| `--gs-purple-400`          | `var(--gs-color-purple-400)`                                                                                                                                           |
-| `--gs-purple-50`           | `var(--gs-color-purple-50)`                                                                                                                                            |
-| `--gs-purple-500`          | `var(--gs-color-purple-500)`                                                                                                                                           |
-| `--gs-purple-600`          | `var(--gs-color-purple-600)`                                                                                                                                           |
-| `--gs-purple-700`          | `var(--gs-color-purple-700)`                                                                                                                                           |
-| `--gs-purple-800`          | `var(--gs-color-purple-800)`                                                                                                                                           |
-| `--gs-purple-900`          | `var(--gs-color-purple-900)`                                                                                                                                           |
-| `--gs-purple-950`          | `var(--gs-color-purple-950)`                                                                                                                                           |
-| `--gs-red-100`             | `var(--gs-color-red-100)`                                                                                                                                              |
-| `--gs-red-300`             | `var(--gs-color-red-300)`                                                                                                                                              |
-| `--gs-red-50`              | `var(--gs-color-red-50)`                                                                                                                                               |
-| `--gs-red-600`             | `var(--gs-color-red-600)`                                                                                                                                              |
-| `--gs-red-700`             | `var(--gs-color-red-700)`                                                                                                                                              |
-| `--gs-red-900`             | `var(--gs-color-red-900)`                                                                                                                                              |
-| `--gs-white`               | `var(--gs-color-white)`                                                                                                                                                |
-| `--gs-bg`                  | `var(--gs-color-bg)`                                                                                                                                                   |
-| `--gs-bg-alt`              | `var(--gs-color-bg-alt)`                                                                                                                                               |
-| `--gs-surface`             | `var(--gs-color-surface)`                                                                                                                                              |
-| `--gs-surface-hover`       | `var(--gs-color-surface-hover)`                                                                                                                                        |
-| `--gs-overlay`             | `var(--gs-color-backdrop)`                                                                                                                                             |
-| `--gs-border`              | `var(--gs-color-border)`                                                                                                                                               |
-| `--gs-border-strong`       | `var(--gs-color-border-strong)`                                                                                                                                        |
-| `--gs-text`                | `var(--gs-color-text)`                                                                                                                                                 |
-| `--gs-text-muted`          | `var(--gs-color-text-muted)`                                                                                                                                           |
-| `--gs-text-disabled`       | `var(--gs-color-text-disabled)`                                                                                                                                        |
-| `--gs-brand`               | `var(--gs-color-purple-600)`                                                                                                                                           |
-| `--gs-accent`              | `var(--gs-color-accent-fill)`                                                                                                                                          |
-| `--gs-accent-contrast`     | `var(--gs-color-on-accent)`                                                                                                                                            |
-| `--gs-accent-hover`        | `var(--gs-color-accent-fill-hover)`                                                                                                                                    |
-| `--gs-accent-text`         | `var(--gs-color-accent)`                                                                                                                                               |
-| `--gs-accent-text-hover`   | `var(--gs-color-accent-hover)`                                                                                                                                         |
-| `--gs-accent-subtle`       | `var(--gs-color-accent-subtle)`                                                                                                                                        |
-| `--gs-focus-ring`          | `var(--gs-focus-ring-color)`                                                                                                                                           |
-| `--gs-font-display`        | `var(--gs-font-serif)`                                                                                                                                                 |
-| `--gs-tracking-wider`      | `var(--gs-tracking-caps)`                                                                                                                                              |
-| `--gs-border-width`        | `var(--gs-border-width-thin)`                                                                                                                                          |
-| `--gs-focus-width`         | `var(--gs-focus-ring-width)`                                                                                                                                           |
-| `--gs-focus-offset`        | `var(--gs-focus-ring-offset)`                                                                                                                                          |
-| `--gs-shadow-color`        | `var(--gs-color-shadow)`                                                                                                                                               |
-| `--gs-shadow-sm`           | `var(--gs-shadow-s)`                                                                                                                                                   |
-| `--gs-shadow-md`           | `var(--gs-shadow-m)`                                                                                                                                                   |
-| `--gs-shadow-lg`           | `var(--gs-shadow-l)`                                                                                                                                                   |
-| `--gs-ease-in`             | `var(--gs-ease-accelerate)`                                                                                                                                            |
-| `--gs-ease-out`            | `var(--gs-ease-decelerate)`                                                                                                                                            |
-| `--gs-container-sm`        | `var(--gs-container-s)`                                                                                                                                                |
-| `--gs-container-md`        | `var(--gs-container-m)`                                                                                                                                                |
-| `--gs-container-lg`        | `var(--gs-container-l)`                                                                                                                                                |
-| `--gs-radius-sm`           | `var(--gs-radius-s)`                                                                                                                                                   |
-| `--gs-radius-md`           | `var(--gs-radius-m)`                                                                                                                                                   |
-| `--gs-radius-lg`           | `var(--gs-radius-m)`                                                                                                                                                   |
-| `--gs-radius-xl`           | `var(--gs-radius-l)`                                                                                                                                                   |
-| `--gs-success`             | `var(--gs-color-success-fill)`                                                                                                                                         |
-| `--gs-success-contrast`    | `var(--gs-color-on-success)`                                                                                                                                           |
-| `--gs-success-subtle`      | `var(--gs-color-success-subtle)`                                                                                                                                       |
-| `--gs-success-text`        | `var(--gs-color-success)`                                                                                                                                              |
-| `--gs-success-border`      | `var(--gs-color-success-border)`                                                                                                                                       |
-| `--gs-warning`             | `var(--gs-color-warning-fill)`                                                                                                                                         |
-| `--gs-warning-contrast`    | `var(--gs-color-on-warning)`                                                                                                                                           |
-| `--gs-warning-subtle`      | `var(--gs-color-warning-subtle)`                                                                                                                                       |
-| `--gs-warning-text`        | `var(--gs-color-warning)`                                                                                                                                              |
-| `--gs-warning-border`      | `var(--gs-color-warning-border)`                                                                                                                                       |
-| `--gs-info`                | `var(--gs-color-info-fill)`                                                                                                                                            |
-| `--gs-info-contrast`       | `var(--gs-color-on-info)`                                                                                                                                              |
-| `--gs-info-subtle`         | `var(--gs-color-info-subtle)`                                                                                                                                          |
-| `--gs-info-text`           | `var(--gs-color-info)`                                                                                                                                                 |
-| `--gs-info-border`         | `var(--gs-color-info-border)`                                                                                                                                          |
-| `--gs-danger`              | `var(--gs-color-error-fill)`                                                                                                                                           |
-| `--gs-danger-contrast`     | `var(--gs-color-on-error)`                                                                                                                                             |
-| `--gs-danger-subtle`       | `var(--gs-color-error-subtle)`                                                                                                                                         |
-| `--gs-danger-text`         | `var(--gs-color-error)`                                                                                                                                                |
-| `--gs-danger-border`       | `var(--gs-color-error-border)`                                                                                                                                         |
-| `--gs-danger-hover`        | `light-dark(color-mix(in srgb, var(--gs-color-error-fill) 85%, var(--gs-color-black-950)), color-mix(in srgb, var(--gs-color-error-fill) 85%, var(--gs-color-white)))` |
-| `--gs-danger-active`       | `light-dark(color-mix(in srgb, var(--gs-color-error-fill) 70%, var(--gs-color-black-950)), color-mix(in srgb, var(--gs-color-error-fill) 70%, var(--gs-color-white)))` |
-| `--gs-accent-active`       | `color-mix(in srgb, var(--gs-color-accent-fill-hover) 85%, var(--gs-color-black-950))`                                                                                 |
-| `--gs-accent-border`       | `light-dark(var(--gs-color-purple-200), var(--gs-color-purple-700))`                                                                                                   |
-| `--gs-surface-active`      | `light-dark(var(--gs-color-black-200), var(--gs-color-black-700))`                                                                                                     |
-| `--gs-text-inverse`        | `light-dark(var(--gs-color-black-50), var(--gs-color-black-900))`                                                                                                      |
-| `--gs-shadow-color-strong` | `light-dark(rgb(0 0 0 / 16%), rgb(0 0 0 / 80%))`                                                                                                                       |
-| `--gs-z-banner`            | `calc(var(--gs-z-sticky) + 1)`                                                                                                                                         |
-| `--gs-text-xs`             | `var(--gs-step--2)`                                                                                                                                                    |
-| `--gs-text-sm`             | `var(--gs-step--1)`                                                                                                                                                    |
-| `--gs-text-base`           | `var(--gs-step-0)`                                                                                                                                                     |
-| `--gs-text-lg`             | `var(--gs-step-1)`                                                                                                                                                     |
-| `--gs-text-xl`             | `var(--gs-step-1)`                                                                                                                                                     |
-| `--gs-text-2xl`            | `var(--gs-step-2)`                                                                                                                                                     |
-| `--gs-text-3xl`            | `var(--gs-step-3)`                                                                                                                                                     |
-| `--gs-text-4xl`            | `var(--gs-step-3)`                                                                                                                                                     |
-| `--gs-text-5xl`            | `var(--gs-step-4)`                                                                                                                                                     |
-| `--gs-text-6xl`            | `var(--gs-step-5)`                                                                                                                                                     |
-| `--gs-space-1`             | `var(--gs-space-3xs)`                                                                                                                                                  |
-| `--gs-space-2`             | `var(--gs-space-2xs)`                                                                                                                                                  |
-| `--gs-space-3`             | `var(--gs-space-xs)`                                                                                                                                                   |
-| `--gs-space-4`             | `var(--gs-space-s)`                                                                                                                                                    |
-| `--gs-space-5`             | `var(--gs-space-s-m)`                                                                                                                                                  |
-| `--gs-space-6`             | `var(--gs-space-m)`                                                                                                                                                    |
-| `--gs-space-8`             | `var(--gs-space-l)`                                                                                                                                                    |
-| `--gs-space-10`            | `var(--gs-space-l-xl)`                                                                                                                                                 |
-| `--gs-space-12`            | `var(--gs-space-xl)`                                                                                                                                                   |
-| `--gs-space-16`            | `var(--gs-space-2xl)`                                                                                                                                                  |
-| `--gs-space-20`            | `var(--gs-space-2xl-3xl)`                                                                                                                                              |
-| `--gs-space-24`            | `var(--gs-space-3xl)`                                                                                                                                                  |
-| `--gs-space-0`             | `0`                                                                                                                                                                    |
-| `--gs-space-px`            | `1px`                                                                                                                                                                  |
-| `--gs-space-0-5`           | `0.125rem`                                                                                                                                                             |
-| `--gs-space-1-5`           | `0.375rem`                                                                                                                                                             |
-| `--gs-space-unit`          | `0.25rem`                                                                                                                                                              |
+| Token                      | Value                                                                                                                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--gs-amber-100`           | `var(--gs-color-amber-100)`                                                                                                                                                          |
+| `--gs-amber-300`           | `var(--gs-color-amber-300)`                                                                                                                                                          |
+| `--gs-amber-50`            | `var(--gs-color-amber-50)`                                                                                                                                                           |
+| `--gs-amber-600`           | `var(--gs-color-amber-600)`                                                                                                                                                          |
+| `--gs-amber-700`           | `var(--gs-color-amber-700)`                                                                                                                                                          |
+| `--gs-amber-900`           | `var(--gs-color-amber-900)`                                                                                                                                                          |
+| `--gs-black-100`           | `var(--gs-color-black-100)`                                                                                                                                                          |
+| `--gs-black-200`           | `var(--gs-color-black-200)`                                                                                                                                                          |
+| `--gs-black-300`           | `var(--gs-color-black-300)`                                                                                                                                                          |
+| `--gs-black-400`           | `var(--gs-color-black-400)`                                                                                                                                                          |
+| `--gs-black-50`            | `var(--gs-color-black-50)`                                                                                                                                                           |
+| `--gs-black-500`           | `var(--gs-color-black-500)`                                                                                                                                                          |
+| `--gs-black-600`           | `var(--gs-color-black-600)`                                                                                                                                                          |
+| `--gs-black-700`           | `var(--gs-color-black-700)`                                                                                                                                                          |
+| `--gs-black-800`           | `var(--gs-color-black-800)`                                                                                                                                                          |
+| `--gs-black-900`           | `var(--gs-color-black-900)`                                                                                                                                                          |
+| `--gs-black-950`           | `var(--gs-color-black-950)`                                                                                                                                                          |
+| `--gs-blue-100`            | `var(--gs-color-blue-100)`                                                                                                                                                           |
+| `--gs-blue-300`            | `var(--gs-color-blue-300)`                                                                                                                                                           |
+| `--gs-blue-50`             | `var(--gs-color-blue-50)`                                                                                                                                                            |
+| `--gs-blue-600`            | `var(--gs-color-blue-600)`                                                                                                                                                           |
+| `--gs-blue-700`            | `var(--gs-color-blue-700)`                                                                                                                                                           |
+| `--gs-blue-900`            | `var(--gs-color-blue-900)`                                                                                                                                                           |
+| `--gs-green-100`           | `var(--gs-color-green-100)`                                                                                                                                                          |
+| `--gs-green-300`           | `var(--gs-color-green-300)`                                                                                                                                                          |
+| `--gs-green-50`            | `var(--gs-color-green-50)`                                                                                                                                                           |
+| `--gs-green-600`           | `var(--gs-color-green-600)`                                                                                                                                                          |
+| `--gs-green-700`           | `var(--gs-color-green-700)`                                                                                                                                                          |
+| `--gs-green-900`           | `var(--gs-color-green-900)`                                                                                                                                                          |
+| `--gs-purple-100`          | `var(--gs-color-purple-100)`                                                                                                                                                         |
+| `--gs-purple-200`          | `var(--gs-color-purple-200)`                                                                                                                                                         |
+| `--gs-purple-300`          | `var(--gs-color-purple-300)`                                                                                                                                                         |
+| `--gs-purple-400`          | `var(--gs-color-purple-400)`                                                                                                                                                         |
+| `--gs-purple-50`           | `var(--gs-color-purple-50)`                                                                                                                                                          |
+| `--gs-purple-500`          | `var(--gs-color-purple-500)`                                                                                                                                                         |
+| `--gs-purple-600`          | `var(--gs-color-purple-600)`                                                                                                                                                         |
+| `--gs-purple-700`          | `var(--gs-color-purple-700)`                                                                                                                                                         |
+| `--gs-purple-800`          | `var(--gs-color-purple-800)`                                                                                                                                                         |
+| `--gs-purple-900`          | `var(--gs-color-purple-900)`                                                                                                                                                         |
+| `--gs-purple-950`          | `var(--gs-color-purple-950)`                                                                                                                                                         |
+| `--gs-red-100`             | `var(--gs-color-red-100)`                                                                                                                                                            |
+| `--gs-red-300`             | `var(--gs-color-red-300)`                                                                                                                                                            |
+| `--gs-red-50`              | `var(--gs-color-red-50)`                                                                                                                                                             |
+| `--gs-red-600`             | `var(--gs-color-red-600)`                                                                                                                                                            |
+| `--gs-red-700`             | `var(--gs-color-red-700)`                                                                                                                                                            |
+| `--gs-red-900`             | `var(--gs-color-red-900)`                                                                                                                                                            |
+| `--gs-white`               | `var(--gs-color-white)`                                                                                                                                                              |
+| `--gs-bg`                  | `var(--gs-color-bg)`                                                                                                                                                                 |
+| `--gs-bg-alt`              | `var(--gs-color-bg-alt)`                                                                                                                                                             |
+| `--gs-surface`             | `var(--gs-color-surface)`                                                                                                                                                            |
+| `--gs-surface-hover`       | `var(--gs-color-surface-hover)`                                                                                                                                                      |
+| `--gs-overlay`             | `var(--gs-color-backdrop)`                                                                                                                                                           |
+| `--gs-border`              | `var(--gs-color-border)`                                                                                                                                                             |
+| `--gs-border-strong`       | `var(--gs-color-border-strong)`                                                                                                                                                      |
+| `--gs-text`                | `var(--gs-color-text)`                                                                                                                                                               |
+| `--gs-text-muted`          | `var(--gs-color-text-muted)`                                                                                                                                                         |
+| `--gs-text-disabled`       | `var(--gs-color-text-disabled)`                                                                                                                                                      |
+| `--gs-brand`               | `var(--gs-color-purple-600)`                                                                                                                                                         |
+| `--gs-accent`              | `var(--gs-color-accent-fill)`                                                                                                                                                        |
+| `--gs-accent-contrast`     | `var(--gs-color-on-accent)`                                                                                                                                                          |
+| `--gs-accent-hover`        | `var(--gs-color-accent-fill-hover)`                                                                                                                                                  |
+| `--gs-accent-text`         | `var(--gs-color-accent)`                                                                                                                                                             |
+| `--gs-accent-text-hover`   | `var(--gs-color-accent-hover)`                                                                                                                                                       |
+| `--gs-accent-subtle`       | `var(--gs-color-accent-subtle)`                                                                                                                                                      |
+| `--gs-focus-ring`          | `var(--gs-focus-ring-color)`                                                                                                                                                         |
+| `--gs-font-display`        | `var(--gs-font-serif)`                                                                                                                                                               |
+| `--gs-tracking-wider`      | `var(--gs-tracking-caps)`                                                                                                                                                            |
+| `--gs-border-width`        | `var(--gs-border-width-thin)`                                                                                                                                                        |
+| `--gs-focus-width`         | `var(--gs-focus-ring-width)`                                                                                                                                                         |
+| `--gs-focus-offset`        | `var(--gs-focus-ring-offset)`                                                                                                                                                        |
+| `--gs-shadow-color`        | `var(--gs-color-shadow)`                                                                                                                                                             |
+| `--gs-shadow-sm`           | `var(--gs-shadow-s)`                                                                                                                                                                 |
+| `--gs-shadow-md`           | `var(--gs-shadow-m)`                                                                                                                                                                 |
+| `--gs-shadow-lg`           | `var(--gs-shadow-l)`                                                                                                                                                                 |
+| `--gs-ease-in`             | `var(--gs-ease-accelerate)`                                                                                                                                                          |
+| `--gs-ease-out`            | `var(--gs-ease-decelerate)`                                                                                                                                                          |
+| `--gs-container-sm`        | `var(--gs-container-s)`                                                                                                                                                              |
+| `--gs-container-md`        | `var(--gs-container-m)`                                                                                                                                                              |
+| `--gs-container-lg`        | `var(--gs-container-l)`                                                                                                                                                              |
+| `--gs-radius-sm`           | `var(--gs-radius-s)`                                                                                                                                                                 |
+| `--gs-radius-md`           | `var(--gs-radius-m)`                                                                                                                                                                 |
+| `--gs-radius-lg`           | `var(--gs-radius-m)`                                                                                                                                                                 |
+| `--gs-radius-xl`           | `var(--gs-radius-l)`                                                                                                                                                                 |
+| `--gs-success`             | `var(--gs-color-success-fill)`                                                                                                                                                       |
+| `--gs-success-contrast`    | `var(--gs-color-on-success)`                                                                                                                                                         |
+| `--gs-success-subtle`      | `var(--gs-color-success-subtle)`                                                                                                                                                     |
+| `--gs-success-text`        | `var(--gs-color-success)`                                                                                                                                                            |
+| `--gs-success-border`      | `var(--gs-color-success-border)`                                                                                                                                                     |
+| `--gs-warning`             | `var(--gs-color-warning-fill)`                                                                                                                                                       |
+| `--gs-warning-contrast`    | `var(--gs-color-on-warning)`                                                                                                                                                         |
+| `--gs-warning-subtle`      | `var(--gs-color-warning-subtle)`                                                                                                                                                     |
+| `--gs-warning-text`        | `var(--gs-color-warning)`                                                                                                                                                            |
+| `--gs-warning-border`      | `var(--gs-color-warning-border)`                                                                                                                                                     |
+| `--gs-info`                | `var(--gs-color-info-fill)`                                                                                                                                                          |
+| `--gs-info-contrast`       | `var(--gs-color-on-info)`                                                                                                                                                            |
+| `--gs-info-subtle`         | `var(--gs-color-info-subtle)`                                                                                                                                                        |
+| `--gs-info-text`           | `var(--gs-color-info)`                                                                                                                                                               |
+| `--gs-info-border`         | `var(--gs-color-info-border)`                                                                                                                                                        |
+| `--gs-danger`              | `var(--gs-color-error-fill)`                                                                                                                                                         |
+| `--gs-danger-contrast`     | `var(--gs-color-on-error)`                                                                                                                                                           |
+| `--gs-danger-subtle`       | `var(--gs-color-error-subtle)`                                                                                                                                                       |
+| `--gs-danger-text`         | `var(--gs-color-error)`                                                                                                                                                              |
+| `--gs-danger-border`       | `var(--gs-color-error-border)`                                                                                                                                                       |
+| `--gs-danger-hover`        | `light-dark(color-mix(in srgb, var(--gs-color-error-fill) 85%, var(--gs-color-black-950)), color-mix(in srgb, var(--gs-color-error-fill) 85%, var(--gs-color-white)))`               |
+| `--gs-danger-active`       | `light-dark(color-mix(in srgb, var(--gs-color-error-fill) 70%, var(--gs-color-black-950)), color-mix(in srgb, var(--gs-color-error-fill) 70%, var(--gs-color-white)))`               |
+| `--gs-accent-active`       | `light-dark(color-mix(in srgb, var(--gs-color-accent-fill-hover) 85%, var(--gs-color-black-950)), color-mix(in srgb, var(--gs-color-accent-fill-hover) 85%, var(--gs-color-white)))` |
+| `--gs-accent-border`       | `light-dark(var(--gs-color-accent-200), var(--gs-color-accent-700))`                                                                                                                 |
+| `--gs-surface-active`      | `light-dark(var(--gs-color-paper-300), var(--gs-color-paper-700))`                                                                                                                   |
+| `--gs-text-inverse`        | `light-dark(var(--gs-color-paper-50), var(--gs-color-paper-950))`                                                                                                                    |
+| `--gs-shadow-color-strong` | `light-dark(rgb(60 50 30 / 20%), rgb(0 0 0 / 60%))`                                                                                                                                  |
+| `--gs-z-banner`            | `calc(var(--gs-z-sticky) + 1)`                                                                                                                                                       |
+| `--gs-text-xs`             | `var(--gs-step--2)`                                                                                                                                                                  |
+| `--gs-text-sm`             | `var(--gs-step--1)`                                                                                                                                                                  |
+| `--gs-text-base`           | `var(--gs-step-0)`                                                                                                                                                                   |
+| `--gs-text-lg`             | `var(--gs-step-1)`                                                                                                                                                                   |
+| `--gs-text-xl`             | `var(--gs-step-1)`                                                                                                                                                                   |
+| `--gs-text-2xl`            | `var(--gs-step-2)`                                                                                                                                                                   |
+| `--gs-text-3xl`            | `var(--gs-step-3)`                                                                                                                                                                   |
+| `--gs-text-4xl`            | `var(--gs-step-3)`                                                                                                                                                                   |
+| `--gs-text-5xl`            | `var(--gs-step-4)`                                                                                                                                                                   |
+| `--gs-text-6xl`            | `var(--gs-step-5)`                                                                                                                                                                   |
+| `--gs-space-1`             | `var(--gs-space-3xs)`                                                                                                                                                                |
+| `--gs-space-2`             | `var(--gs-space-2xs)`                                                                                                                                                                |
+| `--gs-space-3`             | `var(--gs-space-xs)`                                                                                                                                                                 |
+| `--gs-space-4`             | `var(--gs-space-s)`                                                                                                                                                                  |
+| `--gs-space-5`             | `var(--gs-space-s-m)`                                                                                                                                                                |
+| `--gs-space-6`             | `var(--gs-space-m)`                                                                                                                                                                  |
+| `--gs-space-8`             | `var(--gs-space-l)`                                                                                                                                                                  |
+| `--gs-space-10`            | `var(--gs-space-l-xl)`                                                                                                                                                               |
+| `--gs-space-12`            | `var(--gs-space-xl)`                                                                                                                                                                 |
+| `--gs-space-16`            | `var(--gs-space-2xl)`                                                                                                                                                                |
+| `--gs-space-20`            | `var(--gs-space-2xl-3xl)`                                                                                                                                                            |
+| `--gs-space-24`            | `var(--gs-space-3xl)`                                                                                                                                                                |
+| `--gs-space-0`             | `0`                                                                                                                                                                                  |
+| `--gs-space-px`            | `1px`                                                                                                                                                                                |
+| `--gs-space-0-5`           | `0.125rem`                                                                                                                                                                           |
+| `--gs-space-1-5`           | `0.375rem`                                                                                                                                                                           |
+| `--gs-space-unit`          | `0.25rem`                                                                                                                                                                            |

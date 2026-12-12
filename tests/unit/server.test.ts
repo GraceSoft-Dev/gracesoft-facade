@@ -39,6 +39,20 @@ describe('@gracesoft-dev/facade/server', () => {
     expect(htmlAttributes({ env: {} })).toBe('');
   });
 
+  it('puts the register, density and old theme keys on <html>', () => {
+    expect(
+      htmlAttributes({
+        env: {},
+        register: 'quiet',
+        density: 'compact',
+        legacyThemeKeys: ['a', 'b'],
+      }),
+    ).toBe(' data-register="quiet" data-density="compact" data-gs-theme-keys="a b"');
+    expect(() => htmlAttributes({ env: {}, register: 'loud' as never })).toThrow(
+      /Unknown register/,
+    );
+  });
+
   it('renders head tags with the theme script first, nonce applied and og:image = og.png', () => {
     const html = headTags({ nonce: 'abc', url: 'https://app.gracesoft.dev/page', title: 'T' });
     const first = html.split('\n')[0];
@@ -60,7 +74,7 @@ describe('@gracesoft-dev/facade/server', () => {
       '<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" data-gs-scheme="dark">',
     );
     expect(headTags()).toContain('content="#372aac" data-gs-scheme="light"');
-    expect(headTags()).toContain('content="#000000" data-gs-scheme="dark"');
+    expect(headTags()).toContain('content="#221d18" data-gs-scheme="dark"');
   });
 
   it('preloads the body face only when fontsUrl is set', () => {

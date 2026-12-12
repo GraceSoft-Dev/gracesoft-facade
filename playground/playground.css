@@ -257,3 +257,9 @@ fieldset.pg-row {
   padding-block-start: var(--gs-space-s);
   border-block-start: var(--gs-stroke);
 }
+
+/* A stretch of desk for paper to lie on. */
+.pg-desk {
+  padding: var(--gs-space-l);
+  border-radius: var(--gs-radius-m);
+}

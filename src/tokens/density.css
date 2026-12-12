@@ -1,0 +1,56 @@
+/*
+ * GraceSoft Facade
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/tokens/density.css
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/*
+ * Density (D7): how much room controls, tables, lists and sheets get. Custom properties only.
+ *
+ *   <html data-density="spacious|comfortable|compact">     or on any container
+ *
+ * comfortable is the default. Controls never shrink below the 24px target (WCAG 2.5.8):
+ * --gs-control-min-size stays at --gs-target-min in every density. Primary actions on touch screens
+ * keep 44px in components that ask for --gs-target-comfortable.
+ */
+
+:root,
+[data-density='comfortable'] {
+  --gs-density: 1;
+  --gs-control-padding-block: var(--gs-space-2xs);
+  --gs-control-padding-inline: var(--gs-space-xs);
+  --gs-control-gap: var(--gs-space-3xs);
+  --gs-control-min-size: var(--gs-target-min);
+  --gs-cell-padding-block: var(--gs-space-2xs);
+  --gs-cell-padding-inline: var(--gs-space-xs);
+  --gs-row-padding-block: var(--gs-space-3xs);
+  --gs-sheet-padding: var(--gs-space-m);
+  --gs-stack-gap: var(--gs-space-s);
+}
+
+[data-density='compact'] {
+  --gs-density: 0.75;
+  --gs-control-padding-block: var(--gs-space-3xs);
+  --gs-control-padding-inline: var(--gs-space-2xs);
+  --gs-control-gap: var(--gs-space-3xs);
+  --gs-control-min-size: var(--gs-target-min);
+  --gs-cell-padding-block: var(--gs-space-3xs);
+  --gs-cell-padding-inline: var(--gs-space-2xs);
+  --gs-row-padding-block: 0;
+  --gs-sheet-padding: var(--gs-space-s);
+  --gs-stack-gap: var(--gs-space-xs);
+}
+
+[data-density='spacious'] {
+  --gs-density: 1.25;
+  --gs-control-padding-block: var(--gs-space-xs);
+  --gs-control-padding-inline: var(--gs-space-s);
+  --gs-control-gap: var(--gs-space-2xs);
+  --gs-control-min-size: var(--gs-target-min);
+  --gs-cell-padding-block: var(--gs-space-xs);
+  --gs-cell-padding-inline: var(--gs-space-s);
+  --gs-row-padding-block: var(--gs-space-2xs);
+  --gs-sheet-padding: var(--gs-space-l);
+  --gs-stack-gap: var(--gs-space-m);
+}

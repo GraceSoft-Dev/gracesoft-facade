@@ -20,54 +20,77 @@
     --step-5: clamp(2.4883rem, 1.8465rem + 3.2093vw, 4.7348rem); /* 39.8131px → 75.7571px */
 
     /* Text roles */
+    /* display: 40 / 56 / 72 / 88px @ 320 / 640 / 1024 / 1440 */
+    --text-display-size-base: clamp(2.5rem, min(1.5rem + 5vw, 1.8333rem + 4.1667vw, 2.0385rem + 3.8462vw), 5.5rem);
+    --text-display-size: var(--text-display-size-base);
+    --text-display-family: var(--font-heading);
+    --text-display-weight: var(--font-weight-bold);
+    --text-display-leading: var(--leading-none);
+    --text-display-tracking: var(--tracking-tight);
+
     /* h1: 34 / 44 / 56 / 64px @ 320 / 640 / 1024 / 1440 */
-    --text-h1-size: clamp(2.125rem, min(1.5rem + 3.125vw, 2.2692rem + 1.9231vw), 4rem);
-    --text-h1-family: var(--font-serif);
+    --text-h1-size-base: clamp(2.125rem, min(1.5rem + 3.125vw, 2.2692rem + 1.9231vw), 4rem);
+    --text-h1-size: var(--text-h1-size-base);
+    --text-h1-family: var(--font-heading);
     --text-h1-weight: var(--font-weight-bold);
     --text-h1-leading: var(--leading-tight);
     --text-h1-tracking: var(--tracking-tight);
 
     /* h2: 28 / 36 / 44 / 48px @ 320 / 640 / 1024 / 1440 */
-    --text-h2-size: clamp(1.75rem, min(1.25rem + 2.5vw, 1.4167rem + 2.0833vw, 2.1346rem + 0.9615vw), 3rem);
-    --text-h2-family: var(--font-serif);
+    --text-h2-size-base: clamp(1.75rem, min(1.25rem + 2.5vw, 1.4167rem + 2.0833vw, 2.1346rem + 0.9615vw), 3rem);
+    --text-h2-size: var(--text-h2-size-base);
+    --text-h2-family: var(--font-heading);
     --text-h2-weight: var(--font-weight-bold);
     --text-h2-leading: var(--leading-tight);
     --text-h2-tracking: var(--tracking-tight);
 
     /* h3: 24 / 30 / 36 / 40px @ 320 / 640 / 1024 / 1440 */
-    --text-h3-size: clamp(1.5rem, min(1.125rem + 1.875vw, 1.25rem + 1.5625vw, 1.6346rem + 0.9615vw), 2.5rem);
-    --text-h3-family: var(--font-serif);
+    --text-h3-size-base: clamp(1.5rem, min(1.125rem + 1.875vw, 1.25rem + 1.5625vw, 1.6346rem + 0.9615vw), 2.5rem);
+    --text-h3-size: var(--text-h3-size-base);
+    --text-h3-family: var(--font-heading);
     --text-h3-weight: var(--font-weight-bold);
     --text-h3-leading: var(--leading-snug);
     --text-h3-tracking: var(--tracking-normal);
 
     /* h4: 20 / 24 / 28 / 30px @ 320 / 640 / 1024 / 1440 */
-    --text-h4-size: clamp(1.25rem, min(1rem + 1.25vw, 1.0833rem + 1.0417vw, 1.4423rem + 0.4808vw), 1.875rem);
+    --text-h4-size-base: clamp(1.25rem, min(1rem + 1.25vw, 1.0833rem + 1.0417vw, 1.4423rem + 0.4808vw), 1.875rem);
+    --text-h4-size: var(--text-h4-size-base);
     --text-h4-family: var(--font-sans);
     --text-h4-weight: var(--font-weight-semibold);
     --text-h4-leading: var(--leading-snug);
     --text-h4-tracking: var(--tracking-normal);
 
     /* h5: 18 / 20 / 22 / 24px @ 320 / 640 / 1024 / 1440 */
-    --text-h5-size: clamp(1.125rem, min(1rem + 0.625vw, 1.0417rem + 0.5208vw, 1.0673rem + 0.4808vw), 1.5rem);
+    --text-h5-size-base: clamp(1.125rem, min(1rem + 0.625vw, 1.0417rem + 0.5208vw, 1.0673rem + 0.4808vw), 1.5rem);
+    --text-h5-size: var(--text-h5-size-base);
     --text-h5-family: var(--font-sans);
     --text-h5-weight: var(--font-weight-semibold);
     --text-h5-leading: var(--leading-snug);
     --text-h5-tracking: var(--tracking-normal);
 
     /* h6: 16 / 16 / 18 / 18px @ 320 / 640 / 1024 / 1440 */
-    --text-h6-size: clamp(1rem, 0.7917rem + 0.5208vw, 1.125rem);
+    --text-h6-size-base: clamp(1rem, 0.7917rem + 0.5208vw, 1.125rem);
+    --text-h6-size: var(--text-h6-size-base);
     --text-h6-family: var(--font-sans);
     --text-h6-weight: var(--font-weight-semibold);
     --text-h6-leading: var(--leading-normal);
     --text-h6-tracking: var(--tracking-normal);
 
     /* body: 16 / 16 / 18 / 18px @ 320 / 640 / 1024 / 1440 */
-    --text-body-size: clamp(1rem, 0.7917rem + 0.5208vw, 1.125rem);
+    --text-body-size-base: clamp(1rem, 0.7917rem + 0.5208vw, 1.125rem);
+    --text-body-size: var(--text-body-size-base);
     --text-body-family: var(--font-sans);
     --text-body-weight: var(--font-weight-regular);
     --text-body-leading: var(--leading-relaxed);
     --text-body-tracking: var(--tracking-normal);
+
+    /* button: 15 / 15 / 16 / 16px @ 320 / 640 / 1024 / 1440 */
+    --text-button-size-base: clamp(0.9375rem, 0.8333rem + 0.2604vw, 1rem);
+    --text-button-size: var(--text-button-size-base);
+    --text-button-family: var(--font-sans);
+    --text-button-weight: var(--font-weight-medium);
+    --text-button-leading: var(--leading-snug);
+    --text-button-tracking: var(--tracking-normal);
 
     /* code: 0.9em of its parent at every size */
     --text-code-size: 0.9em;

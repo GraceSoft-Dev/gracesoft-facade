@@ -1,8 +1,8 @@
 /*
  * GraceSoft Facade: Site footer: <footer data-site-footer> with brand, link groups, newsletter, bottom bar.
  * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/facade.css
- * (01f09ce), custom properties prefixed with --gs-. Do not edit: change static
- * and re-run (V2-D1). Facade-only rules go in another file.
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
  */
 
 /* ───────────────────────────── Site footer ─────────────────────────────
@@ -20,9 +20,11 @@
 }
 
 :where(footer[data-site-footer] h2) {
-  font-size: var(--gs-text-h4-size);
-  font-weight: var(--gs-text-h4-weight);
-  line-height: var(--gs-text-h4-leading);
+  /* Column labels, not page headings: sans at body size, so "Components" fits a 10rem column. */
+  font-family: var(--gs-text-h4-family);
+  font-size: var(--gs-step-0);
+  font-weight: var(--gs-font-weight-semibold);
+  line-height: var(--gs-leading-snug);
   letter-spacing: var(--gs-text-h4-tracking);
 }
 
@@ -133,6 +135,7 @@
 
 :where(footer[data-site-footer] [data-footer-newsletter]) {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* shrink with the column, never overflow it */
   gap: var(--gs-space-2xs);
   align-content: start;
 }
@@ -143,6 +146,7 @@
 
 :where(footer[data-site-footer] form[data-newsletter]) {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* shrink with the column, never overflow it */
   gap: var(--gs-space-3xs);
 }
 

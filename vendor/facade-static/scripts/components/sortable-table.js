@@ -37,14 +37,18 @@ export class SortableTable {
             const icon = document.createElement("span");
             icon.setAttribute("aria-hidden", "true");
             icon.dataset.sortIcon = "";
+            icon.textContent = " ↕";
             button.append(icon);
             th.append(button);
             button.addEventListener("click", () => {
                 const next = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
                 this.sort(column, next);
             });
-            if (th.hasAttribute("aria-sort")) this.sort(column, th.getAttribute("aria-sort"), { silent: true });
         });
+
+        // Apply an authored aria-sort once every header has its button and icon.
+        const initial = this.headers.findIndex((th) => th.hasAttribute("aria-sort") && th.dataset.sort !== "false");
+        if (initial >= 0) this.sort(initial, this.headers[initial].getAttribute("aria-sort"), { silent: true });
     }
 
     value(cell, type) {

@@ -15,7 +15,7 @@
       "oklch"
     ],
     "selector-class-pattern": [
-      "^(gs-[a-z0-9]+(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?|dark|visually-hidden|flow)$",
+      "^(gs-[a-z0-9]+(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?|dark|visually-hidden|flow|sheet|prose|auto-grid)$",
       {
         "message": "Facade classes must use the gs- prefix (gs-block__element--modifier)"
       }
@@ -44,7 +44,7 @@
     "declaration-property-value-disallowed-list": [
       {
         "/.*/": [
-          "/var\\(--gs-color-(white|purple|black|red|amber|green|blue|accent-\\d+)\\b/",
+          "/var\\(--gs-color-(white|paper|stabilo|purple|black|red|amber|green|blue|accent-\\d+)\\b/",
           "/var\\(--gs-(white|purple|black|red|amber|green|blue)-\\d+\\b/"
         ]
       },
@@ -68,10 +68,12 @@
       }
     },
     {
-      "files": ["src/tokens/color.css", "src/tokens/compat-v1.css"],
+      "files": ["src/tokens/color.css", "src/tokens/compat-v1.css", "src/tokens/elevation.css"],
       "rules": {
         "color-no-hex": null,
-        "function-disallowed-list": null
+        "function-disallowed-list": null,
+        "color-hex-length": null,
+        "alpha-value-notation": null
       }
     },
     {
@@ -104,6 +106,31 @@
       "rules": {
         "nesting-selector-no-missing-scoping-root": null,
         "comment-empty-line-before": null
+      }
+    },
+    {
+      "files": [
+        "src/components/static/**/*.css",
+        "src/base/reset.css",
+        "src/base/elements.css",
+        "src/base/native.css",
+        "src/base/print.css",
+        "src/components/menu.css",
+        "src/components/site-*.css",
+        "src/components/theme-switcher.css"
+      ],
+      "rules": {
+        "no-duplicate-selectors": null,
+        "comment-empty-line-before": null,
+        "declaration-empty-line-before": null,
+        "rule-empty-line-before": null,
+        "value-keyword-case": null,
+        "property-no-vendor-prefix": null,
+        "property-no-deprecated": null,
+        "selector-id-pattern": null,
+        "selector-class-pattern": null,
+        "selector-not-notation": null,
+        "selector-no-vendor-prefix": null
       }
     }
   ]

@@ -8,36 +8,45 @@ import { contrast, readTokens, TokenResolver, type Theme } from '../helpers/toke
 const tokens = readTokens();
 const themes: Theme[] = ['light', 'dark'];
 const STATUS = ['error', 'warning', 'success', 'info'];
-const CARD_COLOURS = ['yellow', 'pink', 'blue', 'green'];
-const SURFACES = ['bg', 'bg-alt', 'surface', 'surface-hover'].map((s) => `--gs-color-${s}`);
+/** Surfaces a control or its edge can rest on, then those plus the hover state. */
+const RESTING = [
+  ...['desk', 'bg', 'bg-alt', 'bg-quiet'],
+  ...['surface', 'surface-raised', 'surface-float', 'surface-quiet'],
+];
+const SURFACES = [...RESTING, 'surface-hover'];
+const CARDS = ['yellow', 'pink', 'blue', 'green'].map((x) => `card-${x}`);
+const CODE = ['keyword', 'string', 'number', 'function', 'tag', 'comment', 'punctuation'];
 const c = (role: string) => `--gs-color-${role}`;
 
 type Pair = [fg: string, bg: string, min: number];
 
-/** Every role pairing the components rely on (mirrors static's color.css notes). */
+/** Static's audit list (tools/contrast.mjs), plus the focus ring on kanban cards. */
 function pairs(): Pair[] {
   const list: Pair[] = [];
-  for (const bg of SURFACES) {
-    for (const fg of ['text', 'text-muted', 'accent', 'accent-hover', ...STATUS])
-      list.push([c(fg), bg, 4.5]);
-    for (const fg of ['text-disabled', 'border-strong', 'focus-ring']) list.push([c(fg), bg, 3]);
-  }
+  const on = (fg: string, bgs: string[], min: number) => {
+    for (const bg of bgs) list.push([c(fg), c(bg), min]);
+  };
+  const subtle = STATUS.map((s) => `${s}-subtle`);
+  on('text', [...SURFACES, 'surface-inset', 'accent-subtle', ...subtle, ...CARDS], 4.5);
+  on('text-muted', [...SURFACES, 'surface-inset', ...CARDS], 4.5);
+  on('placeholder', ['surface-inset', 'surface'], 4.5);
+  on('text-disabled', [...SURFACES, 'surface-inset'], 3);
+  for (const fg of ['accent', 'accent-hover']) on(fg, [...SURFACES, 'accent-subtle'], 4.5);
+  on('link', SURFACES, 4.5);
+  on('on-accent', ['accent-fill', 'accent-fill-hover'], 4.5);
+  on('accent-fill', [...RESTING, 'surface-inset'], 3);
+  on('focus-ring', [...SURFACES, 'surface-inset', ...CARDS], 3);
+  on('border-strong', RESTING, 3);
+  on('border-field', [...RESTING, 'surface-inset'], 3);
+  on('on-highlight', ['highlight'], 4.5);
+  on('selection-text', ['selection-bg'], 4.5);
+  for (const t of CODE) on(`code-${t}`, ['surface-inset', 'surface', 'surface-hover', 'bg'], 4.5);
   for (const s of STATUS) {
-    list.push([c(s), c(`${s}-subtle`), 4.5]);
-    list.push([c('text'), c(`${s}-subtle`), 4.5]);
-    list.push([c(`on-${s}`), c(`${s}-fill`), 4.5]);
-    list.push([c(`${s}-fill`), c('bg'), 3]);
-    for (const bg of ['bg', 'bg-alt', 'surface']) list.push([c(`${s}-border`), c(bg), 3]);
+    on(s, [...SURFACES, `${s}-subtle`], 4.5);
+    on(`${s}-border`, ['bg', 'bg-alt', 'surface', 'surface-raised'], 3);
+    on(`${s}-fill`, ['bg', 'bg-alt', 'surface', 'surface-inset'], 3);
+    on(`on-${s}`, [`${s}-fill`], 4.5);
   }
-  for (const colour of CARD_COLOURS) {
-    list.push([c('text'), c(`card-${colour}`), 4.5]);
-    list.push([c('focus-ring'), c(`card-${colour}`), 3]);
-  }
-  list.push([c('on-accent'), c('accent-fill'), 4.5]);
-  list.push([c('on-accent'), c('accent-fill-hover'), 4.5]);
-  list.push([c('text'), c('accent-subtle'), 4.5]);
-  list.push([c('accent'), c('accent-subtle'), 4.5]);
-  list.push([c('selection-text'), c('selection-bg'), 4.5]);
   return list;
 }
 
@@ -47,7 +56,7 @@ const isAccentPair = ([fg, bg]: Pair) =>
 describe('2.x colour roles', () => {
   it('gives every surface, text, border, accent and status role a light and a dark value', () => {
     const themed = [
-      ...SURFACES,
+      ...SURFACES.map(c),
       ...['border', 'border-strong', 'border-field', 'text', 'text-muted', 'text-disabled'].map(c),
       ...['accent', 'accent-hover', 'accent-subtle', 'focus-ring', 'selection-bg'].map(c),
       ...['backdrop', 'shadow'].map(c),
@@ -67,7 +76,8 @@ describe('2.x colour roles', () => {
 
   it('keeps raw colour values in the primitives (and overlays) only', () => {
     for (const [name, value] of tokens) {
-      if (/^--gs-color-(white|purple|black|green|amber|red|blue)(-\d+)?$/.test(name)) continue;
+      if (/^--gs-color-(white|paper|stabilo|purple|black|green|amber|red|blue)(-\d+)?$/.test(name))
+        continue;
       expect(value, name).not.toMatch(/#[0-9a-f]{3,8}\b/i);
     }
   });
@@ -124,6 +134,11 @@ describe('per-product accent scale (V2-D9)', () => {
       });
     }
   }
+
+  it('keeps dark primary buttons visible on the page (D6, WCAG 1.4.11)', () => {
+    const r = new TokenResolver(tokens, 'dark');
+    expect(contrast(r.color(c('accent-fill')), r.color(c('bg')))).toBeGreaterThanOrEqual(3);
+  });
 
   it('rejects a 600 shade that only meets 4.5:1 on white', () => {
     const r = new TokenResolver(tokens, 'light', override({ ...scales.teal, 600: '#0f766e' }));

@@ -10,6 +10,14 @@ stageSelect?.addEventListener('change', () => {
   renderStage();
 });
 
+// ── Register, density, direction ─────────────────────────────────────
+for (const select of document.querySelectorAll('[data-pg-attr]')) {
+  select.addEventListener('change', () => {
+    if (select.value) root.setAttribute(select.dataset.pgAttr, select.value);
+    else root.removeAttribute(select.dataset.pgAttr);
+  });
+}
+
 // ── Accent (CSSOM setProperty is allowed under a strict style-src CSP) ─
 const picker = document.querySelector('[data-pg-accent]');
 const report = document.querySelector('[data-pg-accent-report]');
@@ -25,10 +33,10 @@ function luminance(hex) {
 function applyAccent(hex) {
   if (hex) root.style.setProperty('--gs-accent', hex);
   else root.style.removeProperty('--gs-accent');
-  // Rule from tokens.css: ≥ 4.5:1 against Black 100 (#e5e5e5).
-  const ratio = (luminance('#e5e5e5') + 0.05) / (luminance(hex || '#372aac') + 0.05);
+  // Button text on an accent fill is --gs-accent-contrast (#fdfbf6 in light): ≥ 4.5:1.
+  const ratio = (luminance('#fdfbf6') + 0.05) / (luminance(hex || '#372aac') + 0.05);
   if (report) {
-    report.textContent = `${ratio.toFixed(2)}:1 vs Black 100 ${ratio >= 4.5 ? '✓ OK' : '✗ too light'}`;
+    report.textContent = `${ratio.toFixed(2)}:1 vs button text ${ratio >= 4.5 ? '✓ OK' : '✗ too light'}`;
   }
 }
 

@@ -1,0 +1,181 @@
+/*
+ * GraceSoft Facade
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/components/sheet.css
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/*
+ * Sheet — the paper surface every card, panel and dialog is built on.
+ *
+ *   <div class="sheet">…</div>                                 raised (default)
+ *   <div class="sheet" data-elevation="flat|raised|stacked|float|inset">
+ *   <div class="sheet" data-padding="none|s|m|l">
+ *   <a class="sheet" data-interactive href="…">                lifts on hover, settles on press
+ *   <div class="sheet" data-grain>                             paper grain on this sheet
+ *   <div class="sheet" data-tilt="left|right">                 tilted by --gs-sheet-tilt (expressive only)
+ *
+ * Tokens it reads (registers set most of them: tokens/register.css, tokens/density.css):
+ * --gs-sheet-shadow, --gs-sheet-bg, --gs-sheet-border (default and raised sheets only), --gs-sheet-padding,
+ * --gs-sheet-radius, --gs-sheet-grain, --gs-sheet-tilt. Never overflow: hidden (ground rule 4): focus
+ * rings and popovers inside a sheet must not be clipped. Stacked edges are drawn with
+ * box-shadow, so they can't cover content or capture clicks, and decorative layers are
+ * invisible to assistive technology.
+ */
+
+:where(.sheet) {
+  --_elevation: var(--gs-sheet-shadow, var(--gs-elevation-raised));
+  --_surface: var(--gs-sheet-bg, var(--gs-elevation-surface-raised));
+  --_stack: 0 0 transparent;
+  position: relative;
+  display: block;
+  color: var(--gs-color-text);
+  background-color: var(--_surface);
+  border: var(--gs-border-width-thin) solid var(--gs-sheet-border, transparent);
+  border-radius: var(--gs-sheet-radius, var(--gs-radius-m));
+  padding: var(--gs-sheet-padding, var(--gs-space-m));
+  box-shadow: var(--_stack), var(--_elevation), var(--gs-elevation-edge);
+}
+
+/* Tilt is opt-in and only non-zero where a register allows it (expressive). */
+:where(.sheet[data-tilt]) {
+  rotate: var(--gs-sheet-tilt);
+}
+
+:where(.sheet[data-tilt='right']) {
+  rotate: calc(var(--gs-sheet-tilt) * -1);
+}
+
+/* ── Elevation ── */
+
+:where(.sheet[data-elevation='flat']) {
+  --_elevation: var(--gs-elevation-flat);
+  --_surface: var(--gs-elevation-surface-flat);
+  --gs-sheet-border: var(--gs-color-border);
+}
+
+:where(.sheet[data-elevation='raised']) {
+  --_elevation: var(--gs-sheet-shadow, var(--gs-elevation-raised));
+  --_surface: var(--gs-sheet-bg, var(--gs-elevation-surface-raised));
+}
+
+/* Two sheets peek out behind, offset toward the inline end (mirrors in RTL). The behind
+   sheets are one step below this one: surface colour, then a border-coloured edge. */
+:where(.sheet[data-elevation='stacked']) {
+  --_elevation: var(--gs-elevation-stacked);
+  --_surface: var(--gs-elevation-surface-stacked);
+  --_dir: 1;
+  --_o: var(--gs-sheet-stack-offset);
+  --_stack:
+    calc(var(--_o) * var(--_dir)) var(--_o) 0 calc(var(--gs-border-width-thin) * -1)
+      var(--gs-color-surface),
+    calc(var(--_o) * var(--_dir)) var(--_o) 0 0 var(--gs-color-border),
+    calc(var(--_o) * 2 * var(--_dir)) calc(var(--_o) * 2) 0 calc(var(--gs-border-width-thin) * -1)
+      var(--gs-color-surface),
+    calc(var(--_o) * 2 * var(--_dir)) calc(var(--_o) * 2) 0 0 var(--gs-color-border);
+  margin-block-end: calc(var(--gs-sheet-stack-offset) * 2);
+  margin-inline-end: calc(var(--gs-sheet-stack-offset) * 2);
+}
+
+:where([dir='rtl'] .sheet[data-elevation='stacked'], .sheet[data-elevation='stacked'][dir='rtl']) {
+  --_dir: -1;
+}
+
+:where(.sheet[data-elevation='float']) {
+  --_elevation: var(--gs-elevation-float);
+  --_surface: var(--gs-elevation-surface-float);
+}
+
+:where(.sheet[data-elevation='inset']) {
+  --_elevation: var(--gs-elevation-inset-2);
+  --_surface: var(--gs-elevation-surface-inset);
+  --gs-sheet-border: var(--gs-color-border);
+}
+
+/* ── Padding ── */
+
+:where(.sheet[data-padding='none']) {
+  --gs-sheet-padding: 0;
+}
+:where(.sheet[data-padding='s']) {
+  --gs-sheet-padding: var(--gs-space-s);
+}
+:where(.sheet[data-padding='m']) {
+  --gs-sheet-padding: var(--gs-space-m);
+}
+:where(.sheet[data-padding='l']) {
+  --gs-sheet-padding: var(--gs-space-l-xl);
+}
+
+/* ── Grain ── (off unless --gs-sheet-grain is set; a register, a page or data-grain turns it on) */
+
+:where(.sheet[data-grain]) {
+  --gs-sheet-grain: var(--gs-sheet-grain-on, 0.2);
+}
+
+:where(.sheet)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--gs-grain-texture);
+  mix-blend-mode: var(--gs-grain-blend);
+  opacity: calc(var(--gs-sheet-grain) * var(--gs-grain-strength));
+  pointer-events: none;
+}
+
+/* ── Interactive: lift on hover, settle on press ── */
+
+:where(.sheet[data-interactive]) {
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    translate var(--gs-duration-fast) var(--gs-ease-standard),
+    box-shadow var(--gs-duration-fast) var(--gs-ease-standard);
+}
+
+:where(.sheet[data-interactive]:is(:hover, :focus-visible)) {
+  --_elevation: var(--gs-elevation-stacked);
+  translate: 0 calc(var(--gs-space-3xs) * -1);
+}
+
+:where(.sheet[data-interactive]:active) {
+  --_elevation: var(--gs-elevation-raised);
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.sheet[data-interactive]:is(:hover, :focus-visible, :active)) {
+    translate: none;
+  }
+
+  :where(.sheet[data-tilt]) {
+    rotate: none;
+  }
+}
+
+/* ── Forced colours: backgrounds and shadows are dropped, so keep a visible edge. ── */
+
+@media (forced-colors: active) {
+  :where(.sheet) {
+    border-color: CanvasText;
+  }
+
+  :where(.sheet)::after {
+    display: none;
+  }
+}
+
+/* ── Print: no shadows, grain or tilt; a hairline keeps the shape. ── */
+
+@media print {
+  :where(.sheet) {
+    box-shadow: none;
+    rotate: none;
+    border-color: currentColor;
+  }
+
+  :where(.sheet)::after {
+    display: none;
+  }
+}

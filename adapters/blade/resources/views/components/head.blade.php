@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="{{ $icons }}apple-touch-icon.png">
 <link rel="manifest" href="{{ $icons }}site.webmanifest">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="{{ config('facade.theme_color', '#372aac') }}" data-gs-scheme="light">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="{{ config('facade.theme_color_dark', '#000000') }}" data-gs-scheme="dark">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="{{ config('facade.theme_color_dark', '#221d18') }}" data-gs-scheme="dark">
 @if($title)<meta property="og:title" content="{{ $title }}">@endif
 @if($description)<meta name="description" content="{{ $description }}">
 <meta property="og:description" content="{{ $description }}">@endif

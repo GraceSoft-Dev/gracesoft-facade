@@ -73,7 +73,12 @@
       </div>
     </header>
 
-    <div class="pg-controls" role="region" aria-label="Playground controls">
+    <div
+      class="pg-controls"
+      data-density="comfortable"
+      role="region"
+      aria-label="Playground controls"
+    >
       <div class="gs-container pg-controls__inner">
         <div class="gs-theme-switch" role="group" aria-label="Theme">
           <button type="button" data-gs-theme-set="light">Light</button>
@@ -88,6 +93,30 @@
             <option value="early-access">early-access</option>
             <option value="preview">preview</option>
             <option value="stable" selected>stable</option>
+          </select>
+        </label>
+        <label class="pg-control">
+          <span class="gs-meta">Register</span>
+          <select class="gs-select pg-control__select" data-pg-attr="data-register">
+            <option value="">default</option>
+            <option value="expressive">expressive</option>
+            <option value="editorial">editorial</option>
+            <option value="quiet">quiet</option>
+          </select>
+        </label>
+        <label class="pg-control">
+          <span class="gs-meta">Density</span>
+          <select class="gs-select pg-control__select" data-pg-attr="data-density">
+            <option value="spacious">spacious</option>
+            <option value="" selected>comfortable</option>
+            <option value="compact">compact</option>
+          </select>
+        </label>
+        <label class="pg-control">
+          <span class="gs-meta">Direction</span>
+          <select class="gs-select pg-control__select" data-pg-attr="dir">
+            <option value="">left to right</option>
+            <option value="rtl">right to left</option>
           </select>
         </label>
         <label class="pg-control">

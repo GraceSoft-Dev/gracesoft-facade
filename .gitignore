@@ -183,3 +183,6 @@ playground/icons.html
 playground/theme.html
 playground/brand.html
 playground/brand/
+
+# Parity report (scripts/parity.mjs)
+parity/

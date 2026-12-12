@@ -1,0 +1,69 @@
+<!-- title: Reading -->
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Long read: contents list and heading links</h3>
+  <div data-legal-layout data-register="editorial">
+    <nav
+      data-component="toc"
+      data-source="#reading-policy"
+      data-levels="4"
+      aria-label="Policy contents"
+    >
+      <ol>
+        <li><a href="#reading-collect">What we collect</a></li>
+        <li><a href="#reading-keep">How long we keep it</a></li>
+      </ol>
+    </nav>
+    <article
+      class="sheet prose"
+      id="reading-policy"
+      data-component="heading-anchors"
+      data-levels="4"
+    >
+      <p data-updated>Last updated <time datetime="2026-11-30">30 November 2026</time></p>
+      <section aria-labelledby="reading-collect">
+        <h4 id="reading-collect">What we collect</h4>
+        <p>
+          We keep <mark>only what the service needs</mark>. Read the
+          <a href="#reading-keep">retention periods</a> for details.
+        </p>
+        <ol>
+          <li>Your name and email address.</li>
+          <li>Files you upload.</li>
+        </ol>
+      </section>
+      <section aria-labelledby="reading-keep">
+        <h4 id="reading-keep">How long we keep it</h4>
+        <p>Files go 30 days after you delete them. Invoices stay for five years.</p>
+      </section>
+    </article>
+  </div>
+</div>
+<div class="pg-demo">
+  <h3 class="pg-demo__label">Responsive table: cards when its container is narrow</h3>
+  <div data-table-responsive role="region" aria-labelledby="reading-invoices" tabindex="0">
+    <table data-component="responsive-table">
+      <caption id="reading-invoices">
+        Recent invoices
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Invoice</th>
+          <th scope="col">Issued</th>
+          <th scope="col" class="tabular">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">INV-2026-0142</th>
+          <td>2 October 2026</td>
+          <td class="tabular">$1,240.00</td>
+        </tr>
+        <tr>
+          <th scope="row">INV-2026-0143</th>
+          <td>9 October 2026</td>
+          <td class="tabular">$86.50</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -12,55 +12,42 @@
  *   - duplicate or unnamed landmarks
  *   - missing SEO tags (title, description, canonical, og:title, JSON-LD)
  * It is a smoke test, not a replacement for axe or a screen reader.
+ *
+ * The same checks run in Node (static HTML, no scripts) as `npm test` → tools/smoke.mjs.
  */
 
-export const pages = [
-    "index.html",
-    "404.html",
-    "elements/index.html",
-    "elements/document-metadata.html",
-    "elements/sections.html",
-    "elements/text.html",
-    "elements/inline.html",
-    "elements/media.html",
-    "elements/tables.html",
-    "elements/inputs.html",
-    "elements/forms.html",
-    "elements/interactive.html",
-    "layout/index.html",
-    "layout/menu.html",
-    "layout/footer.html",
-    "components/index.html",
-    "components/accordion.html",
-    "components/disclosure.html",
-    "components/tabs.html",
-    "components/carousel.html",
-    "components/modal.html",
-    "components/drawer.html",
-    "components/dropdown.html",
-    "components/tooltip.html",
-    "components/popover.html",
-    "components/toast.html",
-    "components/alert.html",
-    "components/combobox.html",
-    "components/stepper.html",
-    "components/sortable-table.html",
-    "components/kanban.html",
-    "components/tree-view.html",
-    "components/breadcrumb.html",
-    "components/pagination.html",
-    "components/card.html",
-];
+/** Fallback list, used only if sitemap.xml can't be read. */
+export const pages = ["index.html", "404.html"];
+
+/**
+ * Every page in sitemap.xml (written by tools/seo.mjs, so new pages are picked up
+ * automatically) plus 404.html, which is noindex and not in the sitemap.
+ */
+export async function sitemapPages() {
+    try {
+        const xml = await (await fetch("/sitemap.xml")).text();
+        const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => {
+            const path = new URL(loc).pathname.replace(/^\//, "");
+            return path === "" || path.endsWith("/") ? `${path}index.html` : path;
+        });
+        return [...new Set([...paths, "404.html"])];
+    } catch {
+        return pages;
+    }
+}
 
 function accessibleName(el) {
     const d = el.ownerDocument;
     const byIds = (attr) => el.getAttribute(attr).split(/\s+/).map((id) => d.getElementById(id)?.textContent ?? "").join(" ").trim();
     if (el.hasAttribute("aria-labelledby")) return byIds("aria-labelledby");
     if (el.getAttribute("aria-label")) return el.getAttribute("aria-label");
-    if (el.labels?.length) return [...el.labels].map((l) => l.textContent).join(" ").trim();
+    // el.labels where the DOM has it; otherwise (linkedom in tools/smoke.mjs) label[for] + wrapping label.
+    const labels = el.labels ?? [...(el.id ? d.querySelectorAll(`label[for="${el.id}"]`) : []), el.closest("label")].filter(Boolean);
+    if (labels.length) return [...labels].map((l) => l.textContent).join(" ").trim();
     if (el.tagName === "IMG" || el.tagName === "AREA") return el.getAttribute("alt");
-    if (el.tagName === "INPUT" && ["submit", "reset", "button"].includes(el.type)) return el.value || el.type;
-    if (el.tagName === "INPUT" && el.type === "image") return el.alt;
+    const type = (el.getAttribute("type") ?? "").toLowerCase();
+    if (el.tagName === "INPUT" && ["submit", "reset", "button"].includes(type)) return el.getAttribute("value") || type;
+    if (el.tagName === "INPUT" && type === "image") return el.getAttribute("alt");
     if (el.title) return el.title;
     return [...el.childNodes].map((n) => {
         if (n.nodeType === 3) return n.textContent;
@@ -71,7 +58,7 @@ function accessibleName(el) {
     }).join("").trim();
 }
 
-function auditDocument(d) {
+export function auditDocument(d) {
     const issues = [];
     const visible = (el) => !el.closest("[hidden], template, [aria-hidden='true']");
 
@@ -81,7 +68,7 @@ function auditDocument(d) {
         .forEach((el) => !accessibleName(el) && issues.push(`no label: ${el.outerHTML.slice(0, 80)}`));
     d.querySelectorAll("img:not([alt])").forEach((el) => issues.push(`no alt: ${el.outerHTML.slice(0, 80)}`));
     d.querySelectorAll("iframe:not([title])").forEach(() => issues.push("iframe without title"));
-    d.querySelectorAll("table").forEach((t) => !t.caption && !t.hasAttribute("aria-label") && !t.hasAttribute("aria-labelledby") && issues.push("table without caption"));
+    d.querySelectorAll("table").forEach((t) => !t.querySelector(":scope > caption") && !t.hasAttribute("aria-label") && !t.hasAttribute("aria-labelledby") && issues.push("table without caption"));
 
     d.querySelectorAll("[aria-labelledby], [aria-describedby], [aria-controls], label[for]").forEach((el) => {
         for (const attr of ["aria-labelledby", "aria-describedby", "aria-controls", "for"]) {
@@ -123,7 +110,8 @@ function auditDocument(d) {
     return issues;
 }
 
-export async function audit(list = pages) {
+export async function audit(list) {
+    list ??= await sitemapPages();
     const results = {};
     for (const page of list) {
         const frame = document.createElement("iframe");

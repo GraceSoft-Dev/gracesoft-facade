@@ -20,7 +20,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--gs-space-2);
-  padding: var(--gs-space-12) var(--gs-space-6);
+  padding: calc(var(--gs-space-12) * var(--gs-density)) calc(var(--gs-space-6) * var(--gs-density));
   border: var(--gs-border-width) dashed var(--gs-empty-border);
   border-radius: var(--gs-radius-lg);
   background-color: var(--gs-empty-bg);

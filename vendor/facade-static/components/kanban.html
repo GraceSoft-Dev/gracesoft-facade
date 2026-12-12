@@ -9,8 +9,8 @@
     <meta name="description" content="Kanban board with drag and drop, keyboard and click-to-place card moves, quick add, column controls and a card panel.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://facade.example.com/components/kanban.html">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f0e1">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#221d18">
     <link rel="manifest" href="../site.webmanifest">
     <link rel="apple-touch-icon" href="../assets/logo-s.png">
     <meta property="og:type" content="website">
@@ -187,6 +187,7 @@
             <div data-kanban-toolbar role="group" aria-label="Board tools">
                 <button type="button" data-component="disclosure" aria-expanded="false"
                     aria-controls="kanban-filters"><span data-icon="list-filter"></span>Filters</button>
+                <button type="button" data-kanban-progress-toggle aria-controls="kanban-demo" aria-pressed="true"><span data-icon="list-checks"></span>Checklist progress</button>
                 <a href="#kanban-new-column"><span data-icon="plus"></span>Add column</a>
             </div>
         </div>
@@ -209,6 +210,7 @@
                     <ul data-kanban-cards role="list" aria-label="Cards in Backlog">
                         <li data-kanban-empty hidden>No cards yet.</li>
                         <li data-kanban-card>
+                            <progress data-kanban-progress value="1" max="4" aria-label="Checklist: 1 of 4 done"></progress>
                             <button type="button" data-kanban-title data-modal-open="kanban-panel">Blog index page</button>
                             <button type="button" data-kanban-grip aria-label="Move Blog index page"><span data-icon="grip-vertical"></span></button>
                             <div data-kanban-meta>
@@ -226,6 +228,7 @@
                             </div>
                         </li>
                         <li data-kanban-card data-color="blue">
+                            <progress data-kanban-progress value="3" max="5" aria-label="Checklist: 3 of 5 done"></progress>
                             <button type="button" data-kanban-title data-modal-open="kanban-panel">Newsletter signup form</button>
                             <button type="button" data-kanban-grip aria-label="Move Newsletter signup form"><span data-icon="grip-vertical"></span></button>
                             <div data-kanban-meta>
@@ -250,6 +253,7 @@
                     <ul data-kanban-cards role="list" aria-label="Cards in In progress">
                         <li data-kanban-empty hidden>No cards yet.</li>
                         <li data-kanban-card data-color="yellow">
+                            <progress data-kanban-progress value="2" max="3" aria-label="Checklist: 2 of 3 done"></progress>
                             <button type="button" data-kanban-title data-modal-open="kanban-panel">Homepage hero and navigation</button>
                             <button type="button" data-kanban-grip aria-label="Move Homepage hero and navigation"><span data-icon="grip-vertical"></span></button>
                             <div data-kanban-meta>
@@ -270,6 +274,7 @@
                             </div>
                         </li>
                         <li data-kanban-card data-color="pink">
+                            <progress data-kanban-progress value="5" max="5" aria-label="Checklist: 5 of 5 done"></progress>
                             <button type="button" data-kanban-title data-modal-open="kanban-panel">Fix contact form spam</button>
                             <button type="button" data-kanban-grip aria-label="Move Fix contact form spam"><span data-icon="grip-vertical"></span></button>
                             <div data-kanban-meta>
@@ -333,6 +338,7 @@
                     <ul data-kanban-cards role="list" aria-label="Cards in Done">
                         <li data-kanban-empty hidden>No cards yet.</li>
                         <li data-kanban-card data-done>
+                            <progress data-kanban-progress value="4" max="4" aria-label="Checklist: 4 of 4 done"></progress>
                             <button type="button" data-kanban-title data-modal-open="kanban-panel">Sitemap and page list</button>
                             <button type="button" data-kanban-grip aria-label="Move Sitemap and page list"><span data-icon="grip-vertical"></span></button>
                             <div data-kanban-meta>
@@ -487,6 +493,15 @@
             </ol>
         </section>
 
+        <h2>Checklist progress</h2>
+        <p>A card with a checklist shows a thin bar along its top edge; it turns green when every item is done.
+            Set it in the markup, or from script with <code>setProgress(card, done, total)</code> (a total of 0 removes
+            it). A <code>data-kanban-progress-toggle</code> button shows and hides every bar on the board: inside the
+            board, or anywhere with <code>aria-controls</code> set to the board's <code>id</code>. Start hidden with
+            <code>data-progress="off"</code> on the board.</p>
+        <pre><code>&lt;progress data-kanban-progress value="3" max="5" aria-label="Checklist: 3 of 5 done"&gt;&lt;/progress&gt;
+&lt;button type="button" data-kanban-progress-toggle aria-controls="board-id" aria-pressed="true"&gt;Checklist progress&lt;/button&gt;</code></pre>
+
         <h2>Saving changes</h2>
         <p>Every change fires a bubbling event on the board. Call <code>preventDefault()</code> to undo it.</p>
         <div role="region" aria-labelledby="kanban-events" tabindex="0" data-table-scroll>
@@ -499,6 +514,7 @@
                     <tr><th scope="row"><code>facade:kanban-column-add</code></th><td><code>column, title</code></td></tr>
                     <tr><th scope="row"><code>facade:kanban-column-move</code></th><td><code>column, position</code></td></tr>
                     <tr><th scope="row"><code>facade:kanban-column-remove</code></th><td><code>column</code></td></tr>
+                    <tr><th scope="row"><code>facade:kanban-progress-toggle</code></th><td><code>visible</code></td></tr>
                 </tbody>
             </table>
         </div>

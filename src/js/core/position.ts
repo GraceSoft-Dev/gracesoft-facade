@@ -19,6 +19,11 @@ export const toPlacement = (value: string | undefined, fallback: Placement): Pla
 /** Put `el` on a side of `anchor`: the opposite side if it doesn't fit, always in the viewport. */
 export function placeNear(el: HTMLElement, anchor: Element, placement: Placement): void {
   Object.assign(el.style, { position: 'fixed', inset: 'auto', margin: '0', top: '0', left: '0' });
+  // Reduced motion gives every property a 0.01ms transition, which would leave `box` below at the
+  // old place: only fades may animate.
+  el.style.transitionProperty = 'opacity, display, overlay';
+  // The stylesheet anchors plain popovers with CSS where it can; here the numbers decide.
+  el.style.setProperty('position-area', 'none');
   const a = anchor.getBoundingClientRect();
   const box = el.getBoundingClientRect();
   const { clientWidth: vw, clientHeight: vh } = document.documentElement;

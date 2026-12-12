@@ -35,6 +35,12 @@
   --color-bg-alt: var(--gs-color-bg-alt);
   --color-surface: var(--gs-color-surface);
   --color-surface-hover: var(--gs-color-surface-hover);
+  --color-desk: var(--gs-color-desk);
+  --color-bg-quiet: var(--gs-color-bg-quiet);
+  --color-surface-raised: var(--gs-color-surface-raised);
+  --color-surface-float: var(--gs-color-surface-float);
+  --color-surface-inset: var(--gs-color-surface-inset);
+  --color-surface-quiet: var(--gs-color-surface-quiet);
   --color-border: var(--gs-color-border);
   --color-border-strong: var(--gs-color-border-strong);
   --color-border-field: var(--gs-color-border-field);
@@ -58,6 +64,10 @@
   --color-accent-subtle: var(--gs-color-accent-subtle);
   --color-accent-border: var(--gs-accent-border);
   --color-link: var(--gs-color-link);
+
+  /* Highlighter: a background only, with on-highlight text */
+  --color-highlight: var(--gs-color-highlight);
+  --color-on-highlight: var(--gs-color-on-highlight);
   --color-link-hover: var(--gs-color-link-hover);
 
   /* Status: {s} text, {s}-subtle, {s}-border, {s}-fill, on-{s}. `danger` aliases `error`. */
@@ -130,12 +140,16 @@
   --font-*: initial;
   --font-sans: var(--gs-font-sans);
   --font-serif: var(--gs-font-serif);
+  --font-heading: var(--gs-font-heading);
   --font-display: var(--gs-font-serif);
   --font-mono: var(--gs-font-mono);
 
   --text-*: initial;
 
   /* 2.x text roles: size + line height (+ family/weight via font-* utilities) */
+  --text-display: var(--gs-text-display-size);
+  --text-display--line-height: var(--gs-text-display-leading);
+  --text-display--letter-spacing: var(--gs-text-display-tracking);
   --text-h1: var(--gs-text-h1-size);
   --text-h1--line-height: var(--gs-text-h1-leading);
   --text-h1--letter-spacing: var(--gs-text-h1-tracking);
@@ -246,6 +260,11 @@
   --radius-xl: var(--gs-radius-l);
 
   --shadow-*: initial;
+  --shadow-raised: var(--gs-elevation-raised);
+  --shadow-stacked: var(--gs-elevation-stacked);
+  --shadow-float: var(--gs-elevation-float);
+  --shadow-drawer: var(--gs-elevation-drawer);
+  --inset-shadow-inset: var(--gs-elevation-inset-1);
   --shadow-s: var(--gs-shadow-s);
   --shadow-m: var(--gs-shadow-m);
   --shadow-l: var(--gs-shadow-l);

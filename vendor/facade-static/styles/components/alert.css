@@ -1,0 +1,157 @@
+/*
+ * Alerts, callouts and banners — a note clipped to the page.
+ *
+ *   <div data-alert data-variant="info|success|warning|error">…</div>
+ *   <aside data-callout data-variant="note|tip">…</aside>
+ *   <div role="region" aria-label="Announcement" data-banner>…</div>
+ *   <button type="button" data-dismiss aria-label="Dismiss …">×</button>   (dismissible.js)
+ *
+ * Tone is never colour alone: the message starts with a word ("Warning:") or a title, and a
+ * thick status rule runs down the inline-start edge. Text stays --color-text on the subtle
+ * tint, which the contrast audit checks in both themes.
+ */
+
+:where([data-alert], [data-callout]) {
+    --alert-tone: var(--color-info);
+    --alert-tint: var(--color-info-subtle);
+    --alert-edge: var(--color-info-border);
+
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-s);
+    align-items: flex-start;
+    padding: var(--space-xs) var(--space-s);
+    padding-inline-start: calc(var(--space-s) + var(--border-width-thick));
+    color: var(--color-text);
+    background-color: var(--alert-tint);
+    border: var(--border-width-thin) solid var(--alert-edge);
+    border-inline-start: calc(var(--border-width-thick) * 2) solid var(--alert-tone);
+    border-radius: var(--radius-s);
+}
+
+:where([data-alert], [data-callout]) > :where(:not([data-dismiss])) {
+    flex: 1 1 20rem;
+    margin: 0;
+}
+
+/* Titled alerts stack their parts instead of flowing in a row. */
+:where([data-alert]:has(> :is(h2, h3, h4))) {
+    display: block;
+}
+
+:where([data-alert] > :is(h2, h3, h4)) {
+    font-family: var(--font-sans);
+    font-size: var(--text-body-size);
+    font-weight: var(--font-weight-semibold);
+}
+
+:where([data-alert] > :is(h2, h3, h4) + *) {
+    margin-block-start: var(--space-3xs);
+}
+
+:where([data-alert] > * + *) {
+    margin-block-start: var(--space-2xs);
+}
+
+:where([data-alert] a, [data-callout] a, [data-banner] a) {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--alert-tone, currentColor);
+    text-decoration-thickness: var(--border-width-thick);
+}
+
+:where([data-alert] a + a) {
+    margin-inline-start: var(--space-s);
+}
+
+:where([data-variant="success"]):where([data-alert], [data-callout]) {
+    --alert-tone: var(--color-success);
+    --alert-tint: var(--color-success-subtle);
+    --alert-edge: var(--color-success-border);
+}
+
+:where([data-variant="warning"]):where([data-alert], [data-callout]) {
+    --alert-tone: var(--color-warning);
+    --alert-tint: var(--color-warning-subtle);
+    --alert-edge: var(--color-warning-border);
+}
+
+:where([data-variant="error"]):where([data-alert], [data-callout]) {
+    --alert-tone: var(--color-error);
+    --alert-tint: var(--color-error-subtle);
+    --alert-edge: var(--color-error-border);
+}
+
+/* Callouts are asides, not status: plain paper, ink or highlighter rule. */
+:where([data-callout]) {
+    --alert-tone: var(--color-accent);
+    --alert-tint: var(--color-surface);
+    --alert-edge: var(--color-border);
+}
+
+:where([data-callout][data-variant="tip"]) {
+    --alert-tone: var(--color-highlight);
+    --alert-tint: var(--color-surface);
+}
+
+/* ── Site-wide banner: a full-width strip of the quiet surface ── */
+
+:where([data-banner]) {
+    display: flex;
+    gap: var(--space-s);
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-2xs) var(--space-s);
+    color: var(--color-text);
+    background-color: var(--color-accent-subtle);
+    border-block: var(--border-width-thin) solid var(--color-border);
+    text-align: center;
+}
+
+:where([data-banner] > p) {
+    margin: 0;
+}
+
+/* ── Dismiss button: a quiet square in the corner ── */
+
+:where([data-dismiss]) {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: var(--target-min);
+    min-block-size: var(--target-min);
+    margin: calc(var(--space-3xs) * -1);
+    margin-inline-start: auto;
+    padding: 0;
+    font-size: var(--step-1);
+    line-height: 1;
+    color: var(--color-text-muted);
+    background-color: transparent;
+    border: var(--border-width-thin) solid transparent;
+    border-radius: var(--radius-s);
+    box-shadow: none;
+}
+
+:where([data-dismiss]:hover) {
+    color: var(--color-text);
+    background-color: var(--color-surface-hover);
+    border-color: var(--color-border);
+}
+
+:where([data-alert]:has(> :is(h2, h3, h4)) > [data-dismiss]) {
+    position: absolute;
+    inset-block-start: var(--space-2xs);
+    inset-inline-end: var(--space-2xs);
+    margin: 0;
+}
+
+@media (forced-colors: active) {
+    :where([data-alert], [data-callout], [data-banner]) {
+        border-color: CanvasText;
+    }
+
+    :where([data-dismiss]) {
+        border-color: ButtonText;
+    }
+}

@@ -34,6 +34,11 @@ cpSync(join(root, 'playground'), join(out, 'playground'), {
   recursive: true,
   filter: (p) => !p.includes(`${join('playground', 'src')}`) && !p.endsWith('pages.json'),
 });
+// The 2.x pages (playground/v2/) load static's vendored assets and navigation config.
+cpSync(join(root, 'vendor/facade-static'), join(out, 'vendor/facade-static'), {
+  recursive: true,
+  filter: (p) => !/facade-static\/(?:_internal-docs|docs|tools|partials|_snippets)(?:\/|$)/.test(p),
+});
 if (existsSync(join(root, 'site-src/brand'))) {
   cpSync(join(root, 'site-src/brand'), join(out, 'brand'), { recursive: true });
 }
@@ -49,7 +54,7 @@ const csp = [
 ].join('; ');
 
 const rebase = (s) =>
-  s.replace(/(["'(])\/(dist|playground|brand)\//g, (_m, q, dir) => `${q}${base}${dir}/`);
+  s.replace(/(["'(]|, )\/(dist|playground|brand|vendor)\//g, (_m, q, dir) => `${q}${base}${dir}/`);
 
 function walk(dir) {
   for (const name of readdirSync(dir)) {
@@ -66,8 +71,9 @@ function rewrite(path) {
       .replace('<!-- prettier-ignore -->\n', '')
       .replace(/\s*<script nonce="__NONCE__">__THEME_INIT__<\/script>/, '')
       .replace(
-        '<meta charset="utf-8" />',
-        `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${csp}" />\n    <script>${themeInit.script}</script>`,
+        /<meta charset="utf-8"\s*\/?>/i,
+        () =>
+          `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${csp}" />\n    <script>${themeInit.script}</script>`,
       );
   }
   if (!relative(out, path).startsWith('dist')) text = rebase(text);

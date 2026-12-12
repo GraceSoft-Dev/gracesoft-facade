@@ -1,0 +1,314 @@
+/*
+ * GraceSoft Facade
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/components/sequence.css
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/*
+ * Carousel, scroller and stepper — things you move through in order.
+ *
+ *   <section data-component="carousel"> [data-carousel-controls] [data-carousel-track] > [data-carousel-slide]… [data-carousel-dots]
+ *   <div role="region" tabindex="0" data-scroller><ul>…</ul></div>      scroll-snap strip, no JS
+ *   <form data-component="stepper"> <ol data-stepper-nav>…</ol> <fieldset data-stepper-step>… [data-stepper-controls]
+ *
+ * Current dot and current step are filled and outlined, not just coloured. Completed steps get a tick.
+ */
+
+/* ── Carousel ── */
+
+:where([data-component~='carousel']) {
+  display: grid;
+  gap: var(--gs-space-xs);
+}
+
+/* Controls stay first, as in the DOM (APG order), so focus order matches what you see. */
+:where([data-component~='carousel'] > *) {
+  margin: 0;
+}
+
+:where([data-carousel-controls]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-space-2xs);
+  align-items: center;
+}
+
+:where([data-carousel-prev], [data-carousel-next], [data-carousel-play]) {
+  color: var(--gs-color-accent);
+  background-color: var(--gs-color-surface-raised);
+  border-color: var(--gs-color-border-strong);
+  box-shadow: var(--gs-elevation-raised);
+}
+
+:where([data-carousel-prev], [data-carousel-next], [data-carousel-play]):hover {
+  color: var(--gs-color-accent-hover);
+  background-color: var(--gs-color-surface-hover);
+}
+
+:where([data-carousel-prev], [data-carousel-next])[aria-disabled='true'] {
+  opacity: var(--gs-opacity-disabled);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+:where([data-carousel-play]) {
+  margin-inline-end: auto;
+}
+
+/* A slide is a sheet; the image bleeds to its top edge. */
+:where([data-carousel-slide]) {
+  display: grid;
+  gap: var(--gs-space-2xs);
+  align-content: start;
+  padding: var(--gs-sheet-padding);
+  background-color: var(--gs-color-surface-raised);
+  border: var(--gs-stroke);
+  border-radius: var(--gs-radius-m);
+  box-shadow: var(--gs-elevation-raised);
+}
+
+:where([data-carousel-slide] > *) {
+  margin: 0;
+}
+
+:where([data-carousel-slide] > img:first-child) {
+  inline-size: calc(100% + 2 * var(--gs-sheet-padding));
+  max-inline-size: none;
+  margin: calc(var(--gs-sheet-padding) * -1) calc(var(--gs-sheet-padding) * -1) var(--gs-space-2xs);
+  aspect-ratio: var(--gs-ratio-social);
+  object-fit: cover;
+  border-start-start-radius: calc(var(--gs-radius-m) - var(--gs-border-width-thin));
+  border-start-end-radius: calc(var(--gs-radius-m) - var(--gs-border-width-thin));
+  border-block-end: var(--gs-stroke);
+}
+
+/* data-hide-mode="inert": every slide stays rendered in a snapping row. */
+:where([data-component~='carousel'][data-hide-mode='inert'] [data-carousel-track]) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: var(--gs-space-s);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+:where([data-component~='carousel'][data-hide-mode='inert'] [data-carousel-slide]) {
+  scroll-snap-align: start;
+}
+
+/* Dots: real buttons with a 24px target; the visible dot is drawn inside. */
+:where([data-carousel-dots]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-space-3xs);
+  justify-content: center;
+}
+
+:where([data-carousel-dot]) {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--gs-target-min);
+  min-inline-size: var(--gs-target-min);
+  block-size: var(--gs-target-min);
+  min-block-size: var(--gs-target-min);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+:where([data-carousel-dot])::before {
+  content: '';
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: var(--gs-radius-full);
+  border: var(--gs-border-width-thick) solid var(--gs-color-border-strong);
+  background-color: transparent;
+  transition: inline-size var(--gs-duration-fast) var(--gs-ease-standard);
+}
+
+:where([data-carousel-dot]:hover)::before {
+  border-color: var(--gs-color-accent);
+}
+
+:where([data-carousel-dot][aria-current='true'])::before {
+  inline-size: 1.5rem;
+  border-color: var(--gs-color-accent-fill);
+  background-color: var(--gs-color-accent-fill);
+}
+
+:where([data-carousel-dot]:hover) {
+  background: transparent;
+}
+
+/* ── Scroller: a strip that scrolls and snaps ── */
+
+:where([data-scroller]) {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gs-space-s);
+  padding-block: var(--gs-space-2xs);
+  border-radius: var(--gs-radius-s);
+}
+
+:where([data-scroller]:focus-visible) {
+  outline: var(--gs-focus-outline);
+  outline-offset: var(--gs-focus-ring-offset);
+}
+
+:where([data-scroller] > ul) {
+  display: flex;
+  gap: var(--gs-space-s);
+  margin: 0;
+  padding: 0 var(--gs-space-3xs);
+  list-style: none;
+}
+
+:where([data-scroller] > ul > li) {
+  flex: none;
+  margin: 0;
+  padding: var(--gs-space-xs);
+  scroll-snap-align: start;
+  background-color: var(--gs-color-surface-raised);
+  border: var(--gs-stroke);
+  border-radius: var(--gs-radius-m);
+  box-shadow: var(--gs-elevation-raised);
+}
+
+/* ── Stepper ── */
+
+:where([data-stepper-nav]) {
+  display: flex;
+  gap: var(--gs-space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: facade-step;
+  /* A grid or flex item would grow to its content; let it shrink and scroll instead. */
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+:where([data-stepper-nav] > li) {
+  display: flex;
+  flex: 1 1 0;
+  gap: var(--gs-space-2xs);
+  align-items: center;
+  min-inline-size: max-content;
+  margin: 0;
+  counter-increment: facade-step;
+}
+
+/* The connecting rule between steps. */
+:where([data-stepper-nav] > li:not(:last-child))::after {
+  content: '';
+  flex: 1 1 var(--gs-space-m);
+  min-inline-size: var(--gs-space-s);
+  border-block-start: var(--gs-border-width-thick) solid var(--gs-color-border);
+}
+
+:where([data-stepper-nav] > li[data-state='complete']:not(:last-child))::after {
+  border-block-start-color: var(--gs-color-accent);
+}
+
+:where([data-stepper-nav] button) {
+  gap: var(--gs-space-2xs);
+  padding: var(--gs-space-3xs);
+  padding-inline-end: var(--gs-space-2xs);
+  color: var(--gs-color-text-muted);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font-weight: var(--gs-font-weight-medium);
+}
+
+:where([data-stepper-nav] button)::before {
+  content: counter(facade-step);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: var(--gs-radius-full);
+  border: var(--gs-border-width-thick) solid var(--gs-color-border-strong);
+  background-color: var(--gs-color-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+:where([data-stepper-nav] button:hover) {
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-surface-hover);
+}
+
+:where([data-stepper-nav] button[aria-current='step']) {
+  color: var(--gs-color-text);
+  font-weight: var(--gs-font-weight-semibold);
+}
+
+:where([data-stepper-nav] button[aria-current='step'])::before {
+  color: var(--gs-color-on-accent);
+  background-color: var(--gs-color-accent-fill);
+  border-color: var(--gs-color-accent-fill);
+}
+
+:where([data-stepper-nav] li[data-state='complete'] button)::before {
+  content: '✓';
+  color: var(--gs-color-accent);
+  border-color: var(--gs-color-accent);
+}
+
+:where([data-stepper-nav] button[aria-disabled='true']) {
+  cursor: not-allowed;
+}
+
+:where([data-stepper-nav] button[aria-disabled='true']:hover) {
+  background: transparent;
+}
+
+:where([data-stepper-step]) {
+  margin-block-start: var(--gs-space-s);
+}
+
+:where([data-stepper-controls]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-space-2xs);
+  justify-content: flex-end;
+  margin-block-start: var(--gs-space-s);
+}
+
+:where([data-stepper-prev]) {
+  margin-inline-end: auto;
+  color: var(--gs-color-accent);
+  background-color: var(--gs-color-surface-raised);
+  border-color: var(--gs-color-border-strong);
+}
+
+:where([data-stepper-prev]:hover) {
+  background-color: var(--gs-color-surface-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-carousel-dot])::before {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :where([data-carousel-dot])::before,
+  :where([data-stepper-nav] button)::before {
+    border-color: ButtonText;
+  }
+
+  :where([data-carousel-dot][aria-current='true'])::before,
+  :where([data-stepper-nav] button[aria-current='step'])::before {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+}

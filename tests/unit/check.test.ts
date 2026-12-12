@@ -127,6 +127,48 @@ describe('facade check', () => {
     });
   });
 
+  describe('paper rules and exceptions', () => {
+    it('flags register, density and elevation values Facade has no styles for', () => {
+      expect(rules('<html data-register="loud" data-density="compact">')).toEqual([
+        'unknown-value',
+      ]);
+      expect(rules('<div class="sheet" data-elevation="stacked">')).toEqual([]);
+      expect(rules('<html data-register="{{ $register }}">')).toEqual([]);
+    });
+
+    it('warns on paper primitives like any other', () => {
+      expect(warnings('.x { background: var(--gs-color-paper-100); }')).toEqual([
+        'primitive-token',
+      ]);
+    });
+
+    it('lets a comment with a reason switch a rule off for one block', () => {
+      const css = (comment: string) =>
+        `${comment}\n.demo { --ink: #d4d4d4; .bar { color: #fff; } }\n.next { color: #000; }`;
+      expect(rules(css('/* facade-check-ignore raw-colour: looks like an editor */'))).toEqual([
+        'raw-colour', // .next
+      ]);
+      expect(rules(css('/* facade-check-ignore raw-colour */'))).toHaveLength(3); // no reason
+      expect(rules(css('/* facade-check-ignore font-name: wrong rule */'))).toHaveLength(3);
+      expect(
+        rules('<!-- facade-check-ignore raw-colour: sample -->\n<b>#ff0000</b>\n<b>#00ff00</b>'),
+      ).toEqual(['raw-colour']);
+    });
+
+    it('flags Tailwind-only syntax when the product has no Tailwind', () => {
+      const src = '<div class="gs-card md:grid-cols-2 hover:underline p-4">';
+      const run = (tailwind: boolean) =>
+        checkSource(src, 'x', undefined, { tailwind }).filter(
+          (p: Problem) => p.severity === 'error',
+        );
+      expect(run(true)).toEqual([]);
+      expect(run(false).map((p: Problem) => p.detail)).toEqual([
+        'md:grid-cols-2',
+        'hover:underline',
+      ]);
+    });
+  });
+
   it('every playground source section passes', () => {
     const dir = resolve(import.meta.dirname, '../../playground/src/sections');
     for (const f of readdirSync(dir)) {

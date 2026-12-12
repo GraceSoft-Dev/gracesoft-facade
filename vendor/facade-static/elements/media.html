@@ -9,8 +9,8 @@
     <meta name="description" content="Responsive images, picture, image maps, video with captions, audio, iframes, embeds, inline SVG, MathML and canvas.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://facade.example.com/elements/media.html">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f0e1">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#221d18">
     <link rel="manifest" href="../site.webmanifest">
     <link rel="apple-touch-icon" href="../assets/logo-s.png">
     <meta property="og:type" content="website">
@@ -369,6 +369,23 @@
                     <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" />
                 </svg>
             </button>
+
+            <h3>Variant: diagram on an opt-in light sheet (<code>data-diagram</code>)</h3>
+            <p>Transparent diagrams and charts drawn in dark ink vanish on a dark page. <code>data-diagram</code>
+                puts a light paper sheet behind them in dark mode only. Never use it on photos, and never invert photos.</p>
+            <figure>
+                <svg data-diagram role="img" aria-labelledby="diagram-title" width="240" height="96" viewBox="0 0 240 96">
+                    <title id="diagram-title">Three boxes connected left to right: Draft, Review, Publish</title>
+                    <g fill="none" stroke="#221d18" stroke-width="2">
+                        <rect x="4" y="28" width="60" height="40" rx="4" /><rect x="90" y="28" width="60" height="40" rx="4" /><rect x="176" y="28" width="60" height="40" rx="4" />
+                        <path d="M64 48h26M150 48h26" />
+                    </g>
+                    <g font-family="sans-serif" font-size="11" fill="#221d18" text-anchor="middle">
+                        <text x="34" y="52">Draft</text><text x="120" y="52">Review</text><text x="206" y="52">Publish</text>
+                    </g>
+                </svg>
+                <figcaption>A fixed-ink diagram stays readable in both themes.</figcaption>
+            </figure>
 
             <h3>Variant: sprite with &lt;symbol&gt; / &lt;use&gt;</h3>
             <svg hidden>

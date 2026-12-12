@@ -178,4 +178,112 @@ class ComponentsTest extends TestCase
         $this->assertStringStartsWith('<button type="button" class="gs-theme-toggle" data-gs-theme-toggle aria-label="Theme">', $html);
         $this->assertSame(3, substr_count($html, 'gs-theme-toggle__icon--'));
     }
+
+    public function test_html_attributes_from_config_and_per_page(): void
+    {
+        config(['facade.register' => 'quiet', 'facade.theme_legacy_keys' => ['old-theme']]);
+        $this->assertSame(
+            '<html data-register="quiet" data-gs-theme-keys="old-theme">',
+            $this->render('<html @facadeHtmlAttributes>'),
+        );
+        $this->assertStringContainsString(
+            'data-register="editorial" data-density="compact"',
+            $this->render("<html @facadeHtmlAttributes(['register' => 'editorial', 'density' => 'compact'])>"),
+        );
+        $this->expectException(\Throwable::class);
+        $this->render("<html @facadeHtmlAttributes(['register' => 'loud'])>");
+    }
+
+    public function test_modal_and_drawer(): void
+    {
+        $html = $this->render('<x-gs::modal id="m" title="Rename" static>Body<x-slot:footer>F</x-slot:footer></x-gs::modal>');
+        $this->assertStringContainsString('<dialog id="m" data-component="modal" aria-labelledby="m-title" data-dismissible="false">', $html);
+        $this->assertStringContainsString('data-modal-close aria-label="Close"></button></header>', $html);
+        $this->assertStringContainsString('<footer>F</footer>', $html);
+        $this->assertStringContainsString(
+            'data-variant="drawer" data-side="right"',
+            $this->render('<x-gs::modal id="d" title="Filters" side="right">x</x-gs::modal>'),
+        );
+    }
+
+    public function test_tabs_link_tabs_to_panels(): void
+    {
+        $html = $this->render(<<<'BLADE'
+            <x-gs::tabs id="acc" label="Account" selected="b" :tabs="['a' => 'Profile', 'b' => 'Security']">
+                <x-gs::tab-panel name="a">A</x-gs::tab-panel>
+                <x-gs::tab-panel name="b">B</x-gs::tab-panel>
+            </x-gs::tabs>
+            BLADE);
+        $this->assertStringContainsString('<div role="tablist" aria-label="Account">', $html);
+        $this->assertStringContainsString('id="acc-b-tab" aria-selected="true" aria-controls="acc-b">Security</button>', $html);
+        $this->assertStringContainsString('<div role="tabpanel" id="acc-a" aria-labelledby="acc-a-tab" tabindex="0" hidden>A</div>', $html);
+        $this->assertStringContainsString('<div role="tabpanel" id="acc-b" aria-labelledby="acc-b-tab" tabindex="0">B</div>', $html);
+    }
+
+    public function test_accordion(): void
+    {
+        $this->assertSame(
+            '<div data-component="accordion" data-multiple="true">'
+            .'<h2><button type="button" data-accordion-trigger aria-expanded="true">One</button></h2><div data-accordion-panel>1</div>'
+            .'<h2><button type="button" data-accordion-trigger aria-expanded="false">Two</button></h2><div data-accordion-panel hidden="until-found">2</div>'
+            .'</div>',
+            $this->render('<x-gs::accordion multiple :level="2"><x-gs::accordion-item title="One" open>1</x-gs::accordion-item><x-gs::accordion-item title="Two">2</x-gs::accordion-item></x-gs::accordion>'),
+        );
+    }
+
+    public function test_dropdown(): void
+    {
+        $html = $this->render('<x-gs::dropdown label="Actions" align="end"><x-gs::dropdown-item href="/edit">Edit</x-gs::dropdown-item><x-gs::dropdown-item variant="danger" separator>Delete</x-gs::dropdown-item></x-gs::dropdown>');
+        $this->assertStringContainsString('<div data-component="dropdown" data-align="end">', $html);
+        $this->assertStringContainsString('<ul role="menu" data-dropdown-menu aria-label="Actions" hidden><li role="none"><a href="/edit" role="menuitem">Edit</a></li>', $html);
+        $this->assertStringContainsString('<li role="separator"></li><li role="none"><button type="button" role="menuitem" data-variant="danger">Delete</button></li>', $html);
+    }
+
+    public function test_breadcrumb(): void
+    {
+        $this->assertSame(
+            '<nav aria-label="Breadcrumb" data-breadcrumb><ol><li><a href="/">Home</a></li><li><a aria-current="page">R &amp; D</a></li></ol></nav>',
+            $this->render('<x-gs::breadcrumb :items="[\'Home\' => \'/\', \'R & D\' => null]" />'),
+        );
+    }
+
+    public function test_pagination(): void
+    {
+        $page = fn (int $total, int $current) => new \Illuminate\Pagination\LengthAwarePaginator([], $total, 10, $current, ['path' => '/invoices']);
+        $html = $this->render('<x-gs::pagination :paginator="$p" />', ['p' => $page(300, 1)]);
+        $this->assertStringContainsString('<li><a role="link" aria-disabled="true">Previous</a></li>', $html);
+        $this->assertStringContainsString('<a href="/invoices?page=1" aria-label="Page 1" aria-current="page">1</a>', $html);
+        $this->assertStringContainsString('<li><span aria-hidden="true">…</span></li>', $html);
+        $this->assertStringContainsString('<a href="/invoices?page=2" rel="next">Next</a>', $html);
+        $this->assertSame('', $this->render('<x-gs::pagination :paginator="$p" />', ['p' => $page(5, 1)]));
+        $simple = new \Illuminate\Pagination\Paginator([1, 2, 3], 2, 2, ['path' => '/log']);
+        $this->assertSame(
+            '<nav aria-label="Pagination" data-pagination><ul><li><a href="/log?page=1" rel="prev">Previous</a></li><li><a href="/log?page=3" rel="next">Next</a></li></ul></nav>',
+            $this->render('<x-gs::pagination :paginator="$p" />', ['p' => $simple]),
+        );
+    }
+
+    public function test_v2_markup_for_the_1x_components(): void
+    {
+        config(['facade.markup' => '2.x']);
+        $all = [
+            '<button type="button" data-variant="tertiary" data-size="sm">Skip</button>' => '<x-gs::button variant="ghost" size="sm">Skip</x-gs::button>',
+            '<span data-badge data-variant="error">Late</span>' => '<x-gs::badge variant="danger">Late</x-gs::badge>',
+            '<span data-badge>Draft</span>' => '<x-gs::badge>Draft</x-gs::badge>',
+            '<div data-alert data-variant="error" role="alert"><div><p><strong>Failed</strong></p><p>Try again.</p></div></div>' => '<x-gs::alert variant="danger" title="Failed">Try again.</x-gs::alert>',
+            '<article data-card><h3>Hi</h3><div>Body</div><div data-actions>F</div></article>' => '<x-gs::card title="Hi">Body<x-slot:footer>F</x-slot:footer></x-gs::card>',
+            '<section data-card data-variant="empty"><h3>None</h3><p>Add one.</p></section>' => '<x-gs::empty title="None">Add one.</x-gs::empty>',
+            '<label><input type="checkbox" name="a" value="1" role="switch"> On</label>' => '<x-gs::check type="switch" name="a" label="On" />',
+        ];
+        foreach ($all as $expected => $blade) {
+            $this->assertSame($expected, $this->render($blade));
+        }
+        $field = $this->render('<x-gs::field name="email" label="Email" help="Private." error="Required." />');
+        $this->assertStringContainsString('<div data-field><label for="field-email">Email</label>', $field);
+        $this->assertStringContainsString('<p data-hint id="field-email-help">Private.</p><p data-error id="field-email-error">Required.</p>', $field);
+        $dialog = $this->render('<x-gs::dialog id="c" title="Delete?" static class="wide">Sure?<x-slot:footer>F</x-slot:footer></x-gs::dialog>');
+        $this->assertStringContainsString('<dialog id="c" data-component="modal" aria-labelledby="c-title" data-dismissible="false" class="wide">', $dialog);
+        $this->assertStringContainsString('<footer>F</footer>', $dialog);
+        $this->assertStringNotContainsString('gs-', $dialog.$field);
+    }
 }

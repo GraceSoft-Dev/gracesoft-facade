@@ -33,14 +33,14 @@
 }
 
 .gs-table caption {
-  padding: var(--gs-space-3) var(--gs-space-4);
+  padding: calc(var(--gs-space-3) * var(--gs-density)) calc(var(--gs-space-4) * var(--gs-density));
   color: var(--gs-text-muted);
   text-align: start;
 }
 
 .gs-table th,
 .gs-table td {
-  padding: var(--gs-space-3) var(--gs-space-4);
+  padding: calc(var(--gs-space-3) * var(--gs-density)) calc(var(--gs-space-4) * var(--gs-density));
   border-block-end: var(--gs-border-width) solid var(--gs-border);
   text-align: start;
   vertical-align: middle;
@@ -152,7 +152,7 @@
 
 .gs-table--compact th,
 .gs-table--compact td {
-  padding: var(--gs-space-2) var(--gs-space-3);
+  padding: calc(var(--gs-space-2) * var(--gs-density)) calc(var(--gs-space-3) * var(--gs-density));
 }
 
 .gs-table .gs-num {

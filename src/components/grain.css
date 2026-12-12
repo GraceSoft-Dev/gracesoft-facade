@@ -1,0 +1,12 @@
+/*
+ * GraceSoft Facade: paper grain (Facade only). The tile is dist/grain.svg, requested only where
+ * grain is on: sheets in the expressive register and any .sheet[data-grain]. Strength and blend
+ * come from static/sheet.css. Needs img-src 'self', or data: if your bundler inlines small files.
+ */
+:where(
+  [data-register='expressive'] .sheet,
+  .sheet[data-register='expressive'],
+  .sheet[data-grain]
+)::after {
+  background-image: url('./grain.svg');
+}

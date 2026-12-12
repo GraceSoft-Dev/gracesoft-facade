@@ -9,8 +9,8 @@
     <meta name="description" content="Pagination patterns: numbered, truncated, first/last, previous/next, jump-to-page and load more.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://facade.example.com/components/pagination.html">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f0e1">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#221d18">
     <link rel="manifest" href="../site.webmanifest">
     <link rel="apple-touch-icon" href="../assets/logo-s.png">
     <meta property="og:type" content="website">
@@ -176,7 +176,7 @@
         <p>Navigation between pages of results. Links, not buttons — each page has a URL. No JavaScript needed.</p>
 
         <h2>Variant: numbered with previous / next</h2>
-        <nav aria-label="Pagination">
+        <nav aria-label="Pagination" data-pagination>
             <ul>
                 <li><a href="?page=2" rel="prev"><span aria-hidden="true">‹</span> Previous
                         <span class="visually-hidden">page</span></a></li>
@@ -191,7 +191,7 @@
         </nav>
 
         <h2>Variant: truncated with ellipsis, first page (previous disabled)</h2>
-        <nav aria-label="Pagination (truncated)">
+        <nav aria-label="Pagination (truncated)" data-pagination>
             <ul>
                 <li><a role="link" aria-disabled="true">Previous</a></li>
                 <li><a href="?page=1" aria-label="Page 1" aria-current="page">1</a></li>
@@ -204,7 +204,7 @@
         </nav>
 
         <h2>Variant: first / last controls</h2>
-        <nav aria-label="Pagination (first and last)">
+        <nav aria-label="Pagination (first and last)" data-pagination>
             <ul>
                 <li><a href="?page=1" aria-label="First page">«</a></li>
                 <li><a href="?page=9" aria-label="Previous page">‹</a></li>
@@ -215,7 +215,7 @@
         </nav>
 
         <h2>Variant: simple previous / next (articles, docs)</h2>
-        <nav aria-label="Previous and next article">
+        <nav aria-label="Previous and next article" data-pagination>
             <ul>
                 <li><a href="breadcrumb.html" rel="prev"><span>Previous</span> Breadcrumb</a></li>
                 <li><a href="card.html" rel="next"><span>Next</span> Card</a></li>
@@ -223,7 +223,7 @@
         </nav>
 
         <h2>Variant: jump to page (form)</h2>
-        <form action="" method="get" aria-label="Go to page">
+        <form action="" method="get" aria-label="Go to page" data-pagination-form>
             <label for="goto-page">Page</label>
             <input type="number" id="goto-page" name="page" min="1" max="20" value="3" inputmode="numeric">
             <span>of 20</span>
@@ -232,7 +232,7 @@
 
         <h2>Variant: results summary + per-page</h2>
         <p role="status">Showing <b>21–30</b> of <b>200</b> results</p>
-        <form action="" method="get" aria-label="Results per page">
+        <form action="" method="get" aria-label="Results per page" data-pagination-form>
             <label for="per-page">Per page</label>
             <select id="per-page" name="per_page">
                 <option>10</option>

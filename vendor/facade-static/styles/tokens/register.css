@@ -1,0 +1,129 @@
+/*
+ * Registers (D7): one component set, three voices. Custom properties only (ground rule 3).
+ *
+ *   <html data-register="expressive|editorial|quiet">     or on any container
+ *
+ *   expressive  marketing: warm desk, stacked sheets, grain, slight tilt allowed, decorative
+ *               highlighter, large Playfair display
+ *   editorial   legal / policy: one centred sheet, raised only, comfortable measure, relaxed
+ *               leading, Playfair h1–h3, highlighter on <mark> only
+ *   quiet       admin: near-neutral flat page, borders instead of shadows, no grain, no tilt,
+ *               sans headings throughout
+ *
+ * No register = the default below (the reference site's own look). Registers nest: the nearest
+ * [data-register] wins, because each block redeclares every token it owns. Tokens that other
+ * tokens are built from (e.g. --text-h1-family) are resolved where they are declared, so a
+ * register redeclares the consumed tokens themselves, not only their inputs.
+ *
+ * Tokens a register owns:
+ *   --desk-bg            page / [data-desk] background
+ *   --sheet-shadow       elevation of default and raised sheets
+ *   --sheet-bg           surface of default and raised sheets
+ *   --sheet-border       edge of default and raised sheets
+ *   --sheet-grain        grain opacity
+ *   --sheet-tilt         rotation for sheets that opt in with [data-tilt]
+ *   --elevation-*        quiet flattens resting levels (raised, stacked); the others restore
+ *                        them, so an expressive card inside a quiet page still lifts
+ *   --text-h{1,2,3}-family, --text-h{1,2,3}-size, --text-h1-leading, --text-body-leading
+ *                        (a register restores another's change from --text-*-size-base, type.css)
+ *   --prose-measure      max line length of prose
+ *   --highlight-decor    decorative highlighter colour ([data-highlight]); transparent = off
+ *   --mark-background    <mark>: stroke (gradient) or flat fill
+ */
+
+:root {
+    --desk-bg: var(--color-bg);
+    --sheet-shadow: var(--elevation-raised);
+    --sheet-bg: var(--elevation-surface-raised);
+    --sheet-border: transparent;
+    --sheet-grain: 0;
+    --sheet-tilt: 0deg;
+    --prose-measure: var(--measure);
+    --highlight-decor: transparent;
+    /* Highlighter stroke: the bottom ~60% of the line, like a marker pass. In dark mode the
+       top part fills too (light-dark), because <mark> text is dark ink in both themes and the
+       top of each letter would otherwise sit on charcoal. */
+    --mark-stroke: linear-gradient(to bottom, light-dark(transparent, var(--color-highlight)) 40%, var(--color-highlight) 40%, var(--color-highlight) 92%, light-dark(transparent, var(--color-highlight)) 92%);
+    --mark-flat: linear-gradient(var(--color-highlight), var(--color-highlight));
+    --mark-background: var(--mark-flat);
+}
+
+[data-register="expressive"] {
+    --elevation-raised: var(--elevation-raised-base);
+    --elevation-stacked: var(--elevation-stacked-base);
+    --sheet-stack-offset: var(--sheet-stack-offset-base);
+    --elevation-surface-flat: var(--color-surface);
+    --elevation-surface-raised: var(--color-surface-raised);
+    --elevation-surface-stacked: var(--color-surface-raised);
+    --desk-bg: var(--color-desk);
+    --sheet-shadow: var(--elevation-stacked-base);
+    --sheet-bg: var(--color-surface-raised);
+    --sheet-border: transparent;
+    --sheet-grain: 0.18;
+    --sheet-tilt: -0.6deg;
+    --text-h1-family: var(--font-serif);
+    --text-h2-family: var(--font-serif);
+    --text-h3-family: var(--font-serif);
+    --text-h1-size: var(--text-display-size);
+    --text-h1-leading: var(--text-display-leading);
+    --text-h2-size: var(--text-h2-size-base);
+    --text-h3-size: var(--text-h3-size-base);
+    --text-body-leading: var(--leading-relaxed);
+    --prose-measure: var(--measure);
+    --highlight-decor: var(--color-highlight);
+    --mark-background: var(--mark-stroke);
+}
+
+[data-register="editorial"] {
+    --elevation-raised: var(--elevation-raised-base);
+    --elevation-stacked: var(--elevation-stacked-base);
+    --sheet-stack-offset: var(--sheet-stack-offset-base);
+    --elevation-surface-flat: var(--color-surface);
+    --elevation-surface-raised: var(--color-surface-raised);
+    --elevation-surface-stacked: var(--color-surface-raised);
+    --desk-bg: var(--color-bg);
+    --sheet-shadow: var(--elevation-raised-base);
+    --sheet-bg: var(--color-surface-raised);
+    --sheet-border: transparent;
+    --sheet-grain: 0;
+    --sheet-tilt: 0deg;
+    --text-h1-family: var(--font-serif);
+    --text-h2-family: var(--font-serif);
+    --text-h3-family: var(--font-serif);
+    --text-h1-size: var(--step-4);
+    --text-h1-leading: var(--leading-tight);
+    --text-h2-size: var(--step-3);
+    --text-h3-size: var(--step-1);
+    --text-body-leading: 1.75;
+    --prose-measure: var(--measure);
+    --highlight-decor: transparent;
+    --mark-background: var(--mark-flat);
+}
+
+[data-register="quiet"] {
+    --desk-bg: var(--color-bg-quiet);
+    --sheet-shadow: var(--elevation-flat);
+    --sheet-bg: var(--color-surface-quiet);
+    --sheet-border: var(--color-border);
+    --sheet-grain: 0;
+    --sheet-tilt: 0deg;
+    /* Borders instead of shadows: resting sheets lose their shadows and stack edges; floats
+       (menus, dialogs) keep theirs, because they really are above the page. */
+    --elevation-raised: var(--elevation-flat);
+    --elevation-stacked: var(--elevation-flat);
+    --sheet-stack-offset: 0rem;
+    --elevation-surface-flat: var(--color-surface-quiet);
+    --elevation-surface-raised: var(--color-surface-quiet);
+    --elevation-surface-stacked: var(--color-surface-quiet);
+    --text-h1-family: var(--font-sans);
+    --text-h2-family: var(--font-sans);
+    --text-h3-family: var(--font-sans);
+    --text-h1-size: var(--step-3);
+    --text-h1-leading: var(--leading-tight);
+    --text-h2-size: var(--text-h2-size-base);
+    --text-h3-size: var(--text-h3-size-base);
+    --text-body-leading: var(--leading-normal);
+    --prose-measure: var(--measure-wide);
+    --highlight-decor: transparent;
+    --mark-background: var(--mark-flat);
+}

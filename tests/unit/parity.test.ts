@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { readTokenCss, readTokens, TokenResolver, type Theme } from '../helpers/tokens';
 
 const vendor = resolve(import.meta.dirname, '../../vendor/facade-static');
-const staticTokens = readTokens(readTokenCss(resolve(vendor, 'styles/main.css')));
+const staticTokens = readTokens(readTokenCss(resolve(vendor, 'styles/tokens.css')));
 const tokens = readTokens();
 
 /** Static names that would collide with 1.x colour tokens (docs/PROGRESS-V2.md). */
@@ -21,6 +21,9 @@ const toV2 = (name: string) => RENAMED[name] ?? `--gs-${name.slice(2)}`;
 
 /** Facade adds metric-matched fallback faces after the first family; the rest is static's. */
 const FONT_STACKS = new Set(['--font-sans', '--font-serif', '--font-mono']);
+
+/** Shipped as a file (dist/grain.svg), so strict CSPs need no `img-src data:`; see grain.css. */
+const DIFFERS = new Set(['--grain-texture']);
 
 const prefixVars = (value: string) =>
   value.replace(/var\((--[\w-]+)/g, (_m, n: string) => `var(${toV2(n)}`);
@@ -53,7 +56,7 @@ describe('token parity with gracesoft-facade-static', () => {
 
   it('matches every non-colour value', () => {
     for (const [name, value] of staticTokens) {
-      if (isColour(name)) continue;
+      if (isColour(name) || DIFFERS.has(name)) continue;
       const ours = tokens.get(toV2(name))!;
       if (FONT_STACKS.has(name)) {
         const first = (s: string) => s.split(',')[0].replace(/['"]/g, '').trim().toLowerCase();
@@ -99,6 +102,7 @@ describe('fluid type hits the spec at each tier start', () => {
       Math.max,
     ) as number;
   const spec = {
+    display: [40, 56, 72, 88],
     h1: [34, 44, 56, 64],
     h2: [28, 36, 44, 48],
     h3: [24, 30, 36, 40],
@@ -106,10 +110,12 @@ describe('fluid type hits the spec at each tier start', () => {
     h5: [18, 20, 22, 24],
     h6: [16, 16, 18, 18],
     body: [16, 16, 18, 18],
+    button: [15, 15, 16, 16],
   };
   for (const [role, sizes] of Object.entries(spec)) {
     it(role, () => {
-      const expr = tokens.get(`--gs-text-${role}-size`)!;
+      const expr = tokens.get(`--gs-text-${role}-size-base`)!;
+      expect(tokens.get(`--gs-text-${role}-size`)).toBe(`var(--gs-text-${role}-size-base)`);
       [320, 640, 1024, 1440].forEach((vw, i) => expect(px(expr, vw)).toBeCloseTo(sizes[i], 1));
     });
   }

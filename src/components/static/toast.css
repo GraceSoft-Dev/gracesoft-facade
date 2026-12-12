@@ -1,0 +1,148 @@
+/*
+ * GraceSoft Facade
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/components/toast.css
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/*
+ * Toast — small notes that slide in at a corner and leave on their own.
+ *
+ *   <section data-component="toaster" data-position="bottom-end|bottom-start|top-end|top-start|bottom-center|top-center">
+ *     <ol data-toast-list="polite|assertive"> <li data-toast data-variant="info|success|warning|error"> … </li> </ol>
+ *   </section>
+ *
+ * Each toast is a float sheet with a status rule on its inline-start edge; the title says the
+ * tone in words. The region never blocks clicks between toasts (pointer-events only on toasts).
+ */
+
+:where([data-component~='toaster']) {
+  position: fixed;
+  z-index: var(--gs-z-toast);
+  inset-block-end: var(--gs-space-s);
+  inset-inline-end: var(--gs-space-s);
+  display: grid;
+  gap: var(--gs-space-2xs);
+  inline-size: min(24rem, 100vw - 2 * var(--gs-space-s));
+  pointer-events: none;
+}
+
+:where([data-component~='toaster'][data-position^='top']) {
+  inset-block: var(--gs-space-s) auto;
+}
+
+:where([data-component~='toaster'][data-position$='start']) {
+  inset-inline: var(--gs-space-s) auto;
+}
+
+:where([data-component~='toaster'][data-position$='center']) {
+  inset-inline: 0;
+  margin-inline: auto;
+}
+
+:where([data-toast-list]) {
+  display: grid;
+  gap: var(--gs-space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(li[data-toast]) {
+  --gs-toast-tone: var(--gs-color-info);
+
+  display: flex;
+  gap: var(--gs-space-2xs);
+  align-items: flex-start;
+  margin: 0;
+  padding: var(--gs-space-xs) var(--gs-space-xs) var(--gs-space-xs) var(--gs-space-s);
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-surface-float);
+  border: var(--gs-stroke);
+  border-inline-start: calc(var(--gs-border-width-thick) * 2) solid var(--gs-toast-tone);
+  border-radius: var(--gs-radius-s);
+  box-shadow: var(--gs-elevation-float), var(--gs-elevation-edge);
+  pointer-events: auto;
+}
+
+:where(li[data-toast][data-variant='success']) {
+  --gs-toast-tone: var(--gs-color-success);
+}
+:where(li[data-toast][data-variant='warning']) {
+  --gs-toast-tone: var(--gs-color-warning);
+}
+:where(li[data-toast][data-variant='error']) {
+  --gs-toast-tone: var(--gs-color-error);
+}
+
+:where([data-toast-body]) {
+  flex: 1;
+  display: grid;
+  gap: var(--gs-space-3xs);
+  padding-block: var(--gs-space-3xs);
+}
+
+:where([data-toast-body] > *) {
+  margin: 0;
+}
+
+:where([data-toast-body] > p) {
+  font-size: var(--gs-text-small-size);
+  color: var(--gs-color-text-muted);
+}
+
+:where([data-toast-action]) {
+  flex: none;
+  min-block-size: var(--gs-target-min);
+  padding: var(--gs-space-3xs) var(--gs-space-2xs);
+  color: var(--gs-color-accent);
+  background-color: transparent;
+  border-color: var(--gs-color-border-strong);
+  box-shadow: none;
+  font-size: var(--gs-text-small-size);
+}
+
+:where([data-toast-action]:hover) {
+  color: var(--gs-color-accent-hover);
+  background-color: var(--gs-color-surface-hover);
+}
+
+:where([data-toast-close]) {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--gs-target-min);
+  min-block-size: var(--gs-target-min);
+  padding: 0;
+  font-size: var(--gs-step-1);
+  line-height: 1;
+  color: var(--gs-color-text-muted);
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+:where([data-toast-close]:hover) {
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-surface-hover);
+  border-color: var(--gs-color-border);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(li[data-toast]) {
+    animation: facade-toast-in var(--gs-duration-base) var(--gs-ease-decelerate);
+  }
+}
+
+@keyframes facade-toast-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--gs-space-s);
+  }
+}
+
+@media (forced-colors: active) {
+  :where(li[data-toast]) {
+    border-color: CanvasText;
+  }
+}

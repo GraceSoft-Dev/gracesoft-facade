@@ -42,13 +42,18 @@ export class SortableTable {
       const icon = document.createElement('span');
       icon.setAttribute('aria-hidden', 'true');
       icon.dataset.sortIcon = '';
+      icon.textContent = ' ↕';
       button.append(icon);
       th.append(button);
       button.addEventListener('click', () => {
         const next = th.getAttribute('aria-sort') === 'ascending' ? 'descending' : 'ascending';
         this.sort(column, next);
       });
-      const initial = th.getAttribute('aria-sort');
+    });
+
+    // Apply an authored aria-sort once every header has its button and icon.
+    this.headers.forEach((th, column) => {
+      const initial = th.dataset.sort === 'false' ? null : th.getAttribute('aria-sort');
       if (initial === 'ascending' || initial === 'descending')
         this.sort(column, initial, { silent: true });
     });

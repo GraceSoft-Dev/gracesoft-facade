@@ -1,0 +1,144 @@
+/*
+ * Optional Tailwind v4 bridge (D8). For existing products that already use Tailwind utilities.
+ *
+ * A product uses Facade utilities OR Tailwind utilities, never both:
+ *   - with Tailwind: load styles/core.css (no Facade utilities), then build this file with Tailwind;
+ *   - without Tailwind: load styles/main.css and ignore this file.
+ *
+ *   <link rel="stylesheet" href="facade/core.css">
+ *   <link rel="stylesheet" href="app.css">     ← your Tailwind entry: @import "@gracesoft/facade/tailwind";
+ *
+ * What it does
+ *   - No Preflight: Facade's reset (facade.reset) is the only reset, so there is no double reset.
+ *   - Tailwind's default palette, fonts, radii, shadows and breakpoints are cleared and replaced by
+ *     Facade tokens, so bg-surface, text-accent, p-s, rounded-m, shadow-raised, font-heading and
+ *     tablet: / desktop: / large: all mean what they mean in Facade (and follow light/dark,
+ *     registers and density, because they resolve to Facade's custom properties at run time).
+ *   - `@theme inline reference`: utilities use var(--facade-token) directly and Tailwind emits no
+ *     theme variables of its own, so it can't overwrite or cycle Facade's tokens of the same name.
+ *   - Tailwind's `utilities` layer is declared after facade.components, so a utility beats a
+ *     component default, the same as with Facade's own utilities.
+ */
+@layer facade.reset, facade.tokens, facade.base, facade.components, facade.utilities, facade.print, theme, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme inline reference {
+    /* Clear Tailwind's defaults so only Facade's scale exists. */
+    --color-*: initial;
+    --font-*: initial;
+    --radius-*: initial;
+    --shadow-*: initial;
+    --inset-shadow-*: initial;
+    --breakpoint-*: initial;
+    --container-*: initial;
+    --text-*: initial;
+
+    /* Breakpoints: Facade's tiers (tablet 640, desktop 1024, large 1440). */
+    --breakpoint-tablet: 40rem;
+    --breakpoint-desktop: 64rem;
+    --breakpoint-large: 90rem;
+
+    /* Colour roles (never primitives). bg-surface, text-text-muted, border-border-strong … */
+    --color-desk: var(--color-desk);
+    --color-bg: var(--color-bg);
+    --color-bg-alt: var(--color-bg-alt);
+    --color-bg-quiet: var(--color-bg-quiet);
+    --color-surface: var(--color-surface);
+    --color-surface-raised: var(--color-surface-raised);
+    --color-surface-float: var(--color-surface-float);
+    --color-surface-inset: var(--color-surface-inset);
+    --color-surface-hover: var(--color-surface-hover);
+    --color-surface-quiet: var(--color-surface-quiet);
+    --color-border: var(--color-border);
+    --color-border-strong: var(--color-border-strong);
+    --color-border-field: var(--color-border-field);
+    --color-text: var(--color-text);
+    --color-text-muted: var(--color-text-muted);
+    --color-text-disabled: var(--color-text-disabled);
+    --color-accent: var(--color-accent);
+    --color-accent-hover: var(--color-accent-hover);
+    --color-accent-fill: var(--color-accent-fill);
+    --color-accent-fill-hover: var(--color-accent-fill-hover);
+    --color-on-accent: var(--color-on-accent);
+    --color-accent-subtle: var(--color-accent-subtle);
+    --color-highlight: var(--color-highlight);
+    --color-on-highlight: var(--color-on-highlight);
+    --color-link: var(--color-link);
+    --color-focus-ring: var(--color-focus-ring);
+    --color-error: var(--color-error);
+    --color-error-subtle: var(--color-error-subtle);
+    --color-error-border: var(--color-error-border);
+    --color-error-fill: var(--color-error-fill);
+    --color-on-error: var(--color-on-error);
+    --color-warning: var(--color-warning);
+    --color-warning-subtle: var(--color-warning-subtle);
+    --color-warning-border: var(--color-warning-border);
+    --color-warning-fill: var(--color-warning-fill);
+    --color-on-warning: var(--color-on-warning);
+    --color-success: var(--color-success);
+    --color-success-subtle: var(--color-success-subtle);
+    --color-success-border: var(--color-success-border);
+    --color-success-fill: var(--color-success-fill);
+    --color-on-success: var(--color-on-success);
+    --color-info: var(--color-info);
+    --color-info-subtle: var(--color-info-subtle);
+    --color-info-border: var(--color-info-border);
+    --color-info-fill: var(--color-info-fill);
+    --color-on-info: var(--color-on-info);
+    --color-transparent: transparent;
+    --color-current: currentColor;
+
+    /* Space: p-s, gap-m, mt-l-xl … (Tailwind's numeric p-4 still works from --spacing). */
+    --spacing-3xs: var(--space-3xs);
+    --spacing-2xs: var(--space-2xs);
+    --spacing-xs: var(--space-xs);
+    --spacing-s: var(--space-s);
+    --spacing-m: var(--space-m);
+    --spacing-l: var(--space-l);
+    --spacing-xl: var(--space-xl);
+    --spacing-2xl: var(--space-2xl);
+    --spacing-3xl: var(--space-3xl);
+    --spacing-s-m: var(--space-s-m);
+    --spacing-m-l: var(--space-m-l);
+    --spacing-l-xl: var(--space-l-xl);
+    --spacing-s-l: var(--space-s-l);
+
+    /* Type: font-sans / font-heading / font-mono, text-step-0, text-h2 … */
+    --font-sans: var(--font-sans);
+    --font-serif: var(--font-serif);
+    --font-mono: var(--font-mono);
+    --font-heading: var(--font-heading);
+    --text-step--1: var(--step--1);
+    --text-step-0: var(--step-0);
+    --text-step-1: var(--step-1);
+    --text-step-2: var(--step-2);
+    --text-step-3: var(--step-3);
+    --text-step-4: var(--step-4);
+    --text-step-5: var(--step-5);
+    --text-h1: var(--text-h1-size);
+    --text-h2: var(--text-h2-size);
+    --text-h3: var(--text-h3-size);
+    --text-h4: var(--text-h4-size);
+    --text-body: var(--text-body-size);
+    --text-small: var(--text-small-size);
+
+    /* Shape and elevation: rounded-s/m/l, shadow-raised/stacked/float/drawer, inset-shadow-inset */
+    --radius-s: var(--radius-s);
+    --radius-m: var(--radius-m);
+    --radius-l: var(--radius-l);
+    --shadow-raised: var(--elevation-raised);
+    --shadow-stacked: var(--elevation-stacked);
+    --shadow-float: var(--elevation-float);
+    --shadow-drawer: var(--elevation-drawer);
+    --inset-shadow-inset: var(--elevation-inset-1);
+
+    /* Containers: max-w-container-m … */
+    --container-xs: var(--container-xs);
+    --container-s: var(--container-s);
+    --container-m: var(--container-m);
+    --container-l: var(--container-l);
+    --container-xl: var(--container-xl);
+    --container-2xl: var(--container-2xl);
+}

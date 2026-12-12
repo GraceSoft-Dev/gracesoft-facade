@@ -2,7 +2,8 @@
  * GraceSoft Facade: design tokens (2.x).
  * Every value in Facade comes from a custom property here; nothing else hardcodes one.
  * Structure follows gracesoft-facade-static styles/tokens/ (hand-written colour, font and system
- * tokens; generated fluid type, space, grid, container and clamp scales) behind the --gs- prefix.
+ * tokens; generated fluid type, space, grid, container and clamp scales; the paper look's
+ * elevation, register and density tokens) behind the --gs- prefix.
  *
  * Theming: role tokens use light-dark(). The scheme comes from `color-scheme`, set by
  * data-theme="light|dark" on <html> or any element, and follows the OS without it.
@@ -17,4 +18,7 @@
 @import './container.css';
 @import './clamp.css';
 @import './system.css';
+@import './elevation.css';
+@import './register.css';
+@import './density.css';
 @import './compat-v1.css';

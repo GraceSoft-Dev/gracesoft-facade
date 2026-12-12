@@ -1,0 +1,18 @@
+/*
+ * Tokens only: every custom property, no element or component styles.
+ * For products that want Facade's colours, type, space and elevation but their own CSS.
+ *   @import "@gracesoft/facade/css/tokens";
+ */
+@layer facade.reset, facade.tokens, facade.base, facade.components, facade.utilities, facade.print;
+
+@import url("./tokens/color.css") layer(facade.tokens);
+@import url("./tokens/font.css") layer(facade.tokens);
+@import url("./tokens/type.css") layer(facade.tokens);
+@import url("./tokens/space.css") layer(facade.tokens);
+@import url("./tokens/grid.css") layer(facade.tokens);
+@import url("./tokens/container.css") layer(facade.tokens);
+@import url("./tokens/clamp.css") layer(facade.tokens);
+@import url("./tokens/system.css") layer(facade.tokens);
+@import url("./tokens/elevation.css") layer(facade.tokens);
+@import url("./tokens/register.css") layer(facade.tokens);
+@import url("./tokens/density.css") layer(facade.tokens);

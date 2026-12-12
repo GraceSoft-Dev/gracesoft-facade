@@ -1,0 +1,132 @@
+/*
+ * Toast — small notes that slide in at a corner and leave on their own.
+ *
+ *   <section data-component="toaster" data-position="bottom-end|bottom-start|top-end|top-start|bottom-center|top-center">
+ *     <ol data-toast-list="polite|assertive"> <li data-toast data-variant="info|success|warning|error"> … </li> </ol>
+ *   </section>
+ *
+ * Each toast is a float sheet with a status rule on its inline-start edge; the title says the
+ * tone in words. The region never blocks clicks between toasts (pointer-events only on toasts).
+ */
+
+:where([data-component="toaster"]) {
+    position: fixed;
+    z-index: var(--z-toast);
+    inset-block-end: var(--space-s);
+    inset-inline-end: var(--space-s);
+    display: grid;
+    gap: var(--space-2xs);
+    inline-size: min(24rem, 100vw - 2 * var(--space-s));
+    pointer-events: none;
+}
+
+:where([data-component="toaster"][data-position^="top"]) {
+    inset-block: var(--space-s) auto;
+}
+
+:where([data-component="toaster"][data-position$="start"]) {
+    inset-inline: var(--space-s) auto;
+}
+
+:where([data-component="toaster"][data-position$="center"]) {
+    inset-inline: 0;
+    margin-inline: auto;
+}
+
+:where([data-toast-list]) {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+:where(li[data-toast]) {
+    --toast-tone: var(--color-info);
+
+    display: flex;
+    gap: var(--space-2xs);
+    align-items: flex-start;
+    margin: 0;
+    padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-s);
+    color: var(--color-text);
+    background-color: var(--color-surface-float);
+    border: var(--border);
+    border-inline-start: calc(var(--border-width-thick) * 2) solid var(--toast-tone);
+    border-radius: var(--radius-s);
+    box-shadow: var(--elevation-float), var(--elevation-edge);
+    pointer-events: auto;
+}
+
+:where(li[data-toast][data-variant="success"]) { --toast-tone: var(--color-success); }
+:where(li[data-toast][data-variant="warning"]) { --toast-tone: var(--color-warning); }
+:where(li[data-toast][data-variant="error"]) { --toast-tone: var(--color-error); }
+
+:where([data-toast-body]) {
+    flex: 1;
+    display: grid;
+    gap: var(--space-3xs);
+    padding-block: var(--space-3xs);
+}
+
+:where([data-toast-body] > *) {
+    margin: 0;
+}
+
+:where([data-toast-body] > p) {
+    font-size: var(--text-small-size);
+    color: var(--color-text-muted);
+}
+
+:where([data-toast-action]) {
+    flex: none;
+    min-block-size: var(--target-min);
+    padding: var(--space-3xs) var(--space-2xs);
+    color: var(--color-accent);
+    background-color: transparent;
+    border-color: var(--color-border-strong);
+    box-shadow: none;
+    font-size: var(--text-small-size);
+}
+
+:where([data-toast-action]:hover) {
+    color: var(--color-accent-hover);
+    background-color: var(--color-surface-hover);
+}
+
+:where([data-toast-close]) {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: var(--target-min);
+    min-block-size: var(--target-min);
+    padding: 0;
+    font-size: var(--step-1);
+    line-height: 1;
+    color: var(--color-text-muted);
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+:where([data-toast-close]:hover) {
+    color: var(--color-text);
+    background-color: var(--color-surface-hover);
+    border-color: var(--color-border);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :where(li[data-toast]) {
+        animation: facade-toast-in var(--duration-base) var(--ease-decelerate);
+    }
+}
+
+@keyframes facade-toast-in {
+    from { opacity: 0; translate: 0 var(--space-s); }
+}
+
+@media (forced-colors: active) {
+    :where(li[data-toast]) {
+        border-color: CanvasText;
+    }
+}

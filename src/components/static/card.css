@@ -1,0 +1,350 @@
+/*
+ * GraceSoft Facade
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/components/card.css
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/*
+ * Card — a raised sheet that summarises one thing and usually links to it.
+ *
+ *   <ul role="list" data-card-grid> <li><article data-card>…</article></li> … </ul>
+ *   <article data-card>  <img>  <h3><a href="…" data-card-link>Title</a></h3>  <p>…</p>  </article>
+ *   data-variant="pricing|media|stat|empty"     data-loading + [data-skeleton="image|text|title|block|circle"] data-width="25|50|75"
+ *   <p data-card-eyebrow>   <ul data-tags><li data-badge>…</li></ul>   <img data-avatar>
+ *
+ * The card is the same paper as .sheet (raised elevation, register-aware). The whole card is
+ * clickable by stretching [data-card-link] over it; other links inside sit above the stretch.
+ * Media bleeds to the card edge with its own rounded top corners instead of overflow: hidden.
+ */
+
+:where([data-card]) {
+  --gs-card-padding: var(--gs-sheet-padding);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gs-space-2xs);
+  padding: var(--gs-card-padding);
+  color: var(--gs-color-text);
+  background-color: var(--gs-sheet-bg, var(--gs-color-surface-raised));
+  border: var(--gs-border-width-thin) solid var(--gs-sheet-border, var(--gs-color-border));
+  border-radius: var(--gs-radius-m);
+  box-shadow: var(--gs-sheet-shadow, var(--gs-elevation-raised)), var(--gs-elevation-edge);
+}
+
+:where([data-card] > *) {
+  margin: 0;
+}
+
+:where([data-card] :is(h2, h3, h4)) {
+  font-size: var(--gs-step-1);
+  line-height: var(--gs-leading-snug);
+}
+
+:where([data-card] > :last-child:is(a, button, p:has(> a:only-child))) {
+  margin-block-start: auto;
+}
+
+/* Media that bleeds to the edges, rounded to match the card. */
+:where(
+  [data-card]:not([data-variant='empty']) > img:first-child:not([data-avatar]),
+  [data-card] > [data-skeleton='image']:first-child
+) {
+  inline-size: calc(100% + 2 * var(--gs-card-padding));
+  max-inline-size: none;
+  margin: calc(var(--gs-card-padding) * -1) calc(var(--gs-card-padding) * -1) var(--gs-space-2xs);
+  aspect-ratio: var(--gs-ratio-social);
+  object-fit: cover;
+  border-start-start-radius: calc(var(--gs-radius-m) - var(--gs-border-width-thin));
+  border-start-end-radius: calc(var(--gs-radius-m) - var(--gs-border-width-thin));
+  border-block-end: var(--gs-stroke);
+}
+
+/* Stretched link: the heading link covers the whole card. */
+:where([data-card-link]) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where([data-card-link])::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+:where([data-card]:has([data-card-link])) {
+  transition:
+    box-shadow var(--gs-duration-fast) var(--gs-ease-standard),
+    translate var(--gs-duration-fast) var(--gs-ease-standard);
+}
+
+:where([data-card]:has([data-card-link]):hover) {
+  box-shadow: var(--gs-elevation-stacked), var(--gs-elevation-edge);
+  translate: 0 calc(var(--gs-border-width-thin) * -1);
+}
+
+:where([data-card]:has([data-card-link]):hover [data-card-link]) {
+  text-decoration: underline;
+  text-decoration-color: var(--gs-color-accent);
+}
+
+/* Focus ring on the whole card, not just the heading text. */
+:where([data-card]:has([data-card-link]:focus-visible)) {
+  outline: var(--gs-focus-outline);
+  outline-offset: var(--gs-focus-ring-offset);
+}
+
+:where([data-card-link]:focus-visible) {
+  outline: none;
+}
+
+/* Other links and buttons stay clickable above the stretched link. */
+:where([data-card] :is(a:not([data-card-link]), button, input, select, textarea, [tabindex])) {
+  position: relative;
+  z-index: 1;
+}
+
+:where([data-card-eyebrow]) {
+  font-size: var(--gs-text-small-size);
+  font-weight: var(--gs-font-weight-semibold);
+  letter-spacing: var(--gs-tracking-wide);
+  text-transform: uppercase;
+  color: var(--gs-color-accent);
+}
+
+/* ── Badges and tags ── */
+
+:where([data-tags]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-space-3xs);
+  padding: 0;
+  list-style: none;
+}
+
+:where([data-badge]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gs-space-3xs);
+  padding: 0.1em 0.55em;
+  font-size: var(--gs-step--1);
+  font-weight: var(--gs-font-weight-medium);
+  line-height: var(--gs-leading-snug);
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-accent-subtle);
+  border: var(--gs-border-width-thin) solid var(--gs-color-border);
+  border-radius: var(--gs-radius-full);
+  white-space: nowrap;
+}
+
+:where(
+  [data-badge]:is(
+    [data-variant='success'],
+    [data-variant='warning'],
+    [data-variant='error'],
+    [data-variant='info']
+  )
+) {
+  color: var(--gs-color-on-info);
+  background-color: var(--gs-color-info-fill);
+  border-color: transparent;
+}
+
+:where([data-badge][data-variant='success']) {
+  color: var(--gs-color-on-success);
+  background-color: var(--gs-color-success-fill);
+}
+
+:where([data-badge][data-variant='warning']) {
+  color: var(--gs-color-on-warning);
+  background-color: var(--gs-color-warning-fill);
+}
+
+:where([data-badge][data-variant='error']) {
+  color: var(--gs-color-on-error);
+  background-color: var(--gs-color-error-fill);
+}
+
+/* ── Grid of cards ── */
+
+:where([data-card-grid]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--gs-space-m);
+  padding: 0;
+  list-style: none;
+}
+
+:where([data-card-grid] > li) {
+  display: grid;
+  margin: 0;
+}
+
+/* ── Variants ── */
+
+/* Pricing: the figure is the headline. */
+:where([data-card][data-variant='pricing']) {
+  gap: var(--gs-space-xs);
+}
+
+:where([data-card][data-variant='pricing'] data) {
+  font-family: var(--gs-font-heading);
+  font-size: var(--gs-step-4);
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+:where([data-card][data-variant='pricing'] data + span) {
+  color: var(--gs-color-text-muted);
+}
+
+:where([data-card][data-variant='pricing'] ul) {
+  padding-inline-start: 1.25em;
+}
+
+:where([data-card][data-variant='pricing'] ul li + li) {
+  margin-block-start: var(--gs-space-3xs);
+}
+
+/* Media object: avatar beside the text. */
+:where([data-card][data-variant='media']) {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--gs-space-s);
+}
+
+:where([data-avatar]) {
+  flex: none;
+  inline-size: 4rem;
+  block-size: 4rem;
+  object-fit: cover;
+  border-radius: var(--gs-radius-full);
+  border: var(--gs-stroke);
+  background-color: var(--gs-color-surface);
+}
+
+:where([data-card][data-variant='media'] > div > * + *) {
+  margin-block-start: var(--gs-space-3xs);
+}
+
+/* Stat / KPI */
+:where([data-card][data-variant='stat'] > :is(h2, h3, h4)) {
+  font-family: var(--gs-font-sans);
+  font-size: var(--gs-text-small-size);
+  font-weight: var(--gs-font-weight-semibold);
+  color: var(--gs-color-text-muted);
+}
+
+:where([data-card][data-variant='stat'] data) {
+  font-family: var(--gs-font-heading);
+  font-size: var(--gs-step-3);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+:where([data-card][data-variant='stat'] > p:last-child) {
+  font-size: var(--gs-text-small-size);
+  color: var(--gs-color-text-muted);
+}
+
+/* Empty state: centred, on a quieter, flat sheet with a dashed edge. */
+:where([data-card][data-variant='empty']) {
+  align-items: center;
+  text-align: center;
+  padding-block: var(--gs-space-l);
+  background-color: var(--gs-color-surface);
+  border-style: dashed;
+  border-color: var(--gs-color-border-strong);
+  box-shadow: none;
+}
+
+:where([data-card][data-variant='empty'] img) {
+  inline-size: 4rem;
+  block-size: auto;
+  opacity: var(--gs-opacity-muted);
+}
+
+/* ── Loading skeleton ── */
+
+:where([data-skeleton]) {
+  block-size: 1em;
+  border-radius: var(--gs-radius-s);
+  background-color: var(--gs-color-surface-hover);
+  background-image: linear-gradient(90deg, transparent, var(--gs-color-surface-inset), transparent);
+  background-size: 200% 100%;
+  animation: facade-skeleton 1.4s var(--gs-ease-standard) infinite;
+}
+
+:where([data-skeleton='image']) {
+  block-size: auto;
+  aspect-ratio: var(--gs-ratio-social);
+}
+
+:where([data-skeleton='text']:last-child) {
+  inline-size: 60%;
+}
+
+/* Shapes and widths for any loading placeholder, in a card or not. Hide the shapes from
+   assistive tech (aria-hidden) and set aria-busy="true" on the region that is loading. */
+:where(span[data-skeleton]) {
+  display: block;
+}
+
+:where([data-skeleton] + [data-skeleton]) {
+  margin-block-start: var(--gs-space-3xs);
+}
+
+:where([data-skeleton='title']) {
+  block-size: 1.75em;
+}
+
+:where([data-skeleton='block']) {
+  block-size: 8em;
+}
+
+:where([data-skeleton='circle']) {
+  inline-size: 3em;
+  block-size: 3em;
+  border-radius: var(--gs-radius-round);
+}
+
+:where([data-skeleton][data-width='25']) {
+  inline-size: 25%;
+}
+:where([data-skeleton][data-width='50']) {
+  inline-size: 50%;
+}
+:where([data-skeleton][data-width='75']) {
+  inline-size: 75%;
+}
+
+@keyframes facade-skeleton {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-skeleton]) {
+    animation: none;
+  }
+
+  :where([data-card]:has([data-card-link]):hover) {
+    translate: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :where([data-card]) {
+    border-color: CanvasText;
+  }
+
+  :where([data-badge]) {
+    border-color: CanvasText;
+  }
+}

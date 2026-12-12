@@ -1,4 +1,6 @@
 /*
+ * A sheet of paper since 2.0: the register's surface, edge and shadow (tokens/register.css).
+ *
  * gs-card: <article class="gs-card">
  *            <header class="gs-card__header"><h3 class="gs-card__title">…</h3></header>
  *            <div class="gs-card__body">…</div>
@@ -8,7 +10,7 @@
  * Colours: --neutral, --brand (brand purple), --success, --warning, --danger, --info (tinted surface)
  */
 .gs-card {
-  --gs-card-bg: var(--gs-surface);
+  --gs-card-bg: var(--gs-sheet-bg);
   --gs-card-border: var(--gs-border);
   --gs-card-divider: var(--gs-border);
   --gs-card-footer-bg: var(--gs-bg-alt);
@@ -21,13 +23,14 @@
   border-radius: var(--gs-radius-lg);
   background-color: var(--gs-card-bg);
   color: var(--gs-text);
+  box-shadow: var(--gs-sheet-shadow), var(--gs-elevation-edge);
   overflow: hidden;
 }
 
 .gs-card__header,
 .gs-card__body,
 .gs-card__footer {
-  padding: var(--gs-space-5) var(--gs-space-6);
+  padding: calc(var(--gs-space-5) * var(--gs-density)) calc(var(--gs-space-6) * var(--gs-density));
 }
 
 .gs-card__header + .gs-card__body {
@@ -71,12 +74,14 @@
 .gs-card--elevated {
   --gs-card-border: transparent;
 
-  box-shadow: var(--gs-shadow-md);
+  box-shadow: var(--gs-elevation-stacked), var(--gs-elevation-edge);
 }
 
 .gs-card--flat {
   --gs-card-bg: var(--gs-bg-alt);
   --gs-card-border: transparent;
+
+  box-shadow: none;
 }
 
 /* Colours come after --flat/--elevated so they win when combined (only the border is dropped). */

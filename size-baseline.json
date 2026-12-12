@@ -1,39 +1,43 @@
 {
   "tokens.css": {
-    "raw": 24101,
-    "gzip": 4607
+    "raw": 34980,
+    "gzip": 6089
   },
   "fonts.css": {
     "raw": 5145,
     "gzip": 670
   },
   "components.css": {
-    "raw": 109811,
-    "gzip": 14574
+    "raw": 211038,
+    "gzip": 27157
   },
   "facade.css": {
-    "raw": 138784,
-    "gzip": 19438
+    "raw": 250876,
+    "gzip": 33543
   },
   "tailwind-theme.css": {
-    "raw": 11921,
-    "gzip": 2545
+    "raw": 12857,
+    "gzip": 2725
   },
   "facade.js": {
-    "raw": 16291,
-    "gzip": 5841
+    "raw": 16515,
+    "gzip": 5889
   },
   "theme-init.js": {
-    "raw": 479,
-    "gzip": 257
+    "raw": 585,
+    "gzip": 319
   },
   "server.js": {
-    "raw": 4128,
-    "gzip": 1788
+    "raw": 4597,
+    "gzip": 2035
   },
   "components/accordion.js": {
     "raw": 2712,
     "gzip": 1089
+  },
+  "components/attr-switch.js": {
+    "raw": 960,
+    "gzip": 505
   },
   "components/carousel.js": {
     "raw": 5466,
@@ -63,6 +67,10 @@
     "raw": 4684,
     "gzip": 1797
   },
+  "components/heading-anchors.js": {
+    "raw": 902,
+    "gzip": 497
+  },
   "components/kanban.js": {
     "raw": 12849,
     "gzip": 4044
@@ -79,13 +87,17 @@
     "raw": 1313,
     "gzip": 657
   },
+  "components/responsive-table.js": {
+    "raw": 1603,
+    "gzip": 823
+  },
   "components/scrollspy.js": {
     "raw": 1698,
     "gzip": 812
   },
   "components/sortable-table.js": {
-    "raw": 2336,
-    "gzip": 1070
+    "raw": 2435,
+    "gzip": 1096
   },
   "components/stepper.js": {
     "raw": 3550,
@@ -102,6 +114,10 @@
   "components/toast.js": {
     "raw": 3630,
     "gzip": 1373
+  },
+  "components/toc.js": {
+    "raw": 2374,
+    "gzip": 1072
   },
   "components/tooltip.js": {
     "raw": 2212,

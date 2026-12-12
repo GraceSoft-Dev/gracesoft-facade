@@ -29,6 +29,43 @@ for (const theme of ['light', 'dark'] as const) {
   });
 }
 
+// Registers repaint the desk, sheets, headings and highlighter: contrast and target size again, on
+// every page in each register. Markup doesn't change, so the other axe rules needn't run again.
+for (const register of ['expressive', 'editorial', 'quiet']) {
+  test.describe(`axe register ${register}`, () => {
+    for (const path of playgroundPages()) {
+      test(`${slug(path)} (${register})`, async ({ page }) => {
+        test.slow(path.startsWith('/playground/v2/'));
+        await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready);
+        for (const theme of ['light', 'dark'] as const) {
+          await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+          await page.evaluate(
+            ([r, t]) => {
+              document.documentElement.dataset.register = r;
+              document.documentElement.dataset.theme = t;
+              // quiet pages are the dense ones
+              if (r === 'quiet') document.documentElement.dataset.density = 'compact';
+            },
+            [register, theme],
+          );
+          // Reduced motion's 0.01ms transitions restart at each level an inherited colour passes.
+          await page.waitForTimeout(150);
+          const { violations } = await new AxeBuilder({ page })
+            .withRules(['color-contrast', 'target-size', 'link-in-text-block'])
+            .analyze();
+          expect(
+            violations.flatMap((v) =>
+              v.nodes.map((n) => `${theme} ${v.id}: ${n.target.join(' ')}`),
+            ),
+          ).toEqual([]);
+        }
+      });
+    }
+  });
+}
+
 test('the open dialog has no violations (both themes)', async ({ page }) => {
   for (const theme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });

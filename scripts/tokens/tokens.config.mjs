@@ -1,6 +1,6 @@
 /**
  * Design-token source for the fluid scales (Utopia method, https://utopia.fyi).
- * Ported from gracesoft-facade-static `tools/tokens.config.mjs` (93b0d8e); values must stay equal
+ * Ported from gracesoft-facade-static `tools/tokens.config.mjs` (static-m9); values must stay equal
  * to static's (tests/unit/parity.test.ts). Token names here are unprefixed; the generator adds
  * `--gs-`. After editing, run:  node scripts/tokens/generate.mjs
  *
@@ -28,23 +28,31 @@ export const typeScale = {
  * (mobile 320, tablet 640, desktop 1024, large 1440) and fluid in between.
  */
 export const elements = {
+  // Display: the expressive register's hero heading (h1 maps to it there).
+  display: {
+    sizes: [40, 56, 72, 88],
+    family: '--font-heading',
+    weight: '--font-weight-bold',
+    leading: '--leading-none',
+    tracking: '--tracking-tight',
+  },
   h1: {
     sizes: [34, 44, 56, 64],
-    family: '--font-serif',
+    family: '--font-heading',
     weight: '--font-weight-bold',
     leading: '--leading-tight',
     tracking: '--tracking-tight',
   },
   h2: {
     sizes: [28, 36, 44, 48],
-    family: '--font-serif',
+    family: '--font-heading',
     weight: '--font-weight-bold',
     leading: '--leading-tight',
     tracking: '--tracking-tight',
   },
   h3: {
     sizes: [24, 30, 36, 40],
-    family: '--font-serif',
+    family: '--font-heading',
     weight: '--font-weight-bold',
     leading: '--leading-snug',
     tracking: '--tracking-normal',
@@ -77,6 +85,13 @@ export const elements = {
     leading: '--leading-relaxed',
     tracking: '--tracking-normal',
   },
+  button: {
+    sizes: [15, 15, 16, 16],
+    family: '--font-sans',
+    weight: '--font-weight-medium',
+    leading: '--leading-snug',
+    tracking: '--tracking-normal',
+  },
 };
 
 /**
@@ -84,10 +99,6 @@ export const elements = {
  *   size       a % or em of the parent's font size
  *   min / max  optional floor and cap in px → clamp(min, size, max)
  *   family, weight, leading, tracking   optional; leave out to inherit from the context
- *
- * button: static's element styles read --text-button-* but its token files don't define them
- * (so buttons inherit the body text). Facade defines them to render the same way; fed back to
- * static as a gap.
  */
 export const relativeSizes = {
   code: {
@@ -97,13 +108,6 @@ export const relativeSizes = {
     leading: '--leading-normal',
   },
   small: { size: '85%', min: 12, max: 20 },
-  button: {
-    size: '1em',
-    family: '--font-sans',
-    weight: '--font-weight-regular',
-    leading: '--leading-relaxed',
-    tracking: '--tracking-normal',
-  },
 };
 
 /**

@@ -21,14 +21,14 @@ test.describe('tokens.css + fonts.css only (no build step)', () => {
     expect(external).toEqual([]);
 
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(bg).toBe('rgb(255, 255, 255)');
+    expect(bg).toBe('rgb(246, 240, 225)');
   });
 
   test('follows the OS dark preference without JS', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto('/playground/tokens-only.html');
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(bg).toBe('rgb(0, 0, 0)');
+    expect(bg).toBe('rgb(34, 29, 24)');
   });
 
   test('data-theme overrides the OS preference', async ({ page }) => {
@@ -36,6 +36,6 @@ test.describe('tokens.css + fonts.css only (no build step)', () => {
     await page.goto('/playground/tokens-only.html');
     await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(bg).toBe('rgb(255, 255, 255)');
+    expect(bg).toBe('rgb(246, 240, 225)');
   });
 });

@@ -1,0 +1,229 @@
+/*
+ * Legal-page kit — policies, terms, agreements (the editorial register).
+ *
+ *   <div data-legal-layout>
+ *     <nav data-component="toc" data-source="[data-legal]" aria-label="On this page">…</nav>
+ *     <article class="sheet prose" data-legal data-component="heading-anchors">
+ *       <h1>…</h1> <p data-updated>Last updated <time datetime="…">…</time></p>
+ *       <section><h2 id="…">…</h2> <ol data-clauses><li>…</li></ol></section>
+ *     </article>
+ *   </div>
+ *
+ * Numbering is CSS counters, so it stays right when clauses are added, removed or reordered:
+ *   h2                         1.  2.  3.
+ *   h3                         1.1  1.2
+ *   ol[data-clauses] > li      1.1  1.2  (numbered under the current h2)
+ *   nested ol                  (a) (b) (c)  then  (i) (ii) (iii)
+ * Generated numbers are exposed to assistive technology, like a numbered list's markers.
+ */
+
+/* ── Layout: sticky table of contents beside one centred sheet ── */
+
+:where([data-legal-layout]) {
+    display: grid;
+    gap: var(--space-l);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+}
+
+@media (width >= 64rem) {
+    :where([data-legal-layout]) {
+        grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+    }
+
+    :where([data-legal-layout] > nav[data-component~="toc"]) {
+        position: sticky;
+        inset-block-start: calc(var(--site-header-offset) + var(--space-s));
+        max-block-size: calc(100dvh - var(--site-header-offset) - var(--space-l));
+        overflow-y: auto;
+    }
+}
+
+:where([data-legal]) {
+    counter-reset: legal-h2;
+    justify-self: center;
+    inline-size: 100%;
+    max-inline-size: calc(var(--prose-measure) + var(--sheet-padding) * 2 + 2rem);
+    padding: var(--sheet-padding);
+}
+
+@media (width >= 40rem) {
+    :where([data-legal]) {
+        padding-inline: var(--space-l-xl);
+    }
+}
+
+/* ── Numbered headings and clauses ── */
+
+:where([data-legal] h2) {
+    counter-increment: legal-h2;
+    counter-reset: legal-h3 legal-clause;
+}
+
+:where([data-legal] h2)::before {
+    content: counter(legal-h2) ".\00a0";
+    font-variant-numeric: tabular-nums;
+}
+
+:where([data-legal] h3) {
+    counter-increment: legal-h3;
+}
+
+:where([data-legal] h3)::before {
+    content: counter(legal-h2) "." counter(legal-h3) "\00a0";
+    font-variant-numeric: tabular-nums;
+}
+
+:where([data-legal] [data-unnumbered])::before {
+    content: none;
+}
+
+:where(ol[data-clauses]) {
+    list-style: none;
+    padding-inline-start: 0;
+}
+
+/* The number hangs in the inline-start gutter, so mixed inline content in a clause flows normally. */
+:where(ol[data-clauses] > li) {
+    counter-increment: legal-clause;
+    position: relative;
+    padding-inline-start: 3.25em;
+}
+
+:where(ol[data-clauses] > li)::before {
+    content: counter(legal-h2) "." counter(legal-clause);
+    position: absolute;
+    inset-inline-start: 0;
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+:where(ol[data-clauses] ol) {
+    list-style: lower-alpha;
+    padding-inline-start: 2em;
+    margin-block-start: 0.4em;
+}
+
+:where(ol[data-clauses] ol ol) {
+    list-style: lower-roman;
+}
+
+:where(ol[data-clauses] ol > li)::marker {
+    content: "(" counter(list-item, lower-alpha) ")\00a0\00a0";
+}
+
+:where(ol[data-clauses] ol ol > li)::marker {
+    content: "(" counter(list-item, lower-roman) ")\00a0\00a0";
+}
+
+/* ── Heading anchors (added by scripts/components/heading-anchors.js) ──
+   Always in the tab order with a label; shown on hover and on focus. */
+
+:where([data-heading-anchor]) {
+    margin-inline-start: 0.35em;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-family: var(--font-sans);
+    font-weight: var(--font-weight-regular);
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+:where(:is(h2, h3, h4):hover > [data-heading-anchor], [data-heading-anchor]:focus-visible) {
+    opacity: 1;
+}
+
+:where([data-heading-anchor]:hover) {
+    color: var(--color-accent);
+}
+
+@media (hover: none) {
+    :where([data-heading-anchor]) {
+        opacity: 0.6;
+    }
+}
+
+/* ── "Last updated" stamp ── */
+
+:where([data-updated]) {
+    display: inline-flex;
+    gap: var(--space-3xs);
+    align-items: center;
+    padding: var(--space-3xs) var(--space-2xs);
+    color: var(--color-text-muted);
+    font-size: var(--text-small-size);
+    border: var(--border);
+    border-radius: var(--radius-s);
+}
+
+/* ── Definitions ── */
+
+:where(dl[data-definitions]) {
+    display: grid;
+    gap: 0.25em 1em;
+}
+
+:where(dl[data-definitions] dt) {
+    font-weight: var(--font-weight-semibold);
+}
+
+:where(dl[data-definitions] dt)::before {
+    content: "“";
+}
+
+:where(dl[data-definitions] dt)::after {
+    content: "”";
+}
+
+:where(dl[data-definitions] dd) {
+    margin-inline-start: 0;
+    margin-block-end: 0.75em;
+}
+
+@media (width >= 40rem) {
+    :where(dl[data-definitions]) {
+        grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr);
+    }
+
+    :where(dl[data-definitions] dd) {
+        margin-block-end: 0;
+    }
+}
+
+/* ── Table of contents ── */
+
+:where(nav[data-component~="toc"]) {
+    font-size: var(--step--1);
+}
+
+:where(nav[data-component~="toc"] ol) {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0;
+}
+
+:where(nav[data-component~="toc"] ol ol) {
+    padding-inline-start: var(--space-s);
+}
+
+:where(nav[data-component~="toc"] a) {
+    display: block;
+    padding: var(--space-3xs) var(--space-2xs);
+    min-block-size: var(--target-min);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    border-inline-start: var(--border-width-thick) solid var(--color-border);
+}
+
+:where(nav[data-component~="toc"] a:hover) {
+    color: var(--color-text);
+    border-inline-start-color: var(--color-border-strong);
+}
+
+/* Current section: ink rule + weight + colour (not colour alone). */
+:where(nav[data-component~="toc"] a[aria-current]) {
+    color: var(--color-accent);
+    font-weight: var(--font-weight-semibold);
+    border-inline-start-color: var(--color-accent);
+}

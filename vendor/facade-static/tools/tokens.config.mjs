@@ -29,13 +29,16 @@ export const typeScale = {
  * Exact at every anchor — expressed as one clamp()/min() per token, no media queries.
  */
 export const elements = {
-    h1: { sizes: [34, 44, 56, 64], family: "--font-serif", weight: "--font-weight-bold", leading: "--leading-tight", tracking: "--tracking-tight" },
-    h2: { sizes: [28, 36, 44, 48], family: "--font-serif", weight: "--font-weight-bold", leading: "--leading-tight", tracking: "--tracking-tight" },
-    h3: { sizes: [24, 30, 36, 40], family: "--font-serif", weight: "--font-weight-bold", leading: "--leading-snug", tracking: "--tracking-normal" },
+    // Display: the expressive register's hero heading (h1 maps to it there).
+    display: { sizes: [40, 56, 72, 88], family: "--font-heading", weight: "--font-weight-bold", leading: "--leading-none", tracking: "--tracking-tight" },
+    h1: { sizes: [34, 44, 56, 64], family: "--font-heading", weight: "--font-weight-bold", leading: "--leading-tight", tracking: "--tracking-tight" },
+    h2: { sizes: [28, 36, 44, 48], family: "--font-heading", weight: "--font-weight-bold", leading: "--leading-tight", tracking: "--tracking-tight" },
+    h3: { sizes: [24, 30, 36, 40], family: "--font-heading", weight: "--font-weight-bold", leading: "--leading-snug", tracking: "--tracking-normal" },
     h4: { sizes: [20, 24, 28, 30], family: "--font-sans", weight: "--font-weight-semibold", leading: "--leading-snug", tracking: "--tracking-normal" },
     h5: { sizes: [18, 20, 22, 24], family: "--font-sans", weight: "--font-weight-semibold", leading: "--leading-snug", tracking: "--tracking-normal" },
     h6: { sizes: [16, 16, 18, 18], family: "--font-sans", weight: "--font-weight-semibold", leading: "--leading-normal", tracking: "--tracking-normal" },
     body: { sizes: [16, 16, 18, 18], family: "--font-sans", weight: "--font-weight-regular", leading: "--leading-relaxed", tracking: "--tracking-normal" },
+    button: { sizes: [15, 15, 16, 16], family: "--font-sans", weight: "--font-weight-medium", leading: "--leading-snug", tracking: "--tracking-normal" },
 };
 
 /**

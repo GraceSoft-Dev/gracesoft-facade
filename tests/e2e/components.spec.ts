@@ -1,6 +1,35 @@
 import { expect, test } from '@playwright/test';
 import { playgroundPages, slug } from './pages';
 
+test.describe('density', () => {
+  // The playground's own selector, on gs-* components (2.x markup reads the same tokens).
+  for (const [path, selector] of [
+    ['/playground/components/buttons.html', '.gs-btn'],
+    ['/playground/components/buttons.html', '.gs-btn--sm'],
+    ['/playground/components/forms.html', '.gs-input'],
+    ['/playground/components/cards.html', '.gs-card__body'],
+    ['/playground/components/table.html', '.gs-table td'],
+    ['/playground/components/alerts.html', '.gs-alert'],
+    ['/playground/components/empty.html', '.gs-empty'],
+    ['/playground/components/pricing.html', '.gs-plan'],
+    ['/playground/components/paper.html', '.sheet'],
+  ] as const) {
+    test(`changes ${selector}`, async ({ page }) => {
+      await page.goto(path);
+      const target = page.locator(`main ${selector}`).first();
+      const heights: number[] = [];
+      for (const label of ['compact', 'comfortable', 'spacious']) {
+        await page.getByLabel('Density').selectOption({ label });
+        heights.push((await target.boundingBox())!.height);
+      }
+      const [compact, comfortable, spacious] = heights as [number, number, number];
+      expect(compact).toBeLessThan(comfortable);
+      expect(comfortable).toBeLessThan(spacious);
+      expect(compact).toBeGreaterThanOrEqual(24);
+    });
+  }
+});
+
 test.describe('buttons', () => {
   test('hover, active, focus-visible and disabled are visually distinct', async ({ page }) => {
     // Sample settled states, not colours mid-transition.
@@ -8,7 +37,8 @@ test.describe('buttons', () => {
     await page.goto('/playground/components/buttons.html');
     const btn = page.getByRole('button', { name: 'Primary' }).first();
     const style = () =>
-      btn.evaluate((el) => {
+      btn.evaluate(async (el) => {
+        await new Promise((r) => setTimeout(r, 50)); // past reduced motion's 0.01ms transitions
         const s = getComputedStyle(el);
         return `${s.backgroundColor}|${s.outlineStyle}|${s.boxShadow}|${s.color}`;
       });

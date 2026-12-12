@@ -1,8 +1,8 @@
 /*
- * GraceSoft Facade: Classless element styles (@layer facade.base): page, focus, headings, links, buttons, fields, icons, .visually-hidden, .flow, theme-aware logos, skip link.
+ * GraceSoft Facade: Classless element styles (@layer facade.base): page, registers, <mark>, focus, headings, links, buttons, fields, icons, .visually-hidden, .flow, theme-aware logos, skip link.
  * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/facade.css
- * (01f09ce), custom properties prefixed with --gs-. Do not edit: change static
- * and re-run (V2-D1). Facade-only rules go in another file.
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
  */
 
 /* ───────────────────────────── Page ───────────────────────────── */
@@ -28,8 +28,77 @@
   line-height: var(--gs-text-body-leading);
   letter-spacing: var(--gs-text-body-tracking);
   color: var(--gs-color-text);
-  background-color: var(--gs-color-bg);
+  background-color: var(--gs-desk-bg);
   position: relative;
+}
+
+/* ───────────────────────────── Registers ─────────────────────────────
+   A container with data-register re-applies the body text tokens, because the register
+   changes them for its subtree (tokens/register.css). [data-desk] paints the register's desk
+   behind a region (the harness page, a promo band). */
+
+:where([data-register]:not(html)) {
+  font-family: var(--gs-text-body-family);
+  line-height: var(--gs-text-body-leading);
+  color: var(--gs-color-text);
+}
+
+:where([data-desk]) {
+  background-color: var(--gs-desk-bg);
+  padding: var(--gs-sheet-padding);
+  border-radius: var(--gs-radius-m);
+}
+
+/* Decorative highlighter stroke behind a word or phrase. Only visible where the register
+   allows it (expressive); elsewhere --gs-highlight-decor is transparent. Never the only cue.
+   Light: a stroke behind the lower half of the letters (dark text on yellow passes).
+   Dark: the text stays light, so the stroke moves under the letters instead (D3: yellow is
+   never behind light text). */
+:where([data-highlight]) {
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent 55%,
+      light-dark(var(--gs-highlight-decor), transparent) 55%,
+      light-dark(var(--gs-highlight-decor), transparent) 90%,
+      transparent 90%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 90%,
+      light-dark(transparent, var(--gs-highlight-decor)) 90%
+    );
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ───────────────────────────── Highlighter: <mark> ─────────────────────────────
+   Stabilo yellow behind dark ink in both themes (D3): a marker stroke in expressive, a flat
+   fill elsewhere (--gs-mark-background). Forced colours use the system Mark colours. */
+
+:where(mark) {
+  color: var(--gs-color-on-highlight);
+  background-color: transparent;
+  background-image: var(--gs-mark-background);
+  padding-inline: 0.15em;
+  margin-inline: -0.05em;
+  border-radius: 0.15em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+@media (forced-colors: active) {
+  :where(mark) {
+    color: MarkText;
+    background: Mark;
+    forced-color-adjust: none;
+  }
+}
+
+/* ───────────────────────────── Prose measure ───────────────────────────── */
+
+:where(.prose) {
+  max-inline-size: var(--gs-prose-measure);
 }
 
 ::selection {
@@ -119,6 +188,42 @@
   text-decoration: underline;
 }
 
+/*
+ * WCAG 1.4.1: a link must not rely on colour alone, so unclassed links are underlined wherever they
+ * sit (paragraphs, lists, tables, <address>…). Navigation and site chrome, where position already
+ * says "this is a link", and classed or component links (buttons, cards) keep the hover underline.
+ */
+:where(a:not([class], [data-variant], [data-card-link], [data-heading-anchor], [data-skip-link])) {
+  text-decoration: underline;
+}
+
+:where(
+    nav,
+    [role='tablist'],
+    [data-site-header],
+    [data-site-footer],
+    [data-breadcrumb],
+    [data-menu-panel],
+    [data-list-group],
+    [data-kanban-toolbar]
+  )
+  :where(a) {
+  text-decoration: none;
+}
+
+:where(
+    nav,
+    [data-site-header],
+    [data-site-footer],
+    [data-breadcrumb],
+    [data-menu-panel],
+    [data-list-group],
+    [data-kanban-toolbar]
+  )
+  :where(a:hover) {
+  text-decoration: underline;
+}
+
 :where(button) {
   font-family: var(--gs-text-button-family);
   font-size: var(--gs-text-button-size);
@@ -129,13 +234,13 @@
   gap: var(--gs-space-3xs);
   align-items: center;
   justify-content: center;
-  min-block-size: var(--gs-target-min);
+  min-block-size: var(--gs-control-min-size);
   color: var(--gs-color-on-accent);
   background-color: var(--gs-color-accent-fill);
-  /* The fill is only 2.1:1 on the dark background, so dark mode adds an accent border
-       for the 3:1 boundary WCAG 1.4.11 asks for (see tokens/color.css "Known gap"). */
-  border: var(--gs-border-width-thin) solid light-dark(transparent, var(--gs-color-accent));
-  padding: var(--gs-space-2xs) var(--gs-space-xs);
+  /* Dark mode uses a light purple fill with dark ink (D6), so the fill itself clears 3:1
+       against every surface; the transparent border keeps a boundary in forced colours. */
+  border: var(--gs-border-width-thin) solid transparent;
+  padding: var(--gs-control-padding-block) var(--gs-control-padding-inline);
   cursor: pointer;
   border-radius: var(--gs-radius-s);
 }
@@ -176,13 +281,15 @@
   font-weight: var(--gs-text-body-weight);
   line-height: var(--gs-text-body-leading);
   letter-spacing: var(--gs-text-body-tracking);
-  min-block-size: var(--gs-target-min);
+  min-block-size: var(--gs-control-min-size);
   color: var(--gs-color-text);
-  background-color: var(--gs-color-surface);
-  /* Soft edge by default (--gs-stroke-field); it firms up on hover and gets the focus ring
+  /* Inset paper: fields are pressed into the sheet (M2). */
+  background-color: var(--gs-color-surface-inset);
+  box-shadow: var(--gs-elevation-inset-1);
+  /* Visible edge by default (--gs-stroke-field, ≥ 3:1); it firms up on hover and gets the focus ring
        on focus. Fields always carry a visible <label> or placeholder + icon button. */
   border: var(--gs-stroke-field);
-  padding: var(--gs-space-2xs) var(--gs-space-xs);
+  padding: var(--gs-control-padding-block) var(--gs-control-padding-inline);
   border-radius: var(--gs-radius-s);
   transition: border-color var(--gs-duration-fast) var(--gs-ease-standard);
 }
@@ -252,6 +359,11 @@
   margin-block-start: var(--gs-flow-space, var(--gs-space-s));
 }
 
+/* Dialogs and popovers live in the top layer and centre themselves: no flow margin. */
+:where(.flow > :is(dialog, [popover])) {
+  margin: auto;
+}
+
 /* Headings open a new block: more room above, tight to the content they introduce. */
 :where(.flow > :is(h2, h3)) {
   --gs-flow-space: var(--gs-space-l);
@@ -270,13 +382,62 @@
 }
 
 /* Page level: sections are separated more than the blocks inside them. */
-:where(main.flow > :is(section, article, aside)) {
+:where(
+  main.flow > :is(section, article, aside),
+  .flow > :is(section, article) + :is(section, article)
+) {
   --gs-flow-space: var(--gs-space-xl);
 }
 
 /* The page's own breathing room under the sticky header and above the footer. */
 :where(main#main) {
   padding-block: var(--gs-space-m) var(--gs-space-2xl);
+}
+
+/* ───────────────────────────── Auto grid ─────────────────────────────
+   As many equal columns as fit, each at least --gs-auto-grid-min wide (never wider than the
+   container, so it reflows to one column at 400% zoom). */
+
+:where(.auto-grid) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--gs-auto-grid-min, 16rem)), 1fr));
+  gap: var(--gs-auto-grid-gap, var(--gs-space-m));
+  align-items: start;
+}
+
+/* Wider or narrower columns: data-min="s" (12rem), "m" (16rem, default), "l" (20rem). */
+:where(.auto-grid[data-min='s']) {
+  --gs-auto-grid-min: 12rem;
+}
+:where(.auto-grid[data-min='l']) {
+  --gs-auto-grid-min: 20rem;
+}
+
+/* ───────────────────────────── Tables (base) ─────────────────────────────
+   Cell padding follows density (--gs-cell-padding-*). Numbers line up (tabular figures). */
+
+:where(table) {
+  inline-size: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(caption) {
+  caption-side: top;
+  text-align: start;
+  padding-block-end: var(--gs-space-2xs);
+  font-weight: var(--gs-font-weight-semibold);
+}
+
+:where(th, td) {
+  padding: var(--gs-cell-padding-block) var(--gs-cell-padding-inline);
+  text-align: start;
+  vertical-align: top;
+  border-block-end: var(--gs-stroke);
+}
+
+:where(thead th) {
+  border-block-end: var(--gs-stroke-strong);
+  font-weight: var(--gs-font-weight-semibold);
 }
 
 /* ───────────────────────────── Theme-aware logos ─────────────────────────────
@@ -317,9 +478,9 @@
 
 :where(a[data-skip-link]) {
   color: var(--gs-color-text);
-  background-color: var(--gs-color-surface);
+  background-color: var(--gs-color-surface-float);
   border-radius: var(--gs-radius-s);
-  box-shadow: var(--gs-shadow-m);
+  box-shadow: var(--gs-elevation-float), var(--gs-elevation-edge);
   padding: var(--gs-space-2xs) var(--gs-space-xs);
   position: fixed;
   inset-inline-start: var(--gs-space-2xs);

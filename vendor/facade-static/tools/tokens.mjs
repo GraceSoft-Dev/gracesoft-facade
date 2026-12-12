@@ -100,7 +100,9 @@ function typeCss() {
     const anchors = [breakpoints.mobile, breakpoints.tablet, breakpoints.desktop, breakpoints.large];
     const semantic = Object.entries(elements).map(([name, el]) => [
         `    /* ${name}: ${el.sizes.join(" / ")}px @ ${anchors.join(" / ")} */`,
-        `    --text-${name}-size: ${piecewise(anchors, el.sizes)};`,
+        // -base keeps the generated size, so a register that changed -size can be undone by a nested one.
+        `    --text-${name}-size-base: ${piecewise(anchors, el.sizes)};`,
+        `    --text-${name}-size: var(--text-${name}-size-base);`,
         `    --text-${name}-family: var(${el.family});`,
         `    --text-${name}-weight: var(${el.weight});`,
         `    --text-${name}-leading: var(${el.leading});`,
@@ -412,3 +414,10 @@ const files = { "type.css": typeCss(), "space.css": spaceCss(), "grid.css": grid
 for (const [name, css] of Object.entries(files)) await writeFile(join(outDir, name), css);
 await writeFile(resolve(outDir, "..", "utilities.css"), await utilitiesCss());
 console.log(`Tokens: wrote ${Object.keys(files).map((f) => `styles/tokens/${f}`).join(", ")}, styles/utilities.css`);
+
+// Build gate: every colour role must pass WCAG AA in both themes (tools/contrast.mjs).
+const { run: contrast } = await import("./contrast.mjs");
+if (!(await contrast({ writeReport: true, writeRatioComments: true }))) {
+    console.error("Contrast audit failed: fix the roles in styles/tokens/color.css.");
+    process.exit(1);
+}

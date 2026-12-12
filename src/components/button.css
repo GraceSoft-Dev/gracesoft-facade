@@ -3,6 +3,7 @@
  * Variants: --primary, --secondary (default look), --ghost, --danger
  * Sizes: --sm, --lg · Shapes: --icon (square, needs aria-label), --block (full width)
  * Loading: aria-busy="true" (set by setButtonLoading(); repeat clicks are blocked)
+ * Height and padding follow data-density (the target stays at least 24px)
  * Disabled: disabled or aria-disabled="true"
  */
 .gs-btn {
@@ -11,6 +12,7 @@
   --gs-btn-bg-active: var(--gs-surface-active);
   --gs-btn-fg: var(--gs-text);
   --gs-btn-border: var(--gs-border-strong);
+  --gs-btn-shadow: var(--gs-elevation-raised), var(--gs-elevation-edge);
   --gs-btn-height: 2.5rem;
   --gs-btn-px: var(--gs-space-4);
 
@@ -20,8 +22,8 @@
   justify-content: center;
   gap: var(--gs-space-2);
   box-sizing: border-box;
-  min-block-size: var(--gs-btn-height);
-  padding: var(--gs-space-1) var(--gs-btn-px);
+  min-block-size: max(var(--gs-target-min), calc(var(--gs-btn-height) * var(--gs-density)));
+  padding: calc(var(--gs-space-1) * var(--gs-density)) calc(var(--gs-btn-px) * var(--gs-density));
   border: var(--gs-border-width) solid var(--gs-btn-border);
   border-radius: var(--gs-radius-md);
   background-color: var(--gs-btn-bg);
@@ -32,6 +34,7 @@
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
+  box-shadow: var(--gs-btn-shadow);
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
@@ -73,6 +76,7 @@
   --gs-btn-bg: transparent;
   --gs-btn-fg: var(--gs-accent-text);
   --gs-btn-border: transparent;
+  --gs-btn-shadow: none;
 }
 
 .gs-btn--danger {
@@ -98,9 +102,9 @@
 }
 
 .gs-btn--icon {
-  --gs-btn-px: 0;
+  --gs-btn-px: 0rem; /* a unit, because it is multiplied */
 
-  inline-size: var(--gs-btn-height);
+  inline-size: max(var(--gs-target-min), calc(var(--gs-btn-height) * var(--gs-density)));
 }
 
 .gs-btn--block {

@@ -2,7 +2,7 @@
 
 > The single source of truth for how GraceSoft products look, read and behave.
 > Implemented by **GraceSoft Facade** (`@gracesoft-dev/facade`). The brand webpage is generated from this file.
-> Version 1.0 · Owner: Davina Leong · Last updated: 19 Oct 2026
+> Version 2.0 · Owner: Davina Leong · Last updated: 12 Dec 2026
 
 ## Contents
 
@@ -23,7 +23,7 @@
 
 ## 1. Brand
 
-GraceSoft makes software with grace: calm, considerate tools that are **privacy-first and security-first**. The look is quiet and confident: deep purple on clean neutrals, generous space, one strong headline voice.
+GraceSoft makes software with grace: calm, considerate tools that are **privacy-first and security-first**. The look is **paper and ink**: sheets of warm cream paper on a desk, deep purple as the only ink colour, and a yellow highlighter used like a real one, for the one thing that matters. Dark mode is the same desk at night: warm charcoal, never pure black.
 
 ### Voice
 
@@ -73,16 +73,49 @@ Favicons are always generated from `logo-s.png` (`facade brand`); the Open Graph
 
 - **Clear space:** at least the height of the "G" around the wordmark; half the logo height around the logo.
 - **Minimum size:** wordmark 96px wide on screen; logo 24px.
-- **Colourways:** brand colours on white or Black 50; white colourway on Black 900/950 or Purple 600+; black colourway for single-colour print.
+- **Colourways:** brand colours on paper or white; white colourway on warm charcoal (Paper 850 to 975) or Purple 600 and darker; black colourway for single-colour print.
 - Don't recolour, outline, stretch, rotate, add shadows or effects, or place the brand-colour version on purple or busy imagery.
 
 ---
 
 ## 3. Colour
 
-Two scales carry the brand: **Purple** and **Black**. Dark mode is a different assignment of roles to the same swatches, not a new palette. Semantic scales (green, amber, red, blue) exist only for status.
+Three things make the look: **paper** (surfaces), **purple** (the ink: actions, links, focus) and the **highlighter** (one mark that matters). Dark mode gives the same swatches different roles; it is not a second palette. Status scales (green, amber, red, blue) exist only for status.
 
-### Purple (brand)
+### Paper (surfaces and text)
+
+| Token                  | Hex       | Where it is used                                   |
+| ---------------------- | --------- | -------------------------------------------------- |
+| `--gs-color-paper-25`  | `#fffdf9` | Light: floating sheets (menus, dialogs)            |
+| `--gs-color-paper-50`  | `#fdfbf6` | Light: sheets and cards; text on purple            |
+| `--gs-color-paper-100` | `#f6f0e1` | Light: the page                                    |
+| `--gs-color-paper-150` | `#ede6d8` | Light: alternate band. Dark: text                  |
+| `--gs-color-paper-200` | `#e8dcc0` | Light: the desk, hover, hairlines                  |
+| `--gs-color-paper-300` | `#d6c39c` | Dark: muted text                                   |
+| `--gs-color-paper-400` | `#b59f78` | Dark: field borders                                |
+| `--gs-color-paper-500` | `#8a785a` | Light: field borders, disabled text                |
+| `--gs-color-paper-600` | `#6b5d48` | Light: strong borders                              |
+| `--gs-color-paper-700` | `#4e4436` | Light: muted text                                  |
+| `--gs-color-paper-750` | `#413930` | Dark: hover, hairlines                             |
+| `--gs-color-paper-800` | `#3b342b` | Dark: floating sheets                              |
+| `--gs-color-paper-850` | `#332d26` | Dark: raised sheets                                |
+| `--gs-color-paper-900` | `#2a241e` | Dark: surfaces, alternate band                     |
+| `--gs-color-paper-950` | `#221d18` | Dark: the page. Light: text. Both: text on a mark  |
+| `--gs-color-paper-975` | `#1a1612` | Dark: the desk, inset fields, text on status fills |
+
+### Highlighter
+
+| Token                    | Hex       | Theme |
+| ------------------------ | --------- | ----- |
+| `--gs-color-stabilo-400` | `#f9f44d` | Light |
+| `--gs-color-stabilo-300` | `#ffe45e` | Dark  |
+
+Yellow is a **background only**, through `--gs-color-highlight` with `--gs-color-on-highlight` on top. Yellow text is unreadable on paper, so it is never used, and `facade check` reports it.
+
+- `<mark>` highlights a phrase the reader must not miss ("We never sell your personal data."). It works in every register.
+- `data-highlight` is decoration: a stroke behind a word in a headline. It shows in the expressive register only, and at most twice on a screen.
+
+### Purple (the ink)
 
 | Token             | Hex       |
 | ----------------- | --------- |
@@ -98,7 +131,9 @@ Two scales carry the brand: **Purple** and **Black**. Dark mode is a different a
 | `--gs-purple-900` | `#1c155e` |
 | `--gs-purple-950` | `#120e3f` |
 
-### Black (neutrals)
+### Black (neutral greys)
+
+For single-colour print and the near-white page of the quiet register. Text and surfaces use paper.
 
 | Token            | Hex       |
 | ---------------- | --------- |
@@ -115,120 +150,174 @@ Two scales carry the brand: **Purple** and **Black**. Dark mode is a different a
 | `--gs-black-900` | `#1a1a1a` |
 | `--gs-black-950` | `#000000` |
 
-### Semantic scales
+### Status scales
 
-| Scale | 50                        | 100                        | 300                        | 600                        | 700                        | 900                        |
-| ----- | ------------------------- | -------------------------- | -------------------------- | -------------------------- | -------------------------- | -------------------------- |
-| Green | `--gs-green-50` `#eaf7ef` | `--gs-green-100` `#cdeedb` | `--gs-green-300` `#6fcf97` | `--gs-green-600` `#1e7e46` | `--gs-green-700` `#17663a` | `--gs-green-900` `#0b3a20` |
-| Amber | `--gs-amber-50` `#fff6e5` | `--gs-amber-100` `#ffe9bf` | `--gs-amber-300` `#f5c15c` | `--gs-amber-600` `#9a6200` | `--gs-amber-700` `#7a4d00` | `--gs-amber-900` `#3d2700` |
-| Red   | `--gs-red-50` `#fdeeee`   | `--gs-red-100` `#f9d4d4`   | `--gs-red-300` `#ef8a8a`   | `--gs-red-600` `#b42323`   | `--gs-red-700` `#921c1c`   | `--gs-red-900` `#4a0d0d`   |
-| Blue  | `--gs-blue-50` `#ebf3fc`  | `--gs-blue-100` `#cfe2f8`  | `--gs-blue-300` `#79acea`  | `--gs-blue-600` `#1d5fb0`  | `--gs-blue-700` `#174c8e`  | `--gs-blue-900` `#0b2647`  |
+Each has steps 50 to 950; the full list is in [TOKENS.md](TOKENS.md). Use the roles below, not the steps.
+
+| Scale | Subtle (light)        | Text (light)           | Text (dark)            |
+| ----- | --------------------- | ---------------------- | ---------------------- |
+| Green | `--gs-color-green-50` | `--gs-color-green-800` | `--gs-color-green-300` |
+| Amber | `--gs-color-amber-50` | `--gs-color-amber-800` | `--gs-color-amber-300` |
+| Red   | `--gs-color-red-50`   | `--gs-color-red-700`   | `--gs-color-red-300`   |
+| Blue  | `--gs-color-blue-50`  | `--gs-color-blue-700`  | `--gs-color-blue-300`  |
 
 ### Role tokens
 
-**Always use role tokens in product code.** They switch automatically between light and dark. Palette tokens are for illustration only.
+**Always use roles in product code.** They switch between light and dark by themselves. Palette tokens exist to build roles.
 
-| Role                       | Token                                     | Light         | Dark                   | Tailwind               |
-| -------------------------- | ----------------------------------------- | ------------- | ---------------------- | ---------------------- |
-| Page background            | `--gs-bg`                                 | White         | Black 950              | `bg-bg`                |
-| Alternate background       | `--gs-bg-alt`                             | Black 50      | Black 900              | `bg-bg-alt`            |
-| Card / elevated            | `--gs-surface`                            | White         | Black 900              | `bg-surface`           |
-| Hover surface              | `--gs-surface-hover`                      | Black 100     | Black 800              | `bg-surface-hover`     |
-| Pressed surface            | `--gs-surface-active`                     | Black 200     | Black 700              | —                      |
-| Modal backdrop             | `--gs-overlay`                            | 50% black     | 70% black              | `bg-overlay`           |
-| Divider (decorative)       | `--gs-border`                             | Black 200     | Black 700              | `border-border`        |
-| Control border (≥3:1)      | `--gs-border-strong`                      | Black 500     | Black 500              | `border-border-strong` |
-| Text                       | `--gs-text`                               | Black 900     | Black 50               | `text-fg`              |
-| Muted text                 | `--gs-text-muted`                         | Black 700     | Black 300              | `text-fg-muted`        |
-| Disabled / placeholder     | `--gs-text-disabled`                      | Black 500     | Black 500              | `text-fg-disabled`     |
-| Inverse text               | `--gs-text-inverse`                       | Black 50      | Black 900              | `text-fg-inverse`      |
-| Brand                      | `--gs-brand`                              | Purple 600    | Purple 600             | `bg-brand`             |
-| Accent fill                | `--gs-accent`                             | Purple 600    | Purple 600             | `bg-accent`            |
-| Text on accent             | `--gs-accent-contrast`                    | White         | Black 50               | `text-accent-contrast` |
-| Accent hover / pressed     | `--gs-accent-hover`, `--gs-accent-active` | derived       | derived                | `bg-accent-hover`      |
-| Links / accent text        | `--gs-accent-text`                        | Purple 600    | ≈ Purple 300 (derived) | `text-accent-text`     |
-| Link hover                 | `--gs-accent-text-hover`                  | derived       | ≈ Purple 200 (derived) | —                      |
-| Accent tint                | `--gs-accent-subtle`                      | derived       | derived                | `bg-accent-subtle`     |
-| Accent border (decorative) | `--gs-accent-border`                      | derived       | derived                | `border-accent-border` |
-| Focus ring                 | `--gs-focus-ring`                         | = accent text | = accent text          | `ring-focus`           |
+| Role                    | Token                       | Light       | Dark        |
+| ----------------------- | --------------------------- | ----------- | ----------- |
+| Page                    | `--gs-color-bg`             | Paper 100   | Paper 950   |
+| Alternate band          | `--gs-color-bg-alt`         | Paper 150   | Paper 900   |
+| Desk (expressive page)  | `--gs-color-desk`           | Paper 200   | Paper 975   |
+| Page, quiet register    | `--gs-color-bg-quiet`       | Black 50    | Paper 950   |
+| Sheet                   | `--gs-color-surface`        | Paper 50    | Paper 900   |
+| Raised sheet            | `--gs-color-surface-raised` | Paper 50    | Paper 850   |
+| Floating sheet          | `--gs-color-surface-float`  | Paper 25    | Paper 800   |
+| Inset (fields)          | `--gs-color-surface-inset`  | Paper 100   | Paper 975   |
+| Hover                   | `--gs-color-surface-hover`  | Paper 200   | Paper 750   |
+| Hairline (decorative)   | `--gs-color-border`         | Paper 200   | Paper 750   |
+| Strong line             | `--gs-color-border-strong`  | Paper 600   | Paper 300   |
+| Field border (≥ 3:1)    | `--gs-color-border-field`   | Paper 500   | Paper 400   |
+| Text                    | `--gs-color-text`           | Paper 950   | Paper 150   |
+| Muted text              | `--gs-color-text-muted`     | Paper 700   | Paper 300   |
+| Disabled text           | `--gs-color-text-disabled`  | Paper 500   | Paper 400   |
+| Links, accent text      | `--gs-color-accent`         | Purple 600  | Purple 300  |
+| Main button             | `--gs-color-accent-fill`    | Purple 600  | Purple 300  |
+| Text on the main button | `--gs-color-on-accent`      | Paper 50    | Purple 950  |
+| Accent tint             | `--gs-color-accent-subtle`  | Purple 50   | Purple 950  |
+| Focus ring              | `--gs-color-focus-ring`     | Purple 600  | Purple 300  |
+| Highlighter             | `--gs-color-highlight`      | Stabilo 400 | Stabilo 300 |
 
-Semantic roles exist for `success`, `warning`, `danger` and `info`, each with five tokens:
+In dark mode the main button is **light purple with dark ink**, not deep purple: it has to lift off charcoal.
 
-| Purpose           | success                 | warning                 | danger                 | info                 |
-| ----------------- | ----------------------- | ----------------------- | ---------------------- | -------------------- |
-| Fill              | `--gs-success`          | `--gs-warning`          | `--gs-danger`          | `--gs-info`          |
-| Text on fill      | `--gs-success-contrast` | `--gs-warning-contrast` | `--gs-danger-contrast` | `--gs-info-contrast` |
-| Tinted background | `--gs-success-subtle`   | `--gs-warning-subtle`   | `--gs-danger-subtle`   | `--gs-info-subtle`   |
-| Text / icon       | `--gs-success-text`     | `--gs-warning-text`     | `--gs-danger-text`     | `--gs-info-text`     |
-| Border            | `--gs-success-border`   | `--gs-warning-border`   | `--gs-danger-border`   | `--gs-info-border`   |
+Each status (`success`, `warning`, `error`, `info`) has five roles:
 
-Danger also has `--gs-danger-hover` and `--gs-danger-active` for destructive buttons. Shadows use `--gs-shadow-color` and `--gs-shadow-color-strong`.
+| Purpose           | Example (`success`)         |
+| ----------------- | --------------------------- |
+| Text, icon        | `--gs-color-success`        |
+| Tinted background | `--gs-color-success-subtle` |
+| Border            | `--gs-color-success-border` |
+| Solid fill        | `--gs-color-success-fill`   |
+| Text on the fill  | `--gs-color-on-success`     |
+
+The 1.x names (`--gs-bg`, `--gs-text`, `--gs-danger`, …) and Tailwind names (`bg-bg`, `text-fg`, `bg-surface`) still work and point at these roles. `error` is the 2.x word for `danger`.
 
 ### Product accent
 
-Each product may override **only** `--gs-accent` and `--gs-accent-contrast`. Hover, pressed, link, tint and focus colours derive from it in both themes. The accent must reach **4.5:1 against Black 100 (`#e5e5e5`)**, which is roughly 5.6:1 against white. Fonts, radii and the base palette stay shared.
+A product may change its ink, and only its ink. Re-point the eight accent steps; buttons, links, hover, tints and focus follow in both themes:
+
+```css
+:root {
+  --gs-color-accent-50: #f0fdfa; /* tint, light */
+  --gs-color-accent-100: #ccfbf1; /* selected text, light */
+  --gs-color-accent-200: #99f6e4; /* hover, dark */
+  --gs-color-accent-300: #5eead4; /* text and buttons, dark: ≥ 4.5:1 on Paper 750 */
+  --gs-color-accent-600: #115e59; /* text and buttons, light: ≥ 4.5:1 on Paper 200 */
+  --gs-color-accent-700: #134e4a; /* hover, light */
+  --gs-color-accent-800: #134e4a; /* selected text, dark */
+  --gs-color-accent-950: #042f2e; /* label on the dark button */
+}
+```
+
+The 1.x pair (`--gs-accent`, `--gs-accent-contrast`) still recolours fills, but hover, link, tint and focus colours no longer follow it. Use the steps. Fonts, radii, paper and the highlighter are shared by every product.
 
 ### Contrast
 
-Every text/background role pair passes **WCAG AA** in both themes (4.5:1 for text, 3:1 for large text, UI borders, disabled text and focus rings). This is tested on every build. In dark mode, avoid Purple 400 and darker as text on dark surfaces: use `--gs-accent-text`.
+Every text and background role pair passes **WCAG AA** in both themes: 4.5:1 for text, 3:1 for large text, field borders, disabled text and focus rings. Every build checks it.
 
 ---
 
 ## 4. Typography
 
-| Role        | Font                 | Token               | Tailwind       | Use                                         |
-| ----------- | -------------------- | ------------------- | -------------- | ------------------------------------------- |
-| UI          | **Montserrat**       | `--gs-font-sans`    | `font-sans`    | Body, UI, navigation (default)              |
-| Brand voice | **Playfair Display** | `--gs-font-display` | `font-display` | Headlines, hero copy, quotes (`gs-display`) |
-| Technical   | **Source Code Pro**  | `--gs-font-mono`    | `font-mono`    | Metadata, labels, code, IDs (`gs-meta`)     |
+| Role        | Font                 | Token               | Tailwind       | Use                                        |
+| ----------- | -------------------- | ------------------- | -------------- | ------------------------------------------ |
+| UI          | **Montserrat**       | `--gs-font-sans`    | `font-sans`    | Body, UI, navigation (default)             |
+| Brand voice | **Playfair Display** | `--gs-font-display` | `font-display` | Headings, hero copy, quotes (`gs-display`) |
+| Technical   | **Source Code Pro**  | `--gs-font-mono`    | `font-mono`    | Metadata, labels, code, IDs (`gs-meta`)    |
 
 All three are self-hosted variable fonts (SIL OFL 1.1), subset to Latin + Latin Extended, with metric-matched fallbacks. Fonts never load from a third party.
 
 ### Scale
 
-| Token            | Size     | Tailwind    | Typical use                     |
-| ---------------- | -------- | ----------- | ------------------------------- |
-| `--gs-text-xs`   | 0.75rem  | `text-xs`   | Badges, metadata                |
-| `--gs-text-sm`   | 0.875rem | `text-sm`   | Labels, buttons, secondary text |
-| `--gs-text-base` | 1rem     | `text-base` | Body, inputs                    |
-| `--gs-text-lg`   | 1.125rem | `text-lg`   | Card titles, lead text          |
-| `--gs-text-xl`   | 1.25rem  | `text-xl`   | Dialog titles                   |
-| `--gs-text-2xl`  | 1.5rem   | `text-2xl`  | Section headings                |
-| `--gs-text-3xl`  | 1.875rem | `text-3xl`  | Page headings                   |
-| `--gs-text-4xl`  | 2.25rem  | `text-4xl`  | Display headings, prices        |
-| `--gs-text-5xl`  | 3rem     | `text-5xl`  | Hero                            |
-| `--gs-text-6xl`  | 3.75rem  | `text-6xl`  | Large hero                      |
+Sizes are fluid: they grow with the window between 320px and 1440px, and still follow the reader's own font size. Plain elements get them without a class.
+
+| Element   | Token                   | Size              | Face                                   |
+| --------- | ----------------------- | ----------------- | -------------------------------------- |
+| `h1`      | `--gs-text-h1-size`     | 2.125rem to 4rem  | Playfair Display (Montserrat in quiet) |
+| `h2`      | `--gs-text-h2-size`     | fluid             | Playfair Display (Montserrat in quiet) |
+| `h3`      | `--gs-text-h3-size`     | fluid             | Playfair Display (Montserrat in quiet) |
+| `h4`–`h6` | `--gs-text-h4-size` …   | fluid             | Montserrat                             |
+| Body      | `--gs-text-body-size`   | 1rem to 1.125rem  | Montserrat                             |
+| Button    | `--gs-text-button-size` | 0.9375rem to 1rem | Montserrat                             |
+| Small     | `--gs-text-small-size`  | 85%, min 0.75rem  | Montserrat                             |
+| Code      | `--gs-text-code-size`   | 0.9em             | Source Code Pro                        |
+
+For other sizes use the steps `--gs-step--2` to `--gs-step-5`. The 1.x sizes (`--gs-text-xs` to `--gs-text-6xl`, Tailwind `text-xs` to `text-6xl`) map to the nearest step.
 
 Weights: `--gs-font-weight-light` 300, `--gs-font-weight-regular` 400, `--gs-font-weight-medium` 500, `--gs-font-weight-semibold` 600, `--gs-font-weight-bold` 700, `--gs-font-weight-extrabold` 800.
 Line heights: `--gs-leading-tight` 1.15, `--gs-leading-snug` 1.3, `--gs-leading-normal` 1.55, `--gs-leading-relaxed` 1.7.
 Letter spacing: `--gs-tracking-tight` −0.02em (display), `--gs-tracking-normal`, `--gs-tracking-wide` 0.04em, `--gs-tracking-wider` 0.08em (uppercase labels).
 
-Rules: one display headline per view; body copy at `text-base` or larger; never set body text in Playfair Display or Source Code Pro.
+**Reading.** Wrap long text in `prose`: it sets the rhythm, underlines links and keeps lines at a comfortable length (`--gs-prose-measure`, set by the register). Figures in tables, prices and stats are tabular, so they line up.
+
+Rules: one display headline per view; body copy at body size or larger; never set body text in Playfair Display or Source Code Pro.
 
 ---
 
 ## 5. Spacing, shape and motion
 
-**Spacing** follows a 4px grid (`--gs-space-unit` = 0.25rem; Tailwind `p-4` = 1rem):
-`--gs-space-0`, `--gs-space-px`, `--gs-space-0-5`, `--gs-space-1`, `--gs-space-1-5`, `--gs-space-2`, `--gs-space-3`, `--gs-space-4`, `--gs-space-5`, `--gs-space-6`, `--gs-space-8`, `--gs-space-10`, `--gs-space-12`, `--gs-space-16`, `--gs-space-20`, `--gs-space-24`.
+**Spacing** is fluid and named by size: `--gs-space-3xs`, `--gs-space-2xs`, `--gs-space-xs`, `--gs-space-s`, `--gs-space-m`, `--gs-space-l`, `--gs-space-xl`, `--gs-space-2xl`, `--gs-space-3xl`. Pairs such as `--gs-space-s-m` grow faster, for gaps that should open up on wide screens. The 1.x 4px grid (`--gs-space-1` to `--gs-space-24`, Tailwind `p-4`) still works.
 
-**Containers:** `--gs-container-sm` 40rem, `--gs-container-md` 48rem, `--gs-container-lg` 64rem, `--gs-container-xl` 80rem (`gs-container` centres content with responsive gutters).
+**Containers:** `--gs-container-s` 40rem, `--gs-container-m` 48rem, `--gs-container-l` 64rem, `--gs-container-xl` 80rem, `--gs-container-2xl` 90rem, with a fluid gutter. (`gs-container` is the 1.x class.)
 
-**Radii:** `--gs-radius-none`, `--gs-radius-sm` 4px (tags, checkboxes), `--gs-radius-md` 8px (buttons, inputs), `--gs-radius-lg` 12px (cards, dialogs), `--gs-radius-xl` 16px, `--gs-radius-full` (pills, badges).
+**Radii:** `--gs-radius-s` (tags, checkboxes), `--gs-radius-m` (buttons, fields, cards), `--gs-radius-l` (large panels), `--gs-radius-full` (pills).
 
-**Borders and focus:** `--gs-border-width` 1px; focus rings are `--gs-focus-width` 2px with `--gs-focus-offset` 2px in `--gs-focus-ring`.
+### Sheets and elevation
 
-**Shadows:** `--gs-shadow-sm` (switch, toggles), `--gs-shadow-md` (raised cards, menus), `--gs-shadow-lg` (dialogs, toasts, featured plan).
+Everything that holds content is a **sheet** of paper on the desk: `class="sheet"`. Cards, dialogs and menus are sheets already. Height says how close something is to the reader, so use the lowest level that works:
+
+| `data-elevation` | Use                                              |
+| ---------------- | ------------------------------------------------ |
+| `flat`           | Grouping without lift                            |
+| `raised`         | Cards and panels (the default)                   |
+| `stacked`        | One featured sheet: two more peek out behind it  |
+| `float`          | Above the page: menus, popovers, dialogs, toasts |
+| `inset`          | Pressed into the sheet: fields, wells            |
+
+In dark mode sheets get **lighter** as they rise, because shadows don't show on charcoal. Add `data-interactive` to a sheet that is a link: it lifts on hover and settles when pressed. `data-grain` adds paper grain and `data-tilt="left"` or `"right"` a slight tilt; both are decoration, off by default, and tilt only shows in the expressive register. Never clip a sheet with `overflow: hidden`: it cuts off focus rings and menus.
+
+### Registers
+
+One component set, three voices. Set it once on `<html data-register="…">`, or on a container that speaks differently from its page:
+
+| Register     | For                         | Looks like                                                                                      |
+| ------------ | --------------------------- | ----------------------------------------------------------------------------------------------- |
+| `expressive` | Marketing                   | Warm desk, stacked sheets, grain, slight tilt, large Playfair headlines, decorative highlighter |
+| `editorial`  | Legal pages, docs, articles | One centred sheet, relaxed lines, Playfair headings, highlighter on `<mark>` only               |
+| `quiet`      | Admin, dashboards           | Near-neutral flat page, lines instead of shadows, Montserrat headings, wider text               |
+
+Leave it out and you get the default: raised sheets on a paper page. The register changes looks only; markup and components stay the same.
+
+### Density
+
+`data-density` sets the room around controls, table cells and sheets, in `gs-*` components too: `spacious`, `comfortable` (default) or `compact` (tables and admin screens). Controls never drop below a 24px target, and main actions on touch screens keep 44px.
+
+**Borders and focus:** hairlines are 1px. Focus rings are `--gs-focus-ring-width` wide with a `--gs-focus-ring-offset` gap, in `--gs-color-focus-ring`. Never remove one.
 
 **Layers:** `--gs-z-base`, `--gs-z-dropdown`, `--gs-z-sticky` (header), `--gs-z-banner`, `--gs-z-overlay`, `--gs-z-modal`, `--gs-z-toast`.
 
-**Motion:** quick and functional. `--gs-duration-instant` 0ms, `--gs-duration-fast` 120ms (hover, press), `--gs-duration-base` 200ms (enter), `--gs-duration-slow` 320ms; easing `--gs-ease-standard`, `--gs-ease-in`, `--gs-ease-out`. Under `prefers-reduced-motion`, durations drop to 0 and non-essential animation stops.
+**Motion:** quick and functional. `--gs-duration-fast` 120ms (hover, press), `--gs-duration-base` 200ms (enter), `--gs-duration-slow` 320ms. Nothing moves on page load. Under `prefers-reduced-motion`, durations drop to 0.
+
+**Print:** pages print on white with dark ink, whatever the theme. Navigation, shadows and grain are dropped, and link addresses are written out.
 
 ---
 
 ## 6. Light, dark and system themes
 
-Every product supports **Light**, **Dark** and **System** (the default). The choice is stored in `localStorage` under `gs-theme`, applied as `data-theme` on `<html>` before first paint, follows OS changes live in System mode and syncs across tabs. Offer the 3-state `gs-theme-toggle` in the header (or the segmented `gs-theme-switch` in settings). Fonts never change between themes.
+Every product supports **Light**, **Dark** and **System** (the default). The choice is stored in `localStorage` under `gs-theme`, applied as `data-theme` on `<html>` before first paint, follows OS changes live in System mode and syncs across tabs. Offer the three-way switch (`data-component="theme-switcher"`) in the header; the 1.x one-button `gs-theme-toggle` and `gs-theme-switch` still work. Use one control per page.
+
+Dark mode is warm: charcoal (`#221d18`), off-white text (`#ede6d8`), light purple buttons. Never pure black or pure white. Fonts never change between themes. `data-theme="dark"` on a section themes only that section. Drawings on a transparent background get a light sheet in dark mode if you ask for it; photos are never inverted.
 
 ---
 
@@ -240,7 +329,22 @@ Products declare a stage once (`GRACESOFT_STAGE` or `data-gs-stage`): `alpha`, `
 
 ## 8. Components
 
-Use a `gs-*` component whenever one exists; use Tailwind utilities only for layout and spacing around them. Components live in `@layer components`, so utilities such as `w-full` override them.
+Use a Facade component whenever one exists, and write only the layout around it. New markup uses plain elements and `data-*` hooks, listed next; the `gs-*` classes below are the 1.x set and work for all of 2.x. Full markup: the playground and [FEATURES.md](FEATURES.md).
+
+### 2.x components
+
+| Need           | Markup                                                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Button         | `<button data-variant="primary">` (also `secondary`, `tertiary`, `ghost`, `danger`, `link`), `data-size="sm"` or `"lg"`  |
+| Card           | `<article data-card>`, in a `<ul role="list" data-card-grid>`; `data-variant="pricing"`, `"media"`, `"stat"`, `"empty"`  |
+| Badge          | `<span data-badge data-variant="success">`                                                                               |
+| Message        | `<div data-alert data-variant="info">`                                                                                   |
+| Data table     | `<div data-table-responsive>` around `<table data-component="responsive-table">`: cards when narrow                      |
+| Dialog, drawer | `<dialog data-component="modal">`, with `data-variant="drawer"`                                                          |
+| Page sections  | `data-hero`, `data-band`, `data-section-intro`, `data-logo-row`, `data-testimonial`, `data-actions`                      |
+| App and auth   | `data-app-shell` with `data-app-nav` and `data-app-main`, `data-toolbar`, `data-filters`, `data-auth`, `data-error-page` |
+| Legal page     | `data-legal-layout`, `data-legal`, `data-clauses`, `data-definitions`, `data-updated`                                    |
+| Long pages     | `data-component="toc"`, `data-component="heading-anchors"`                                                               |
 
 ### Buttons: `gs-btn`
 
@@ -321,19 +425,22 @@ Icons take `currentColor`. Size them with `gs-icon` (1.25em), `gs-icon--sm`, `gs
 | Do                                                         | Don't                                                     |
 | ---------------------------------------------------------- | --------------------------------------------------------- |
 | Use role tokens and Tailwind role utilities (`bg-surface`) | Use raw colours, hex values or Tailwind's default palette |
-| Use `gs-*` components, then utilities for layout           | Invent `gs-*` classes or restyle components from scratch  |
+| Highlight the one phrase that matters                      | Set yellow text, or highlight whole paragraphs            |
+| Pick one register per page type                            | Restyle components to get a marketing or admin look       |
+| Use Facade components, then lay out around them            | Invent `gs-*` classes or restyle components from scratch  |
 | One primary button per view                                | Several competing primary actions                         |
 | Playfair Display for one headline per view                 | Display type for body copy, labels or buttons             |
 | Sentence case, plain verbs                                 | Title Case Buttons, "Click here", "Submit"                |
-| Override only `--gs-accent` per product                    | Change fonts, radii or neutrals per product               |
+| Change only the accent steps per product                   | Change fonts, radii or paper per product                  |
 | Show the stage badge for pre-release products              | Hide that a product is in beta                            |
 | Self-host everything                                       | Load fonts, icons or scripts from a CDN                   |
 
 ## 12. Revision
 
-| Date        | Person       | Changes                                                                             |
-| ----------- | ------------ | ----------------------------------------------------------------------------------- |
-| 20 Apr 2026 | Davina Leong | First brand guideline                                                               |
-| 27 May 2026 | Davina Leong | Logo and wordmarks                                                                  |
-| 01 Sep 2026 |              | Full Purple and Black swatches; dark mode                                           |
-| 19 Oct 2026 |              | Facade v1: role tokens, semantic colours, type scale, spacing, components, AI rules |
+| Date        | Person       | Changes                                                                                 |
+| ----------- | ------------ | --------------------------------------------------------------------------------------- |
+| 20 Apr 2026 | Davina Leong | First brand guideline                                                                   |
+| 27 May 2026 | Davina Leong | Logo and wordmarks                                                                      |
+| 01 Sep 2026 |              | Full Purple and Black swatches; dark mode                                               |
+| 19 Oct 2026 |              | Facade v1: role tokens, semantic colours, type scale, spacing, components, AI rules     |
+| 12 Dec 2026 |              | Facade v2: paper, highlighter, sheets and elevation, registers, density, warm dark mode |

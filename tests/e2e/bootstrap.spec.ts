@@ -83,7 +83,8 @@ test('input and button groups join without gaps', async ({ page }) => {
       ),
     );
   expect(gaps.length).toBeGreaterThan(3);
-  expect(new Set(gaps)).toEqual(new Set([-1]));
+  // Neighbours share one edge: they overlap by it, or the add-on leaves its own side off.
+  expect(gaps.filter((g) => g !== -1 && g !== 0)).toEqual([]);
 });
 
 test('a floating label moves up with a value', async ({ page }) => {

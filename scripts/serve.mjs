@@ -42,7 +42,7 @@ const csp = (scriptSource) =>
     "object-src 'none'",
     "base-uri 'none'",
     "form-action 'self'",
-    "frame-ancestors 'none'",
+    "frame-ancestors 'self'",
   ].join('; ');
 
 createServer((req, res) => {

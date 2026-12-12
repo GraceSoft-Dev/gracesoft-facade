@@ -1,0 +1,163 @@
+/*
+ * GraceSoft Facade
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/components/prose.css
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/*
+ * Prose — long-form text: articles, docs, policies.
+ *
+ *   <article class="prose">…</article>
+ *
+ * Rhythm in em, so it scales with the text. Line length is --gs-prose-measure and leading is
+ * --gs-text-body-leading, both set by the register (editorial: 65ch, 1.75). Links in running text
+ * are underlined, so they don't rely on colour alone (WCAG 1.4.1).
+ */
+
+:where(.prose) {
+  max-inline-size: var(--gs-prose-measure);
+  line-height: var(--gs-text-body-leading);
+}
+
+:where(.prose > * + *) {
+  margin-block-start: var(--gs-prose-space, 1em);
+}
+
+:where(.prose :is(section, header, div) > * + *) {
+  margin-block-start: var(--gs-prose-space, 1em);
+}
+
+/* Sections and headings: room above, tight to what they introduce. */
+:where(.prose > :is(section, article) + :is(section, article)) {
+  margin-block-start: 2.5em;
+}
+
+:where(.prose :is(h2, h3)) {
+  margin-block-start: 1.75em;
+}
+
+:where(.prose :is(h4, h5, h6)) {
+  margin-block-start: 1.5em;
+}
+
+:where(.prose :is(h1, h2, h3, h4, h5, h6) + *) {
+  margin-block-start: 0.5em;
+}
+
+:where(.prose > :first-child, .prose :is(section, header) > :first-child) {
+  margin-block-start: 0;
+}
+
+/* Links in running text */
+:where(.prose a:not([class], [data-heading-anchor])) {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.18em;
+}
+
+:where(.prose a:not([class], [data-heading-anchor]):hover) {
+  text-decoration-thickness: var(--gs-border-width-thick);
+}
+
+/* Lists */
+:where(.prose :is(ul, ol)) {
+  padding-inline-start: 1.5em;
+}
+
+:where(.prose li + li) {
+  margin-block-start: 0.4em;
+}
+
+:where(.prose li > :is(ul, ol)) {
+  margin-block-start: 0.4em;
+}
+
+:where(.prose li::marker) {
+  color: var(--gs-color-text-muted);
+}
+
+/* Block quotes: an ink rule on the inline start, not colour alone. */
+:where(.prose blockquote) {
+  padding-inline-start: 1em;
+  border-inline-start: var(--gs-border-width-thick) solid var(--gs-color-accent);
+  color: var(--gs-color-text-muted);
+}
+
+:where(.prose blockquote > * + *) {
+  margin-block-start: 0.75em;
+}
+
+:where(.prose blockquote cite, .prose figcaption) {
+  font-size: var(--gs-text-small-size);
+  color: var(--gs-color-text-muted);
+  font-style: normal;
+}
+
+/* Inline code and code blocks */
+:where(.prose :not(pre) > code) {
+  font-size: var(--gs-text-code-size);
+  padding: 0.1em 0.3em;
+  background-color: var(--gs-color-surface-hover);
+  border-radius: var(--gs-radius-s);
+}
+
+:where(.prose pre) {
+  overflow-x: auto;
+  padding: var(--gs-space-s);
+  background-color: var(--gs-color-surface-inset);
+  border: var(--gs-stroke);
+  border-radius: var(--gs-radius-s);
+  font-size: var(--gs-text-code-size);
+  line-height: var(--gs-leading-normal);
+}
+
+/* Tables inside prose: smaller text, scroll inside a wrapper on narrow screens. */
+:where(.prose table) {
+  font-size: var(--gs-step--1);
+}
+
+:where(.prose hr) {
+  border: none;
+  border-block-start: var(--gs-stroke);
+  margin-block: 2em;
+}
+
+/* Footnotes: <sup><a href="#fn1" id="fnref1" data-footnote-ref>1</a></sup> and a
+   <section data-footnotes> at the end with back-links. */
+:where(.prose [data-footnote-ref]) {
+  text-decoration: none;
+  padding-inline: 0.1em;
+}
+
+:where(.prose [data-footnote-ref])::before {
+  content: '[';
+}
+
+:where(.prose [data-footnote-ref])::after {
+  content: ']';
+}
+
+:where(.prose section[data-footnotes]) {
+  margin-block-start: 3em;
+  padding-block-start: 1em;
+  border-block-start: var(--gs-stroke);
+  font-size: var(--gs-text-small-size);
+  color: var(--gs-color-text-muted);
+}
+
+/* Scroll wrapper for wide tables (prose or not). Focusable so keyboard users can scroll it. */
+:where(.table-scroll) {
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
+
+:where(.table-scroll:focus-visible) {
+  outline: var(--gs-focus-outline);
+  outline-offset: var(--gs-focus-ring-offset);
+}
+
+/* Figures for stats and prices line up in columns. */
+:where(.tabular, data, .prose td) {
+  font-variant-numeric: tabular-nums;
+}

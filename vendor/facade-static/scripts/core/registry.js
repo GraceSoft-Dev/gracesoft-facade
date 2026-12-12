@@ -24,10 +24,15 @@ const modules = {
     combobox: () => import("../components/combobox.js"),
     stepper: () => import("../components/stepper.js"),
     "sortable-table": () => import("../components/sortable-table.js"),
+    "responsive-table": () => import("../components/responsive-table.js"),
     kanban: () => import("../components/kanban.js"),
+    scrollspy: () => import("../components/scrollspy.js"),
     "tree-view": () => import("../components/tree-view.js"),
     "form-validation": () => import("../components/form-validation.js"),
     "theme-switcher": () => import("../components/theme-switcher.js"),
+    "attr-switch": () => import("../components/attr-switch.js"),
+    toc: () => import("../components/toc.js"),
+    "heading-anchors": () => import("../components/heading-anchors.js"),
 };
 
 /** @type {WeakMap<Element, Map<string, unknown>>} */

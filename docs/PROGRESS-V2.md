@@ -257,3 +257,26 @@ Static has styled only the site header, menu, theme switcher, footer and breadcr
 - Not repeated, because Facade has them: alert, badge, breadcrumb, button, card, checks/switches, collapse (`disclosure`), navbar (header/menu), spinner, table, validation.
 
 **Still to do:** refresh the Linux visual baselines (run the Update snapshots workflow); Blade components; Skylight calling `setProgress()`; combobox, stepper and tree view still wait for static.
+
+## Sync with static-m9, and pre-adoption fixes (2026-12-12)
+
+Covers V2-M2, M3, M4 and the rest of M5, M7, M9, M10 and M11. Item by item, with what is left:
+`_internal-docs/GS_CHK_Facade-Maintenance-Todo.md`.
+
+**Built**
+
+- **Port:** static at `074ab47` (tag `static-m9`): paper, elevation, registers, density, prose, legal, print, layout hooks and all component styles. The Facade-only Bootstrap-set files are deleted. New `data-component`s: `attr-switch`, `heading-anchors`, `responsive-table`, `toc`.
+- **Theme:** `data-gs-theme-keys` moves a choice saved under an older key before first paint, with one script and one CSP hash for all products.
+- **Helpers and Blade:** register, density and legacy keys on `htmlAttributes()` and `@facadeHtmlAttributes`; nine Blade components; `markup` config for 2.x output.
+- **`facade check`:** `--no-tailwind`, ignore comments that need a reason, register, density and elevation values.
+- **Tests:** axe per register, static's audit on every page, forced-colours and print snapshots, font weight ranges, and `scripts/parity.mjs` (screenshots against static).
+- **Docs:** `BRAND.md` 2.0; layout and Astro without Tailwind; Shadow DOM; migration notes.
+
+**Decisions**
+
+- **Permanent renames (V2-D3):** static's `--border`, `--border-strong`, `--border-field` and `--focus-ring` are `--gs-stroke`, `--gs-stroke-strong`, `--gs-stroke-field` and `--gs-focus-outline` here, because the prefixed names belong to 1.x. `port-static.mjs` does the mapping.
+- **Layout without Tailwind:** components, layout hooks and scoped CSS; no flex or position utilities (the recommendation in the to-do, open to D.L.).
+- **Blade prints 1.x markup by default**, so upgrading changes no HTML.
+- **Accent:** products re-point the eight `--gs-color-accent-*` steps. `--gs-accent` has recoloured fills only since V2-M1; the docs said more.
+
+**Still to do:** Linux visual baselines, manual passes, sign-off on defaults, release.

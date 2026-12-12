@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 // The simulated sites (scripts/playground-showcase.mjs) and the playground's back links.
 const COMPONENTS = [
   'accordion',
+  'attr-switch',
   'carousel',
   'combobox',
   'disclosure',
@@ -10,16 +11,19 @@ const COMPONENTS = [
   'dropdown',
   'footer',
   'form-validation',
+  'heading-anchors',
   'kanban',
   'menu',
   'modal',
   'popover',
+  'responsive-table',
   'scrollspy',
   'sortable-table',
   'stepper',
   'tabs',
   'theme-switcher',
   'toaster',
+  'toc',
   'tooltip',
   'tree-view',
 ];

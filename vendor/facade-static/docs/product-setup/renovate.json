@@ -1,0 +1,22 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "description": "Copy to a GraceSoft product repo as renovate.json. Facade minor/patch releases merge themselves once CI passes; majors wait for a person.",
+    "extends": ["config:recommended"],
+    "packageRules": [
+        {
+            "matchPackageNames": ["@gracesoft/facade"],
+            "matchUpdateTypes": ["minor", "patch"],
+            "automerge": true,
+            "automergeType": "pr",
+            "platformAutomerge": true,
+            "groupName": "GraceSoft Facade"
+        },
+        {
+            "matchPackageNames": ["@gracesoft/facade"],
+            "matchUpdateTypes": ["major"],
+            "automerge": false,
+            "labels": ["facade-major"],
+            "prBodyNotes": ["Major Facade release: read the migration notes in its CHANGELOG before merging."]
+        }
+    ]
+}

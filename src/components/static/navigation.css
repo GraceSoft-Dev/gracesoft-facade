@@ -1,0 +1,207 @@
+/*
+ * GraceSoft Facade
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/components/navigation.css
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/*
+ * Breadcrumb and pagination — wayfinding in ink.
+ *
+ *   <nav aria-label="Breadcrumb" data-breadcrumb><ol><li><a …>…</a></li> … <li><a aria-current="page">…</a></li></ol></nav>
+ *   <nav aria-label="Pagination" data-pagination><ul><li><a href="?page=2" rel="prev">…</a></li> … </ul></nav>
+ *   <form … data-pagination-form>  jump-to-page / per-page controls on one row
+ *
+ * The current item is marked by weight and an underline or a filled tile, never colour alone.
+ */
+
+/* ── Breadcrumb ── */
+
+:where(nav[data-breadcrumb]) {
+  font-size: var(--gs-text-small-size);
+  color: var(--gs-color-text-muted);
+}
+
+:where(nav[data-breadcrumb] ol) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gs-space-3xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(nav[data-breadcrumb] li) {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+}
+
+/* Generated separators, unless the markup brings its own (li > span[aria-hidden]). */
+:where(nav[data-breadcrumb]:not(:has(li > [aria-hidden='true'])) > ol > li + li)::before {
+  content: '/' / '';
+  padding-inline: var(--gs-space-3xs);
+  color: var(--gs-color-border-strong);
+}
+
+:where(nav[data-breadcrumb] li > [aria-hidden='true']) {
+  padding-inline: var(--gs-space-3xs);
+  color: var(--gs-color-border-strong);
+}
+
+:where(nav[data-breadcrumb] a) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gs-space-3xs);
+  color: var(--gs-color-text-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--gs-color-border-strong);
+  text-underline-offset: 0.2em;
+}
+
+:where(nav[data-breadcrumb] a:hover) {
+  color: var(--gs-color-accent);
+  text-decoration-color: currentColor;
+}
+
+:where(nav[data-breadcrumb] [aria-current='page']) {
+  color: var(--gs-color-text);
+  font-weight: var(--gs-font-weight-semibold);
+  text-decoration: none;
+}
+
+/* Collapsed middle: the "…" opens a small floating list. */
+:where(nav[data-breadcrumb] details) {
+  position: relative;
+  border: 0;
+  background: none;
+}
+
+:where(nav[data-breadcrumb] details > summary) {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--gs-target-min);
+  min-block-size: var(--gs-target-min);
+  padding: 0 var(--gs-space-3xs);
+  list-style: none;
+  border-radius: var(--gs-radius-s);
+}
+
+:where(nav[data-breadcrumb] details > summary)::-webkit-details-marker {
+  display: none;
+}
+
+:where(nav[data-breadcrumb] details[open] > summary) {
+  margin: 0;
+  border: 0;
+  background-color: var(--gs-color-surface-hover);
+}
+
+:where(nav[data-breadcrumb] details > ol) {
+  position: absolute;
+  z-index: var(--gs-z-dropdown);
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  flex-direction: column;
+  align-items: stretch;
+  min-inline-size: 10rem;
+  margin-block-start: var(--gs-space-3xs);
+  padding: var(--gs-space-3xs);
+  background-color: var(--gs-color-surface-float);
+  border: var(--gs-stroke);
+  border-radius: var(--gs-radius-s);
+  box-shadow: var(--gs-elevation-float);
+}
+
+:where(nav[data-breadcrumb] details > ol a) {
+  display: flex;
+  padding: var(--gs-space-3xs) var(--gs-space-2xs);
+  min-block-size: var(--gs-target-min);
+}
+
+/* ── Pagination ── */
+
+:where(nav[data-pagination] ul) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gs-space-3xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(nav[data-pagination] li) {
+  margin: 0;
+}
+
+:where(nav[data-pagination] li > :is(a, span)) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gs-space-3xs);
+  min-inline-size: var(--gs-control-min-size);
+  min-block-size: var(--gs-control-min-size);
+  padding: 0 var(--gs-space-2xs);
+  color: var(--gs-color-accent);
+  text-decoration: none;
+  border: var(--gs-border-width-thin) solid transparent;
+  border-radius: var(--gs-radius-s);
+  font-variant-numeric: tabular-nums;
+}
+
+:where(nav[data-pagination] a[href]:hover) {
+  color: var(--gs-color-accent-hover);
+  background-color: var(--gs-color-surface-hover);
+  border-color: var(--gs-color-border);
+}
+
+:where(nav[data-pagination] [aria-current='page']) {
+  color: var(--gs-color-text);
+  font-weight: var(--gs-font-weight-semibold);
+  background-color: var(--gs-color-surface-raised);
+  border-color: var(--gs-color-border-strong);
+  box-shadow: var(--gs-elevation-raised);
+}
+
+:where(nav[data-pagination] a[aria-disabled='true']) {
+  color: var(--gs-color-text-disabled);
+  cursor: not-allowed;
+}
+
+:where(nav[data-pagination] li > span[aria-hidden='true']) {
+  min-inline-size: auto;
+  color: var(--gs-color-text-muted);
+}
+
+/* Previous / next article: two paper tabs at either end, with their direction in small caps. */
+:where(nav[data-pagination] li:has(> a[rel='prev']:only-child):first-child:nth-last-child(2) ~ li) {
+  margin-inline-start: auto;
+}
+
+:where(nav[data-pagination] a[rel] > span:not([aria-hidden], .visually-hidden)) {
+  font-size: var(--gs-text-small-size);
+  color: var(--gs-color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--gs-tracking-wide);
+}
+
+/* Jump-to-page and per-page: label, field and button on one line. */
+:where(form[data-pagination-form]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gs-space-2xs);
+}
+
+:where(form[data-pagination-form] input[type='number']) {
+  inline-size: 6ch;
+}
+
+@media (forced-colors: active) {
+  :where(nav[data-pagination] [aria-current='page']) {
+    border-color: Highlight;
+    outline: var(--gs-border-width-thick) solid Highlight;
+  }
+}

@@ -1,8 +1,8 @@
 /*
  * GraceSoft Facade: Menu: <nav data-component="menu">: bar, dropdown, flyout, mega panels, mobile sheet.
  * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/facade.css
- * (01f09ce), custom properties prefixed with --gs-. Do not edit: change static
- * and re-run (V2-D1). Facade-only rules go in another file.
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
  */
 
 /* ───────────────────────────── Menu ─────────────────────────────
@@ -57,6 +57,12 @@
   align-items: center;
 }
 
+/* WCAG 2.5.8: the split toggle beside a link is an icon only; give it the minimum target width. */
+:where(nav[data-component~='menu'] [data-menu-split] > [data-menu-trigger]) {
+  min-inline-size: var(--gs-target-min);
+  justify-content: center;
+}
+
 /* No-JS / pre-init fallback: the plain link list scrolls sideways instead of overflowing. */
 :where(header[data-site-header] nav[data-component~='menu']:not([data-mode]) > ul) {
   overflow-x: auto;
@@ -65,9 +71,10 @@
 
 :where([data-menu-panel]) {
   color: var(--gs-color-text);
-  background-color: var(--gs-color-bg-alt);
+  background-color: var(--gs-color-surface-float);
+  border: var(--gs-stroke);
   border-radius: var(--gs-radius-s);
-  box-shadow: var(--gs-shadow-s);
+  box-shadow: var(--gs-elevation-float), var(--gs-elevation-edge);
   padding: var(--gs-space-2xs);
   position: absolute;
   top: 100%;
@@ -109,6 +116,114 @@
   padding: var(--gs-space-2xs) var(--gs-space-xs);
 }
 
+/* ── Large panels (desktop) ──
+   A mega panel spans the header (or the nav, outside the header) instead of hanging off its
+   trigger, lays its columns side by side, and never runs past the bottom of the viewport: it
+   scrolls inside itself. Long flat dropdowns split into two columns; reading order stays
+   top-to-bottom, so arrow keys and screen readers follow the same order as the eye. */
+
+:where(nav[data-component~='menu'][data-mode='desktop']:not(header[data-site-header] nav)) {
+  position: relative;
+}
+
+:where(nav[data-mode='desktop'] [data-menu-panel][data-variant='mega']) {
+  inset-inline: 0;
+  display: grid;
+  gap: var(--gs-space-xs) var(--gs-space-s);
+  inline-size: min(100% - var(--gs-grid-margin) * 2, 72rem);
+  max-block-size: calc(100dvh - var(--gs-site-header-offset, 0px) - var(--gs-space-m));
+  margin-inline: auto;
+  padding: var(--gs-space-xs);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+:where(
+  nav[data-mode='desktop']:not(header[data-site-header] nav) [data-menu-panel][data-variant='mega']
+) {
+  inline-size: 100%;
+  max-block-size: min(32rem, 80dvh);
+}
+
+@media (width >= 64rem) {
+  :where(
+    nav[data-mode='desktop'] [data-menu-panel][data-variant='mega']:has(> [data-mega-featured])
+  ) {
+    grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem);
+  }
+}
+
+:where(nav[data-mode='desktop'] [data-mega-columns]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--gs-space-xs) var(--gs-space-s);
+  align-items: start;
+}
+
+:where(nav[data-mode='desktop'] [data-mega-heading]) {
+  font-size: var(--gs-text-small-size);
+  letter-spacing: var(--gs-tracking-wide);
+  text-transform: uppercase;
+  color: var(--gs-color-text-muted);
+}
+
+/* A link and its description stack, rather than sitting on one line. */
+:where(nav[data-mode='desktop'] [data-variant='mega'] li:has(> [data-menu-description])) {
+  display: grid;
+  gap: 0;
+  padding-block-end: var(--gs-space-3xs);
+}
+
+:where(nav[data-mode='desktop'] [data-variant='mega'] li > a:has(+ [data-menu-description])) {
+  padding-block-end: 0;
+}
+
+:where(nav[data-mode='desktop'] [data-variant='mega'] [data-menu-description]) {
+  padding-inline: var(--gs-space-xs);
+  color: var(--gs-color-text-muted);
+  font-size: var(--gs-text-small-size);
+  line-height: var(--gs-leading-snug);
+}
+
+:where(nav[data-mode='desktop'] [data-mega-featured]) {
+  align-self: start;
+  background-color: var(--gs-color-surface-inset);
+  border-radius: var(--gs-radius-s);
+}
+
+:where(nav[data-mode='desktop'] [data-menu-panel] > [data-menu-footer]) {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: var(--gs-space-2xs) var(--gs-space-xs) 0;
+  border-block-start: var(--gs-stroke);
+}
+
+/* Dropdowns without flyouts can scroll; ones with flyouts can't (it would clip the flyout). */
+:where(
+  nav[data-mode='desktop'] [data-menu-panel][data-variant='dropdown']:not(:has([data-menu-item]))
+) {
+  max-block-size: calc(100dvh - var(--gs-site-header-offset, 0px) - var(--gs-space-m));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+:where(
+  nav[data-mode='desktop'] [data-menu-panel][data-variant='dropdown'] > ul:has(> li:nth-child(9))
+) {
+  display: block;
+  columns: 2 11rem;
+  column-gap: var(--gs-space-xs);
+}
+
+:where(
+  nav[data-mode='desktop']
+    [data-menu-panel][data-variant='dropdown']
+    > ul:has(> li:nth-child(9))
+    > li
+) {
+  break-inside: avoid;
+}
+
 /* ── Mobile toggle ── (the standard button, sized for touch) */
 
 :where(nav[data-component~='menu'] [data-menu-toggle]) {
@@ -142,9 +257,9 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: var(--gs-space-2xs) var(--gs-grid-margin) var(--gs-space-m);
-  background-color: var(--gs-color-bg-alt);
+  background-color: var(--gs-color-surface-float);
   border-block-start: var(--gs-stroke);
-  box-shadow: var(--gs-shadow-m);
+  box-shadow: var(--gs-elevation-drawer);
   transition:
     opacity var(--gs-duration-base) var(--gs-ease-decelerate),
     translate var(--gs-duration-base) var(--gs-ease-decelerate);

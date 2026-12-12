@@ -1,8 +1,8 @@
 /*
  * GraceSoft Facade: Site header: <header data-site-header> with brand, menu, search and theme switcher.
  * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/facade.css
- * (01f09ce), custom properties prefixed with --gs-. Do not edit: change static
- * and re-run (V2-D1). Facade-only rules go in another file.
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
  */
 
 /* ───────────────────────────── Site header ─────────────────────────────
@@ -29,7 +29,8 @@
   padding: var(--gs-space-2xs) var(--gs-grid-margin);
   color: var(--gs-color-text);
   background-color: var(--gs-color-bg-alt);
-  box-shadow: var(--gs-shadow-s);
+  border-block-end: var(--gs-stroke);
+  box-shadow: var(--gs-elevation-raised);
 }
 
 :where(header[data-site-header] [data-site-brand]) {

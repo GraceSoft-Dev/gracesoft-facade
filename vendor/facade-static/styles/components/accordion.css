@@ -1,0 +1,169 @@
+/*
+ * Accordion and disclosure — sheets of paper that fold open.
+ *
+ *   <div data-component="accordion">  <h3><button data-accordion-trigger>…</button></h3>  <div data-accordion-panel>…</div> …
+ *   <details name="group">…</details> <details name="group">…</details>   native exclusive accordion
+ *   <button data-component="disclosure" aria-controls="…" aria-expanded="false">Show more</button>
+ *
+ * State is never colour-only: the chevron turns and the open trigger gets a rule under it.
+ * Chevrons are drawn with borders (physical sides on purpose: a down chevron is symmetric, so it
+ * needs no mirroring in RTL).
+ */
+
+/* ── Accordion ── */
+
+:where([data-component="accordion"]) {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--radius-m);
+    box-shadow: var(--elevation-raised);
+}
+
+/* Nested inside a panel: the same paper, no second shadow. */
+:where([data-accordion-panel] [data-component="accordion"]) {
+    box-shadow: none;
+}
+
+:where([data-component="accordion"] > :is(h2, h3, h4, h5, h6)) {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-body-size);
+    line-height: var(--leading-snug);
+}
+
+:where([data-component="accordion"] > :is(h2, h3, h4, h5, h6):not(:first-child)) {
+    border-block-start: var(--border);
+}
+
+:where([data-accordion-trigger], button[data-component="disclosure"]) {
+    display: flex;
+    gap: var(--space-s);
+    align-items: center;
+    justify-content: space-between;
+    text-align: start;
+    color: var(--color-text);
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+    font-family: var(--font-sans);
+    font-weight: var(--font-weight-semibold);
+}
+
+:where([data-accordion-trigger]) {
+    inline-size: 100%;
+    min-block-size: var(--target-comfortable);
+    padding: var(--control-padding-block) var(--space-s);
+    border-radius: 0;
+    font-size: inherit;
+}
+
+:where([data-component="accordion"] > :first-child [data-accordion-trigger]) {
+    border-start-start-radius: calc(var(--radius-m) - var(--border-width-thin));
+    border-start-end-radius: calc(var(--radius-m) - var(--border-width-thin));
+}
+
+:where([data-accordion-trigger]:hover, button[data-component="disclosure"]:hover) {
+    color: var(--color-text);
+    background-color: var(--color-surface-hover);
+}
+
+:where([data-accordion-trigger][aria-expanded="true"]) {
+    box-shadow: inset 0 calc(var(--border-width-thin) * -1) 0 var(--color-border);
+}
+
+/* The chevron */
+:where([data-accordion-trigger], button[data-component="disclosure"]:not([data-close-on-outside]))::after {
+    content: "";
+    flex: none;
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    margin-block-start: -0.25em;
+    border-right: var(--border-width-thick) solid var(--color-accent);
+    border-bottom: var(--border-width-thick) solid var(--color-accent);
+    rotate: 45deg;
+    transition: rotate var(--duration-fast) var(--ease-standard);
+}
+
+:where([data-accordion-trigger][aria-expanded="true"], button[data-component="disclosure"][aria-expanded="true"])::after {
+    margin-block: 0.25em 0;
+    rotate: -135deg;
+}
+
+:where([data-accordion-panel]) {
+    padding: var(--space-xs) var(--space-s) var(--space-s);
+}
+
+/* hidden="until-found" keeps the panel in layout (content-visibility: hidden), so drop its padding. */
+:where([data-accordion-panel][hidden]) {
+    padding: 0;
+}
+
+:where([data-accordion-panel] > * + *) {
+    margin-block-start: var(--stack-gap);
+}
+
+/* Native exclusive accordion: adjacent details in the same group join into one sheet. */
+:where(details[name] + details[name]) {
+    margin-block-start: 0;
+    border-block-start: 0;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+}
+
+:where(details[name]:has(+ details[name])) {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+}
+
+/* ── Disclosure: a quiet ink button with a chevron ── */
+
+:where(button[data-component="disclosure"]) {
+    padding: var(--control-padding-block) var(--control-padding-inline);
+    color: var(--color-accent);
+    border-radius: var(--radius-s);
+}
+
+:where(button[data-component="disclosure"]:hover) {
+    color: var(--color-accent-hover);
+}
+
+/* Toggletip: an icon button and a small paper note beside it. */
+:where(button[data-component="disclosure"][data-close-on-outside]) {
+    display: inline-flex;
+    min-inline-size: var(--target-min);
+    min-block-size: var(--target-min);
+    padding: 0;
+    justify-content: center;
+}
+
+:where(button[data-component="disclosure"][data-close-on-outside] + [id]:not([hidden])) {
+    display: inline-block;
+    margin-inline-start: var(--space-2xs);
+    padding: var(--space-3xs) var(--space-2xs);
+    font-size: var(--text-small-size);
+    background-color: var(--color-surface-float);
+    border: var(--border);
+    border-radius: var(--radius-s);
+    box-shadow: var(--elevation-raised);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where([data-accordion-trigger], button[data-component="disclosure"])::after {
+        transition: none;
+    }
+}
+
+@media (forced-colors: active) {
+    :where([data-component="accordion"]) {
+        border-color: CanvasText;
+    }
+
+    :where([data-accordion-trigger], button[data-component="disclosure"]) {
+        border: 0;
+    }
+
+    :where([data-accordion-trigger], button[data-component="disclosure"])::after {
+        border-color: ButtonText;
+    }
+}

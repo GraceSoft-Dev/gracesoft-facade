@@ -1,0 +1,142 @@
+/*
+ * GraceSoft Facade
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/tokens/register.css
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/*
+ * Registers (D7): one component set, three voices. Custom properties only (ground rule 3).
+ *
+ *   <html data-register="expressive|editorial|quiet">     or on any container
+ *
+ *   expressive  marketing: warm desk, stacked sheets, grain, slight tilt allowed, decorative
+ *               highlighter, large Playfair display
+ *   editorial   legal / policy: one centred sheet, raised only, comfortable measure, relaxed
+ *               leading, Playfair h1–h3, highlighter on <mark> only
+ *   quiet       admin: near-neutral flat page, borders instead of shadows, no grain, no tilt,
+ *               sans headings throughout
+ *
+ * No register = the default below (the reference site's own look). Registers nest: the nearest
+ * [data-register] wins, because each block redeclares every token it owns. Tokens that other
+ * tokens are built from (e.g. --gs-text-h1-family) are resolved where they are declared, so a
+ * register redeclares the consumed tokens themselves, not only their inputs.
+ *
+ * Tokens a register owns:
+ *   --gs-desk-bg            page / [data-desk] background
+ *   --gs-sheet-shadow       elevation of default and raised sheets
+ *   --gs-sheet-bg           surface of default and raised sheets
+ *   --gs-sheet-border       edge of default and raised sheets
+ *   --gs-sheet-grain        grain opacity
+ *   --gs-sheet-tilt         rotation for sheets that opt in with [data-tilt]
+ *   --gs-elevation-*        quiet flattens resting levels (raised, stacked); the others restore
+ *                        them, so an expressive card inside a quiet page still lifts
+ *   --gs-text-h{1,2,3}-family, --gs-text-h{1,2,3}-size, --gs-text-h1-leading, --gs-text-body-leading
+ *                        (a register restores another's change from --gs-text-*-size-base, type.css)
+ *   --gs-prose-measure      max line length of prose
+ *   --gs-highlight-decor    decorative highlighter colour ([data-highlight]); transparent = off
+ *   --gs-mark-background    <mark>: stroke (gradient) or flat fill
+ */
+
+:root {
+  --gs-desk-bg: var(--gs-color-bg);
+  --gs-sheet-shadow: var(--gs-elevation-raised);
+  --gs-sheet-bg: var(--gs-elevation-surface-raised);
+  --gs-sheet-border: transparent;
+  --gs-sheet-grain: 0;
+  --gs-sheet-tilt: 0deg;
+  --gs-prose-measure: var(--gs-measure);
+  --gs-highlight-decor: transparent;
+  /* Highlighter stroke: the bottom ~60% of the line, like a marker pass. In dark mode the
+       top part fills too (light-dark), because <mark> text is dark ink in both themes and the
+       top of each letter would otherwise sit on charcoal. */
+  --gs-mark-stroke: linear-gradient(
+    to bottom,
+    light-dark(transparent, var(--gs-color-highlight)) 40%,
+    var(--gs-color-highlight) 40%,
+    var(--gs-color-highlight) 92%,
+    light-dark(transparent, var(--gs-color-highlight)) 92%
+  );
+  --gs-mark-flat: linear-gradient(var(--gs-color-highlight), var(--gs-color-highlight));
+  --gs-mark-background: var(--gs-mark-flat);
+}
+
+[data-register='expressive'] {
+  --gs-elevation-raised: var(--gs-elevation-raised-base);
+  --gs-elevation-stacked: var(--gs-elevation-stacked-base);
+  --gs-sheet-stack-offset: var(--gs-sheet-stack-offset-base);
+  --gs-elevation-surface-flat: var(--gs-color-surface);
+  --gs-elevation-surface-raised: var(--gs-color-surface-raised);
+  --gs-elevation-surface-stacked: var(--gs-color-surface-raised);
+  --gs-desk-bg: var(--gs-color-desk);
+  --gs-sheet-shadow: var(--gs-elevation-stacked-base);
+  --gs-sheet-bg: var(--gs-color-surface-raised);
+  --gs-sheet-border: transparent;
+  --gs-sheet-grain: 0.18;
+  --gs-sheet-tilt: -0.6deg;
+  --gs-text-h1-family: var(--gs-font-serif);
+  --gs-text-h2-family: var(--gs-font-serif);
+  --gs-text-h3-family: var(--gs-font-serif);
+  --gs-text-h1-size: var(--gs-text-display-size);
+  --gs-text-h1-leading: var(--gs-text-display-leading);
+  --gs-text-h2-size: var(--gs-text-h2-size-base);
+  --gs-text-h3-size: var(--gs-text-h3-size-base);
+  --gs-text-body-leading: var(--gs-leading-relaxed);
+  --gs-prose-measure: var(--gs-measure);
+  --gs-highlight-decor: var(--gs-color-highlight);
+  --gs-mark-background: var(--gs-mark-stroke);
+}
+
+[data-register='editorial'] {
+  --gs-elevation-raised: var(--gs-elevation-raised-base);
+  --gs-elevation-stacked: var(--gs-elevation-stacked-base);
+  --gs-sheet-stack-offset: var(--gs-sheet-stack-offset-base);
+  --gs-elevation-surface-flat: var(--gs-color-surface);
+  --gs-elevation-surface-raised: var(--gs-color-surface-raised);
+  --gs-elevation-surface-stacked: var(--gs-color-surface-raised);
+  --gs-desk-bg: var(--gs-color-bg);
+  --gs-sheet-shadow: var(--gs-elevation-raised-base);
+  --gs-sheet-bg: var(--gs-color-surface-raised);
+  --gs-sheet-border: transparent;
+  --gs-sheet-grain: 0;
+  --gs-sheet-tilt: 0deg;
+  --gs-text-h1-family: var(--gs-font-serif);
+  --gs-text-h2-family: var(--gs-font-serif);
+  --gs-text-h3-family: var(--gs-font-serif);
+  --gs-text-h1-size: var(--gs-step-4);
+  --gs-text-h1-leading: var(--gs-leading-tight);
+  --gs-text-h2-size: var(--gs-step-3);
+  --gs-text-h3-size: var(--gs-step-1);
+  --gs-text-body-leading: 1.75;
+  --gs-prose-measure: var(--gs-measure);
+  --gs-highlight-decor: transparent;
+  --gs-mark-background: var(--gs-mark-flat);
+}
+
+[data-register='quiet'] {
+  --gs-desk-bg: var(--gs-color-bg-quiet);
+  --gs-sheet-shadow: var(--gs-elevation-flat);
+  --gs-sheet-bg: var(--gs-color-surface-quiet);
+  --gs-sheet-border: var(--gs-color-border);
+  --gs-sheet-grain: 0;
+  --gs-sheet-tilt: 0deg;
+  /* Borders instead of shadows: resting sheets lose their shadows and stack edges; floats
+       (menus, dialogs) keep theirs, because they really are above the page. */
+  --gs-elevation-raised: var(--gs-elevation-flat);
+  --gs-elevation-stacked: var(--gs-elevation-flat);
+  --gs-sheet-stack-offset: 0rem;
+  --gs-elevation-surface-flat: var(--gs-color-surface-quiet);
+  --gs-elevation-surface-raised: var(--gs-color-surface-quiet);
+  --gs-elevation-surface-stacked: var(--gs-color-surface-quiet);
+  --gs-text-h1-family: var(--gs-font-sans);
+  --gs-text-h2-family: var(--gs-font-sans);
+  --gs-text-h3-family: var(--gs-font-sans);
+  --gs-text-h1-size: var(--gs-step-3);
+  --gs-text-h1-leading: var(--gs-leading-tight);
+  --gs-text-h2-size: var(--gs-text-h2-size-base);
+  --gs-text-h3-size: var(--gs-text-h3-size-base);
+  --gs-text-body-leading: var(--gs-leading-normal);
+  --gs-prose-measure: var(--gs-measure-wide);
+  --gs-highlight-decor: transparent;
+  --gs-mark-background: var(--gs-mark-flat);
+}

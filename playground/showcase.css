@@ -1,7 +1,6 @@
 /*
- * Simulated sites: Theming (theme.html) and Brand (brand.html and brand/). Tokens only.
- * Facade doesn't style some 2.x components yet (combobox, stepper, tree view: they wait for
- * gracesoft-facade-static, V2-D1). Their look here is a playground-only stand-in.
+ * Simulated sites: Theming (theme.html) and Brand (brand.html and brand/). Tokens only:
+ * page layout and the sites' own colours. Components look as Facade ships them.
  */
 
 /* ── Layout ── */
@@ -211,14 +210,6 @@ html.pg-brand .sc-band .gs-btn--primary {
   background-color: var(--gs-color-purple-950);
 }
 
-/* ── Stand-in looks for 2.x components Facade doesn't style yet ── */
-.sc-sortable [data-sort-button] {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: inherit;
-}
-
 .sc-toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -226,114 +217,9 @@ html.pg-brand .sc-band .gs-btn--primary {
   gap: var(--gs-space-2xs);
 }
 
-.sc-combobox {
-  position: relative;
-}
-
-.sc-combobox [role='listbox'] {
-  position: absolute;
-  z-index: var(--gs-z-dropdown);
-  min-inline-size: 11rem;
-  margin: var(--gs-space-3xs) 0 0;
-  padding: var(--gs-space-3xs);
-  border: var(--gs-stroke);
-  border-radius: var(--gs-radius-m);
-  background-color: var(--gs-color-surface);
-  box-shadow: var(--gs-shadow-m);
-  list-style: none;
-}
-
-.sc-combobox [role='option']:hover,
-.sc-combobox [role='option'][aria-selected='true'],
-.sc-combobox [role='option'][data-active] {
-  background-color: var(--gs-color-surface-hover);
-}
-
-.sc-combobox [role='listbox'] {
-  box-sizing: border-box;
-  inline-size: 100%;
-}
-
-.sc-combobox [role='option'] {
-  padding: var(--gs-space-2xs);
-  cursor: pointer;
-}
-
-.sc-combobox__row {
-  display: flex;
-  gap: var(--gs-space-3xs);
-}
-
-.sc-combobox__row input,
 .sc-field input {
-  flex: 1;
   box-sizing: border-box;
   inline-size: 100%;
-}
-
-.sc-field [data-error] {
-  color: var(--gs-color-error);
-}
-
-.sc-tree,
-.sc-tree ul {
-  padding-inline-start: var(--gs-space-s);
-  list-style: none;
-}
-
-.sc-tree [role='treeitem'] {
-  padding-block: var(--gs-space-3xs);
-  cursor: pointer;
-}
-
-.sc-tree [aria-expanded='false'] > span::before {
-  content: '▸ ' / '';
-}
-
-.sc-tree [aria-expanded='true'] > span::before {
-  content: '▾ ' / '';
-}
-
-.sc-tree [aria-selected='true'] {
-  color: var(--gs-color-accent);
-  font-weight: 600;
-}
-
-.sc-sortable [data-sort-button] {
-  padding: 0;
-  font: inherit;
-}
-
-.sc-stepper {
-  display: grid;
-  gap: var(--gs-space-s);
-}
-
-.sc-stepper ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--gs-space-2xs);
-  padding: 0;
-  list-style: none;
-}
-
-.sc-stepper ol button {
-  border: var(--gs-stroke-strong);
-  background: transparent;
-  color: var(--gs-color-text);
-}
-
-.sc-stepper ol button[aria-current='step'] {
-  border-color: var(--gs-color-accent-fill);
-  background-color: var(--gs-color-accent-fill);
-  color: var(--gs-color-on-accent);
-}
-
-.sc-stepper fieldset {
-  min-inline-size: 0;
-  padding: var(--gs-space-s);
-  border: var(--gs-stroke);
-  border-radius: var(--gs-radius-m);
 }
 
 /* ── Fit and finish ── */

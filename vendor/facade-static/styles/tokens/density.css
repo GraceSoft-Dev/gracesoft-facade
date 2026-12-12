@@ -1,0 +1,49 @@
+/*
+ * Density (D7): how much room controls, tables, lists and sheets get. Custom properties only.
+ *
+ *   <html data-density="spacious|comfortable|compact">     or on any container
+ *
+ * comfortable is the default. Controls never shrink below the 24px target (WCAG 2.5.8):
+ * --control-min-size stays at --target-min in every density. Primary actions on touch screens
+ * keep 44px in components that ask for --target-comfortable.
+ */
+
+:root,
+[data-density="comfortable"] {
+    --density: 1;
+    --control-padding-block: var(--space-2xs);
+    --control-padding-inline: var(--space-xs);
+    --control-gap: var(--space-3xs);
+    --control-min-size: var(--target-min);
+    --cell-padding-block: var(--space-2xs);
+    --cell-padding-inline: var(--space-xs);
+    --row-padding-block: var(--space-3xs);
+    --sheet-padding: var(--space-m);
+    --stack-gap: var(--space-s);
+}
+
+[data-density="compact"] {
+    --density: 0.75;
+    --control-padding-block: var(--space-3xs);
+    --control-padding-inline: var(--space-2xs);
+    --control-gap: var(--space-3xs);
+    --control-min-size: var(--target-min);
+    --cell-padding-block: var(--space-3xs);
+    --cell-padding-inline: var(--space-2xs);
+    --row-padding-block: 0;
+    --sheet-padding: var(--space-s);
+    --stack-gap: var(--space-xs);
+}
+
+[data-density="spacious"] {
+    --density: 1.25;
+    --control-padding-block: var(--space-xs);
+    --control-padding-inline: var(--space-s);
+    --control-gap: var(--space-2xs);
+    --control-min-size: var(--target-min);
+    --cell-padding-block: var(--space-xs);
+    --cell-padding-inline: var(--space-s);
+    --row-padding-block: var(--space-2xs);
+    --sheet-padding: var(--space-l);
+    --stack-gap: var(--space-m);
+}

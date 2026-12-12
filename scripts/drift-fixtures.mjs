@@ -72,6 +72,13 @@ export function driftCases(server) {
       },
     ]),
     {
+      name: 'html-attributes-register',
+      compare: 'exact',
+      blade: "<html lang=\"en\"@facadeHtmlAttributes(['density' => 'compact'])>",
+      config: { 'facade.register': 'quiet', 'facade.theme_legacy_keys': ['old-theme', 'mode'] },
+      html: `<html lang="en"${server.htmlAttributes({ stage: 'stable', register: 'quiet', density: 'compact', legacyThemeKeys: ['old-theme', 'mode'] })}>`,
+    },
+    {
       name: 'logo',
       compare: 'exact',
       blade: '<x-gs::logo alt="GraceSoft" />',

@@ -11,9 +11,25 @@ describe('ported static CSS', () => {
     // @ts-expect-error: plain ESM script without types
     const { port } = await import('../../scripts/port-static.mjs');
     const out: Record<string, string> = await port();
-    expect(Object.keys(out).length).toBeGreaterThan(5);
+    expect(Object.keys(out).length).toBeGreaterThan(25);
     for (const [file, css] of Object.entries(out))
       expect(readFileSync(resolve(root, file), 'utf8'), `${file} is stale`).toBe(css);
+  });
+});
+
+describe('dist/ print and grain', () => {
+  const css = readFileSync(resolve(root, 'dist/components.css'), 'utf8');
+
+  it('prints light, without chrome, only in @media print', () => {
+    const print = css.slice(css.indexOf('@layer facade.print {'));
+    expect(print).toMatch(/@media print \{[\s\S]*color-scheme: light !important/);
+    expect(print.slice(0, print.indexOf('@media print'))).not.toMatch(/display|color/);
+  });
+
+  it('loads the grain tile as a file, never as a data: URI', () => {
+    expect(css).not.toContain('data:image');
+    expect(css).toMatch(/url\(["']?\.?\/?grain\.svg/);
+    expect(readFileSync(resolve(root, 'dist/grain.svg'), 'utf8')).toContain('feTurbulence');
   });
 });
 
@@ -31,7 +47,7 @@ describe('dist/facade.css', () => {
 
   it('declares the Facade layer order first', () => {
     expect(css).toMatch(
-      /^\/\*![^\n]*\*\/\n@layer facade\.reset, facade\.tokens, facade\.base, facade\.components, facade\.utilities;/,
+      /^\/\*![^\n]*\*\/\n@layer facade\.reset, facade\.tokens, facade\.base, facade\.components, facade\.utilities, facade\.print;/,
     );
   });
 });

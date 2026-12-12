@@ -1,0 +1,334 @@
+/*
+ * GraceSoft Facade
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/components/overlay.css
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/*
+ * Modal and drawer — paper lifted off the desk over a dimmed backdrop.
+ * Native <dialog> + showModal() (modal.js) does the focus trap, Escape and top layer; this file
+ * only shapes the sheet. Base dialog look (float surface, radius, padding) is in elements.css.
+ *
+ *   <dialog data-component="modal">  optional <header> (title + close ×), body, <footer> or form[method=dialog] actions
+ *   data-size="sm|lg|fullscreen"
+ *   <dialog data-component="modal" data-variant="drawer" data-side="left|right|top|bottom">
+ *
+ * Motion: a short rise / slide on open; none under prefers-reduced-motion.
+ */
+
+:where(dialog[data-component~='modal']) {
+  display: none;
+  flex-direction: column;
+  gap: var(--gs-space-s);
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+:where(dialog[data-component~='modal'][open]) {
+  display: flex;
+}
+
+/* Every direct child gets the sheet's padding; header and footer get their own rules. */
+:where(dialog[data-component~='modal'] > *) {
+  margin: 0;
+  padding-inline: var(--gs-sheet-padding);
+}
+
+:where(dialog[data-component~='modal'] > :first-child) {
+  padding-block-start: var(--gs-sheet-padding);
+}
+
+:where(dialog[data-component~='modal'] > :last-child) {
+  padding-block-end: var(--gs-sheet-padding);
+}
+
+:where(dialog[data-component~='modal'] > :is(h2, h3)) {
+  font-size: var(--gs-step-2);
+}
+
+/* Header: title and close button on one row, ruled off from the body. */
+:where(dialog[data-component~='modal'] > header) {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  gap: var(--gs-space-s);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--gs-space-s);
+  background-color: inherit;
+  border-block-end: var(--gs-stroke);
+}
+
+:where(dialog[data-component~='modal'] > header > :is(h2, h3)) {
+  margin: 0;
+  font-size: var(--gs-step-1);
+}
+
+/* Footer and dialog forms that only hold actions: buttons at the end. */
+:where(
+  dialog[data-component~='modal'] > footer,
+  dialog[data-component~='modal'] > form[method='dialog']:not(:has(input, select, textarea))
+) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-space-2xs);
+  justify-content: flex-end;
+}
+
+:where(dialog[data-component~='modal'] > footer) {
+  position: sticky;
+  inset-block-end: 0;
+  padding-block: var(--gs-space-s);
+  background-color: inherit;
+  border-block-start: var(--gs-stroke);
+}
+
+/* Actions in the footer: the first is quieter (cancel), the last is the primary. */
+:where(
+  dialog[data-component~='modal']
+    :is(footer, form[method='dialog'])
+    > button:not(:last-child, [data-variant])
+) {
+  color: var(--gs-color-accent);
+  background-color: var(--gs-color-surface-raised);
+  border-color: var(--gs-color-border-strong);
+}
+
+:where(
+  dialog[data-component~='modal']
+    :is(footer, form[method='dialog'])
+    > button:not(:last-child, [data-variant]):hover
+) {
+  background-color: var(--gs-color-surface-hover);
+}
+
+/* The close ×: a quiet square. Lone close buttons (no header) sit in the corner. */
+:where(dialog[data-component~='modal'] [data-modal-close][aria-label]) {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--gs-target-min);
+  min-block-size: var(--gs-target-min);
+  padding: 0;
+  font-size: var(--gs-step-1);
+  line-height: 1;
+  color: var(--gs-color-text-muted);
+  background-color: transparent;
+  border-color: transparent;
+}
+
+:where(dialog[data-component~='modal'] [data-modal-close][aria-label]:hover) {
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-surface-hover);
+  border-color: var(--gs-color-border);
+}
+
+:where(dialog[data-component~='modal'] > [data-modal-close][aria-label]:first-child) {
+  align-self: flex-end;
+  margin: var(--gs-space-2xs) var(--gs-space-2xs) 0;
+  padding: 0;
+}
+
+/* Scrollable regions inside: focusable (tabindex=0), with a visible edge so it reads as a box. */
+:where(dialog[data-component~='modal'] [role='document']) {
+  max-block-size: 40vh;
+  overflow-y: auto;
+  padding: var(--gs-space-s);
+  background-color: var(--gs-color-surface-inset);
+  border: var(--gs-stroke);
+  border-radius: var(--gs-radius-s);
+  margin-inline: var(--gs-sheet-padding);
+}
+
+:where(dialog[data-component~='modal'] [role='document'] > * + *) {
+  margin-block-start: var(--gs-stack-gap);
+}
+
+:where(
+  dialog[data-component~='modal'] form:not([method='dialog']:not(:has(input, select, textarea)))
+) {
+  display: grid;
+  gap: var(--gs-space-2xs);
+}
+
+/* ── Sizes ── */
+
+:where(dialog[data-component~='modal'][data-size='sm']) {
+  inline-size: min(100% - 2 * var(--gs-space-s), 24rem);
+}
+
+:where(dialog[data-component~='modal'][data-size='lg']) {
+  inline-size: min(100% - 2 * var(--gs-space-s), 56rem);
+}
+
+:where(dialog[data-component~='modal'][data-size='fullscreen']) {
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100dvh;
+  max-block-size: none;
+  margin: 0;
+  border-radius: 0;
+  border: 0;
+}
+
+/* ── Drawer: a sheet slid in from an edge ── */
+
+:where(dialog[data-variant='drawer']) {
+  inline-size: min(100% - var(--gs-space-xl), 24rem);
+  max-inline-size: none;
+  block-size: 100dvh;
+  max-block-size: none;
+  margin: 0;
+  margin-inline-start: auto;
+  border-radius: 0;
+  border-block: 0;
+  border-inline-end: 0;
+  box-shadow: var(--gs-elevation-drawer), var(--gs-elevation-edge);
+}
+
+:where(dialog[data-variant='drawer'][data-side='left']) {
+  margin-inline: 0 auto;
+  border-inline-start: 0;
+  border-inline-end: var(--gs-stroke);
+}
+
+:where(dialog[data-variant='drawer']:is([data-side='top'], [data-side='bottom'])) {
+  inline-size: 100%;
+  block-size: fit-content;
+  max-block-size: 85dvh;
+  margin: 0;
+  border: 0;
+}
+
+:where(dialog[data-variant='drawer'][data-side='bottom']) {
+  margin-block-start: auto;
+  border-block-start: var(--gs-stroke);
+  border-start-start-radius: var(--gs-radius-l);
+  border-start-end-radius: var(--gs-radius-l);
+}
+
+/* A grab handle on the bottom sheet: decoration only. */
+:where(dialog[data-variant='drawer'][data-side='bottom'])::before {
+  content: '';
+  align-self: center;
+  flex: none;
+  inline-size: 2.5rem;
+  block-size: 0.25rem;
+  margin-block-start: var(--gs-space-2xs);
+  border-radius: var(--gs-radius-full);
+  background-color: var(--gs-color-border-strong);
+}
+
+:where(dialog[data-variant='drawer'][data-side='top']) {
+  margin-block-end: auto;
+  border-block-end: var(--gs-stroke);
+}
+
+:where(dialog[data-variant='drawer'] nav ul) {
+  display: grid;
+  gap: var(--gs-space-3xs);
+  padding: 0;
+  list-style: none;
+}
+
+:where(dialog[data-variant='drawer'] nav a) {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--gs-target-comfortable);
+  padding-inline: var(--gs-space-xs);
+  border-radius: var(--gs-radius-s);
+  color: var(--gs-color-text);
+  text-decoration: none;
+}
+
+:where(dialog[data-variant='drawer'] nav a:hover) {
+  background-color: var(--gs-color-surface-hover);
+}
+
+/* ── Motion ── */
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(dialog[data-component~='modal'][open]) {
+    animation: facade-rise var(--gs-duration-base) var(--gs-ease-decelerate);
+  }
+
+  :where(dialog[data-component~='modal'][open])::backdrop {
+    animation: facade-fade var(--gs-duration-base) var(--gs-ease-standard);
+  }
+
+  :where(dialog[data-variant='drawer'][open]) {
+    animation: facade-slide-end var(--gs-duration-base) var(--gs-ease-decelerate);
+  }
+
+  :where(dialog[data-variant='drawer'][data-side='left'][open]) {
+    animation-name: facade-slide-start;
+  }
+
+  :where(dialog[data-variant='drawer'][data-side='bottom'][open]) {
+    animation-name: facade-slide-up;
+  }
+
+  :where(dialog[data-variant='drawer'][data-side='top'][open]) {
+    animation-name: facade-slide-down;
+  }
+
+  :where(
+    [dir='rtl']
+      dialog[data-variant='drawer']:not(
+        [data-side='left'],
+        [data-side='top'],
+        [data-side='bottom']
+      )[open]
+  ) {
+    animation-name: facade-slide-start;
+  }
+
+  :where([dir='rtl'] dialog[data-variant='drawer'][data-side='left'][open]) {
+    animation-name: facade-slide-end;
+  }
+}
+
+@keyframes facade-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes facade-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--gs-space-s);
+  }
+}
+
+@keyframes facade-slide-end {
+  from {
+    translate: 100% 0;
+  }
+}
+
+@keyframes facade-slide-start {
+  from {
+    translate: -100% 0;
+  }
+}
+
+@keyframes facade-slide-up {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@keyframes facade-slide-down {
+  from {
+    translate: 0 -100%;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(dialog[data-component~='modal'], dialog[data-component~='modal'] > :is(header, footer)) {
+    border-color: CanvasText;
+  }
+}

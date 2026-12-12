@@ -18,7 +18,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const vendor = join(root, 'vendor/facade-static');
 const out = join(root, 'playground/v2');
 
-const SECTIONS = ['elements', 'components', 'layout'];
+const SECTIONS = ['elements', 'components', 'layout', 'templates'];
 
 /** Page paths relative to the static root, e.g. "components/tabs.html". */
 export function staticPages() {
@@ -145,7 +145,7 @@ export function portPage(html, page) {
   // Reflow: bare demo tables get static's own scroll region (as sortable-table.html does).
   let tables = 0;
   doc = doc.replace(
-    /(data-table-scroll[^>]*>\s*)?(<table\b[\s\S]*?<\/table>)/g,
+    /((?:data-table-(?:scroll|responsive)|class="table-scroll")[^>]*>\s*)?(<table\b[\s\S]*?<\/table>)/g,
     (m, wrapped, table) => {
       if (wrapped) return m;
       const id = /<caption\b[^>]*\bid="([^"]+)"/.exec(table)?.[1];
@@ -160,6 +160,8 @@ export function portPage(html, page) {
       return `<div role="region" ${label} tabindex="0" data-table-scroll>${table}</div>`;
     },
   );
+  // Code samples scroll sideways on their own: keyboard users need to reach them (axe).
+  doc = doc.replace(/<pre(?![^>]*\btabindex)/g, '<pre tabindex="0"');
   // CSP: no inline styles.
   doc = doc.replace(/\s*<style\b[^>]*>[\s\S]*?<\/style>/g, '').replace(/\s+style="[^"]*"/g, '');
   // URLs.

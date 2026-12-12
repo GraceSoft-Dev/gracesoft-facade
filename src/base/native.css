@@ -1,0 +1,773 @@
+/*
+ * GraceSoft Facade
+ * PORTED by scripts/port-static.mjs from gracesoft-facade-static styles/elements.css
+ * (static-m9 = 074ab47), custom properties prefixed with --gs-. Do not edit:
+ * change static and re-run (V2-D1). Facade-only rules go in another file.
+ */
+
+/*
+ * Native elements in the paper style (layer facade.base, before facade.css).
+ *
+ * Default looks for every HTML element on the elements/ pages, built on role tokens only and
+ * wrapped in :where() so any class beats them. Hooks the pages use: [data-field], [data-hint],
+ * [data-error], [data-error-summary], [data-input-group], [data-variant] on p / ul / dl,
+ * tr[data-selected], table[data-zebra], table[data-sticky-header], [data-diagram].
+ */
+
+/* ───────────────────────────── Text ───────────────────────────── */
+
+:where(p[data-variant='lead']) {
+  font-size: var(--gs-step-1);
+  line-height: var(--gs-leading-snug);
+  max-inline-size: var(--gs-prose-measure);
+}
+
+:where(blockquote) {
+  padding-inline-start: var(--gs-space-s);
+  border-inline-start: var(--gs-border-width-thick) solid var(--gs-color-accent);
+}
+
+:where(blockquote > * + *) {
+  margin-block-start: var(--gs-space-2xs);
+}
+
+:where(blockquote cite, figcaption) {
+  font-size: var(--gs-text-small-size);
+  color: var(--gs-color-text-muted);
+  font-style: normal;
+}
+
+:where(figcaption) {
+  margin-block-start: var(--gs-space-2xs);
+}
+
+:where(hr) {
+  border: none;
+  border-block-start: var(--gs-stroke);
+}
+
+:where(address) {
+  font-style: normal;
+}
+
+:where(hgroup > p) {
+  color: var(--gs-color-text-muted);
+}
+
+/* Lists outside navigation keep their markers; variants switch them off. */
+:where(main :is(ul, ol):not([role='list'], [data-variant])) {
+  padding-inline-start: 1.5em;
+}
+
+:where(main li + li) {
+  margin-block-start: var(--gs-space-3xs);
+}
+
+:where(li::marker) {
+  color: var(--gs-color-text-muted);
+}
+
+:where(ul[data-variant='unstyled'], ul[data-variant='checklist']) {
+  list-style: none;
+  padding: 0;
+}
+
+:where(ul[data-variant='inline']) {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-space-3xs) var(--gs-space-s);
+}
+
+:where(ul[data-variant='inline'] > li + li) {
+  margin: 0;
+}
+
+:where(menu) {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-space-3xs);
+}
+
+:where(dt) {
+  font-weight: var(--gs-font-weight-semibold);
+}
+
+:where(dd) {
+  margin-inline-start: var(--gs-space-s);
+}
+
+:where(dd + dt) {
+  margin-block-start: var(--gs-space-2xs);
+}
+
+:where(dl[data-variant='metadata']) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--gs-space-s);
+}
+
+:where(dl[data-variant='metadata'] dt) {
+  font-size: var(--gs-text-small-size);
+  font-weight: var(--gs-font-weight-regular);
+  color: var(--gs-color-text-muted);
+}
+
+:where(dl[data-variant='metadata'] dd) {
+  margin: 0;
+  font-weight: var(--gs-font-weight-semibold);
+}
+
+/* ───────────────────────────── Inline ───────────────────────────── */
+
+:where(abbr[title]) {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+  cursor: help;
+}
+
+:where(dfn) {
+  font-style: italic;
+  font-weight: var(--gs-font-weight-semibold);
+}
+
+/* Edits keep their line, so they're never colour-only (1.4.1). */
+:where(ins) {
+  text-decoration: underline;
+  text-decoration-color: var(--gs-color-success-border);
+  text-decoration-thickness: var(--gs-border-width-thick);
+  background-color: var(--gs-color-success-subtle);
+}
+
+:where(del, s) {
+  text-decoration: line-through;
+  text-decoration-color: var(--gs-color-error-border);
+  text-decoration-thickness: var(--gs-border-width-thick);
+}
+
+:where(del) {
+  background-color: var(--gs-color-error-subtle);
+}
+
+:where(u) {
+  text-decoration: underline wavy var(--gs-color-error-border);
+  text-underline-offset: 0.2em;
+}
+
+:where(sub, sup) {
+  line-height: 0;
+}
+
+:where(:not(pre) > :is(code, samp)) {
+  font-size: var(--gs-text-code-size);
+  padding: 0.1em 0.3em;
+  background-color: var(--gs-color-surface-hover);
+  border-radius: var(--gs-radius-s);
+  overflow-wrap: anywhere;
+}
+
+/* Keys look pressable: a raised paper key with a bottom edge. */
+:where(kbd) {
+  font-family: var(--gs-font-mono);
+  font-size: var(--gs-text-code-size);
+  padding: 0.05em 0.4em;
+  background-color: var(--gs-color-surface-raised);
+  border: var(--gs-border-width-thin) solid var(--gs-color-border-strong);
+  border-block-end-width: var(--gs-border-width-thick);
+  border-radius: var(--gs-radius-s);
+  white-space: nowrap;
+}
+
+:where(kbd kbd) {
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+:where(var) {
+  font-style: italic;
+}
+
+:where(rt) {
+  font-size: 0.6em;
+  color: var(--gs-color-text-muted);
+}
+
+/* ───────────────────────────── Code blocks ─────────────────────────────
+   Inset paper. Long lines scroll inside the block instead of overflowing the page. */
+
+:where(pre) {
+  overflow-x: auto;
+  padding: var(--gs-space-s);
+  font-size: var(--gs-text-code-size);
+  line-height: var(--gs-leading-normal);
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-surface-inset);
+  border: var(--gs-stroke);
+  border-radius: var(--gs-radius-s);
+  box-shadow: var(--gs-elevation-inset-1);
+  tab-size: 4;
+}
+
+:where(pre:focus-visible) {
+  outline: var(--gs-focus-outline);
+  outline-offset: var(--gs-focus-ring-offset);
+}
+
+/* Syntax palette (--gs-color-code-*), mapped to Prism and highlight.js class names. */
+:where(
+  .token.keyword,
+  .token.boolean,
+  .token.important,
+  .hljs-keyword,
+  .hljs-literal,
+  .hljs-built_in
+) {
+  color: var(--gs-color-code-keyword);
+}
+:where(.token.string, .token.char, .token.attr-value, .token.regex, .hljs-string, .hljs-regexp) {
+  color: var(--gs-color-code-string);
+}
+:where(
+  .token.number,
+  .token.constant,
+  .token.attr-name,
+  .hljs-number,
+  .hljs-attr,
+  .hljs-attribute
+) {
+  color: var(--gs-color-code-number);
+}
+:where(.token.function, .token.class-name, .hljs-title, .hljs-function) {
+  color: var(--gs-color-code-function);
+}
+:where(.token.tag, .token.selector, .token.property, .hljs-tag, .hljs-name, .hljs-selector-tag) {
+  color: var(--gs-color-code-tag);
+}
+:where(.token.comment, .token.prolog, .token.doctype, .hljs-comment, .hljs-meta) {
+  color: var(--gs-color-code-comment);
+  font-style: italic;
+}
+:where(.token.punctuation, .token.operator, .hljs-punctuation, .hljs-operator) {
+  color: var(--gs-color-code-punctuation);
+}
+
+/* ───────────────────────────── Media ───────────────────────────── */
+
+:where(video, iframe, embed, object) {
+  max-inline-size: 100%;
+  border-radius: var(--gs-radius-s);
+}
+
+:where(iframe) {
+  border: var(--gs-stroke);
+}
+
+:where(audio) {
+  inline-size: min(100%, 32rem);
+}
+
+/* Opt-in light sheet behind transparent diagrams and charts, so dark lines stay readable in
+   dark mode. Never on photos, and photos are never inverted. */
+:where([data-diagram]) {
+  background-color: var(--gs-color-diagram-bg);
+  padding: var(--gs-space-2xs);
+  border-radius: var(--gs-radius-s);
+}
+
+:where(math) {
+  font-size: 1.1em;
+}
+
+/* ───────────────────────────── Tables ─────────────────────────────
+   Base cells are in facade.css; these are the variants. */
+
+:where(table[data-zebra] tbody tr:nth-child(even)) {
+  background-color: var(--gs-color-bg-alt);
+}
+
+/* Selected row: tint plus an ink bar on the inline start, not colour alone. */
+:where(tr[data-selected], tr[aria-selected='true']) {
+  background-color: var(--gs-color-accent-subtle);
+  box-shadow: inset var(--gs-border-width-thick) 0 0 0 var(--gs-color-accent);
+}
+
+:where(table[data-sticky-header] thead th) {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--gs-z-raised);
+  background-color: var(--gs-color-surface-raised);
+}
+
+:where(tfoot :is(th, td)) {
+  border-block-start: var(--gs-stroke-strong);
+  border-block-end: none;
+  font-weight: var(--gs-font-weight-semibold);
+}
+
+:where([data-table-scroll]) {
+  overflow-x: auto;
+  max-inline-size: 100%;
+}
+
+/* ───────────────────────────── Forms ───────────────────────────── */
+
+:where(main form:not(.flow, [role='search'], [method='get'])) {
+  display: grid;
+  gap: var(--gs-stack-gap);
+  justify-items: start;
+}
+
+:where(main form:not(.flow) > :is(h2, h3, h4, h5, h6)) {
+  margin: 0;
+}
+
+:where([data-field]) {
+  display: grid;
+  gap: var(--gs-space-3xs);
+  justify-items: start;
+  inline-size: 100%;
+}
+
+:where([data-field]:has(> input:is([type='checkbox'], [type='radio']))) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gs-space-2xs);
+  align-items: center;
+  min-block-size: var(--gs-target-min);
+}
+
+:where([data-field]:has(> input:is([type='checkbox'], [type='radio'])) > label) {
+  font-weight: var(--gs-font-weight-regular);
+}
+
+:where(
+  [data-field]
+    > :is(
+      input:not([type='checkbox'], [type='radio'], [type='range'], [type='color']),
+      select,
+      textarea
+    )
+) {
+  inline-size: min(100%, var(--gs-field-width, 28rem));
+}
+
+:where(label) {
+  font-weight: var(--gs-font-weight-medium);
+}
+
+:where(label:has(> input:is([type='checkbox'], [type='radio']))) {
+  display: inline-flex;
+  gap: var(--gs-space-2xs);
+  align-items: center;
+  min-block-size: var(--gs-target-min);
+  font-weight: var(--gs-font-weight-regular);
+  cursor: pointer;
+}
+
+:where([data-hint]) {
+  font-size: var(--gs-text-small-size);
+  color: var(--gs-color-text-muted);
+}
+
+/* Error text: colour plus the message itself (and the field's aria-invalid border). */
+:where([data-error]) {
+  font-size: var(--gs-text-small-size);
+  font-weight: var(--gs-font-weight-medium);
+  color: var(--gs-color-error);
+}
+
+:where([data-error-summary]) {
+  padding: var(--gs-space-s);
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-error-subtle);
+  border: var(--gs-border-width-thin) solid var(--gs-color-error-border);
+  border-inline-start-width: var(--gs-space-3xs);
+  border-radius: var(--gs-radius-s);
+}
+
+:where([data-error-summary] a) {
+  color: var(--gs-color-error);
+  text-decoration: underline;
+}
+
+:where(input, select, textarea)[aria-invalid='true'] {
+  border-width: var(--gs-border-width-thick);
+}
+
+:where(input, select, textarea)[data-state='valid'] {
+  border-color: var(--gs-color-success-border);
+}
+
+:where(fieldset) {
+  display: grid;
+  gap: var(--gs-space-2xs);
+  justify-items: start;
+  min-inline-size: 0;
+  padding: var(--gs-space-xs) var(--gs-space-s) var(--gs-space-s);
+  border: var(--gs-stroke);
+  border-radius: var(--gs-radius-m);
+}
+
+:where(legend) {
+  padding-inline: var(--gs-space-3xs);
+  font-weight: var(--gs-font-weight-semibold);
+}
+
+/* Native controls follow the ink and the theme. */
+:where(input[type='checkbox'], input[type='radio'], input[type='range'], progress) {
+  accent-color: var(--gs-color-accent-fill);
+}
+
+:where(input[type='checkbox'], input[type='radio']) {
+  inline-size: 1.125em;
+  block-size: 1.125em;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* The browser's disabled grey vanishes on cream paper: keep the box visible with a dashed
+   edge (disabled is shown by the dash and the cursor, not by fading alone). */
+:where(input:is([type='checkbox'], [type='radio']):not([role='switch']):disabled) {
+  opacity: 1;
+  outline: var(--gs-border-width-thin) dashed var(--gs-color-text-disabled);
+  outline-offset: 1px;
+}
+
+:where(label:has(> input:disabled), input:disabled + label) {
+  color: var(--gs-color-text-disabled);
+  cursor: not-allowed;
+}
+
+:where(input[type='range']) {
+  inline-size: min(100%, var(--gs-field-width, 28rem));
+  min-block-size: var(--gs-target-min);
+}
+
+:where(input[type='color']) {
+  inline-size: var(--gs-control-height);
+  block-size: var(--gs-control-height);
+  padding: var(--gs-space-3xs);
+  background-color: var(--gs-color-surface-inset);
+  border: var(--gs-stroke-field);
+  border-radius: var(--gs-radius-s);
+  cursor: pointer;
+}
+
+/* WCAG 1.4.10 reflow: controls with an intrinsic or attribute width (size, cols) never outgrow their container. */
+:where(input, select, textarea) {
+  max-inline-size: 100%;
+}
+
+:where(input[type='file']) {
+  max-inline-size: 100%;
+  font-size: var(--gs-step--1);
+}
+
+:where(input[type='file'])::file-selector-button {
+  margin-inline-end: var(--gs-space-xs);
+  padding: var(--gs-control-padding-block) var(--gs-control-padding-inline);
+  font: inherit;
+  font-weight: var(--gs-font-weight-medium);
+  color: var(--gs-color-accent);
+  background-color: var(--gs-color-surface-raised);
+  border: var(--gs-border-width-thin) solid var(--gs-color-border-strong);
+  border-radius: var(--gs-radius-s);
+  cursor: pointer;
+}
+
+:where(input[type='file'])::file-selector-button:hover {
+  background-color: var(--gs-color-surface-hover);
+}
+
+:where(select) {
+  cursor: pointer;
+}
+
+:where(textarea) {
+  resize: vertical;
+}
+
+:where([data-input-group]) {
+  display: inline-flex;
+  align-items: stretch;
+  inline-size: min(100%, var(--gs-field-width, 28rem));
+}
+
+:where([data-input-group] > span) {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--gs-space-xs);
+  color: var(--gs-color-text-muted);
+  background-color: var(--gs-color-surface-hover);
+  border: var(--gs-stroke-field);
+}
+
+:where([data-input-group] > span:first-child) {
+  border-inline-end: none;
+  border-start-start-radius: var(--gs-radius-s);
+  border-end-start-radius: var(--gs-radius-s);
+}
+
+:where([data-input-group] > span:last-child) {
+  border-inline-start: none;
+  border-start-end-radius: var(--gs-radius-s);
+  border-end-end-radius: var(--gs-radius-s);
+}
+
+:where([data-input-group] > input) {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  border-radius: 0;
+}
+
+:where(output) {
+  font-weight: var(--gs-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Progress and meter: an inset track with a visible edge and an ink fill (≥ 3:1 both ways). */
+:where(progress, meter) {
+  appearance: none;
+  inline-size: min(100%, 20rem);
+  block-size: 0.75rem;
+  background-color: var(--gs-color-surface-inset);
+  border: var(--gs-border-width-thin) solid var(--gs-color-border-field);
+  border-radius: var(--gs-radius-full);
+  overflow: clip;
+  vertical-align: middle;
+}
+
+:where(progress)::-webkit-progress-bar {
+  background-color: var(--gs-color-surface-inset);
+}
+
+:where(progress)::-webkit-progress-value {
+  background-color: var(--gs-progress-fill, var(--gs-color-accent-fill));
+  transition: inline-size var(--gs-duration-base) var(--gs-ease-standard);
+}
+
+:where(progress)::-moz-progress-bar {
+  background-color: var(--gs-progress-fill, var(--gs-color-accent-fill));
+}
+
+/* <progress data-variant="success|warning|error|info" data-size="sm|lg">. Say the state in the label too. */
+:where(progress[data-variant='success']) {
+  --gs-progress-fill: var(--gs-color-success-fill);
+}
+:where(progress[data-variant='warning']) {
+  --gs-progress-fill: var(--gs-color-warning-fill);
+}
+:where(progress[data-variant='error']) {
+  --gs-progress-fill: var(--gs-color-error-fill);
+}
+:where(progress[data-variant='info']) {
+  --gs-progress-fill: var(--gs-color-info-fill);
+}
+
+:where(progress[data-size='sm']) {
+  block-size: 0.375rem;
+}
+
+:where(progress[data-size='lg']) {
+  block-size: 1.25rem;
+}
+
+/* No value: busy. A band of ink slides along the track; under reduced motion it stays still. */
+:where(progress:indeterminate) {
+  background-image: linear-gradient(
+    var(--gs-progress-fill, var(--gs-color-accent-fill)),
+    var(--gs-progress-fill, var(--gs-color-accent-fill))
+  );
+  background-repeat: no-repeat;
+  background-size: 40% 100%;
+  animation: facade-progress 1.4s var(--gs-ease-standard) infinite;
+}
+
+:where(progress:indeterminate)::-webkit-progress-bar {
+  background-color: transparent;
+}
+
+:where(progress:indeterminate)::-moz-progress-bar {
+  background-color: transparent;
+}
+
+@keyframes facade-progress {
+  from {
+    background-position: -70% 0;
+  }
+  to {
+    background-position: 170% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(progress:indeterminate) {
+    animation: none;
+    background-position: 50% 0;
+  }
+}
+
+:where(meter)::-webkit-meter-bar {
+  background: var(--gs-color-surface-inset);
+  border: none;
+  block-size: 100%;
+}
+
+:where(meter)::-webkit-meter-optimum-value {
+  background: var(--gs-color-success-fill);
+}
+
+:where(meter)::-webkit-meter-suboptimum-value {
+  background: var(--gs-color-warning-fill);
+}
+
+:where(meter)::-webkit-meter-even-less-good-value {
+  background: var(--gs-color-error-fill);
+}
+
+:where(meter):-moz-meter-optimum::-moz-meter-bar {
+  background: var(--gs-color-success-fill);
+}
+
+:where(meter):-moz-meter-sub-optimum::-moz-meter-bar {
+  background: var(--gs-color-warning-fill);
+}
+
+:where(meter):-moz-meter-sub-sub-optimum::-moz-meter-bar {
+  background: var(--gs-color-error-fill);
+}
+
+/* Switch: a checkbox with role="switch" drawn as a track and thumb. On/off is shown by the
+   thumb's position and fill, not colour alone; forced colours keep the edge and thumb. */
+:where(input[type='checkbox'][role='switch']) {
+  appearance: none;
+  position: relative;
+  inline-size: 2.25em;
+  block-size: 1.25em;
+  background-color: var(--gs-color-surface-inset);
+  border: var(--gs-border-width-thin) solid var(--gs-color-border-field);
+  border-radius: var(--gs-radius-full);
+  cursor: pointer;
+  transition: background-color var(--gs-duration-fast) var(--gs-ease-standard);
+}
+
+:where(input[type='checkbox'][role='switch'])::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.125em;
+  inset-inline-start: 0.125em;
+  aspect-ratio: 1;
+  background-color: var(--gs-color-text-muted);
+  border-radius: var(--gs-radius-round);
+  transition: translate var(--gs-duration-fast) var(--gs-ease-standard);
+}
+
+:where(input[type='checkbox'][role='switch']:checked) {
+  background-color: var(--gs-color-accent-fill);
+  border-color: var(--gs-color-accent-fill);
+}
+
+:where(input[type='checkbox'][role='switch']:checked)::before {
+  background-color: var(--gs-color-on-accent);
+  translate: 1em 0;
+}
+
+:where([dir='rtl'] input[type='checkbox'][role='switch']:checked)::before {
+  translate: -1em 0;
+}
+
+@media (forced-colors: active) {
+  :where(input[type='checkbox'][role='switch']) {
+    border-color: CanvasText;
+  }
+
+  :where(input[type='checkbox'][role='switch'])::before {
+    background-color: CanvasText;
+  }
+
+  :where(input[type='checkbox'][role='switch']:checked)::before {
+    background-color: Highlight;
+  }
+}
+
+/* Autofill keeps the paper look instead of the browser's pale yellow/blue. */
+:where(input:autofill) {
+  -webkit-text-fill-color: var(--gs-color-text);
+  box-shadow: inset 0 0 0 100vmax var(--gs-color-accent-subtle);
+}
+
+/* ───────────────────────────── Interactive ───────────────────────────── */
+
+:where(details:not([data-footer-group])) {
+  border: var(--gs-stroke);
+  border-radius: var(--gs-radius-s);
+  background-color: var(--gs-color-surface);
+}
+
+:where(details:not([data-footer-group]) > summary) {
+  display: list-item;
+  padding: var(--gs-control-padding-block) var(--gs-space-s);
+  min-block-size: var(--gs-target-min);
+  font-weight: var(--gs-font-weight-semibold);
+  cursor: pointer;
+}
+
+:where(details:not([data-footer-group]) > summary)::marker {
+  color: var(--gs-color-accent);
+}
+
+:where(details:not([data-footer-group]) > summary:hover) {
+  background-color: var(--gs-color-surface-hover);
+}
+
+:where(details:not([data-footer-group]) > :not(summary)) {
+  margin: 0;
+  padding-inline: var(--gs-space-s);
+}
+
+:where(details:not([data-footer-group]) > :not(summary):last-child) {
+  padding-block-end: var(--gs-space-s);
+}
+
+:where(details:not([data-footer-group])[open] > summary) {
+  border-block-end: var(--gs-stroke);
+  margin-block-end: var(--gs-space-xs);
+}
+
+/* Dialogs and popovers float above the page (top layer): float elevation and surface. */
+:where(dialog, [popover]) {
+  color: var(--gs-color-text);
+  background-color: var(--gs-color-surface-float);
+  border: var(--gs-border-width-thin) solid var(--gs-color-border);
+  border-radius: var(--gs-radius-m);
+  box-shadow: var(--gs-elevation-float), var(--gs-elevation-edge);
+  padding: var(--gs-sheet-padding);
+}
+
+:where(dialog) {
+  inline-size: min(100% - 2 * var(--gs-space-s), 36rem);
+  max-block-size: min(100dvh - 2 * var(--gs-space-s), 48rem);
+}
+
+:where(dialog)::backdrop {
+  background-color: var(--gs-color-backdrop);
+}
+
+:where([popover]) {
+  max-inline-size: min(100% - 2 * var(--gs-space-s), 24rem);
+}
+
+@media (forced-colors: active) {
+  :where(dialog, [popover], details, fieldset, pre, kbd) {
+    border-color: CanvasText;
+  }
+
+  :where(tr[data-selected], tr[aria-selected='true']) {
+    outline: var(--gs-border-width-thick) solid Highlight;
+    outline-offset: calc(var(--gs-border-width-thick) * -1);
+  }
+}

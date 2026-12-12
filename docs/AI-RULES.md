@@ -21,10 +21,25 @@ Everything above keeps working for the whole 2.x line. These rules add the 2.x A
 
 11. **Role tokens only.** In plain CSS use 2.x names: `--gs-color-text`, `--gs-color-text-muted`, `--gs-color-bg`, `--gs-color-bg-alt`, `--gs-color-surface`, `--gs-color-border`, `--gs-color-accent` (+ `-fill`, `-subtle`), `--gs-color-link`, and `--gs-color-{success,warning,error,info}` (+ `-subtle`, `-border`, `-fill`, and `--gs-color-on-*` for text on a fill). Spacing is `--gs-space-{3xs,2xs,xs,s,m,l,xl,2xl,3xl}` (fluid pairs such as `--gs-space-s-m`). Never use a primitive (`--gs-color-purple-600`) except when defining a token. 1.x names (`--gs-text`, `--gs-space-4`) still work, but `facade check` warns; `npx facade migrate` renames them.
 12. **Never set text in yellow, amber or the highlighter colour.** It is unreadable on paper. Those colours are for backgrounds and marks only.
-13. **Behaviour comes from `data-component`**, never from hand-written JS: `accordion`, `carousel`, `combobox`, `disclosure`, `dismissible`, `dropdown`, `footer`, `form-validation`, `kanban`, `menu`, `modal`, `popover`, `scrollspy`, `sortable-table`, `stepper`, `tabs`, `theme-switcher`, `toaster`, `tooltip`, `tree-view`. Any other name is an error. Content added later initialises by itself.
+13. **Behaviour comes from `data-component`**, never from hand-written JS: `accordion`, `attr-switch`, `carousel`, `combobox`, `disclosure`, `dismissible`, `dropdown`, `footer`, `form-validation`, `heading-anchors`, `kanban`, `menu`, `modal`, `popover`, `responsive-table`, `scrollspy`, `sortable-table`, `stepper`, `tabs`, `theme-switcher`, `toaster`, `toc`, `tooltip`, `tree-view`. Any other name is an error. Content added later initialises by itself.
 14. **2.x icons:** `<span data-icon="mail"></span>` (Lucide by default), `<span data-icon="ph:github-logo" data-icon-weight="bold"></span>` for Phosphor. They are decorative unless you add `data-icon-label="…"`.
 15. **Utilities: Tailwind or Facade, not both.** With Tailwind v4, load the bridge and use Tailwind for layout. Without Tailwind, import `@gracesoft-dev/facade/utilities.css` and use its classes (`p-s`, `gap-m`, `bg-alt`, `container-fixed-l`).
 16. Wide tables sit in a scroll region: `<div role="region" aria-labelledby="caption-id" tabindex="0" data-table-scroll>` (or `gs-table-wrap`).
+17. **Pick the register for the page type** on `<html>`: `data-register="expressive"` (marketing), `"editorial"` (legal, docs, articles), `"quiet"` with `data-density="compact"` (admin, dashboards); leave it out for everything else. Never restyle components to get a mood.
+18. **Layout order:** a layout hook first (`data-hero`, `data-band`, `data-section-intro`, `data-actions`, `data-logo-row`, `data-testimonial`, `data-card-grid`, `data-toolbar`, `data-app-shell`, `data-auth`, `data-error-page`), then a utility, then a few lines of scoped CSS with `--gs-*` tokens. In a product without Tailwind never write `md:`, `hover:` or `w-[…]`: they do nothing.
+19. **Surfaces are sheets:** `class="sheet"`, height by `data-elevation` (`flat`, `raised`, `stacked`, `float`, `inset`). No custom shadows, no `overflow: hidden` on a sheet.
+20. **Long text** goes in `<article class="prose">`. Policies use `data-legal` with `<ol data-clauses>` (numbers are automatic: never type "1.1"), `data-definitions`, `data-updated` and a `toc`. Don't invent legal wording.
+21. **`<mark>`** is for the one phrase a reader must not miss. `data-highlight` is decoration for expressive headlines, twice a screen at most.
+22. **Demos that imitate another app** (a WhatsApp chat) may use that app's colours, but only as custom properties on the demo's own root, with a comment that says why, and a visible label ("Simulated chat"):
+
+    ```css
+    /* facade-check-ignore raw-colour: imitates WhatsApp */
+    .demo-chat {
+      --demo-bubble: #d9fdd3;
+    }
+    ```
+
+    The comment covers the next rule only and must give a reason. Never use it to get a colour Facade doesn't have.
 
 ## Components
 
@@ -49,7 +64,7 @@ Everything above keeps working for the whole 2.x line. These rules add the 2.x A
 | Finding your way     | `<nav data-pagination>`, `<nav data-nav>` (`data-variant="pills"`), `data-component="tabs"`, `data-component="scrollspy"`                                                                                                                                                                                                |
 | Drawer / popover     | `<dialog data-component="modal" data-variant="drawer">`; `<div popover data-component="popover">`; close button `<button data-close aria-label="Close">`                                                                                                                                                                 |
 | Logo                 | `<img class="gs-logo gs-logo--wordmark" src="/brand/wordmark.svg" alt="…" data-gs-logo>` (`gs-logo-swap` when server-rendered)                                                                                                                                                                                           |
-| Theme toggle         | `gs-theme-toggle` (`data-gs-theme-toggle`) or `gs-theme-switch`                                                                                                                                                                                                                                                          |
+| Theme control        | New pages: `data-component="theme-switcher"`. 1.x: `gs-theme-toggle` (`data-gs-theme-toggle`) or `gs-theme-switch`                                                                                                                                                                                                       |
 | Stage                | `<span data-gs-stage-badge></span>` (renders `gs-stage-badge`), `<div data-gs-stage-banner></div>` (renders `gs-banner`)                                                                                                                                                                                                 |
 | Layout helpers       | `gs-page` (on `<body>`: full-height, footer at the bottom), `gs-container`, `gs-display`, `gs-meta`, `gs-sr-only`, `gs-skip-link`, `gs-icon`, `gs-spinner`                                                                                                                                                               |
 

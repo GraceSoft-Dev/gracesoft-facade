@@ -11,7 +11,7 @@ const tokensPath = resolve(import.meta.dirname, '../../src/tokens/tokens.css');
 /** The token CSS with relative `@import './x.css';` inlined, as scripts/build-css.mjs does. */
 export function readTokenCss(file = tokensPath): string {
   return readFileSync(file, 'utf8').replace(
-    /@import\s+(?:url\()?["'](\.{1,2}\/[^"']+)["']\)?\s*;/g,
+    /@import\s+(?:url\()?["'](\.{1,2}\/[^"']+)["']\)?(?:\s+layer\([\w.]+\))?\s*;/g,
     (_m, rel: string) => readTokenCss(resolve(dirname(file), rel)),
   );
 }
@@ -34,7 +34,8 @@ export function readTokens(css = readTokenCss()): Map<string, string> {
       selectorStart = i + 1;
     } else if (ch === '{') {
       const selector = body.slice(selectorStart, i).trim();
-      if (depth === 0 && selector === ':root') {
+      // `:root, [data-density='comfortable']`: a default that a nested attribute can restore.
+      if (depth === 0 && selector.split(',')[0].trim() === ':root') {
         let d = 1;
         let j = i + 1;
         for (; j < body.length && d > 0; j++) {
@@ -107,6 +108,7 @@ export class TokenResolver {
   evaluate(expr: string): RGBA {
     const e = expr.trim();
     if (e.startsWith('#')) return parseHex(e);
+    if (e === 'transparent') return { r: 0, g: 0, b: 0, a: 0 };
     const fn = e.match(/^([\w-]+)\(([\s\S]*)\)$/);
     if (!fn) throw new Error(`Cannot evaluate "${e}"`);
     const [, name, inner] = fn;

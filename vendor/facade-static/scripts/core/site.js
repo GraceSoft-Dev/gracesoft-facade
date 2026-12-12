@@ -7,8 +7,15 @@
  * work no matter which page is loaded or which sub-path the site is hosted on.
  */
 
-/** scripts/core/site.js → ../../ is the site root */
-export const siteRoot = new URL("../../", import.meta.url);
+/**
+ * The site root. In this repo, scripts/core/site.js → ../../. In a product using the built
+ * package the module lives somewhere else, so the page names its root instead:
+ *   <meta name="facade-root" content="/">
+ */
+const rootMeta = globalThis.document?.querySelector('meta[name="facade-root"]');
+export const siteRoot = rootMeta
+    ? new URL(rootMeta.content, location.href)
+    : new URL(/* @vite-ignore */ "../../", import.meta.url);
 
 const ABSOLUTE = /^(?:[a-z][a-z\d+\-.]*:|\/\/|\/|#|\?)/i;
 
@@ -52,12 +59,14 @@ export function markCurrentLinks(root = document) {
 
 /**
  * Does a URL point at the page currently loaded (ignoring index.html / trailing slash)?
+ * The query string counts: ?page=2 is a different page from ?page=3 (pagination).
  * Fragment links (#section) are never "current page".
  * @param {string} href
  */
 export function isCurrentUrl(href) {
     const url = new URL(href, location.href);
-    return url.origin === location.origin && !url.hash && normalise(url.pathname) === normalise(location.pathname);
+    return url.origin === location.origin && !url.hash && url.search === location.search
+        && normalise(url.pathname) === normalise(location.pathname);
 }
 
 function normalise(pathname) {

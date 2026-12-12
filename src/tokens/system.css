@@ -1,6 +1,6 @@
 /*
  * GraceSoft Facade: system tokens (the reusable non-colour, non-type values).
- * Ported from gracesoft-facade-static styles/tokens/system.css (93b0d8e) behind the --gs- prefix.
+ * Ported from gracesoft-facade-static styles/tokens/system.css (static-m9) behind the --gs- prefix.
  * Fluid radius / icon / control sizes are in clamp.css (generated).
  *
  * Renamed against static (they would collide with 1.x colour tokens of the same name):
@@ -33,10 +33,7 @@
   --gs-focus-ring-color: var(--gs-color-focus-ring);
   --gs-focus-outline: var(--gs-focus-ring-width) solid var(--gs-focus-ring-color);
 
-  /* Elevation */
-  --gs-shadow-s: 0 1px 2px var(--gs-color-shadow);
-  --gs-shadow-m: 0 4px 12px var(--gs-color-shadow);
-  --gs-shadow-l: 0 12px 32px var(--gs-color-shadow);
+  /* Elevation: see elevation.css (--gs-elevation-*; --gs-shadow-s/m/l are deprecated aliases). */
 
   /* Layering. Native <dialog> and [popover] use the top layer and ignore z-index. */
   --gs-z-below: -1;

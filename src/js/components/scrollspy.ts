@@ -1,5 +1,5 @@
 /**
- * Scrollspy: marks the link to the section being read, as the page scrolls. Facade only.
+ * Scrollspy: marks the link to the section being read, as the page scrolls. Also in gracesoft-facade-static.
  *
  * <nav data-component="scrollspy" data-nav aria-label="On this page">
  *   <ul><li><a href="#plan">Plan</a></li> <li><a href="#price">Price</a></li></ul>

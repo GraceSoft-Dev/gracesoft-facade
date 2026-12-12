@@ -1,12 +1,14 @@
 // Assembles the CSS into dist/, every rule in a Facade cascade layer (V2-M5):
 //
-//   @layer facade.reset, facade.tokens, facade.base, facade.components, facade.utilities;
+//   @layer facade.reset, facade.tokens, facade.base, facade.components, facade.utilities,
+//     facade.print;
 //
 // - tokens.css      design tokens (facade.tokens)
 // - fonts.css       self-hosted @font-face (fonts are copied alongside; not layered: no cascade)
-// - components.css  reset + element styles + components (facade.reset / .base / .components)
+// - components.css  reset, elements, components, print (facade.reset / .base / .components / .print)
 // - facade.css      tokens + fonts + components, for no-build consumers
 // - utilities.css   opt-in utility classes (facade.utilities); never with Tailwind (V2-D6)
+// - grain.svg       the paper-grain tile components.css loads where grain is on
 // - tailwind.css    Tailwind v4 bridge: Tailwind's theme + utilities (no Preflight) around Facade
 // - tailwind-theme.css   the @theme mapping on its own
 //
@@ -25,7 +27,7 @@ const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
 const targets = browserslistToTargets(browserslist(pkg.browserslist));
 
 export const LAYERS =
-  '@layer facade.reset, facade.tokens, facade.base, facade.components, facade.utilities;';
+  '@layer facade.reset, facade.tokens, facade.base, facade.components, facade.utilities, facade.print;';
 
 const banner = (name) =>
   `/*! @gracesoft-dev/facade — ${name} · https://github.com/GraceSoft-Dev/gracesoft-facade */\n`;
@@ -48,6 +50,16 @@ function layer(name, css) {
     return '';
   });
   return `${props.join('\n')}\n@layer ${name} {\n${body}\n}\n`;
+}
+
+/** Print rules, kept in @media print; @page can't be nested in it, so it goes first. */
+function print(css) {
+  const page = [];
+  const body = css.replace(/@page\s*\{[^}]*\}/g, (m) => {
+    page.push(m);
+    return '';
+  });
+  return `${page.join('\n')}\n@media print {\n${body}\n}`;
 }
 
 function lightning(name, code) {
@@ -79,8 +91,12 @@ const components = lightning(
   [
     LAYERS,
     layer('facade.reset', inline(src('base/reset.css'))),
-    layer('facade.base', inline(src('base/elements.css')) + inline(src('base/facade.css'))),
+    layer(
+      'facade.base',
+      ['native', 'elements', 'facade'].map((f) => inline(src(`base/${f}.css`))).join('\n'),
+    ),
     layer('facade.components', inline(src('components/index.css'))),
+    layer('facade.print', print(readFileSync(src('base/print.css'), 'utf8'))),
   ].join('\n'),
 );
 const utilities = lightning(
@@ -98,5 +114,6 @@ write('tailwind.css', readFileSync(src('tailwind/tailwind.css'), 'utf8'));
 write('tailwind-theme.css', readFileSync(src('tailwind/theme.css'), 'utf8'));
 
 cpSync(src('fonts/files'), dist('fonts'), { recursive: true });
+cpSync(src('tokens/grain.svg'), dist('grain.svg'));
 
 console.log('CSS layers written to dist/');

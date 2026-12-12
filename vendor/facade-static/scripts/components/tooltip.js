@@ -29,6 +29,7 @@ export class Tooltip {
         this.tip.setAttribute("role", "tooltip");
         this.tip.dataset.placement = this.options.placement;
         this.tip.hidden = true;
+        this.anchorTip();
 
         const show = () => this.schedule(true);
         const hide = () => this.schedule(false);
@@ -60,6 +61,15 @@ export class Tooltip {
             this.anchor.setAttribute("aria-describedby", [describedBy, tip.id].filter(Boolean).join(" "));
         }
         return tip;
+    }
+
+    /* Tie the tooltip to its trigger with CSS anchor positioning where supported (CSSOM, so CSP-safe). */
+    anchorTip() {
+        if (!globalThis.CSS?.supports?.("position-area: block-start")) return;
+        const name = `--${this.tip.id}`;
+        this.anchor.style.setProperty("anchor-name", name);
+        this.tip.style.setProperty("position-anchor", name);
+        this.tip.dataset.anchored = "";
     }
 
     schedule(visible) {

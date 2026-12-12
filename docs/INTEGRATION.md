@@ -68,6 +68,122 @@ Tailwind's names map to Facade tokens (`p-s`, `gap-m-l`, `text-h1`, `rounded-s`,
 The reset is on by default in `components.css` / `facade.css`. It sits in the lowest layer, so a
 product with its own reset (an existing Laravel app) wins over it without `!important`.
 
+### Without Tailwind (Astro, SvelteKit, any Vite site)
+
+Import two stylesheets instead of the bridge, in this order:
+
+```css
+/* src/styles/site.css */
+@import '@gracesoft-dev/facade/facade.css'; /* tokens, fonts, reset, elements, components */
+@import '@gracesoft-dev/facade/utilities.css'; /* optional: p-s, gap-m, bg-alt, container-fixed-l */
+```
+
+Vite copies and fingerprints the fonts; there is nothing to configure. How to write layout without
+Tailwind: [USING-FACADE.md](USING-FACADE.md#9-layout-without-tailwind).
+
+#### Astro
+
+Checked with Astro 7. The layout:
+
+```astro
+---
+// src/layouts/Layout.astro
+import '../styles/site.css';
+import { headTags } from '@gracesoft-dev/facade/server';
+
+const { title, description, register } = Astro.props;
+const head = headTags({ title, description, url: Astro.url.href, siteName: 'GraceSoft' });
+---
+
+<!doctype html>
+<html lang="en" data-register={register}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Fragment set:html={head} />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '@gracesoft-dev/facade/facade.js';
+    </script>
+  </body>
+</html>
+```
+
+- `headTags()` prints `theme-init` first, then favicons, manifest, theme colours and Open Graph. Run
+  `npx facade brand --out public` before `astro build` so those files exist. Leave out tags it
+  already prints.
+- The `<script>` has no attributes on purpose: Astro then bundles `facade.js`, and each component's
+  code loads only on pages that use it.
+
+**Content-Security-Policy.** Astro hashes the scripts it bundles, but not HTML added with `set:html`,
+so give it the hash of `theme-init`. Read it from the package and it stays right after updates:
+
+```js
+// astro.config.mjs
+import { defineConfig } from 'astro/config';
+import { themeInit } from '@gracesoft-dev/facade/server';
+
+export default defineConfig({
+  site: 'https://example.com',
+  security: {
+    csp: {
+      directives: ["default-src 'self'", "img-src 'self' data:", "base-uri 'self'"],
+      scriptDirective: {
+        resources: ["'self'"],
+        hashes: [themeInit().csp.replaceAll("'", '')],
+      },
+      styleDirective: { resources: ["'self'"] },
+    },
+  },
+});
+```
+
+`img-src data:` is for the paper grain, the only `data:` image Facade uses. In `astro dev`, Vite
+injects styles inline and this policy would block them: set `security.csp` to `false` for dev.
+
+**Icons.** Use Facade's icons at build time instead of reading `lucide-static` yourself. You get
+inline SVG: no sprite to serve and no CSP change.
+
+```astro
+---
+// src/components/Icon.astro
+import { icon } from '@gracesoft-dev/facade/icons';
+const { name, label } = Astro.props;
+---
+
+<Fragment set:html={icon(name, { label })} />
+```
+
+```astro
+<a href="/pricing">Pricing <Icon name="lucide:arrow-right" /></a>
+```
+
+An unknown name fails the build. Only `data-icon` markup that `facade.js` fills in needs sprites
+(`npx facade icons --out public/icons --scan src`).
+
+**Logos.** Print both files and let CSS show the right one, with no flash and no script:
+
+```html
+<a href="/" aria-label="GraceSoft home">
+  <img src="/brand/wordmark.svg" alt="" width="160" height="32" data-theme-logo="light" />
+  <img src="/brand/wordmark.dark.svg" alt="" width="160" height="32" data-theme-logo="dark" />
+</a>
+```
+
+**Deploying on Vercel.** Commit `.npmrc` with the registry and a variable, never the token itself:
+
+```ini
+@gracesoft-dev:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NPM_TOKEN}
+```
+
+Then, in the Vercel project's environment variables, someone with access adds `NPM_TOKEN`: a classic
+token with `read:packages` only, ideally from a machine account, marked sensitive, for Production and
+Preview. On your own computer either set `NPM_TOKEN` too, or keep the second line out of the
+committed file and put all of it in Vercel's `NPM_RC` variable.
+
 ### Without a build step (Tauri, static HTML)
 
 Copy `node_modules/@gracesoft-dev/facade/dist/` into your static folder and link:
@@ -116,6 +232,29 @@ Laravel (Blade):
 @php($facade = json_decode(file_get_contents(base_path('node_modules/@gracesoft-dev/facade/dist/theme-init.json')), true))
 <script nonce="{{ Vite::cspNonce() }}">{!! $facade['script'] !!}</script>
 ```
+
+### A theme choice saved by an older site
+
+Facade stores the choice under `gs-theme`. If the product used another key, name it on `<html>` and
+`theme-init` moves a saved `light` or `dark` over before the first paint, so nobody loses their theme:
+
+```html
+<html lang="en" data-gs-theme-keys="gracesoft-theme"></html>
+```
+
+Several keys are separated by spaces; the first one with a usable value wins, and all of them are
+removed. A choice already in `gs-theme` is never overwritten. The script doesn't change, so neither
+does its CSP hash. Node: `htmlAttributes({ legacyThemeKeys: ['gracesoft-theme'] })`. Laravel:
+`theme_legacy_keys` in `config/facade.php`. Remove it once returning visitors have come back (six
+months is plenty).
+
+### Register and density
+
+Both are attributes on `<html>`: `data-register="expressive"`, `"editorial"` or `"quiet"`, and
+`data-density="spacious"`, `"comfortable"` or `"compact"`. From helpers:
+`htmlAttributes({ register: 'quiet', density: 'compact' })`, or
+`@facadeHtmlAttributes(['register' => 'quiet'])` in Blade. Unknown values throw. What each one is
+for: [BRAND.md](BRAND.md#registers).
 
 ## 3. The `brand/` folder
 
@@ -260,14 +399,56 @@ npx facade icons --list ph-fill
 
 ## 7. Product accent
 
-Products may override only the accent pair:
+A product changes its ink by re-pointing the eight accent steps. Buttons, links, hover, tints and
+focus follow, in both themes:
 
 ```css
 :root {
-  --gs-accent: #115e59; /* ≥ 4.5:1 against Black 100 (#e5e5e5) */
-  --gs-accent-contrast: #fff;
+  --gs-color-accent-50: #f0fdfa;
+  --gs-color-accent-100: #ccfbf1;
+  --gs-color-accent-200: #99f6e4;
+  --gs-color-accent-300: #5eead4; /* dark theme: ≥ 4.5:1 on #413930 */
+  --gs-color-accent-600: #115e59; /* light theme: ≥ 4.5:1 on #e8dcc0 */
+  --gs-color-accent-700: #134e4a;
+  --gs-color-accent-800: #134e4a;
+  --gs-color-accent-950: #042f2e;
 }
 ```
 
-Hover, link, subtle and focus colours derive from it in both themes. Fonts, radii and the base
-palette stay shared.
+The 1.x pair `--gs-accent` / `--gs-accent-contrast` still recolours fills, but links, hover, tints
+and focus rings stay purple: move to the steps. Fonts, radii and paper stay shared.
+
+## 8. Widgets in Shadow DOM
+
+A widget that other sites embed (Concierge's `<gs-concierge>`) keeps its own styles in a shadow
+root. Facade's classes and element styles don't reach inside, but **custom properties do**. So read
+the roles, with a fallback for pages that don't load Facade:
+
+```css
+/* inside the shadow root */
+:host {
+  --_surface: var(--gs-color-surface-float, light-dark(#fffdf9, #3b342b));
+  --_text: var(--gs-color-text, light-dark(#221d18, #ede6d8));
+  --_accent: var(--gs-color-accent-fill, light-dark(#372aac, #a79fe4));
+  --_on-accent: var(--gs-color-on-accent, light-dark(#fdfbf6, #120e3f));
+  --_font: var(--gs-font-sans, system-ui, sans-serif);
+  --_radius: var(--gs-radius-m, 0.5rem);
+  color-scheme: inherit;
+}
+
+.panel {
+  background: var(--_surface);
+  color: var(--_text);
+  font-family: var(--_font);
+  border-radius: var(--_radius);
+}
+```
+
+- **Theme:** on a Facade page the host inherits `color-scheme` from `data-theme`, so `light-dark()`
+  follows the visitor's choice. Elsewhere set it yourself: `:host { color-scheme: light dark; }`.
+- **Name your own properties** with a `--_` prefix and read Facade's only in `:host`. That is one
+  place to change, and the fallbacks are the only raw colours in the widget.
+- **Fonts** named in the page work inside the shadow root. Don't load them from the widget: a host
+  page without Facade should get its system font, not another download.
+- **Behaviour:** `facade.js` doesn't look inside shadow roots. Call
+  `initComponents(shadowRoot)` if you use `data-component` there, and bring the component CSS.

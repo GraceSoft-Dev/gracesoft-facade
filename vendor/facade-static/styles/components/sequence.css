@@ -1,0 +1,307 @@
+/*
+ * Carousel, scroller and stepper — things you move through in order.
+ *
+ *   <section data-component="carousel"> [data-carousel-controls] [data-carousel-track] > [data-carousel-slide]… [data-carousel-dots]
+ *   <div role="region" tabindex="0" data-scroller><ul>…</ul></div>      scroll-snap strip, no JS
+ *   <form data-component="stepper"> <ol data-stepper-nav>…</ol> <fieldset data-stepper-step>… [data-stepper-controls]
+ *
+ * Current dot and current step are filled and outlined, not just coloured. Completed steps get a tick.
+ */
+
+/* ── Carousel ── */
+
+:where([data-component="carousel"]) {
+    display: grid;
+    gap: var(--space-xs);
+}
+
+/* Controls stay first, as in the DOM (APG order), so focus order matches what you see. */
+:where([data-component="carousel"] > *) {
+    margin: 0;
+}
+
+:where([data-carousel-controls]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    align-items: center;
+}
+
+:where([data-carousel-prev], [data-carousel-next], [data-carousel-play]) {
+    color: var(--color-accent);
+    background-color: var(--color-surface-raised);
+    border-color: var(--color-border-strong);
+    box-shadow: var(--elevation-raised);
+}
+
+:where([data-carousel-prev], [data-carousel-next], [data-carousel-play]):hover {
+    color: var(--color-accent-hover);
+    background-color: var(--color-surface-hover);
+}
+
+:where([data-carousel-prev], [data-carousel-next])[aria-disabled="true"] {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+:where([data-carousel-play]) {
+    margin-inline-end: auto;
+}
+
+/* A slide is a sheet; the image bleeds to its top edge. */
+:where([data-carousel-slide]) {
+    display: grid;
+    gap: var(--space-2xs);
+    align-content: start;
+    padding: var(--sheet-padding);
+    background-color: var(--color-surface-raised);
+    border: var(--border);
+    border-radius: var(--radius-m);
+    box-shadow: var(--elevation-raised);
+}
+
+:where([data-carousel-slide] > *) {
+    margin: 0;
+}
+
+:where([data-carousel-slide] > img:first-child) {
+    inline-size: calc(100% + 2 * var(--sheet-padding));
+    max-inline-size: none;
+    margin: calc(var(--sheet-padding) * -1) calc(var(--sheet-padding) * -1) var(--space-2xs);
+    aspect-ratio: var(--ratio-social);
+    object-fit: cover;
+    border-start-start-radius: calc(var(--radius-m) - var(--border-width-thin));
+    border-start-end-radius: calc(var(--radius-m) - var(--border-width-thin));
+    border-block-end: var(--border);
+}
+
+/* data-hide-mode="inert": every slide stays rendered in a snapping row. */
+:where([data-component="carousel"][data-hide-mode="inert"] [data-carousel-track]) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: var(--space-s);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+:where([data-component="carousel"][data-hide-mode="inert"] [data-carousel-slide]) {
+    scroll-snap-align: start;
+}
+
+/* Dots: real buttons with a 24px target; the visible dot is drawn inside. */
+:where([data-carousel-dots]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3xs);
+    justify-content: center;
+}
+
+:where([data-carousel-dot]) {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--target-min);
+    min-inline-size: var(--target-min);
+    block-size: var(--target-min);
+    min-block-size: var(--target-min);
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+:where([data-carousel-dot])::before {
+    content: "";
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+    border-radius: var(--radius-full);
+    border: var(--border-width-thick) solid var(--color-border-strong);
+    background-color: transparent;
+    transition: inline-size var(--duration-fast) var(--ease-standard);
+}
+
+:where([data-carousel-dot]:hover)::before {
+    border-color: var(--color-accent);
+}
+
+:where([data-carousel-dot][aria-current="true"])::before {
+    inline-size: 1.5rem;
+    border-color: var(--color-accent-fill);
+    background-color: var(--color-accent-fill);
+}
+
+:where([data-carousel-dot]:hover) {
+    background: transparent;
+}
+
+/* ── Scroller: a strip that scrolls and snaps ── */
+
+:where([data-scroller]) {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--space-s);
+    padding-block: var(--space-2xs);
+    border-radius: var(--radius-s);
+}
+
+:where([data-scroller]:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+:where([data-scroller] > ul) {
+    display: flex;
+    gap: var(--space-s);
+    margin: 0;
+    padding: 0 var(--space-3xs);
+    list-style: none;
+}
+
+:where([data-scroller] > ul > li) {
+    flex: none;
+    margin: 0;
+    padding: var(--space-xs);
+    scroll-snap-align: start;
+    background-color: var(--color-surface-raised);
+    border: var(--border);
+    border-radius: var(--radius-m);
+    box-shadow: var(--elevation-raised);
+}
+
+/* ── Stepper ── */
+
+:where([data-stepper-nav]) {
+    display: flex;
+    gap: var(--space-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: facade-step;
+    /* A grid or flex item would grow to its content; let it shrink and scroll instead. */
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+:where([data-stepper-nav] > li) {
+    display: flex;
+    flex: 1 1 0;
+    gap: var(--space-2xs);
+    align-items: center;
+    min-inline-size: max-content;
+    margin: 0;
+    counter-increment: facade-step;
+}
+
+/* The connecting rule between steps. */
+:where([data-stepper-nav] > li:not(:last-child))::after {
+    content: "";
+    flex: 1 1 var(--space-m);
+    min-inline-size: var(--space-s);
+    border-block-start: var(--border-width-thick) solid var(--color-border);
+}
+
+:where([data-stepper-nav] > li[data-state="complete"]:not(:last-child))::after {
+    border-block-start-color: var(--color-accent);
+}
+
+:where([data-stepper-nav] button) {
+    gap: var(--space-2xs);
+    padding: var(--space-3xs);
+    padding-inline-end: var(--space-2xs);
+    color: var(--color-text-muted);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    font-weight: var(--font-weight-medium);
+}
+
+:where([data-stepper-nav] button)::before {
+    content: counter(facade-step);
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border-radius: var(--radius-full);
+    border: var(--border-width-thick) solid var(--color-border-strong);
+    background-color: var(--color-surface);
+    font-variant-numeric: tabular-nums;
+}
+
+:where([data-stepper-nav] button:hover) {
+    color: var(--color-text);
+    background-color: var(--color-surface-hover);
+}
+
+:where([data-stepper-nav] button[aria-current="step"]) {
+    color: var(--color-text);
+    font-weight: var(--font-weight-semibold);
+}
+
+:where([data-stepper-nav] button[aria-current="step"])::before {
+    color: var(--color-on-accent);
+    background-color: var(--color-accent-fill);
+    border-color: var(--color-accent-fill);
+}
+
+:where([data-stepper-nav] li[data-state="complete"] button)::before {
+    content: "✓";
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+}
+
+:where([data-stepper-nav] button[aria-disabled="true"]) {
+    cursor: not-allowed;
+}
+
+:where([data-stepper-nav] button[aria-disabled="true"]:hover) {
+    background: transparent;
+}
+
+:where([data-stepper-step]) {
+    margin-block-start: var(--space-s);
+}
+
+:where([data-stepper-controls]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    justify-content: flex-end;
+    margin-block-start: var(--space-s);
+}
+
+:where([data-stepper-prev]) {
+    margin-inline-end: auto;
+    color: var(--color-accent);
+    background-color: var(--color-surface-raised);
+    border-color: var(--color-border-strong);
+}
+
+:where([data-stepper-prev]:hover) {
+    background-color: var(--color-surface-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where([data-carousel-dot])::before {
+        transition: none;
+    }
+}
+
+@media (forced-colors: active) {
+    :where([data-carousel-dot])::before,
+    :where([data-stepper-nav] button)::before {
+        border-color: ButtonText;
+    }
+
+    :where([data-carousel-dot][aria-current="true"])::before,
+    :where([data-stepper-nav] button[aria-current="step"])::before {
+        forced-color-adjust: none;
+        background-color: Highlight;
+        border-color: Highlight;
+        color: HighlightText;
+    }
+}

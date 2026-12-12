@@ -1,6 +1,6 @@
 /*
  * GraceSoft Facade: font tokens (families, weights, leading, tracking, measure).
- * Ported from gracesoft-facade-static styles/tokens/font.css (93b0d8e) behind the --gs- prefix.
+ * Ported from gracesoft-facade-static styles/tokens/font.css (static-m9) behind the --gs- prefix.
  * Sizes live in type.css (generated). The @font-face rules are in src/fonts/fonts.css (same
  * Montserrat / Playfair Display / Source Code Pro variable WOFF2 files, Latin + Latin Ext),
  * which also declares the metric-matched "… Fallback" faces named in the stacks below.

@@ -18,8 +18,9 @@ class FacadeServiceProvider extends ServiceProvider
         // <x-gs::button>, <x-gs::field>, … (anonymous components in resources/views/components)
         Blade::anonymousComponentPath(__DIR__.'/../resources/views/components', 'gs');
 
-        // <html lang="en" @facadeHtmlAttributes> → data-gs-stage / data-gs-feedback-url
-        Blade::directive('facadeHtmlAttributes', fn () => '<?php echo \\GraceSoft\\Facade\\Stage::htmlAttributes(config(\'facade.stage\'), config(\'facade.feedback_url\')); ?>');
+        // <html lang="en" @facadeHtmlAttributes> → stage, feedback URL, register, density
+        // Per page: @facadeHtmlAttributes(['register' => 'editorial'])
+        Blade::directive('facadeHtmlAttributes', fn ($options) => '<?php echo \\GraceSoft\\Facade\\Html::attributes('.$options.'); ?>');
 
         $this->publishes([__DIR__.'/../config/facade.php' => config_path('facade.php')], 'facade-config');
         $this->publishes([__DIR__.'/../resources/views' => resource_path('views/vendor/gs')], 'facade-views');
