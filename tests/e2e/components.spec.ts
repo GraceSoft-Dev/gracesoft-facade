@@ -253,12 +253,38 @@ test.describe('layout', () => {
     for (const [field, form] of widths) expect(field).toBe(form);
   });
 
+  test('a long checkbox label stays beside its box', async ({ page }) => {
+    await page.goto('/playground/v2/templates/sign-up.html');
+    const box = (await page.locator('#su-terms').boundingBox())!;
+    const label = (await page.locator('label[for="su-terms"]').boundingBox())!;
+    expect(label.x).toBeGreaterThanOrEqual(box.x + box.width);
+    expect(label.y).toBeLessThan(box.y + box.height);
+  });
+
   test('kitchen-sink links line up', async ({ page }) => {
     await page.goto('/playground/');
     const [first, second] = await page
       .locator('.pg-toc a')
       .evaluateAll((links) => links.map((link) => link.getBoundingClientRect().top));
     expect(first).toBe(second);
+  });
+});
+
+test.describe('print', () => {
+  test('sortable tables keep their column headings', async ({ page }) => {
+    await page.goto('/playground/v2/templates/dashboard.html');
+    const headings = page.locator('table [data-sort-button]');
+    await expect(headings.first()).toBeVisible();
+    await page.emulateMedia({ media: 'print' });
+    for (const heading of await headings.all()) await expect(heading).toBeVisible();
+    // Ordinary buttons still don't print.
+    await expect(page.getByRole('button', { name: 'Export CSV' })).toBeHidden();
+  });
+
+  test('accordions keep their section titles', async ({ page }) => {
+    await page.goto('/playground/v2/components/accordion.html');
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.getByText('What is included?').first()).toBeVisible();
   });
 });
 

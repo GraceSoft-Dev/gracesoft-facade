@@ -24,3 +24,10 @@
   color: inherit;
   background-color: transparent;
 }
+
+/* A checkbox, radio or switch beside its label: the row wraps so that help and errors go below,
+   which also pushed a label too long for one line under its box. Leave room for the box, so the
+   label wraps its own text instead. */
+:where([data-field] > input:is([type='checkbox'], [type='radio']) + label) {
+  max-inline-size: calc(100% - 3.5rem);
+}

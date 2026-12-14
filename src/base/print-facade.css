@@ -1,0 +1,16 @@
+/*
+ * GraceSoft Facade: Facade-only print rules, in facade.print after the ported print.css. Each one
+ * closes a gap in gracesoft-facade-static; feed back and drop when static fixes it.
+ */
+
+/* print.css hides every button, but these ones hold content: the column heading of a sortable
+   table and the title of an accordion section. */
+[data-sort-button],
+[data-accordion-trigger] {
+  display: flex !important;
+}
+
+/* On paper an unsorted column's icon says nothing. The sorted column keeps its arrow. */
+th:not([aria-sort='ascending'], [aria-sort='descending']) [data-sort-icon] {
+  display: none !important;
+}

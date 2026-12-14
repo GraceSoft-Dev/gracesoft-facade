@@ -96,7 +96,14 @@ const components = lightning(
       ['native', 'elements', 'facade'].map((f) => inline(src(`base/${f}.css`))).join('\n'),
     ),
     layer('facade.components', inline(src('components/index.css'))),
-    layer('facade.print', print(readFileSync(src('base/print.css'), 'utf8'))),
+    layer(
+      'facade.print',
+      print(
+        ['base/print.css', 'base/print-facade.css']
+          .map((file) => readFileSync(src(file), 'utf8'))
+          .join('\n'),
+      ),
+    ),
   ].join('\n'),
 );
 const utilities = lightning(
