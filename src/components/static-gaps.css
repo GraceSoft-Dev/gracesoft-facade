@@ -45,3 +45,28 @@
     margin-block-start: 0;
   }
 }
+
+/* ── Site header: the menu gets its full width ──
+   static gives the search box up to 18rem first and the menu what's left, so a five-item menu
+   runs under the search box. Here the menu sizes itself and the search box takes the rest. */
+@media (width >= 75rem) {
+  :where(header[data-site-header]) {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+  }
+
+  :where(header[data-site-header] search[data-site-search]) {
+    inline-size: min(100%, 18rem);
+  }
+}
+
+/* Just above that breakpoint the search box is narrow: its button keeps the icon-only label. */
+@media (75rem <= width < 80rem) {
+  :where(header[data-site-header] [data-site-search] [data-label]) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

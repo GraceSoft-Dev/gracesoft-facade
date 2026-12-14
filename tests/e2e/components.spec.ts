@@ -227,6 +227,41 @@ test.describe('responsive', () => {
   }
 });
 
+test.describe('layout', () => {
+  for (const width of [1200, 1280, 1440]) {
+    test(`2.x header: the menu and search box don't overlap at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/playground/v2/components/card.html');
+      const header = page.locator('header[data-site-header]');
+      await expect(header.locator('nav[data-mode="desktop"]')).toBeVisible();
+      const lastItem = (await header.locator('nav > ul > li').last().boundingBox())!;
+      const search = (await header.locator('search').boundingBox())!;
+      const input = (await header.locator('input[type="search"]').boundingBox())!;
+      expect(lastItem.x + lastItem.width).toBeLessThanOrEqual(search.x);
+      expect(input.width).toBeGreaterThanOrEqual(80);
+    });
+  }
+
+  test('form fields fill their form', async ({ page }) => {
+    await page.goto('/playground/components/forms.html');
+    const widths = await page
+      .locator('main form > .gs-field')
+      .evaluateAll((fields) =>
+        fields.map((field) => [field.clientWidth, field.parentElement!.clientWidth]),
+      );
+    expect(widths.length).toBeGreaterThan(0);
+    for (const [field, form] of widths) expect(field).toBe(form);
+  });
+
+  test('kitchen-sink links line up', async ({ page }) => {
+    await page.goto('/playground/');
+    const [first, second] = await page
+      .locator('.pg-toc a')
+      .evaluateAll((links) => links.map((link) => link.getBoundingClientRect().top));
+    expect(first).toBe(second);
+  });
+});
+
 test.describe('page shell', () => {
   test('gs-page fills the viewport from the first paint; footer sits at the bottom', async ({
     page,

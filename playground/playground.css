@@ -82,6 +82,10 @@ fieldset.pg-row {
   font-size: var(--gs-text-sm);
 }
 
+.pg-toc li {
+  margin: 0;
+}
+
 /* The component index reads top to bottom. */
 .pg-index {
   flex-direction: column;

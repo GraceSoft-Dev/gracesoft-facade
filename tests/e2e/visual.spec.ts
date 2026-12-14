@@ -5,6 +5,11 @@ import { playgroundPages, slug } from './pages';
 // The 2.x pages (/playground/v2/, ported from gracesoft-facade-static) are long reference pages
 // whose content static owns: they're captured above the fold (header, hero, first examples),
 // which keeps the baselines small and the screenshots fast.
+// The longest page (the brand guide, 20,000px) needs two matching captures to make a baseline, and
+// one takes several seconds on a CI runner: the default limits cut it off.
+test.describe.configure({ timeout: 90_000 });
+const CAPTURE_TIMEOUT = 45_000;
+
 for (const theme of ['light', 'dark'] as const) {
   test.describe(`@visual ${theme}`, () => {
     for (const path of playgroundPages()) {
@@ -16,6 +21,7 @@ for (const theme of ['light', 'dark'] as const) {
         await page.evaluate(() => document.fonts.ready);
         await expect(page).toHaveScreenshot(`${slug(path)}-${theme}.png`, {
           fullPage: !path.startsWith('/playground/v2/'),
+          timeout: CAPTURE_TIMEOUT,
         });
       });
     }
@@ -44,6 +50,7 @@ for (const [name, media] of [
         await page.evaluate(() => document.fonts.ready);
         await expect(page).toHaveScreenshot(`${slug(path)}-${name}.png`, {
           fullPage: !path.startsWith('/playground/v2/'),
+          timeout: CAPTURE_TIMEOUT,
         });
       });
     }
