@@ -59,7 +59,8 @@ describe('facade migrate', () => {
   });
 
   it('migrates the 1.x playground into pages that pass facade check', () => {
-    const dir = resolve(root, 'playground/components');
+    // The committed sources, not playground/components: that is generated, so CI doesn't have it yet.
+    const dir = resolve(root, 'playground/src/sections');
     const pages = readdirSync(dir).filter((f) => f.endsWith('.html'));
     expect(pages.length).toBeGreaterThan(5);
     const problems: { rule: string; severity: string }[] = pages.flatMap((p) =>
