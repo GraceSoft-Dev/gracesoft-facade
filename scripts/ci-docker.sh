@@ -2,7 +2,7 @@
 # Runs the CI pipeline on Linux inside the official Playwright image, from a clean copy of the repo.
 # Missing Linux visual baselines are created and copied back into tests/e2e/__screenshots__/linux.
 #
-#   docker run --rm -v "$PWD:/src" mcr.microsoft.com/playwright:v1.64.1-noble bash /src/scripts/ci-docker.sh
+#   docker run --rm -v "$PWD:/src" mcr.microsoft.com/playwright:v1.66.1-noble bash /src/scripts/ci-docker.sh
 #   (pass UPDATE_SNAPSHOTS=1 with -e to regenerate all Linux baselines)
 set -euo pipefail
 

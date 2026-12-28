@@ -48,9 +48,20 @@ for (const [name, media] of [
         await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce', ...media });
         await page.goto(path);
         await page.evaluate(() => document.fonts.ready);
+        let fullPage = !path.startsWith('/playground/v2/');
+        if (name === 'forced-colors' && fullPage) {
+          // Chromium (Playwright 1.66) drops forced colours during a full-page capture, although
+          // matchMedia still reports them. Grow the viewport to the page and capture that instead.
+          const height = await page.evaluate(() => document.documentElement.scrollHeight);
+          await page.setViewportSize({ width: page.viewportSize()!.width, height });
+          fullPage = false;
+        }
         await expect(page).toHaveScreenshot(`${slug(path)}-${name}.png`, {
-          fullPage: !path.startsWith('/playground/v2/'),
+          fullPage,
           timeout: CAPTURE_TIMEOUT,
+          // The default (0.2) can't tell our cream paper from white, so a page that lost forced
+          // colours would still pass.
+          ...(name === 'forced-colors' && { threshold: 0.05 }),
         });
       });
     }
