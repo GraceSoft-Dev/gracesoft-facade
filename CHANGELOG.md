@@ -1,5 +1,11 @@
 # @gracesoft-dev/facade
 
+## 2.1.0
+
+### Minor Changes
+
+- 8817996: 378 new Lucide icons (2,537 in total), from the update to `lucide-static` 1.96. No icon names were removed.
+
 ## 2.0.0
 
 ### Major Changes
